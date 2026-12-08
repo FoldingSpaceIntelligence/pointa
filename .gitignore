@@ -9,3 +9,4 @@ local.properties
 *.iml
 android/release.keystore
 android/keystore.properties
+dist/
