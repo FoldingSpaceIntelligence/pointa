@@ -1,10 +1,13 @@
-# Dokploy Compose：coturn（host network）
+# Dokploy Compose：coturn
 # 在 Dokploy 里新建 Compose 应用，指向本文件，配好环境变量后部署。
 services:
   coturn:
     image: ${COTURN_IMAGE:-coturn/coturn:4.6.2}
     restart: unless-stopped
-    network_mode: host
+    ports:
+      - "3478:3478/tcp"
+      - "3478:3478/udp"
+      - "49160-49200:49160-49200/udp"
     command:
       - -n
       - --listening-port=3478
