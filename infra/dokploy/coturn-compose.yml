@@ -2,7 +2,7 @@
 # 在 Dokploy 里新建 Compose 应用，指向本文件，配好环境变量后部署。
 services:
   coturn:
-    image: coturn/coturn:4.6.2
+    image: ${COTURN_IMAGE:-coturn/coturn:4.6.2}
     restart: unless-stopped
     network_mode: host
     command:

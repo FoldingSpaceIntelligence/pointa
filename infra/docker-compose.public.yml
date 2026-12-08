@@ -11,6 +11,9 @@ services:
   signal:
     build:
       context: ../server
+      args:
+        NODE_IMAGE: ${NODE_IMAGE:-node:22-alpine}
+        NPM_REGISTRY: ${NPM_REGISTRY:-https://registry.npmjs.org}
     restart: unless-stopped
     environment:
       PORT: 8080
@@ -38,7 +41,7 @@ services:
     networks: [web]
 
   coturn:
-    image: coturn/coturn:4.6.2
+    image: ${COTURN_IMAGE:-coturn/coturn:4.6.2}
     restart: unless-stopped
     network_mode: host
     command:
