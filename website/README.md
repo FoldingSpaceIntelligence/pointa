@@ -20,6 +20,12 @@ docker run --rm -p 8081:80 pointat-website
 
 The production deployment exposes port `80` to Dokploy, where TLS is terminated by Traefik.
 
+The default base image is the Huawei Cloud SWR mirror used by the Guangzhou deployment. Override it if your environment can reach Docker Hub directly:
+
+```bash
+docker build --build-arg NGINX_IMAGE=nginx:1.27-alpine -t pointat-website .
+```
+
 ## Content rules
 
 - Do not add production signaling domains, TURN credentials, or private APK links.
