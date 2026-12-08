@@ -11,14 +11,25 @@ import android.content.Context
 object ServerConfig {
     private const val PREFS = "pointat"
     private const val KEY_SERVER = "server_url"
+    private const val KEY_DEFAULT_SERVER_MIGRATION = "default_server_url_migrated_v1"
 
     val DEFAULT_URL: String = BuildConfig.DEFAULT_SERVER_URL
 
     fun wsUrl(context: Context): String {
-        val saved = context.applicationContext
+        val prefs = context.applicationContext
             .getSharedPreferences(PREFS, Context.MODE_PRIVATE)
-            .getString(KEY_SERVER, null)
-        return if (!saved.isNullOrBlank()) saved else DEFAULT_URL
+        val result = ServerUrlMigration.resolve(
+            saved = prefs.getString(KEY_SERVER, null),
+            defaultUrl = DEFAULT_URL,
+            migrationDone = prefs.getBoolean(KEY_DEFAULT_SERVER_MIGRATION, false),
+        )
+        if (result.persistUrl || result.persistMigration) {
+            prefs.edit().apply {
+                if (result.persistUrl) putString(KEY_SERVER, result.url)
+                if (result.persistMigration) putBoolean(KEY_DEFAULT_SERVER_MIGRATION, true)
+            }.apply()
+        }
+        return result.url
     }
 
     fun isConfigured(context: Context): Boolean = wsUrl(context).isNotBlank()
@@ -28,6 +39,7 @@ object ServerConfig {
             .getSharedPreferences(PREFS, Context.MODE_PRIVATE)
             .edit()
             .putString(KEY_SERVER, url.trim())
+            .putBoolean(KEY_DEFAULT_SERVER_MIGRATION, true)
             .apply()
     }
 
