@@ -1,0 +1,5 @@
+# Caddy 自动申请 HTTPS，并代理 WebSocket + /ice
+{$DOMAIN} {
+    encode zstd gzip
+    reverse_proxy signal:8080
+}

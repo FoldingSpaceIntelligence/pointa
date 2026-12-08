@@ -1,0 +1,22 @@
+services:
+  signal:
+    build: ../server
+    restart: unless-stopped
+    ports:
+      - "8080:8080"
+    environment:
+      PORT: 8080
+      ICE_URLS: ${ICE_URLS:-stun:stun.l.google.com:19302}
+      TURN_URL: ${TURN_URL:-}
+      TURN_USERNAME: ${TURN_USERNAME:-}
+      TURN_CREDENTIAL: ${TURN_CREDENTIAL:-}
+
+  # 跨 NAT 兜底需要 TURN。自建 coturn 时取消注释，并让 TURN_* 与
+  # coturn 的用户名/密码保持一致（见 docs/IMPLEMENTATION.md）。
+  #
+  # coturn:
+  #   image: coturn/coturn:4.6.2
+  #   restart: unless-stopped
+  #   network_mode: host
+  #   volumes:
+  #     - ./coturn.conf:/etc/coturn/turnserver.conf:ro

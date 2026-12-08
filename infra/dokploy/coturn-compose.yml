@@ -1,0 +1,20 @@
+# Dokploy Compose：coturn（host network）
+# 在 Dokploy 里新建 Compose 应用，指向本文件，配好环境变量后部署。
+services:
+  coturn:
+    image: coturn/coturn:4.6.2
+    restart: unless-stopped
+    network_mode: host
+    command:
+      - -n
+      - --listening-port=3478
+      - --fingerprint
+      - --lt-cred-mech
+      - --realm=${TURN_REALM}
+      - --external-ip=${EXTERNAL_IP}
+      - --user=pointat:${TURN_PASSWORD}
+      - --min-port=49160
+      - --max-port=49200
+      - --no-cli
+      - --log-file=stdout
+      - --simple-log

@@ -1,0 +1,438 @@
+package com.pointat.app
+
+import android.Manifest
+import android.app.Activity
+import android.content.Intent
+import android.content.pm.PackageManager
+import android.media.AudioManager
+import android.os.Bundle
+import android.os.Handler
+import android.os.Looper
+import android.util.Log
+import android.view.Gravity
+import android.view.View
+import android.widget.FrameLayout
+import android.widget.ImageButton
+import android.widget.TextView
+import android.widget.Toast
+import org.json.JSONArray
+import org.json.JSONObject
+import org.webrtc.AudioSource
+import org.webrtc.AudioTrack
+import org.webrtc.DataChannel
+import org.webrtc.IceCandidate
+import org.webrtc.MediaConstraints
+import org.webrtc.MediaStream
+import org.webrtc.PeerConnection
+import org.webrtc.RendererCommon
+import org.webrtc.RtpReceiver
+import org.webrtc.SdpObserver
+import org.webrtc.SessionDescription
+import org.webrtc.SurfaceViewRenderer
+import org.webrtc.VideoFrame
+import org.webrtc.VideoSink
+import org.webrtc.VideoTrack
+import java.nio.ByteBuffer
+
+/**
+ * 老师端（answerer）：
+ *   WS join 6 位数字 → 收 offer → 回 answer
+ *   渲染她的屏幕视频 + 播放她的声音 + 发自己的麦克风
+ *   在画面上画/点 → DataChannel(annotations) → 她的悬浮层
+ */
+class CallActivity : Activity(), SignalClient.Listener {
+
+    private lateinit var remoteVideo: SurfaceViewRenderer
+    private lateinit var tvStatus: TextView
+    private lateinit var drawing: DrawingView
+
+    private var rtc: RtcContext? = null
+    private var signal: SignalClient? = null
+    private var pc: PeerConnection? = null
+    private var audioSource: AudioSource? = null
+    private var audioTrack: AudioTrack? = null
+    private var dataChannel: DataChannel? = null
+    private var videoSinkAdded = false
+    private var remoteVideoTrack: VideoTrack? = null
+    private var lastContentW = 0
+    private var lastContentH = 0
+
+    /** 只读远端帧尺寸，用来把视频画面按比例放进屏幕（真实内容区）。 */
+    private val videoSizeSink = object : VideoSink {
+        override fun onFrame(frame: VideoFrame) {
+            val w = frame.rotatedWidth
+            val h = frame.rotatedHeight
+            if (w > 0 && h > 0) {
+                main.post { applyVideoAspect(w, h) }
+            }
+        }
+    }
+
+    private var sessionId = ""
+    private var muted = false
+    private var finished = false
+    @Volatile private var remoteSet = false
+    private var pendingOffer: JSONObject? = null
+    private val pendingCandidates = mutableListOf<JSONObject>()
+    private val main = Handler(Looper.getMainLooper())
+
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        setContentView(R.layout.activity_call)
+        Ui.immersive(this)
+
+        sessionId = intent.getStringExtra(EXTRA_ID) ?: ""
+        if (sessionId.isBlank()) {
+            finish()
+            return
+        }
+
+        remoteVideo = findViewById(R.id.remoteVideo)
+        tvStatus = findViewById(R.id.tvStatus)
+        drawing = findViewById(R.id.drawing)
+
+        if (checkSelfPermission(Manifest.permission.RECORD_AUDIO) != PackageManager.PERMISSION_GRANTED) {
+            requestPermissions(arrayOf(Manifest.permission.RECORD_AUDIO), REQ_MIC)
+        }
+
+        try {
+            val ctx = RtcContext(this)
+            rtc = ctx
+            remoteVideo.init(ctx.eglBase.eglBaseContext, null)
+            remoteVideo.setEnableHardwareScaler(true)
+            remoteVideo.setMirror(false)
+            remoteVideo.setScalingType(RendererCommon.ScalingType.SCALE_ASPECT_FILL)
+        } catch (e: Exception) {
+            Log.e(TAG, "rtc init failed", e)
+            Toast.makeText(this, "通话初始化失败", Toast.LENGTH_LONG).show()
+            finish()
+            return
+        }
+
+        setSpeaker(true)
+        IceConfig.prefetch(this)
+
+        drawing.markListener = object : DrawingView.MarkListener {
+            override fun onStroke(points: List<FloatArray>, widthDp: Float) {
+                val array = JSONArray()
+                for (p in points) {
+                    array.put(JSONArray().put(p[0].toDouble()).put(p[1].toDouble()))
+                }
+                sendAnnotation(
+                    JSONObject()
+                        .put("type", "stroke")
+                        .put("points", array)
+                        .put("width", widthDp.toDouble())
+                )
+            }
+
+            override fun onPoint(x: Float, y: Float) {
+                sendAnnotation(
+                    JSONObject()
+                        .put("type", "point")
+                        .put("x", x.toDouble())
+                        .put("y", y.toDouble())
+                )
+            }
+        }
+
+        val btnMic = findViewById<ImageButton>(R.id.btnMic)
+        btnMic.setOnClickListener {
+            muted = !muted
+            audioTrack?.setEnabled(!muted)
+            btnMic.setImageResource(if (muted) R.drawable.ic_mic_off else R.drawable.ic_mic)
+            Toast.makeText(this, if (muted) "麦克风已关闭" else "麦克风已开启", Toast.LENGTH_SHORT).show()
+        }
+
+        findViewById<ImageButton>(R.id.btnHangup).setOnClickListener {
+            hangup()
+        }
+
+        findViewById<TextView>(R.id.hint).postDelayed({
+            findViewById<TextView>(R.id.hint).animate().alpha(0f).setDuration(600).start()
+        }, 8000)
+
+        status("正在连接…")
+        signal = SignalClient(this).also { it.connect(ServerConfig.wsUrl(this)) }
+    }
+
+    override fun onOpen() {
+        signal?.join(sessionId)
+        status("正在连接…")
+    }
+
+    override fun onRegistered(id: String) = Unit
+
+    override fun onPaired(role: String, id: String) {
+        if (role == "teacher") createPeer()
+    }
+
+    private fun createPeer() {
+        if (pc != null) return
+        val ctx = rtc ?: return
+        try {
+            audioSource = ctx.factory.createAudioSource(MediaConstraints())
+            audioTrack = audioSource?.let { ctx.factory.createAudioTrack("mic", it) }
+            pc = ctx.factory.createPeerConnection(
+                RtcContext.rtcConfig(IceConfig.get(this)),
+                pcObserver
+            )
+            audioTrack?.let { pc?.addTrack(it, listOf("mic")) }
+            status("正在连接…")
+            pendingOffer?.let { offer ->
+                pendingOffer = null
+                applyOffer(offer)
+            }
+        } catch (e: Exception) {
+            Log.e(TAG, "createPeer failed", e)
+            status("连接失败")
+        }
+    }
+
+    override fun onSignal(data: JSONObject) {
+        when (data.optString("kind")) {
+            "offer" -> {
+                if (pc == null) {
+                    pendingOffer = data
+                } else {
+                    applyOffer(data)
+                }
+            }
+            "candidate" -> {
+                if (pc == null || !remoteSet) {
+                    pendingCandidates.add(data)
+                } else {
+                    addRemoteCandidate(data)
+                }
+            }
+        }
+    }
+
+    private fun applyOffer(data: JSONObject) {
+        val desc = SessionDescription(SessionDescription.Type.OFFER, data.optString("sdp"))
+        pc?.setRemoteDescription(remoteSetObserver, desc)
+    }
+
+    private fun addRemoteCandidate(data: JSONObject) {
+        pc?.addIceCandidate(
+            IceCandidate(
+                data.optString("sdpMid"),
+                data.optInt("sdpMLineIndex"),
+                data.optString("sdp")
+            )
+        )
+    }
+
+    private val noopSdp = object : SdpObserver {
+        override fun onCreateSuccess(p0: SessionDescription?) {}
+        override fun onSetSuccess() {}
+        override fun onCreateFailure(p0: String?) {}
+        override fun onSetFailure(p0: String?) {}
+    }
+
+    private val remoteSetObserver = object : SdpObserver {
+        override fun onCreateSuccess(p0: SessionDescription?) {}
+        override fun onSetSuccess() {
+            remoteSet = true
+            main.post {
+                val pending = pendingCandidates.toList()
+                pendingCandidates.clear()
+                pending.forEach { addRemoteCandidate(it) }
+                pc?.createAnswer(answerObserver, MediaConstraints())
+            }
+        }
+        override fun onCreateFailure(error: String?) {
+            Log.e(TAG, "remote offer failed: $error")
+        }
+        override fun onSetFailure(error: String?) {
+            Log.e(TAG, "set remote offer failed: $error")
+        }
+    }
+
+    private val answerObserver = object : SdpObserver {
+        override fun onCreateSuccess(desc: SessionDescription?) {
+            if (desc == null) return
+            pc?.setLocalDescription(noopSdp, desc)
+            signal?.signal(JSONObject().put("kind", "answer").put("sdp", desc.description))
+        }
+        override fun onSetSuccess() {}
+        override fun onCreateFailure(error: String?) {
+            Log.e(TAG, "createAnswer failed: $error")
+        }
+        override fun onSetFailure(error: String?) {
+            Log.e(TAG, "set local answer failed: $error")
+        }
+    }
+
+    private val pcObserver = object : PeerConnection.Observer {
+        override fun onSignalingChange(newState: PeerConnection.SignalingState?) {}
+        override fun onIceConnectionChange(newState: PeerConnection.IceConnectionState?) {}
+        override fun onIceConnectionReceivingChange(receiving: Boolean) {}
+        override fun onIceGatheringChange(newState: PeerConnection.IceGatheringState?) {}
+        override fun onIceCandidate(candidate: IceCandidate?) {
+            val c = candidate ?: return
+            signal?.signal(
+                JSONObject()
+                    .put("kind", "candidate")
+                    .put("sdpMid", c.sdpMid)
+                    .put("sdpMLineIndex", c.sdpMLineIndex)
+                    .put("sdp", c.sdp)
+            )
+        }
+        override fun onIceCandidatesRemoved(candidates: Array<IceCandidate>?) {}
+        override fun onAddStream(stream: MediaStream?) {
+            val track = stream?.videoTracks?.firstOrNull() ?: return
+            attachRemoteVideo(track)
+        }
+        override fun onRemoveStream(stream: MediaStream?) {}
+        override fun onDataChannel(dataChannel: DataChannel?) {
+            main.post { this@CallActivity.dataChannel = dataChannel }
+        }
+        override fun onRenegotiationNeeded() {}
+        override fun onAddTrack(receiver: RtpReceiver?, streams: Array<MediaStream>?) {
+            val track = receiver?.track() as? VideoTrack ?: return
+            attachRemoteVideo(track)
+        }
+        override fun onConnectionChange(newState: PeerConnection.PeerConnectionState?) {
+            if (newState == PeerConnection.PeerConnectionState.CONNECTED) {
+                main.post { status("已连接") }
+            }
+        }
+    }
+
+    private fun attachRemoteVideo(track: VideoTrack) {
+        if (videoSinkAdded) return
+        main.post {
+            if (videoSinkAdded) return@post
+            videoSinkAdded = true
+            remoteVideoTrack = track
+            track.addSink(videoSizeSink)
+            track.addSink(remoteVideo)
+            status("已连接")
+        }
+    }
+
+    /**
+     * 把远端画面按原比例放进屏幕中间，左右/上下留黑边。
+     * DrawingView 与 video 用同一个内容区，老师画到哪里，她屏幕上就是哪里。
+     */
+    private fun applyVideoAspect(videoW: Int, videoH: Int) {
+        if (videoW <= 0 || videoH <= 0) return
+        val screenW = resources.displayMetrics.widthPixels
+        val screenH = resources.displayMetrics.heightPixels
+        if (screenW <= 0 || screenH <= 0) return
+
+        val videoAspect = videoW.toFloat() / videoH
+        val screenAspect = screenW.toFloat() / screenH
+        val contentW: Int
+        val contentH: Int
+        if (videoAspect > screenAspect) {
+            contentW = screenW
+            contentH = (screenW / videoAspect).toInt()
+        } else {
+            contentW = (screenH * videoAspect).toInt()
+            contentH = screenH
+        }
+        if (contentW == lastContentW && contentH == lastContentH) return
+        lastContentW = contentW
+        lastContentH = contentH
+
+        listOf(remoteVideo, drawing).forEach { view ->
+            val lp = view.layoutParams
+            lp.width = contentW
+            lp.height = contentH
+            if (lp is FrameLayout.LayoutParams) {
+                lp.gravity = Gravity.CENTER
+            }
+            view.layoutParams = lp
+        }
+    }
+
+    private fun sendAnnotation(json: JSONObject) {
+        val channel = dataChannel ?: return
+        if (channel.state() != DataChannel.State.OPEN) return
+        val bytes = json.toString().toByteArray(Charsets.UTF_8)
+        channel.send(DataChannel.Buffer(ByteBuffer.wrap(bytes), false))
+    }
+
+    override fun onPeerLeft(reason: String) {
+        if (finished) return
+        status("对方已结束")
+        Toast.makeText(this, "对方已结束", Toast.LENGTH_SHORT).show()
+        finish()
+    }
+
+    override fun onError(code: String) {
+        if (finished) return
+        val text = when (code) {
+            "not_found" -> "数字不对或已过期"
+            "rate_limited" -> "尝试太频繁，稍后再试"
+            "already_paired" -> "这通连接已经结束了"
+            else -> "连接失败：$code"
+        }
+        Toast.makeText(this, text, Toast.LENGTH_LONG).show()
+        status(text)
+        finish()
+    }
+
+    override fun onClosed() {
+        if (finished) return
+        // 信令断开不代表媒体断开：已经拿到远端画面/已连接时，通话继续。
+        if (videoSinkAdded || remoteVideoTrack != null) {
+            status("信号弱，画面继续")
+            return
+        }
+        status("连接断开")
+        Toast.makeText(this, "连接断开", Toast.LENGTH_SHORT).show()
+        finish()
+    }
+
+    private fun status(text: String) {
+        tvStatus.text = text
+    }
+
+    private fun hangup() {
+        if (finished) return
+        finished = true
+        try { signal?.bye() } catch (_: Exception) { }
+        try { signal?.close() } catch (_: Exception) { }
+        finish()
+    }
+
+    private fun setSpeaker(on: Boolean) {
+        try {
+            val am = getSystemService(AudioManager::class.java)
+            if (on) {
+                am.mode = AudioManager.MODE_IN_COMMUNICATION
+                am.isSpeakerphoneOn = true
+            } else {
+                am.isSpeakerphoneOn = false
+                am.mode = AudioManager.MODE_NORMAL
+            }
+        } catch (_: Exception) { }
+    }
+
+    override fun onDestroy() {
+        finished = true
+        drawing.markListener = null
+        try { signal?.close() } catch (_: Exception) { }
+        try { dataChannel?.dispose() } catch (_: Exception) { }
+        try { pc?.close() } catch (_: Exception) { }
+        try { pc?.dispose() } catch (_: Exception) { }
+        try { audioSource?.dispose() } catch (_: Exception) { }
+        try { audioTrack?.dispose() } catch (_: Exception) { }
+        try { remoteVideoTrack?.removeSink(remoteVideo) } catch (_: Exception) { }
+        try { remoteVideoTrack?.removeSink(videoSizeSink) } catch (_: Exception) { }
+        remoteVideoTrack = null
+        try { remoteVideo.release() } catch (_: Exception) { }
+        try { rtc?.dispose() } catch (_: Exception) { }
+        setSpeaker(false)
+        super.onDestroy()
+    }
+
+    companion object {
+        private const val TAG = "CallActivity"
+        private const val REQ_MIC = 301
+        const val EXTRA_ID = "extra_id"
+    }
+}

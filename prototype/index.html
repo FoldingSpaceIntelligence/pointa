@@ -1,0 +1,320 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>指一下 · 远程指点交互原型</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Ccircle cx='17' cy='18' r='11' fill='none' stroke='%23151411' stroke-width='2'/%3E%3Ccircle cx='23.5' cy='11.5' r='3.6' fill='%23ff4d2e'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="page">
+
+  <div class="actions">
+    <span class="rule-pill"><i></i>笔迹 3 秒消失</span>
+    <button class="reset" type="button" data-act="reset" aria-label="重置演示">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11a8 8 0 1 0-2.35 6.3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M20 5v6h-6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      重置演示
+    </button>
+  </div>
+
+  <div class="layout">
+    <aside class="left">
+      <div class="brand">
+        <svg class="brand-mark" viewBox="0 0 36 36" aria-hidden="true">
+          <circle cx="17" cy="18" r="11" fill="none" stroke="currentColor" stroke-width="1.6"/>
+          <circle cx="23.5" cy="11.5" r="3.6" fill="#ff4d2e"/>
+        </svg>
+        <span class="kicker">REMOTE POINTING · PROTOTYPE</span>
+      </div>
+
+      <h1>指一下<span class="dot">.</span></h1>
+      <p class="subtitle">远程指点 · 交互原型</p>
+      <p class="lede">两个手机，两个页面。<br>看她的屏幕，说给她听，<br>画在她要看的地方。</p>
+
+      <ol class="steps" aria-label="演示步骤">
+        <li class="step is-active" data-step="1"><span class="n">1</span><span class="t">点「我不会」<small>她的手机，一步开始</small></span></li>
+        <li class="step" data-step="2"><span class="n">2</span><span class="t">把 6 位数字发给你<small>微信、电话，都行</small></span></li>
+        <li class="step" data-step="3"><span class="n">3</span><span class="t">点「我来教」并输入<small>输满自动连接</small></span></li>
+        <li class="step" data-step="4"><span class="n">4</span><span class="t">连接后：画、点、说<small>所有痕迹 3 秒消失</small></span></li>
+      </ol>
+
+      <p class="demo-tip"><i></i><span>连上后，在左边手机上点「通用」→「字体大小」，右边会延迟同步——她操作，你看到。</span></p>
+
+      <div class="rules">
+        <div class="rule"><span>拖动</span><b>手画</b></div>
+        <div class="rule"><span>轻点</span><b>点一下</b></div>
+        <div class="rule"><span>3 秒</span><b>自动消失</b></div>
+        <div class="rule"><span>始终</span><b>只指，不控制</b></div>
+      </div>
+
+      <p class="fineprint">屏幕画面、语音与网络为模拟。<br>本页只用于确认页面与交互。</p>
+    </aside>
+
+    <main class="stage" aria-label="双机演示">
+
+      <!-- ================= 妈妈的手机（我不会） ================= -->
+      <div class="device-wrap" data-phone="a">
+        <div class="device-label">
+          <span class="role-dot learner"></span>
+          <span class="role">妈妈的手机</span>
+          <span class="role-hint">① 点「我不会」</span>
+        </div>
+        <div class="phone">
+          <div class="side-btn power"></div>
+          <div class="side-btn vol1"></div>
+          <div class="side-btn vol2"></div>
+          <div class="phone-screen">
+            <div class="punch"></div>
+            <div class="app">
+
+              <!-- 首页 -->
+              <section class="scr scr-home is-on" data-scr="home">
+                <div class="statusbar">
+                  <span class="sb-time">10:24</span>
+                  <span class="sb-icons">
+                    <span class="sb-signal"><i></i><i></i><i></i><i></i></span>
+                    <svg class="sb-wifi" viewBox="0 0 15 11" fill="none" aria-hidden="true"><path d="M1.2 3.6C5.2.2 9.8.2 13.8 3.6" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/><path d="M3.6 6.1c2.3-1.8 5.5-1.8 7.8 0" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/><circle cx="7.5" cy="9.1" r="1.2" fill="currentColor"/></svg>
+                    <span class="sb-battery"></span>
+                  </span>
+                </div>
+                <div class="home-body">
+                  <div class="wordmark">
+                    <svg viewBox="0 0 36 36" aria-hidden="true"><circle cx="17" cy="18" r="11" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="23.5" cy="11.5" r="3.6" fill="#ff4d2e"/></svg>
+                    <span>指一下</span>
+                  </div>
+                  <div class="fill-a"></div>
+                  <div class="home-actions">
+                    <button class="big-btn primary" type="button" data-act="a-start">
+                      <span class="bicon">?</span>
+                      <span class="btxt"><b>我不会</b><span>让家人看看我的屏幕</span></span>
+                    </button>
+                    <button class="big-btn ghost" type="button" data-act="a-wrong">
+                      <span class="bicon"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 20l4.2-1.1L19 8.1a2.1 2.1 0 0 0-3-3L5.1 15.8 4 20Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="m14.8 6.4 3 3" stroke="currentColor" stroke-width="1.7"/></svg></span>
+                      <span class="btxt"><b>我来教</b><span>输入对方的数字</span></span>
+                    </button>
+                  </div>
+                  <div class="fill-b"></div>
+                  <div class="trust">
+                    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="5" y="10.5" width="14" height="9.5" rx="2" stroke="currentColor" stroke-width="1.6"/><path d="M8 10.5V7a4 4 0 0 1 8 0v3.5" stroke="currentColor" stroke-width="1.6"/></svg>
+                    不录像 · 不控制手机
+                  </div>
+                </div>
+
+                <!-- 权限引导 -->
+                <div class="backdrop" data-open="perm"></div>
+                <div class="sheet" data-sheet="perm">
+                  <div class="handle"></div>
+                  <h2>开始前，还需要两步</h2>
+                  <p>只在这通帮助里生效，结束后自动关闭。</p>
+                  <div class="perm-row"><span class="pnum">1</span><div><b>允许显示悬浮窗</b><span>家人才画得出圈和点</span></div></div>
+                  <div class="perm-row"><span class="pnum">2</span><div><b>共享屏幕</b><span>每次都需要你点一下「开始」</span></div></div>
+                  <button class="sheet-cta" type="button" data-act="perm-go">去开启</button>
+                  <button class="sheet-link" type="button" data-act="perm-cancel">先不用</button>
+                </div>
+
+                <!-- 系统录屏弹窗（模拟） -->
+                <div class="sys-backdrop" data-open="capture"></div>
+                <div class="sys-dialog" data-dialog="capture">
+                  <div class="sys-head">
+                    <span class="sys-icon">指</span>
+                    <div>
+                      <h3>接下来，共享整个屏幕</h3>
+                      <p>只用于本次帮助；结束后自动停止。</p>
+                    </div>
+                  </div>
+                  <div class="sys-options">
+                    <div class="sys-opt is-selected"><span class="radio"></span>整个屏幕</div>
+                  </div>
+                  <p class="sys-note">家人只能看到屏幕，不能操作你的手机。</p>
+                  <div class="sys-actions">
+                    <button class="ghost" type="button" data-act="capture-cancel">取消</button>
+                    <button class="primary" type="button" data-act="capture-start">开始</button>
+                  </div>
+                </div>
+              </section>
+
+              <!-- 显示数字 -->
+              <section class="scr scr-id" data-scr="id">
+                <div class="statusbar">
+                  <span class="sb-time">10:24</span>
+                  <span class="sb-icons">
+                    <span class="sb-signal"><i></i><i></i><i></i><i></i></span>
+                    <svg class="sb-wifi" viewBox="0 0 15 11" fill="none" aria-hidden="true"><path d="M1.2 3.6C5.2.2 9.8.2 13.8 3.6" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/><path d="M3.6 6.1c2.3-1.8 5.5-1.8 7.8 0" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/><circle cx="7.5" cy="9.1" r="1.2" fill="currentColor"/></svg>
+                    <span class="sb-battery"></span>
+                  </span>
+                </div>
+                <div class="id-body">
+                  <h2>把这个数字告诉家人</h2>
+                  <p class="id-sub">家人输入数字，就能看到你的屏幕</p>
+                  <div class="id-card">
+                    <div class="id-digits" data-id-digits><span>482</span><span>913</span></div>
+                    <button class="copy" type="button" data-act="copy-id">
+                      <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="8" y="8" width="11" height="12" rx="2" stroke="currentColor" stroke-width="1.6"/><path d="M5 16V6a2 2 0 0 1 2-2h9" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+                      <span data-copy-label>复制数字</span>
+                    </button>
+                  </div>
+                  <div class="fill"></div>
+                  <div class="waiting"><span class="wait-dots"><i></i><i></i><i></i></span>等家人连你…</div>
+                  <button class="text-link" type="button" data-act="id-cancel">取消</button>
+                </div>
+              </section>
+
+              <!-- 通话中（她的屏幕 + 批注 + 浮层） -->
+              <section class="scr scr-call scr-learner" data-scr="call">
+                <div class="mock-host"></div>
+                <canvas class="anno" data-board="a" aria-hidden="true"></canvas>
+                <div class="pill">
+                  <span class="pill-dot"></span>
+                  <span class="pill-txt">家人正在帮你</span>
+                  <button class="pill-end" type="button" data-act="learner-end">结束</button>
+                </div>
+                <div class="backdrop" data-open="confirm"></div>
+                <div class="sheet" data-sheet="confirm">
+                  <div class="handle"></div>
+                  <h2>结束这次帮助？</h2>
+                  <p>结束后，家人就看不到你的屏幕了。</p>
+                  <div class="confirm-actions">
+                    <button class="btn-soft" type="button" data-act="confirm-cancel">继续</button>
+                    <button class="btn-danger" type="button" data-act="confirm-end">结束帮助</button>
+                  </div>
+                </div>
+              </section>
+
+              <div class="toast" data-toast></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ================= 你的手机（我来教） ================= -->
+      <div class="device-wrap" data-phone="b">
+        <div class="device-label">
+          <span class="role-dot teacher"></span>
+          <span class="role">你的手机</span>
+          <span class="role-hint">③ 点「我来教」</span>
+        </div>
+        <div class="phone">
+          <div class="side-btn power"></div>
+          <div class="side-btn vol1"></div>
+          <div class="side-btn vol2"></div>
+          <div class="phone-screen">
+            <div class="punch"></div>
+            <div class="app">
+
+              <!-- 首页 -->
+              <section class="scr scr-home is-on" data-scr="home">
+                <div class="statusbar">
+                  <span class="sb-time">10:24</span>
+                  <span class="sb-icons">
+                    <span class="sb-signal"><i></i><i></i><i></i><i></i></span>
+                    <svg class="sb-wifi" viewBox="0 0 15 11" fill="none" aria-hidden="true"><path d="M1.2 3.6C5.2.2 9.8.2 13.8 3.6" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/><path d="M3.6 6.1c2.3-1.8 5.5-1.8 7.8 0" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/><circle cx="7.5" cy="9.1" r="1.2" fill="currentColor"/></svg>
+                    <span class="sb-battery"></span>
+                  </span>
+                </div>
+                <div class="home-body">
+                  <div class="wordmark">
+                    <svg viewBox="0 0 36 36" aria-hidden="true"><circle cx="17" cy="18" r="11" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="23.5" cy="11.5" r="3.6" fill="#ff4d2e"/></svg>
+                    <span>指一下</span>
+                  </div>
+                  <div class="fill-a"></div>
+                  <div class="home-actions">
+                    <button class="big-btn primary" type="button" data-act="b-wrong">
+                      <span class="bicon">?</span>
+                      <span class="btxt"><b>我不会</b><span>让家人看看我的屏幕</span></span>
+                    </button>
+                    <button class="big-btn ghost" type="button" data-act="b-start">
+                      <span class="bicon"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 20l4.2-1.1L19 8.1a2.1 2.1 0 0 0-3-3L5.1 15.8 4 20Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="m14.8 6.4 3 3" stroke="currentColor" stroke-width="1.7"/></svg></span>
+                      <span class="btxt"><b>我来教</b><span>输入对方的数字</span></span>
+                    </button>
+                  </div>
+                  <div class="fill-b"></div>
+                  <div class="trust">
+                    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="5" y="10.5" width="14" height="9.5" rx="2" stroke="currentColor" stroke-width="1.6"/><path d="M8 10.5V7a4 4 0 0 1 8 0v3.5" stroke="currentColor" stroke-width="1.6"/></svg>
+                    不录像 · 不控制手机
+                  </div>
+                </div>
+              </section>
+
+              <!-- 输入数字 -->
+              <section class="scr scr-keypad" data-scr="keypad">
+                <div class="statusbar">
+                  <span class="sb-time">10:24</span>
+                  <span class="sb-icons">
+                    <span class="sb-signal"><i></i><i></i><i></i><i></i></span>
+                    <svg class="sb-wifi" viewBox="0 0 15 11" fill="none" aria-hidden="true"><path d="M1.2 3.6C5.2.2 9.8.2 13.8 3.6" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/><path d="M3.6 6.1c2.3-1.8 5.5-1.8 7.8 0" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/><circle cx="7.5" cy="9.1" r="1.2" fill="currentColor"/></svg>
+                    <span class="sb-battery"></span>
+                  </span>
+                </div>
+                <div class="kp-body">
+                  <div class="kp-top">
+                    <button class="icon-btn" type="button" data-act="kp-back" aria-label="返回">
+                      <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m14 6-6 6 6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                    </button>
+                    <span class="kp-title">输入对方的数字</span>
+                  </div>
+                  <p class="kp-sub">输满 6 位自动连接</p>
+                  <div class="slots" data-slots>
+                    <span class="slot"></span><span class="slot"></span><span class="slot"></span><span class="slot"></span><span class="slot"></span><span class="slot"></span>
+                  </div>
+                  <p class="kp-error" data-kp-error></p>
+                  <div class="keypad">
+                    <button class="key" type="button" data-key="1">1</button>
+                    <button class="key" type="button" data-key="2">2</button>
+                    <button class="key" type="button" data-key="3">3</button>
+                    <button class="key" type="button" data-key="4">4</button>
+                    <button class="key" type="button" data-key="5">5</button>
+                    <button class="key" type="button" data-key="6">6</button>
+                    <button class="key" type="button" data-key="7">7</button>
+                    <button class="key" type="button" data-key="8">8</button>
+                    <button class="key" type="button" data-key="9">9</button>
+                    <span class="key-empty"></span>
+                    <button class="key" type="button" data-key="0">0</button>
+                    <button class="key key-del" type="button" data-key="del" aria-label="删除">
+                      <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M9 6h10a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H9l-5.4-6L9 6Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="m12 10 4 4m0-4-4 4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+                    </button>
+                  </div>
+                </div>
+                <div class="connect-overlay" data-connecting>
+                  <span class="spinner"></span>
+                  <span class="connect-txt">正在连接…</span>
+                </div>
+              </section>
+
+              <!-- 通话中（看她的屏幕 + 画 + 点） -->
+              <section class="scr scr-call scr-teacher" data-scr="call">
+                <div class="mock-host"></div>
+                <div class="call-scrim top"></div>
+                <div class="call-scrim bottom"></div>
+                <canvas class="anno" data-board="b" aria-hidden="true"></canvas>
+                <div class="call-status"><i></i>已连接</div>
+                <div class="call-hint">拖动 = 画　·　轻点 = 点</div>
+                <div class="call-controls">
+                  <button class="ctl" type="button" data-act="toggle-mic" aria-label="麦克风" aria-pressed="false">
+                    <svg class="ic-mic-on" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3" stroke="currentColor" stroke-width="1.7"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+                    <svg class="ic-mic-off" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3" stroke="currentColor" stroke-width="1.7"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21M4 4l16 16" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+                  </button>
+                  <button class="ctl hangup" type="button" data-act="hangup" aria-label="挂断">
+                    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6.6 10.8a15 15 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.2c1.1.3 2.3.5 3.6.5a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1C10.6 21 3 13.4 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.3.2 2.5.5 3.6a1 1 0 0 1-.2 1l-2.2 2.2Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>
+                  </button>
+                </div>
+              </section>
+
+              <div class="toast" data-toast></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </main>
+  </div>
+
+  <footer class="foot">
+    <span>指一下 · 交互原型</span>
+    <span>简单到只需要两个页面</span>
+  </footer>
+</div>
+<script src="app.js" defer></script>
+</body>
+</html>

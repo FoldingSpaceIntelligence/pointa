@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="cream">#FBF9F4</color>
+    <color name="cream_deep">#F1EDE3</color>
+    <color name="ink">#1A1917</color>
+    <color name="ink_soft">#3B3832</color>
+    <color name="muted">#797162</color>
+    <color name="green">#0E6B4F</color>
+    <color name="green_deep">#0A523D</color>
+    <color name="coral">#FF4D2E</color>
+    <color name="white">#FFFFFF</color>
+    <color name="line">#E6E1D6</color>
+    <color name="mock_bg">#F1F0EB</color>
+    <color name="mock_chevron">#C9C4B8</color>
+    <color name="glass_dark">#9912110F</color>
+    <color name="glass_white">#24FFFFFF</color>
+    <color name="transparent">#00000000</color>
+    <color name="white_72">#B8FFFFFF</color>
+    <color name="white_14">#24FFFFFF</color>
+</resources>

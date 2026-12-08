@@ -1,0 +1,132 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { createSignalServer } from "../src/server.js";
+
+/**
+ * 极简 WS 客户端：按顺序读消息，带超时。
+ */
+function openClient(url) {
+  return new Promise((resolve, reject) => {
+    const ws = new WebSocket(url);
+    const queue = [];
+    const waiters = [];
+
+    ws.addEventListener("message", ev => {
+      const msg = JSON.parse(ev.data);
+      if (waiters.length) waiters.shift()(msg);
+      else queue.push(msg);
+    });
+
+    ws.addEventListener("error", err => reject(err));
+
+    ws.addEventListener("open", () => {
+      resolve({
+        ws,
+        send: msg => ws.send(JSON.stringify(msg)),
+        next: (timeoutMs = 3000) => new Promise((res, rej) => {
+          if (queue.length) return res(queue.shift());
+          const timer = setTimeout(() => rej(new Error("timeout waiting for ws message")), timeoutMs);
+          waiters.push(msg => {
+            clearTimeout(timer);
+            res(msg);
+          });
+        }),
+        close: () => ws.close(),
+      });
+    });
+  });
+}
+
+test("6-digit pairing, SDP relay, bye, and errors", async () => {
+  const app = createSignalServer({ port: 0, host: "127.0.0.1", log: () => {} });
+  await app.listen();
+  const port = app.httpServer.address().port;
+  const base = `ws://127.0.0.1:${port}`;
+
+  const learner = await openClient(base);
+  const teacher = await openClient(base);
+
+  try {
+    assert.equal((await learner.next()).type, "hello");
+    assert.equal((await teacher.next()).type, "hello");
+
+    // 她注册，拿到 6 位数字
+    learner.send({ type: "register" });
+    const reg = await learner.next();
+    assert.equal(reg.type, "registered");
+    assert.match(reg.id, /^\d{6}$/);
+
+    // 他输入数字，两端同时 paired
+    teacher.send({ type: "join", id: reg.id });
+    const learnerPaired = await learner.next();
+    const teacherPaired = await teacher.next();
+    assert.deepEqual(learnerPaired, { type: "paired", role: "learner", id: reg.id });
+    assert.deepEqual(teacherPaired, { type: "paired", role: "teacher", id: reg.id });
+
+    // SDP/ICE 原样转发
+    const offer = { kind: "offer", sdp: "v=0\r\no=- 1 2 IN IP4 127.0.0.1\r\n" };
+    teacher.send({ type: "signal", data: offer });
+    assert.deepEqual(await learner.next(), { type: "signal", data: offer });
+
+    const answer = { kind: "answer", sdp: "v=0\r\n" };
+    learner.send({ type: "signal", data: answer });
+    assert.deepEqual(await teacher.next(), { type: "signal", data: answer });
+
+    // 她结束
+    learner.send({ type: "bye" });
+    assert.deepEqual(await teacher.next(), { type: "peer-left", reason: "bye" });
+
+    // 乱输 ID 会得到明确的错误，而不是静默失败
+    const stranger = await openClient(base);
+    assert.equal((await stranger.next()).type, "hello");
+    stranger.send({ type: "join", id: "000000" });
+    const err = await stranger.next();
+    assert.deepEqual([err.type, err.code], ["error", "not_found"]);
+    stranger.close();
+
+    // 健康检查 + ICE 配置
+    const health = await (await fetch(`http://127.0.0.1:${port}/health`)).json();
+    assert.equal(health.ok, true);
+    assert.equal(health.sessions, 0);
+
+    const ice = await (await fetch(`http://127.0.0.1:${port}/ice`)).json();
+    assert.ok(Array.isArray(ice.iceServers));
+    assert.ok(ice.iceServers.length >= 1);
+  } finally {
+    learner.close();
+    teacher.close();
+    await app.close();
+  }
+});
+
+test("ice advertises TURN when TURN_* env is set", async () => {
+  const app = createSignalServer({ port: 0, host: "127.0.0.1", log: () => {} });
+  await app.listen();
+  const port = app.httpServer.address().port;
+
+  const prev = {
+    ICE_URLS: process.env.ICE_URLS,
+    TURN_URL: process.env.TURN_URL,
+    TURN_USERNAME: process.env.TURN_USERNAME,
+    TURN_CREDENTIAL: process.env.TURN_CREDENTIAL,
+  };
+  process.env.ICE_URLS = "stun:stun.example.com:3478";
+  process.env.TURN_URL = "turn:turn.example.com:3478?transport=udp,turn:turn.example.com:3478?transport=tcp";
+  process.env.TURN_USERNAME = "pointat";
+  process.env.TURN_CREDENTIAL = "secret-pass";
+
+  try {
+    const ice = await (await fetch(`http://127.0.0.1:${port}/ice`)).json();
+    const turn = ice.iceServers.find(s => s.urls.some(u => u.startsWith("turn:")));
+    assert.ok(turn, "TURN entry missing");
+    assert.equal(turn.username, "pointat");
+    assert.equal(turn.credential, "secret-pass");
+    assert.equal(turn.urls.length, 2);
+  } finally {
+    for (const [key, value] of Object.entries(prev)) {
+      if (value === undefined) delete process.env[key];
+      else process.env[key] = value;
+    }
+    await app.close();
+  }
+});

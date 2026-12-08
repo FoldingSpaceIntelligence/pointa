@@ -1,0 +1,66 @@
+# 公网一键部署：VPS + 域名 + Caddy(TLS) + 信令 + coturn
+#
+#   cd infra
+#   cp .env.example .env      # 改 DOMAIN / EXTERNAL_IP / TURN_PASSWORD
+#   docker compose -f docker-compose.public.yml up -d --build
+#
+# 需要 Linux VPS（coturn 用 host network），开放 80/443/3478/49160-49200。
+name: point-at-public
+
+services:
+  signal:
+    build:
+      context: ../server
+    restart: unless-stopped
+    environment:
+      PORT: 8080
+      ICE_URLS: stun:${DOMAIN}:3478
+      TURN_URL: "turn:${DOMAIN}:3478?transport=udp,turn:${DOMAIN}:3478?transport=tcp"
+      TURN_USERNAME: pointat
+      TURN_CREDENTIAL: ${TURN_PASSWORD}
+    expose:
+      - "8080"
+    networks: [web]
+
+  caddy:
+    image: caddy:2.8
+    restart: unless-stopped
+    depends_on: [signal]
+    ports:
+      - "80:80"
+      - "443:443"
+    environment:
+      DOMAIN: ${DOMAIN}
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+    networks: [web]
+
+  coturn:
+    image: coturn/coturn:4.6.2
+    restart: unless-stopped
+    network_mode: host
+    command:
+      - -n
+      - --listening-port=3478
+      - --fingerprint
+      - --lt-cred-mech
+      - --realm=${DOMAIN}
+      - --external-ip=${EXTERNAL_IP}
+      - --user=pointat:${TURN_PASSWORD}
+      - --min-port=49160
+      - --max-port=49200
+      - --no-cli
+      - --no-tls
+      - --no-dtls
+      - --log-file=stdout
+      - --simple-log
+      - --verbose
+
+volumes:
+  caddy_data:
+  caddy_config:
+
+networks:
+  web:
