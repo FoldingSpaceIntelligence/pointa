@@ -189,11 +189,11 @@ app/src/main/java/.../
 ## 7. 进度与下一步
 
 - **M2 已完成（可编译）**：`android/` 已出 APK，包含首页两个大按钮、她的权限清单/6 位数字、他的 6 位数字键盘、通话页 mock 设置页 + 本地画/点 + 3 秒淡出。
-- 本机的 Android 模拟器受 Agent 环境限制（adb 未授权），未完成安装/运行截图；APK 已编译，真机 `adb install` 可验证。
+- 早期 Agent 环境曾受 adb 授权限制；后续已在模拟器完成完整流程截图，并由用户在真机确认可用。
 - **M3 已实现（代码完成）**：前台 `mediaProjection` 服务 + 跨 App `TYPE_APPLICATION_OVERLAY` 批注层（3 秒淡出）+ 底部胶囊；debug 通知 action「测试批注」用于验证悬浮层。M3 的 `ImageReader` 采集在 M4 已被 `ScreenCapturerAndroid` 替换。
 - **M4 已实现（模拟器端到端验证通过，真机双机待验证）**：`SignalClient`（OkHttp WS）接 `server/`；老师端 `CallActivity` 用 `SurfaceViewRenderer` 看她的屏幕、麦克风、`DrawingView` 画/点 → DataChannel；她端 `ScreenCapturerAndroid` 整屏视频 + 麦克风 + DataChannel → `OverlayCanvasView`；双向语音（外放 + AEC）。局域网 host candidates，无 TURN。
 - **M4 测试**：两台安卓手机 + Mac 上的 `server/`（长按 logo 填地址，实测 `10.0.2.2` 切换后直接连上）；详见 [`../README.md`](../README.md)。
-- **M4 模拟器验证（2026-12-08，Release v0.9.0）**：同一台 API 36 模拟器双角色跑通，server ID `760686` → 已连接 → 老师笔迹经 DataChannel 落在桌面悬浮层、3 秒消失；截图 `android/screenshots/`。模拟器视频花屏（BLAST 尺寸错配）且无实际声音，真机复验。
+- **M4 模拟器与真机验证（2026-12-08，Release v0.9.0-v0.9.1）**：同一台 API 36 模拟器双角色跑通，server ID `760686` → 已连接 → 老师笔迹经 DataChannel 落在桌面悬浮层、3 秒消失；截图 `android/screenshots/`。用户随后在真机完成公网使用确认。模拟器仍存在 BLAST 视频尺寸错配和无实际声音，真机不受该模拟器问题影响。
 - **M4/M5 双模拟器 + TURN 验证（2026-12-08）**：两台模拟器各自在 NAT 后，host candidates 不通，媒体实际经本机 coturn 中继（coturn 日志有 relay usage）；老师看到第一台真实屏幕（ID `215 093`、Settings），画线落在第一台屏幕上；截图 `android/screenshots/10-*` ~ `14-*`。
 - **已知限制**：Android Settings/权限页带 `HIDE_OVERLAY_WINDOWS`，会隐藏悬浮窗；老师仍能看屏/说话，但圈点不显示。要覆盖只能上无障碍悬浮层（`TYPE_ACCESSIBILITY_OVERLAY`），与「不申请无障碍」原则冲突，待产品决策。
 - **不同宽高比映射（2026-12-08）**：远端画面按原比例居中、黑边，`DrawingView` 只覆盖内容区；老师 1080x1920 / 她 1080x2400 双模拟器验证笔迹位置一致（`android/screenshots/15-*`、`16-*`）。

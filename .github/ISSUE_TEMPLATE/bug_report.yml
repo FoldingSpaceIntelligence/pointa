@@ -1,0 +1,66 @@
+name: Bug report
+description: Report a reproducible pointat problem
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Remove private signaling URLs, TURN credentials, phone numbers, and screen content before submitting.
+  - type: textarea
+    id: summary
+    attributes:
+      label: What happened?
+      description: Describe what the learner and helper each saw.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Reproduction steps
+      placeholder: |
+        1. Open ...
+        2. Tap ...
+        3. Enter ...
+    validations:
+      required: true
+  - type: input
+    id: app-version
+    attributes:
+      label: pointat version
+      placeholder: 0.9.1
+    validations:
+      required: true
+  - type: input
+    id: device
+    attributes:
+      label: Phone and Android version
+      placeholder: Pixel 7, Android 15
+    validations:
+      required: true
+  - type: dropdown
+    id: network
+    attributes:
+      label: Network
+      options:
+        - Same Wi-Fi
+        - Different Wi-Fi networks
+        - Mobile data and Wi-Fi
+        - Both on mobile data
+        - Unknown
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Sanitized logs or screenshots
+      description: Remove all private service and personal information.
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Checklist
+      options:
+        - label: I searched existing issues.
+          required: true
+        - label: I removed private credentials and personal screen content.
+          required: true

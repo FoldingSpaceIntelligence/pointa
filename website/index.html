@@ -1,0 +1,383 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f3eee2">
+  <meta name="description" content="指一下 pointat 是一个开源 Android 远程指点工具：看见家人的屏幕，直接指给她看。只指，不控制；不录像；3 秒后消失。">
+  <meta property="og:title" content="指一下 · pointat">
+  <meta property="og:description" content="看见家人的屏幕，直接指给她看。开源 Android 远程指点工具。">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://pointat.foldingspace.tech/">
+  <meta property="og:image" content="https://pointat.foldingspace.tech/assets/og-pointat.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+  <title>指一下 · pointat</title>
+</head>
+<body>
+  <a class="skip-link" href="#main" data-i18n="skipLink">跳到主要内容</a>
+
+  <header class="site-header">
+    <a class="brand" href="#top" aria-label="pointat home">
+      <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true">
+        <circle cx="16" cy="16" r="12" fill="none" stroke="currentColor" stroke-width="2.4"/>
+        <path d="M16 8.5a7.5 7.5 0 0 1 7.5 7.5" fill="none" stroke="#ff5032" stroke-width="3" stroke-linecap="round"/>
+        <circle cx="16" cy="16" r="2.5" fill="currentColor"/>
+      </svg>
+      <span>指一下 <b>pointat</b></span>
+    </a>
+
+    <nav class="main-nav" aria-label="Primary">
+      <a href="#how" data-i18n="navHow">怎么用</a>
+      <a href="#privacy" data-i18n="navBoundary">边界</a>
+      <a href="#open-source" data-i18n="navOpenSource">开源</a>
+      <a href="#roadmap" data-i18n="navRoadmap">路线图</a>
+    </nav>
+
+    <div class="header-actions">
+      <button class="language-button" type="button" data-language-toggle data-i18n="langButton" data-i18n-aria-label="langAria">EN</button>
+      <a class="github-button" href="https://github.com/FoldingSpaceIntelligence/pointat" target="_blank" rel="noreferrer">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3.3-.4 6.8-1.6 6.8-7A5.4 5.4 0 0 0 19.3 3 5 5 0 0 0 19.2 0S18 0 15 1a13.4 13.4 0 0 0-7 0C5 0 3.8 0 3.8 0a5 5 0 0 0-.1 3A5.4 5.4 0 0 0 2.2 7.5c0 5.4 3.5 6.6 6.8 7A4.8 4.8 0 0 0 8 18v4"/>
+          <path d="M8 19c-3 .9-3-1.5-4.2-2"/>
+        </svg>
+        <span data-i18n="github">GitHub</span>
+      </a>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" id="top">
+      <div class="hero-copy">
+        <p class="eyebrow"><span></span><span data-i18n="heroEyebrow">开源 · Android · 可自托管</span></p>
+        <h1>
+          <span data-i18n="heroTitleA">指一下，</span>
+          <span class="title-accent" data-i18n="heroTitleB">比说十遍更清楚。</span>
+        </h1>
+        <p class="hero-lede" data-i18n="heroLede">远程教家人用手机时，看见她的屏幕，直接指在那一格上。只指，不控制；痕迹 3 秒后消失。</p>
+        <div class="hero-actions">
+          <a class="button button-primary" href="https://github.com/FoldingSpaceIntelligence/pointat" target="_blank" rel="noreferrer">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3.3-.4 6.8-1.6 6.8-7A5.4 5.4 0 0 0 19.3 3 5 5 0 0 0 19.2 0S18 0 15 1a13.4 13.4 0 0 0-7 0C5 0 3.8 0 3.8 0a5 5 0 0 0-.1 3A5.4 5.4 0 0 0 2.2 7.5c0 5.4 3.5 6.6 6.8 7A4.8 4.8 0 0 0 8 18v4"/>
+              <path d="M8 19c-3 .9-3-1.5-4.2-2"/>
+            </svg>
+            <span data-i18n="viewGithub">查看 GitHub</span>
+          </a>
+          <a class="button button-secondary" href="#roadmap">
+            <span data-i18n="seeRoadmap">看下一步做什么</span>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+          </a>
+        </div>
+        <ul class="hero-proof" aria-label="Product boundaries">
+          <li>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg>
+            <span data-i18n="proofNoControl">不远程控制</span>
+          </li>
+          <li>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg>
+            <span data-i18n="proofNoRecording">不录像</span>
+          </li>
+          <li>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg>
+            <span data-i18n="proofNoAccount">不需要账号</span>
+          </li>
+        </ul>
+      </div>
+
+      <div class="hero-visual" aria-label="pointat Android app screenshots">
+        <div class="visual-word" aria-hidden="true">point<span>at</span></div>
+        <figure class="phone phone-back">
+          <img src="assets/learner.jpg" width="405" height="900" alt="指一下两步共享屏幕的界面">
+          <figcaption data-i18n="imgLearner">她只需要两步</figcaption>
+        </figure>
+        <figure class="phone phone-front">
+          <img src="assets/home.jpg" width="405" height="900" alt="指一下首页的“我不会”和“我来教”两个入口">
+          <figcaption data-i18n="imgHome">两个选择，没有多余入口</figcaption>
+        </figure>
+        <div class="annotation-callout">
+          <span class="annotation-dot"></span>
+          <span data-i18n="annotationNote">指在这里 · 3 秒后消失</span>
+        </div>
+        <div class="stage-stamp" aria-hidden="true">OPEN<br>SOURCE</div>
+      </div>
+    </section>
+
+    <section class="how section" id="how">
+      <div class="section-heading">
+        <p class="section-kicker" data-i18n="howKicker">一次完整的帮助</p>
+        <h2 data-i18n="howTitle">从“我不会”到“我会了”，只多一个步骤。</h2>
+      </div>
+      <div class="steps">
+        <article class="step">
+          <span class="step-number">01</span>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20Z"/><path d="M9.1 9a3 3 0 1 1 5.8 1c0 2-3 2-3 4"/><path d="M12 17h.01"/></svg>
+          <h3 data-i18n="step1Title">她说：我不会</h3>
+          <p data-i18n="step1Body">打开指一下，点绿色按钮，得到一个 6 位数字。她随后切回真正要操作的 App。</p>
+        </article>
+        <article class="step">
+          <span class="step-number">02</span>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect width="16" height="20" x="4" y="2" rx="2"/><path d="M8 6h8M8 10h2M14 10h2M8 14h2M14 14h2M8 18h8"/></svg>
+          <h3 data-i18n="step2Title">你输入数字</h3>
+          <p data-i18n="step2Body">输入 6 位数字后自动连接。你看到她的屏幕，也能听见她说话。</p>
+        </article>
+        <article class="step">
+          <span class="step-number">03</span>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4 20 4.5-1 10-10a2.1 2.1 0 0 0-3-3l-10 10L4 20Z"/><path d="m13.5 8 3 3"/></svg>
+          <h3 data-i18n="step3Title">你直接指</h3>
+          <p data-i18n="step3Body">拖动是一笔，轻点是一个脉冲圈。不用解释“上面那个、右边一点”，指给她看即可。</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="origin">
+      <div class="origin-inner">
+        <p class="section-kicker light" data-i18n="originKicker">它从哪里来</p>
+        <blockquote data-i18n="originQuote">“是点上面那个，还是下面那个？”</blockquote>
+        <div class="origin-story">
+          <p data-i18n="originBody">指一下不是从“远程控制”开始的，而是从一次怎么都教不会的电话开始的。电话里，我看不到妈妈的屏幕；她也不知道我刚才说的到底对应哪一个按钮。操作很小，着急却是真的。</p>
+          <p data-i18n="originBody2">所以第一版只做一件事：让她把屏幕给家人看，家人在上面直接指。没有账号，没有设备列表，也没有“接管手机”。</p>
+        </div>
+        <p class="origin-signature" data-i18n="originSignature">一个为家人做的小工具 · 仍然很小，但足够有用</p>
+      </div>
+    </section>
+
+    <section class="boundary section" id="privacy">
+      <div class="section-heading split-heading">
+        <div>
+          <p class="section-kicker" data-i18n="boundaryKicker">产品的边界</p>
+          <h2 data-i18n="boundaryTitle">她随时知道你在看，也知道怎么结束。</h2>
+        </div>
+        <p data-i18n="boundaryIntro">信任不是一句“我们很安全”。它应该体现在少做一步、少拿一个权限、少留一份数据。</p>
+      </div>
+
+      <div class="boundary-grid">
+        <article class="boundary-item">
+          <strong>3<span>s</span></strong>
+          <h3 data-i18n="boundary1Title">痕迹只留 3 秒</h3>
+          <p data-i18n="boundary1Body">圈、线和点击脉冲在 3 秒后淡出。没有历史记录，也没有截图入口。</p>
+        </article>
+        <article class="boundary-item">
+          <strong>0</strong>
+          <h3 data-i18n="boundary2Title">远程控制能力</h3>
+          <p data-i18n="boundary2Body">不申请无障碍服务，不模拟点击，不替她输入。她始终自己完成操作。</p>
+        </article>
+        <article class="boundary-item">
+          <strong>1</strong>
+          <h3 data-i18n="boundary3Title">个明确用途</h3>
+          <p data-i18n="boundary3Body">共享只在这次帮助中出现。她把系统录屏授权结束，连接也就结束。</p>
+        </article>
+      </div>
+
+      <div class="boundary-note">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/><path d="m9 12 2 2 4-4"/></svg>
+        <p data-i18n="boundaryNote">信令服务只做 6 位数字配对和 SDP/ICE 转发，不承载屏幕内容。媒体由 WebRTC 加密传输；使用 TURN 时也只是中继加密包。</p>
+      </div>
+    </section>
+
+    <section class="open-source section" id="open-source">
+      <div class="section-heading">
+        <p class="section-kicker" data-i18n="ossKicker">开源，不是宣传词</p>
+        <h2 data-i18n="ossTitle">小到可以读完，能自己部署。</h2>
+        <p data-i18n="ossIntro">你可以检查信令服务、自己运行 coturn、构建没有默认服务器的 APK，也可以只贡献一台旧手机的测试结果。</p>
+      </div>
+
+      <div class="architecture">
+        <div class="architecture-copy">
+          <div class="architecture-row">
+            <span>01</span>
+            <div>
+              <h3 data-i18n="arch1Title">Android 客户端</h3>
+              <p data-i18n="arch1Body">Kotlin + MediaProjection + WebRTC。屏幕和批注只在这次远程帮助中流通。</p>
+            </div>
+          </div>
+          <div class="architecture-row">
+            <span>02</span>
+            <div>
+              <h3 data-i18n="arch2Title">6 位数字信令</h3>
+              <p data-i18n="arch2Body">一个 Node.js 服务，随机、单次、10 分钟过期。没有账号和数据库。</p>
+            </div>
+          </div>
+          <div class="architecture-row">
+            <span>03</span>
+            <div>
+              <h3 data-i18n="arch3Title">可选的 TURN</h3>
+              <p data-i18n="arch3Body">跨 Wi-Fi 和蜂窝网络时使用。官方部署与自托管共用公开协议。</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="code-window">
+          <div class="code-title">
+            <span></span><span></span><span></span>
+            <b>pointat / architecture</b>
+          </div>
+          <pre><code><span class="code-muted">// no control, no recording</span>
+<span class="code-key">learner</span>  screen + voice + annotations
+      <span class="code-coral">│</span>
+      <span class="code-coral">├──</span> WebRTC <span class="code-muted">(P2P or TURN)</span>
+      <span class="code-coral">│</span>
+<span class="code-key">helper</span>   screen renderer + pointer
+      <span class="code-green">│</span>
+      <span class="code-green">└──</span> WSS <span class="code-muted">· 6-digit pairing</span></code></pre>
+          <div class="code-footer">
+            <span data-i18n="codeLicense">MIT License</span>
+            <a href="https://github.com/FoldingSpaceIntelligence/pointat" target="_blank" rel="noreferrer" data-i18n="codeRepo">浏览仓库</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="platforms section">
+      <div class="section-heading">
+        <p class="section-kicker" data-i18n="platformKicker">平台现状</p>
+        <h2 data-i18n="platformTitle">Android 先跑通，iOS 认真另做。</h2>
+      </div>
+
+      <div class="platform-grid">
+        <article class="platform-panel android-panel">
+          <div class="platform-label">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 16V8a7 7 0 0 1 14 0v8"/><path d="M5 16h14M8 19h8"/><path d="m8 3-1 2M16 3l1 2"/></svg>
+            <span>Android</span>
+            <b data-i18n="available">可用</b>
+          </div>
+          <h3 data-i18n="androidTitle">已经能完成一次真实帮助</h3>
+          <p data-i18n="androidBody">真机端到端验证通过。公开构建需要自建信令服务；私有服务地址不会进入仓库或公开 APK。</p>
+          <ul>
+            <li data-i18n="androidPoint1">整屏共享、双向语音、跨 App 指点</li>
+            <li data-i18n="androidPoint2">不同屏幕比例下保持指点位置一致</li>
+            <li data-i18n="androidPoint3">支持 WSS 与自建 TURN</li>
+          </ul>
+          <a class="text-link" href="https://github.com/FoldingSpaceIntelligence/pointat/releases" target="_blank" rel="noreferrer">
+            <span data-i18n="downloadRelease">查看公开构建</span>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </a>
+        </article>
+
+        <article class="platform-panel ios-panel">
+          <div class="platform-label">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect width="16" height="20" x="4" y="2" rx="4"/><path d="M9 6h6M10 18h4"/></svg>
+            <span>iOS</span>
+            <b data-i18n="researching">研究中</b>
+          </div>
+          <h3 data-i18n="iosTitle">不是把 Android 直接搬过去</h3>
+          <p data-i18n="iosBody">iOS 不支持同样的跨 App 悬浮批注。海外版要先验证 ReplayKit、语音与新的指点方式，再决定是否付费发布。</p>
+          <ul>
+            <li data-i18n="iosPoint1">ReplayKit Broadcast Upload Extension 验证</li>
+            <li data-i18n="iosPoint2">语音优先、指点次之的交互设计</li>
+            <li data-i18n="iosPoint3">StoreKit 2 买断或订阅方案评估</li>
+          </ul>
+          <a class="text-link" href="https://github.com/FoldingSpaceIntelligence/pointat/blob/main/docs/IOS.md" target="_blank" rel="noreferrer">
+            <span data-i18n="readIosPlan">阅读 iOS 技术路线</span>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </a>
+        </article>
+      </div>
+    </section>
+
+    <section class="roadmap section" id="roadmap">
+      <div class="section-heading split-heading">
+        <div>
+          <p class="section-kicker" data-i18n="roadmapKicker">接下来</p>
+          <h2 data-i18n="roadmapTitle">先把“能用”做扎实，再做“更多人能用”。</h2>
+        </div>
+        <a class="text-link" href="https://github.com/FoldingSpaceIntelligence/pointat/blob/main/docs/ROADMAP.md" target="_blank" rel="noreferrer">
+          <span data-i18n="fullRoadmap">完整路线图</span>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
+      </div>
+
+      <div class="roadmap-list">
+        <article>
+          <span class="roadmap-version">0.9.x</span>
+          <div>
+            <h3 data-i18n="roadmap1Title">发布质量</h3>
+            <p data-i18n="roadmap1Body">真实设备兼容性、首次使用引导、公开自托管 APK 和更清楚的发布说明。</p>
+          </div>
+          <span class="roadmap-status current" data-i18n="statusNow">现在</span>
+        </article>
+        <article>
+          <span class="roadmap-version">0.10</span>
+          <div>
+            <h3 data-i18n="roadmap2Title">中英双语与无障碍</h3>
+            <p data-i18n="roadmap2Body">系统语言跟随、字号缩放、对比度、屏幕阅读器标签和明确的连接状态。</p>
+          </div>
+          <span class="roadmap-status" data-i18n="statusNext">下一步</span>
+        </article>
+        <article>
+          <span class="roadmap-version">1.0</span>
+          <div>
+            <h3 data-i18n="roadmap3Title">可信的公开版本</h3>
+            <p data-i18n="roadmap3Body">可复现构建、正式签名、校验和、TURN 凭据轮换和更完整的自托管验证。</p>
+          </div>
+          <span class="roadmap-status" data-i18n="statusPlanned">计划中</span>
+        </article>
+        <article>
+          <span class="roadmap-version">iOS</span>
+          <div>
+            <h3 data-i18n="roadmap4Title">海外实验版本</h3>
+            <p data-i18n="roadmap4Body">先做 ReplayKit 技术验证，再设计适合 iOS 的语音与指点闭环。</p>
+          </div>
+          <span class="roadmap-status" data-i18n="statusResearch">研究</span>
+        </article>
+      </div>
+    </section>
+
+    <section class="community">
+      <div class="community-inner">
+        <div>
+          <p class="section-kicker light" data-i18n="communityKicker">一起把它做好</p>
+          <h2 data-i18n="communityTitle">一台旧手机、一句更清楚的文案，都是贡献。</h2>
+        </div>
+        <div class="community-actions">
+          <p data-i18n="communityBody">项目还需要不同品牌的 Android 兼容性反馈、无障碍建议、中英文校对和自托管测试。所有代码使用 MIT License。</p>
+          <div>
+            <a class="button button-light" href="https://github.com/FoldingSpaceIntelligence/pointat" target="_blank" rel="noreferrer">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3.3-.4 6.8-1.6 6.8-7A5.4 5.4 0 0 0 19.3 3 5 5 0 0 0 19.2 0S18 0 15 1a13.4 13.4 0 0 0-7 0C5 0 3.8 0 3.8 0a5 5 0 0 0-.1 3A5.4 5.4 0 0 0 2.2 7.5c0 5.4 3.5 6.6 6.8 7A4.8 4.8 0 0 0 8 18v4"/>
+                <path d="M8 19c-3 .9-3-1.5-4.2-2"/>
+              </svg>
+              <span data-i18n="starProject">给项目一个 Star</span>
+            </a>
+            <a class="button button-outline-light" href="https://github.com/FoldingSpaceIntelligence/pointat/blob/main/CONTRIBUTING.md" target="_blank" rel="noreferrer">
+              <span data-i18n="contribute">参与贡献</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <a class="brand" href="#top" aria-label="pointat home">
+      <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true">
+        <circle cx="16" cy="16" r="12" fill="none" stroke="currentColor" stroke-width="2.4"/>
+        <path d="M16 8.5a7.5 7.5 0 0 1 7.5 7.5" fill="none" stroke="#ff5032" stroke-width="3" stroke-linecap="round"/>
+        <circle cx="16" cy="16" r="2.5" fill="currentColor"/>
+      </svg>
+      <span>指一下 <b>pointat</b></span>
+    </a>
+    <p data-i18n="footerLine">为第一次教家人用手机的那通电话而做。</p>
+    <div class="footer-links">
+      <a href="https://github.com/FoldingSpaceIntelligence/pointat/blob/main/README.zh-CN.md" data-i18n="footerChineseReadme">中文 README</a>
+      <a href="https://github.com/FoldingSpaceIntelligence/pointat/blob/main/README.md" data-i18n="footerEnglishReadme">English README</a>
+      <a href="https://github.com/FoldingSpaceIntelligence/pointat/blob/main/SECURITY.md" data-i18n="footerSecurity">安全</a>
+      <a href="https://github.com/FoldingSpaceIntelligence/pointat/blob/main/LICENSE" data-i18n="footerLicense">MIT License</a>
+    </div>
+  </footer>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareSourceCode",
+    "name": "指一下 · pointat",
+    "description": "Open-source Android remote pointing for helping family use their phones.",
+    "codeRepository": "https://github.com/FoldingSpaceIntelligence/pointat",
+    "programmingLanguage": ["Kotlin", "JavaScript"],
+    "license": "https://opensource.org/license/mit",
+    "url": "https://pointat.foldingspace.tech/"
+  }
+  </script>
+</body>
+</html>

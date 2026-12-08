@@ -1,0 +1,136 @@
+# 指一下 · pointat
+
+[English](README.md) · [官网](https://pointat.foldingspace.tech) · [路线图](docs/ROADMAP.md)
+
+**一个开源的 Android「远程指点」工具，帮家人看清应该点哪里。**
+
+指一下来自一个很具体的场景：远程教妈妈操作手机。电话里说不清“点哪里”，也看不到她屏幕上的反馈，原本很小的操作很容易变成双方都着急。指一下把反馈补上：看见她的屏幕，直接说，直接指。
+
+两台手机安装同一个 App：
+
+1. 她点 **我不会**，得到 6 位数字。
+2. 你点 **我来教**，输入数字，看到她的屏幕。
+3. 你说话，并在她的屏幕上画圈或点一下。所有痕迹 3 秒后消失。
+
+**只指，不控制；不录像；不需要账号。**
+
+## 当前状态
+
+| 模块 | 状态 |
+|---|---|
+| Android 客户端 | 真机端到端验证通过 |
+| 6 位数字信令服务 | 已实现，测试通过 |
+| 公网 WebRTC / TURN | 已验证 |
+| 中文界面 | 已可用 |
+| 英文界面 | 整理中 |
+| iOS | 技术研究与产品设计 |
+| 公开 Android 包 | 需要自建信令服务 |
+
+当前 Android 版本为 `0.9.1`。公开构建不内置默认服务器地址，使用前需要填写自己的信令地址。
+
+## 产品边界
+
+- 没有账号、通讯录、设备列表、云端历史或录像。
+- 服务端只负责 6 位数字配对和转发 SDP/ICE，不承载屏幕内容。
+- 屏幕、语音和批注走 WebRTC；跨运营商网络通常需要 TURN。
+- Android 每次共享都会显示系统录屏授权，她可以随时结束。
+- iOS 不允许以 Android 的方式跨 App 悬浮批注，因此 iOS 需要另一套交互，目前不宣称已支持。
+
+## 打开交互原型
+
+```bash
+cd prototype
+python3 -m http.server 4173
+```
+
+访问 `http://127.0.0.1:4173/`。
+
+## 启动信令服务
+
+需要 Node.js 20 或更高版本。
+
+```bash
+cd server
+npm install
+npm test
+npm start
+```
+
+健康检查：`http://127.0.0.1:8080/health`
+
+服务端提供：
+
+- `GET /health`
+- `GET /ice`
+- WebSocket 配对与 SDP/ICE 转发
+
+详见 [服务端部署](docs/SERVER.md) 和 [协议](docs/PROTOCOL.md)。
+
+## 构建 Android
+
+需要 JDK 17 和 Android SDK API 35。
+
+```bash
+cd android
+./gradlew assembleDebug
+```
+
+公开自建版：
+
+```bash
+cd android
+POINTAT_SERVER_URL='' ./gradlew assembleRelease
+```
+
+首次启动会要求填写信令地址，两台手机必须填写同一个地址。
+
+私有构建可以在构建时注入默认地址：
+
+```bash
+POINTAT_SERVER_URL='wss://your-signal.example.com' ./gradlew assembleRelease
+```
+
+不要把带私有服务地址的 APK 公开。APK 中的字符串可以被提取。
+
+## 自托管
+
+公开部署示例包含信令服务、Caddy TLS/WebSocket 代理和 coturn。
+
+```bash
+cd infra
+cp .env.example .env
+# 填写 DOMAIN、EXTERNAL_IP、TURN_PASSWORD
+docker compose -f docker-compose.public.yml up -d --build
+```
+
+需要放行 `80/tcp`、`443/tcp`、`3478/tcp`、`3478/udp` 和 TURN relay 端口段。详见 [部署文档](docs/DEPLOY.md)。
+
+## 架构
+
+```text
+她的 Android                              你的 Android
+MediaProjection + 麦克风                  屏幕渲染 + 麦克风
+悬浮批注层              WebRTC            画笔与点击
+        │                 P2P/TURN              │
+        └──────── WebSocket 信令服务 ───────────┘
+                       6 位数字配对
+```
+
+- Android：Kotlin、XML Layout、MediaProjection、WebRTC、WebSocket。
+- 信令：Node.js + `ws`，没有数据库。
+- 媒体：WebRTC；直连失败时才走 TURN。
+- 批注：归一化屏幕坐标，3 秒 TTL。
+
+## 路线图
+
+近期重点是发布质量、App 中英双语、无障碍、连接状态提示、开源协作基础设施，以及 iOS 可行性验证。
+
+读取 [路线图](docs/ROADMAP.md) 和 [iOS 技术路线](docs/IOS.md)。
+
+## 参与贡献
+
+欢迎设备测试、无障碍反馈、中英文文案校对、Android 兼容性报告和自托管文档改进。提交 PR 前请阅读 [CONTRIBUTING.md](CONTRIBUTING.md)。安全问题请按 [SECURITY.md](SECURITY.md) 私下报告，不要先建公开 issue。
+
+## License
+
+MIT，详见 [LICENSE](LICENSE)。
