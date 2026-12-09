@@ -2,6 +2,18 @@
 
 All notable public changes are recorded here. The project follows semantic versioning once a stable release exists.
 
+## [0.9.9] - 2026-12-09
+
+### Changed
+
+- Updated the English lockup to lowercase `pointa`, with a black wordmark and only the `t` in coral red.
+- Added a low-density interactive particle field to the website and brand page.
+- Made the phone previews remain visible when Safari does not run entrance animations.
+
+### Fixed
+
+- Declared microphone access on the Android screen-sharing foreground service so learners on Android 14+ can send their voice back to the helper.
+
 ## [0.9.8] - 2026-12-09
 
 ### Changed
