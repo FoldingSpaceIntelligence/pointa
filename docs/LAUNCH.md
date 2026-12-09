@@ -172,7 +172,7 @@
 **8/9**
 > pointa is MIT-licensed.
 >
-> – repo: github.com/FoldingSpaceIntelligence/pointat
+> – repo: github.com/FoldingSpaceIntelligence/pointa
 > – self-host guide: docs/SERVER.md
 > – public APK: Releases (self-host build)
 >
@@ -244,7 +244,7 @@
 **8/8**
 > MIT 开源：
 >
-> 仓库 github.com/FoldingSpaceIntelligence/pointat
+> 仓库 github.com/FoldingSpaceIntelligence/pointa
 > 自建 docs/SERVER.md
 > 公开 APK 在 Releases
 >

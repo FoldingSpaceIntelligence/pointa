@@ -14,8 +14,8 @@ Open `http://127.0.0.1:4173/`.
 ## Container
 
 ```bash
-docker build -t pointat-website .
-docker run --rm -p 8081:80 pointat-website
+docker build -t pointa-website .
+docker run --rm -p 8081:80 pointa-website
 ```
 
 The production deployment exposes port `80` to Dokploy, where TLS is terminated by Traefik.
@@ -23,7 +23,7 @@ The production deployment exposes port `80` to Dokploy, where TLS is terminated 
 The default base image is the Huawei Cloud SWR mirror used by the Guangzhou deployment. Override it if your environment can reach Docker Hub directly:
 
 ```bash
-docker build --build-arg NGINX_IMAGE=nginx:1.27-alpine -t pointat-website .
+docker build --build-arg NGINX_IMAGE=nginx:1.27-alpine -t pointa-website .
 ```
 
 ## Content rules

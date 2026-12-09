@@ -1,14 +1,14 @@
-# pointat open-source project and website design
+# pointa open-source project and website design
 
 ## Goal
 
-Present pointat as a credible open-source project rather than a product landing-page exercise. A visitor should understand the family problem, the privacy boundary, the current Android status, the self-hosting path, and the iOS research direction within one page.
+Present pointa as a credible open-source project rather than a product landing-page exercise. A visitor should understand the family problem, the privacy boundary, the current Android status, the self-hosting path, and the iOS research direction within one page.
 
 ## Audience
 
 - Families looking for a calmer way to help an older relative use a phone.
 - Android and WebRTC developers who may inspect, self-host, or contribute.
-- People who need an honest statement about what pointat does not do: no remote control, no recording, and no account.
+- People who need an honest statement about what pointa does not do: no remote control, no recording, and no account.
 
 ## Visual direction
 
@@ -16,7 +16,7 @@ The site continues the app's warm paper, dark ink, family green, and coral visua
 
 ## Information architecture
 
-1. Hero: what pointat is, who it is for, and links to GitHub and roadmap.
+1. Hero: what pointa is, who it is for, and links to GitHub and roadmap.
 2. Three-step flow: ask for help, share a six-digit code, point directly.
 3. Origin story: the remote teaching problem and the missing visual feedback.
 4. Product boundary: only pointing, three-second marks, no remote control.
@@ -26,7 +26,7 @@ The site continues the app's warm paper, dark ink, family green, and coral visua
 
 ## Internationalization
 
-One static page supports Chinese and English through a client-side dictionary and a persistent language toggle. Chinese is the default. Product names remain `指点一下` and `pointat`.
+One static page supports Chinese and English through a client-side dictionary and a persistent language toggle. Chinese is the default. Product names remain `指点一下` and `pointa`.
 
 ## Privacy and open-source boundary
 

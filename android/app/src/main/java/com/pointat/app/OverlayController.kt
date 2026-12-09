@@ -1,7 +1,6 @@
 package com.pointat.app
 
 import android.content.Context
-import android.content.Intent
 import android.graphics.PixelFormat
 import android.os.Build
 import android.provider.Settings
@@ -11,19 +10,25 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.WindowInsets
 import android.view.WindowManager
+import android.widget.ImageView
 
 /**
  * 两个悬浮窗：
  *   1. 全屏批注层：不接收触摸，笔迹 3 秒淡出
- *   2. 顶部小胶囊：可触摸，点「结束」停止共享
+ *   2. 顶部小胶囊：可触摸，控制麦克风或结束共享
  */
-class OverlayController(private val context: Context) {
+class OverlayController(
+    private val context: Context,
+    private val onStop: () -> Unit,
+    private val onMicMutedChanged: (Boolean) -> Unit
+) {
 
     private val windowManager = context.getSystemService(WindowManager::class.java)
     private val annotation = OverlayCanvasView(context)
     private var pill: View? = null
     private var annotationAdded = false
     private var pillAdded = false
+    private var micMuted = false
 
     fun show(): Boolean {
         if (!Settings.canDrawOverlays(context)) {
@@ -36,7 +41,14 @@ class OverlayController(private val context: Context) {
 
             val p = LayoutInflater.from(context).inflate(R.layout.view_overlay_pill, null)
             p.findViewById<View>(R.id.btnStop).setOnClickListener {
-                context.stopService(Intent(context, ScreenShareService::class.java))
+                onStop()
+            }
+            val micButton = p.findViewById<ImageView>(R.id.ivPillMic)
+            p.findViewById<View>(R.id.btnMic).setOnClickListener {
+                micMuted = !micMuted
+                micButton.setImageResource(if (micMuted) R.drawable.ic_mic_off else R.drawable.ic_mic)
+                micButton.contentDescription = if (micMuted) "打开麦克风" else "关闭麦克风"
+                onMicMutedChanged(micMuted)
             }
             windowManager.addView(p, pillParams())
             pill = p

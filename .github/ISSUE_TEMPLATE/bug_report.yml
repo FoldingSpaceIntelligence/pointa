@@ -1,5 +1,5 @@
 name: Bug report
-description: Report a reproducible pointat problem
+description: Report a reproducible pointa problem
 title: "[Bug]: "
 labels: ["bug"]
 body:
@@ -27,7 +27,7 @@ body:
   - type: input
     id: app-version
     attributes:
-      label: pointat version
+      label: pointa version
       placeholder: 0.9.1
     validations:
       required: true

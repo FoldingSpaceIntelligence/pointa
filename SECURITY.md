@@ -10,7 +10,7 @@ Use GitHub's private vulnerability reporting for the repository:
 2. Choose **Report a vulnerability**.
 3. Include reproduction steps, affected versions, impact, and any suggested mitigation.
 
-If private reporting is unavailable, contact the maintainer through the GitHub profile associated with `FoldingSpaceIntelligence/pointat` and ask for a private channel.
+If private reporting is unavailable, contact the maintainer through the GitHub profile associated with `FoldingSpaceIntelligence/pointa` and ask for a private channel.
 
 ## Sensitive information
 

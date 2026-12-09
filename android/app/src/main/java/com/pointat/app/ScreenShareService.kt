@@ -25,13 +25,14 @@ import org.webrtc.MediaConstraints
 import org.webrtc.MediaStream
 import org.webrtc.PeerConnection
 import org.webrtc.RtpReceiver
+import org.webrtc.RtpParameters
+import org.webrtc.RtpSender
 import org.webrtc.ScreenCapturerAndroid
 import org.webrtc.SdpObserver
 import org.webrtc.SessionDescription
 import org.webrtc.SurfaceTextureHelper
 import org.webrtc.VideoSource
 import org.webrtc.VideoTrack
-import kotlin.math.max
 
 /**
  * 她的屏幕共享 + WebRTC offerer。
@@ -64,6 +65,7 @@ class ScreenShareService : Service() {
 
     private var sessionStarted = false
     private var destroyed = false
+    private var learnerMuted = false
     @Volatile private var remoteSet = false
     private val pendingCandidates = mutableListOf<JSONObject>()
     private val main = Handler(Looper.getMainLooper())
@@ -109,7 +111,15 @@ class ScreenShareService : Service() {
         }
         resultData = data
 
-        overlay = OverlayController(this).also {
+        learnerMuted = false
+        overlay = OverlayController(
+            context = this,
+            onStop = { stopSelf() },
+            onMicMutedChanged = { muted ->
+                learnerMuted = muted
+                audioTrack?.setEnabled(!muted)
+            }
+        ).also {
             if (!it.show()) Log.w(TAG, "overlay not shown (permission?)")
         }
 
@@ -206,16 +216,30 @@ class ScreenShareService : Service() {
             val metrics = DisplayMetrics()
             @Suppress("DEPRECATION")
             getSystemService(WindowManager::class.java).defaultDisplay.getRealMetrics(metrics)
-            val scale = 720f / max(metrics.widthPixels, metrics.heightPixels).toFloat()
-            val width = (metrics.widthPixels * scale).toInt().and(0x7FFFFFFE).coerceAtLeast(2)
-            val height = (metrics.heightPixels * scale).toInt().and(0x7FFFFFFE).coerceAtLeast(2)
-            screenCapturer.startCapture(width, height, 15)
+            val captureSize = ScreenCaptureProfile.forDisplay(
+                metrics.widthPixels,
+                metrics.heightPixels
+            )
+            videoSource?.adaptOutputFormat(
+                captureSize.width,
+                captureSize.height,
+                ScreenCaptureProfile.FRAME_RATE
+            )
+            screenCapturer.startCapture(
+                captureSize.width,
+                captureSize.height,
+                ScreenCaptureProfile.FRAME_RATE
+            )
 
             videoTrack = ctx.factory.createVideoTrack("screen", videoSource)
 
             try {
                 audioSource = ctx.factory.createAudioSource(MediaConstraints())
-                audioTrack = audioSource?.let { ctx.factory.createAudioTrack("mic", it) }
+                audioTrack = audioSource?.let {
+                    ctx.factory.createAudioTrack("mic", it).also { track ->
+                        track.setEnabled(!learnerMuted)
+                    }
+                }
             } catch (e: Exception) {
                 Log.w(TAG, "audio source failed (mic permission?)", e)
             }
@@ -224,7 +248,8 @@ class ScreenShareService : Service() {
                 RtcContext.rtcConfig(IceConfig.get(this)),
                 pcObserver
             )
-            videoTrack?.let { pc?.addTrack(it, listOf("screen")) }
+            val videoSender = videoTrack?.let { pc?.addTrack(it, listOf("screen")) }
+            videoSender?.let(::configureVideoSender)
             audioTrack?.let { pc?.addTrack(it, listOf("mic")) }
 
             dataChannel = pc?.createDataChannel("annotations", DataChannel.Init())
@@ -236,6 +261,22 @@ class ScreenShareService : Service() {
             broadcastError("rtc_init_failed")
             updateNotification("连接失败")
             stopSelf()
+        }
+    }
+
+    private fun configureVideoSender(sender: RtpSender) {
+        try {
+            val parameters = sender.parameters
+            parameters.degradationPreference = RtpParameters.DegradationPreference.MAINTAIN_RESOLUTION
+            parameters.encodings.forEach { encoding ->
+                encoding.maxBitrateBps = ScreenCaptureProfile.MAX_BITRATE_BPS
+                encoding.maxFramerate = ScreenCaptureProfile.FRAME_RATE
+            }
+            if (!sender.setParameters(parameters)) {
+                Log.w(TAG, "video sender parameters rejected")
+            }
+        } catch (e: Exception) {
+            Log.w(TAG, "video sender tuning failed", e)
         }
     }
 
@@ -411,6 +452,7 @@ class ScreenShareService : Service() {
         sessionStarted = false
         isPaired = false
         isConnected = false
+        learnerMuted = false
         remoteSet = false
         pendingCandidates.clear()
         overlay?.setConnected(false)

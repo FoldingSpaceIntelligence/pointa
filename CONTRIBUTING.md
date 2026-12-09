@@ -1,4 +1,4 @@
-# Contributing to pointat
+# Contributing to pointa
 
 Thanks for helping make remote family support calmer and more humane.
 
@@ -61,7 +61,7 @@ Add or update tests when behavior changes. Do not commit private service address
 
 ## Product constraints
 
-pointat intentionally avoids remote control. Do not add accessibility-service tapping, automated input injection, invisible recording, or account-based cloud history without a public design discussion.
+pointa intentionally avoids remote control. Do not add accessibility-service tapping, automated input injection, invisible recording, or account-based cloud history without a public design discussion.
 
 ## License
 

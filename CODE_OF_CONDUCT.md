@@ -2,7 +2,7 @@
 
 ## Our commitment
 
-We want pointat to be a useful, respectful project for families, developers, and accessibility testers from different backgrounds and levels of experience.
+We want pointa to be a useful, respectful project for families, developers, and accessibility testers from different backgrounds and levels of experience.
 
 ## Expected behavior
 

@@ -45,6 +45,8 @@ class CallActivity : Activity(), SignalClient.Listener {
     private lateinit var remoteVideo: SurfaceViewRenderer
     private lateinit var tvStatus: TextView
     private lateinit var drawing: DrawingView
+    private lateinit var teacherControls: View
+    private lateinit var btnShowControls: View
 
     private var rtc: RtcContext? = null
     private var signal: SignalClient? = null
@@ -75,6 +77,7 @@ class CallActivity : Activity(), SignalClient.Listener {
     private var pendingOffer: JSONObject? = null
     private val pendingCandidates = mutableListOf<JSONObject>()
     private val main = Handler(Looper.getMainLooper())
+    private val hideControls = Runnable { hideTeacherControls() }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -90,6 +93,8 @@ class CallActivity : Activity(), SignalClient.Listener {
         remoteVideo = findViewById(R.id.remoteVideo)
         tvStatus = findViewById(R.id.tvStatus)
         drawing = findViewById(R.id.drawing)
+        teacherControls = findViewById(R.id.teacherControls)
+        btnShowControls = findViewById(R.id.btnShowControls)
 
         if (checkSelfPermission(Manifest.permission.RECORD_AUDIO) != PackageManager.PERMISSION_GRANTED) {
             requestPermissions(arrayOf(Manifest.permission.RECORD_AUDIO), REQ_MIC)
@@ -142,10 +147,14 @@ class CallActivity : Activity(), SignalClient.Listener {
             audioTrack?.setEnabled(!muted)
             btnMic.setImageResource(if (muted) R.drawable.ic_mic_off else R.drawable.ic_mic)
             Toast.makeText(this, if (muted) "麦克风已关闭" else "麦克风已开启", Toast.LENGTH_SHORT).show()
+            scheduleTeacherControlsHide()
         }
 
         findViewById<ImageButton>(R.id.btnHangup).setOnClickListener {
             hangup()
+        }
+        btnShowControls.setOnClickListener {
+            showTeacherControls()
         }
 
         findViewById<TextView>(R.id.hint).postDelayed({
@@ -154,6 +163,7 @@ class CallActivity : Activity(), SignalClient.Listener {
 
         status("正在连接…")
         signal = SignalClient(this).also { it.connect(ServerConfig.wsUrl(this)) }
+        scheduleTeacherControlsHide()
     }
 
     override fun onOpen() {
@@ -391,6 +401,45 @@ class CallActivity : Activity(), SignalClient.Listener {
         tvStatus.text = text
     }
 
+    private fun scheduleTeacherControlsHide() {
+        main.removeCallbacks(hideControls)
+        main.postDelayed(hideControls, 3500)
+    }
+
+    private fun hideTeacherControls() {
+        if (!teacherControls.isShown) return
+        teacherControls.animate()
+            .alpha(0f)
+            .translationY(dp(10).toFloat())
+            .setDuration(180)
+            .withEndAction {
+                teacherControls.visibility = View.GONE
+                btnShowControls.visibility = View.VISIBLE
+                btnShowControls.alpha = 0f
+                btnShowControls.animate().alpha(1f).setDuration(120).start()
+            }
+            .start()
+    }
+
+    private fun showTeacherControls() {
+        main.removeCallbacks(hideControls)
+        btnShowControls.animate().alpha(0f).setDuration(100).withEndAction {
+            btnShowControls.visibility = View.GONE
+            teacherControls.visibility = View.VISIBLE
+            teacherControls.alpha = 0f
+            teacherControls.translationY = dp(10).toFloat()
+            teacherControls.animate()
+                .alpha(1f)
+                .translationY(0f)
+                .setDuration(160)
+                .start()
+        }.start()
+        scheduleTeacherControlsHide()
+    }
+
+    private fun dp(value: Int): Int =
+        (value * resources.displayMetrics.density).toInt()
+
     private fun hangup() {
         if (finished) return
         finished = true
@@ -415,6 +464,7 @@ class CallActivity : Activity(), SignalClient.Listener {
     override fun onDestroy() {
         finished = true
         drawing.markListener = null
+        main.removeCallbacks(hideControls)
         try { signal?.close() } catch (_: Exception) { }
         try { dataChannel?.dispose() } catch (_: Exception) { }
         try { pc?.close() } catch (_: Exception) { }

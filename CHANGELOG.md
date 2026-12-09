@@ -2,6 +2,15 @@
 
 All notable public changes are recorded here. The project follows semantic versioning once a stable release exists.
 
+## [0.9.10] - 2026-12-10
+
+### Changed
+
+- Added learner-side microphone mute and an icon-based end action to the floating help banner.
+- Collapsed the helper call controls into a compact edge handle after a short timeout.
+- Raised screen capture from a 720px long edge to 1920px, 24fps, with resolution-first encoding up to 6 Mbps.
+- Renamed the GitHub repository and local project directory from `pointat` to `pointa`.
+
 ## [0.9.9] - 2026-12-09
 
 ### Changed

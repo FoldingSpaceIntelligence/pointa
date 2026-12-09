@@ -361,7 +361,7 @@ applyLanguage(initialLanguage);
   const cached = sessionStorage.getItem(cacheKey);
   if (cached && !Number.isNaN(Number(cached))) paint(Number(cached));
   try {
-    const response = await fetch("https://api.github.com/repos/FoldingSpaceIntelligence/pointat", {
+    const response = await fetch("https://api.github.com/repos/FoldingSpaceIntelligence/pointa", {
       headers: { Accept: "application/vnd.github+json" }
     });
     if (!response.ok) return;
