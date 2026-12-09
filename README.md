@@ -8,9 +8,10 @@ pointat began with a familiar problem: trying to teach a parent how to use a pho
 
 Two phones, one app:
 
-1. The learner taps **I need help** and receives a six-digit code.
-2. The helper enters the code and sees the learner's screen.
-3. The helper speaks and draws or points directly on the shared screen. Every mark fades after three seconds.
+1. The learner taps **I need help** and confirms screen sharing in the home bottom sheet.
+2. First use only: the app opens the required microphone, notification, and overlay permissions. Later taps skip this setup.
+3. Android shows its required screen-sharing consent dialog. After approval, the learner receives a six-digit room code.
+4. The helper enters the code, sees the learner's screen, speaks, and points directly. Every mark fades after three seconds.
 
 **pointat only points. It does not control the phone, record the screen, or require an account.**
 
@@ -26,7 +27,7 @@ Two phones, one app:
 | iOS | Research and product design |
 | Public Android build | Self-hosted server required |
 
-The current Android package is `0.9.1`. A public build intentionally has no default signaling server. Users run their own service or choose their own deployment.
+The current Android package is `0.9.2`. A public build intentionally has no default signaling server. Users run their own service or choose their own deployment.
 
 ## Why the product is small
 
@@ -134,6 +135,8 @@ Read [docs/ROADMAP.md](docs/ROADMAP.md) and [docs/IOS.md](docs/IOS.md).
 Contributions are welcome, especially device testing, accessibility feedback, Chinese/English copy review, Android compatibility reports, and self-hosting documentation.
 
 Read [CONTRIBUTING.md](CONTRIBUTING.md) before opening a pull request. Security issues should follow [SECURITY.md](SECURITY.md), not the public issue tracker.
+
+Release tags and signing setup are documented in [docs/RELEASE.md](docs/RELEASE.md).
 
 ## License
 

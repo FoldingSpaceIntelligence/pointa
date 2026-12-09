@@ -2,6 +2,20 @@
 
 All notable public changes are recorded here. The project follows semantic versioning once a stable release exists.
 
+## [0.9.2] - 2026-12-09
+
+### Changed
+
+- Moved one-time learner permissions and screen-sharing confirmation into a bottom sheet on the home screen.
+- Repeat learner sessions now skip setup and go directly to the sharing confirmation.
+- After Android approves screen sharing, the learner lands on a focused room-number screen.
+- Hid the floating stop pill while the room-number screen is visible to prevent overlap.
+
+### Fixed
+
+- Added a visible failure state when the room code cannot be generated.
+- Notified the learner when the helper ends the session.
+
 ## [0.9.1] - 2026-12-08
 
 ### Fixed

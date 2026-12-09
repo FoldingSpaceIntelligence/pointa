@@ -66,6 +66,10 @@ class OverlayController(private val context: Context) {
         view.text = if (connected) "家人正在帮你" else "共享中"
     }
 
+    fun setPillVisible(visible: Boolean) {
+        pill?.visibility = if (visible) View.VISIBLE else View.GONE
+    }
+
     /** 收到老师的笔画：坐标 [0,1]，宽度按 dp 传入。 */
     fun addStroke(points: List<FloatArray>, widthDp: Float) {
         annotation.addStroke(points, widthDp * context.resources.displayMetrics.density)

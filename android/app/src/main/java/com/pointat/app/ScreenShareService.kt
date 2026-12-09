@@ -83,6 +83,10 @@ class ScreenShareService : Service() {
                 overlay?.showDemo()
                 return START_NOT_STICKY
             }
+            ACTION_SET_ROOM_VISIBLE -> {
+                overlay?.setPillVisible(!intent.getBooleanExtra(EXTRA_ROOM_VISIBLE, false))
+                return START_NOT_STICKY
+            }
             ACTION_START -> {
                 startSharing(intent)
                 return START_NOT_STICKY
@@ -99,6 +103,7 @@ class ScreenShareService : Service() {
         val data = intent.getParcelableExtra<Intent>(EXTRA_RESULT_DATA)
         if (data == null) {
             Log.e(TAG, "missing projection data")
+            broadcastError("missing_projection_data")
             stopSelf()
             return
         }
@@ -139,6 +144,7 @@ class ScreenShareService : Service() {
             override fun onPeerLeft(reason: String) {
                 main.post {
                     if (isRunning) {
+                        sendBroadcast(Intent(ACTION_ENDED).setPackage(packageName))
                         updateNotification("对方已结束")
                         stopSelf()
                     }
@@ -147,12 +153,16 @@ class ScreenShareService : Service() {
 
             override fun onError(code: String) {
                 Log.w(TAG, "signal error: $code")
+                broadcastError(code)
             }
 
             override fun onClosed() {
                 if (destroyed) return
                 main.postDelayed({
-                    if (!destroyed && !sessionStarted) stopSelf()
+                    if (!destroyed && !sessionStarted) {
+                        broadcastError("connection_closed")
+                        stopSelf()
+                    }
                 }, 1000)
             }
         })
@@ -219,6 +229,7 @@ class ScreenShareService : Service() {
             pc?.createOffer(offerObserver, MediaConstraints())
         } catch (e: Exception) {
             Log.e(TAG, "startRtc failed", e)
+            broadcastError("rtc_init_failed")
             updateNotification("连接失败")
             stopSelf()
         }
@@ -455,6 +466,14 @@ class ScreenShareService : Service() {
             .notify(NOTIFICATION_ID, buildNotification(text))
     }
 
+    private fun broadcastError(code: String) {
+        sendBroadcast(
+            Intent(ACTION_ERROR)
+                .setPackage(packageName)
+                .putExtra(EXTRA_ERROR_CODE, code)
+        )
+    }
+
     private fun createChannel() {
         val manager = getSystemService(NotificationManager::class.java)
         val channel = NotificationChannel(
@@ -490,11 +509,16 @@ class ScreenShareService : Service() {
         const val ACTION_START = "com.pointat.app.action.START_SHARE"
         const val ACTION_STOP = "com.pointat.app.action.STOP_SHARE"
         const val ACTION_DEMO = "com.pointat.app.action.DEMO_ANNOTATION"
+        const val ACTION_SET_ROOM_VISIBLE = "com.pointat.app.action.SET_ROOM_VISIBLE"
         const val ACTION_ID = "com.pointat.app.action.ID"
         const val ACTION_PAIRED = "com.pointat.app.action.PAIRED"
+        const val ACTION_ENDED = "com.pointat.app.action.ENDED"
+        const val ACTION_ERROR = "com.pointat.app.action.ERROR"
         const val EXTRA_RESULT_CODE = "result_code"
         const val EXTRA_RESULT_DATA = "result_data"
+        const val EXTRA_ROOM_VISIBLE = "room_visible"
         const val EXTRA_ID = "id"
+        const val EXTRA_ERROR_CODE = "error_code"
 
         @Volatile
         var isRunning = false
