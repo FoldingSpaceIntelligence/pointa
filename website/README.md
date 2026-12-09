@@ -40,6 +40,7 @@ docker build --build-arg NGINX_IMAGE=nginx:1.27-alpine -t pointat-website .
 - `index.html#download`: public self-host build + build-from-source cards
 - `press.html`: media kit with facts, screenshots, logo, social cards
 - `brand.html`: icon, lockup, color, spacing, and download guidance
+- `particles.js`: lightweight hero particle field with reduced-motion support
 - `assets/og-launch.png` (1200×630) and `assets/x-header.png` (1500×500)
 
 Regenerate the social cards after copy changes:

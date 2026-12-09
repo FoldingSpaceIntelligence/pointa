@@ -38,10 +38,14 @@
 }
 
 .brand-hero {
+  position: relative;
   padding: 84px 0 96px;
+  overflow: clip;
 }
 
 .brand-hero-grid {
+  position: relative;
+  z-index: 1;
   display: grid;
   grid-template-columns: minmax(240px, 0.72fr) minmax(0, 1.28fr);
   gap: clamp(40px, 8vw, 130px);
@@ -66,7 +70,8 @@
   color: var(--green);
   font-size: 13px;
   font-weight: 800;
-  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  text-transform: none;
 }
 
 .brand-wordmark {
@@ -77,6 +82,8 @@
   line-height: 0.86;
   letter-spacing: 0;
   white-space: nowrap;
+  color: var(--ink);
+  text-transform: lowercase;
 }
 
 .brand-wordmark span,
@@ -202,7 +209,7 @@
 }
 
 .brand-lockup-horizontal small {
-  color: var(--green);
+  color: var(--ink);
   font-size: 20px;
   font-weight: 800;
 }
