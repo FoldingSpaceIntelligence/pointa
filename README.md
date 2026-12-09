@@ -1,4 +1,4 @@
-# 指一下 · pointat
+# 指点一下 · pointat
 
 [中文](README.zh-CN.md) · [Website](https://pointat.foldingspace.tech) · [Roadmap](docs/ROADMAP.md)
 
@@ -28,7 +28,7 @@ Two phones, one app:
 | iOS | Research and product design |
 | Public Android build | Self-hosted server required |
 
-The current Android package is `0.9.6`. A public build intentionally has no default signaling server. Users run their own service or choose their own deployment.
+The current Android package is `0.9.7`. A public build intentionally has no default signaling server. Users run their own service or choose their own deployment.
 
 ## Why the product is small
 

@@ -1,13 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="wrap_content"
-    android:layout_height="52dp"
+    android:layout_height="44dp"
     android:background="@drawable/bg_overlay_pill"
-    android:elevation="6dp"
+    android:elevation="4dp"
     android:orientation="horizontal"
     android:gravity="center_vertical"
-    android:paddingStart="16dp"
-    android:paddingEnd="4dp">
+    android:paddingStart="14dp"
+    android:paddingEnd="3dp">
 
     <View
         android:layout_width="6dp"
@@ -17,28 +17,29 @@
     <TextView
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_marginStart="8dp"
+        android:layout_marginStart="7dp"
         android:id="@+id/tvPillText"
         android:text="共享中"
         android:textColor="@color/white"
-        android:textSize="12sp" />
+        android:textSize="11sp" />
 
     <FrameLayout
         android:id="@+id/btnStop"
-        android:layout_width="56dp"
+        android:layout_width="46dp"
         android:layout_height="44dp"
-        android:layout_marginStart="10dp"
-        android:background="@drawable/bg_pill_end"
+        android:layout_marginStart="7dp"
         android:clickable="true"
         android:contentDescription="结束本次帮助"
         android:focusable="true">
 
         <TextView
-            android:layout_width="match_parent"
-            android:layout_height="match_parent"
+            android:layout_width="42dp"
+            android:layout_height="30dp"
+            android:layout_gravity="center"
+            android:background="@drawable/bg_pill_end"
             android:gravity="center"
             android:text="结束"
             android:textColor="@color/white"
-            android:textSize="12sp" />
+            android:textSize="11sp" />
     </FrameLayout>
 </LinearLayout>

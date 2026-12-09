@@ -457,7 +457,7 @@ class ScreenShareService : Service() {
         )
         val builder = Notification.Builder(this, CHANNEL_ID)
             .setSmallIcon(R.drawable.ic_notify)
-            .setContentTitle("指一下")
+            .setContentTitle("指点一下")
             .setContentText(text)
             .setOngoing(true)
             .setOnlyAlertOnce(true)

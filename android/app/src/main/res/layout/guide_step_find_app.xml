@@ -21,7 +21,7 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_marginTop="7dp"
-        android:text="在系统设置里进入「应用管理」，找到「指一下」"
+        android:text="在系统设置里进入「应用管理」，找到「指点一下」"
         android:textColor="@color/ink"
         android:textSize="14sp"
         android:textStyle="bold" />
@@ -95,7 +95,7 @@
                     android:layout_height="wrap_content"
                     android:layout_marginStart="9dp"
                     android:layout_weight="1"
-                    android:text="指一下"
+                    android:text="指点一下"
                     android:textColor="@color/ink"
                     android:textSize="13sp"
                     android:textStyle="bold" />

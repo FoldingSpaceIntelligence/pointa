@@ -27,7 +27,7 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginStart="8dp"
-            android:text="指一下"
+            android:text="指点一下"
             android:textColor="@color/ink"
             android:textSize="14sp"
             android:textStyle="bold"
@@ -157,7 +157,7 @@
         android:layout_height="wrap_content"
         android:layout_gravity="center_horizontal"
         android:layout_marginTop="6dp"
-        android:text="指一下"
+        android:text="指点一下"
         android:textColor="@color/muted"
         android:textSize="10.5sp" />
 </LinearLayout>

@@ -29,7 +29,7 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_marginTop="7dp"
-        android:text="跟着下面 4 个画面操作。开启后回到指一下，会自动继续。"
+        android:text="跟着下面 4 个画面操作。开启后回到指点一下，会自动继续。"
         android:textColor="@color/muted"
         android:textSize="14sp" />
 

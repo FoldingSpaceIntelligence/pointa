@@ -9,7 +9,7 @@ const translations = {
     langAria: "Switch to English",
     github: "GitHub",
     heroEyebrow: "开源 · Android · 可自托管",
-    heroTitleA: "指一下，",
+    heroTitleA: "指点一下，",
     heroTitleB: "比说十遍更清楚。",
     heroLede: "远程教家人用手机时，看见她的屏幕，直接指在那一格上。只指，不控制；痕迹 3 秒后消失。",
     viewGithub: "查看 GitHub",
@@ -23,14 +23,14 @@ const translations = {
     howKicker: "一次完整的帮助",
     howTitle: "从“我不会”到“我会了”，只多一个步骤。",
     step1Title: "她说：我不会",
-    step1Body: "打开指一下，点绿色按钮，得到一个 6 位数字。她随后切回真正要操作的 App。",
+    step1Body: "打开指点一下，点绿色按钮，得到一个 6 位数字。她随后切回真正要操作的 App。",
     step2Title: "你输入数字",
     step2Body: "输入 6 位数字后自动连接。你看到她的屏幕，也能听见她说话。",
     step3Title: "你直接指",
     step3Body: "拖动是一笔，轻点是一个脉冲圈。不用解释“上面那个、右边一点”，指给她看即可。",
     originKicker: "它从哪里来",
     originQuote: "“是点上面那个，还是下面那个？”",
-    originBody: "指一下不是从“远程控制”开始的，而是从一次怎么都教不会的电话开始的。电话里，我看不到妈妈的屏幕；她也不知道我刚才说的到底对应哪一个按钮。操作很小，着急却是真的。",
+    originBody: "指点一下不是从“远程控制”开始的，而是从一次怎么都教不会的电话开始的。电话里，我看不到妈妈的屏幕；她也不知道我刚才说的到底对应哪一个按钮。操作很小，着急却是真的。",
     originBody2: "所以第一版只做一件事：让她把屏幕给家人看，家人在上面直接指。没有账号，没有设备列表，也没有“接管手机”。",
     originSignature: "一个为家人做的小工具 · 仍然很小，但足够有用",
     boundaryKicker: "产品的边界",
@@ -307,11 +307,11 @@ function applyLanguage(language) {
   }
 
   document.title = language === "zh"
-    ? "指一下 · pointat"
+    ? "指点一下 · pointat"
     : "pointat · Point once, help clearly";
 
   const description = language === "zh"
-    ? "指一下 pointat 是一个开源 Android 远程指点工具：看见家人的屏幕，直接指给她看。只指，不控制；不录像；3 秒后消失。"
+    ? "指点一下 pointat 是一个开源 Android 远程指点工具：看见家人的屏幕，直接指给她看。只指，不控制；不录像；3 秒后消失。"
     : "pointat is an open-source Android tool for helping family remotely: see their screen and point directly at the next step. No control, no recording, three-second marks.";
   document.querySelector('meta[name="description"]')?.setAttribute("content", description);
 }

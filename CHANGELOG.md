@@ -2,6 +2,13 @@
 
 All notable public changes are recorded here. The project follows semantic versioning once a stable release exists.
 
+## [0.9.7] - 2026-12-09
+
+### Changed
+
+- Reduced the top-center active-help overlay back to the compact size used by the previous bottom pill.
+- Renamed the Chinese product to “指点一下”; the English name remains `pointat`.
+
 ## [0.9.6] - 2026-12-09
 
 ### Changed

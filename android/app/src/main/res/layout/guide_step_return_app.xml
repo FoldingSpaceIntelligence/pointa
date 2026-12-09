@@ -21,7 +21,7 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_marginTop="7dp"
-        android:text="打开开关后按返回键，回到「指一下」"
+        android:text="打开开关后按返回键，回到「指点一下」"
         android:textColor="@color/ink"
         android:textSize="14sp"
         android:textStyle="bold" />
@@ -67,7 +67,7 @@
                 android:layout_marginTop="6dp"
                 android:background="@drawable/bg_cta"
                 android:gravity="center"
-                android:text="返回指一下"
+                android:text="返回指点一下"
                 android:textColor="@color/white"
                 android:textSize="12sp"
                 android:textStyle="bold" />

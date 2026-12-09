@@ -26,7 +26,7 @@ The site continues the app's warm paper, dark ink, family green, and coral visua
 
 ## Internationalization
 
-One static page supports Chinese and English through a client-side dictionary and a persistent language toggle. Chinese is the default. Product names remain `指一下` and `pointat`.
+One static page supports Chinese and English through a client-side dictionary and a persistent language toggle. Chinese is the default. Product names remain `指点一下` and `pointat`.
 
 ## Privacy and open-source boundary
 

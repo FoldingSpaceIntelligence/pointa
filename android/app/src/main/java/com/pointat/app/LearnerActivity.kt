@@ -274,7 +274,7 @@ class LearnerActivity : Activity() {
         dialog.findViewById<Button>(R.id.btnOpenOverlay).setOnClickListener {
             Toast.makeText(
                 this,
-                "在设置里打开“显示在其他应用的上层”，然后返回指一下",
+                "在设置里打开“显示在其他应用的上层”，然后返回指点一下",
                 Toast.LENGTH_LONG
             ).show()
             dialog.dismiss()
@@ -455,7 +455,7 @@ class LearnerActivity : Activity() {
             return
         }
         val clipboard = getSystemService(ClipboardManager::class.java)
-        clipboard.setPrimaryClip(ClipData.newPlainText("指一下房间号", id))
+        clipboard.setPrimaryClip(ClipData.newPlainText("指点一下房间号", id))
         Toast.makeText(this, "房间号已复制", Toast.LENGTH_SHORT).show()
         btnCopy.text = "已复制"
         btnCopy.setTextColor(getColor(R.color.green))

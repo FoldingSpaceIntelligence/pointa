@@ -3,7 +3,7 @@
   "version": "0.1.0",
   "private": true,
   "type": "module",
-  "description": "6-digit pairing + WebRTC signaling for 指一下 / point-at",
+  "description": "6-digit pairing + WebRTC signaling for 指点一下 / point-at",
   "license": "MIT",
   "engines": {
     "node": ">=20"

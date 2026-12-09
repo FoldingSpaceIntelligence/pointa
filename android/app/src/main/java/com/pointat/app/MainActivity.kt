@@ -24,7 +24,7 @@ class MainActivity : Activity() {
         setContentView(R.layout.activity_main)
         Ui.creamBars(this)
 
-        findViewById<TextView>(R.id.tvVersion).text = "指一下 v${BuildConfig.VERSION_NAME}"
+        findViewById<TextView>(R.id.tvVersion).text = "指点一下 v${BuildConfig.VERSION_NAME}"
 
         findViewById<View>(R.id.btnLearner).setOnClickListener {
             if (!ServerConfig.isConfigured(this)) {

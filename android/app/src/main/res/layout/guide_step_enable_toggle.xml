@@ -21,7 +21,7 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_marginTop="7dp"
-        android:text="进入「指一下」后，点击悬浮窗权限开关"
+        android:text="进入「指点一下」后，点击悬浮窗权限开关"
         android:textColor="@color/ink"
         android:textSize="14sp"
         android:textStyle="bold" />
@@ -44,7 +44,7 @@
             <TextView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="指一下 · 应用信息"
+                android:text="指点一下 · 应用信息"
                 android:textColor="@color/muted"
                 android:textSize="11sp" />
 
