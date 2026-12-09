@@ -3,13 +3,10 @@ package com.pointat.app
 import android.app.Activity
 import android.app.Dialog
 import android.content.Intent
-import android.graphics.Color
-import android.graphics.drawable.ColorDrawable
 import android.media.projection.MediaProjectionConfig
 import android.media.projection.MediaProjectionManager
 import android.os.Build
 import android.os.Bundle
-import android.view.Gravity
 import android.view.View
 import android.view.WindowManager
 import android.widget.Button
@@ -107,12 +104,7 @@ class MainActivity : Activity() {
         val dialog = Dialog(this)
         dialog.setContentView(R.layout.dialog_server_config)
         dialog.setCanceledOnTouchOutside(true)
-        dialog.window?.apply {
-            setBackgroundDrawable(ColorDrawable(Color.TRANSPARENT))
-            addFlags(WindowManager.LayoutParams.FLAG_DIM_BEHIND)
-            setDimAmount(0.45f)
-            setGravity(Gravity.BOTTOM)
-        }
+        Ui.styleBottomSheet(dialog, dialog.findViewById(R.id.serverSheet), 0.45f)
 
         val input = dialog.findViewById<EditText>(R.id.etServerUrl)
         val error = dialog.findViewById<TextView>(R.id.tvServerError)
@@ -203,6 +195,7 @@ class MainActivity : Activity() {
             WindowManager.LayoutParams.MATCH_PARENT,
             WindowManager.LayoutParams.WRAP_CONTENT
         )
+        dialog.findViewById<View>(R.id.serverSheet).requestApplyInsets()
     }
 
     companion object {

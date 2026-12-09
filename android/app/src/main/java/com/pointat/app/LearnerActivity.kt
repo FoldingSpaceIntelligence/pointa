@@ -12,16 +12,14 @@ import android.content.Context
 import android.content.Intent
 import android.content.IntentFilter
 import android.content.pm.PackageManager
-import android.graphics.Color
-import android.graphics.drawable.ColorDrawable
 import android.net.Uri
 import android.os.Build
 import android.os.Bundle
 import android.os.Handler
 import android.os.Looper
 import android.provider.Settings
-import android.view.Gravity
 import android.view.View
+import android.view.ViewGroup
 import android.view.WindowManager
 import android.view.animation.AnimationUtils
 import android.widget.Button
@@ -31,6 +29,8 @@ import android.widget.ViewFlipper
 
 class LearnerActivity : Activity() {
 
+    private lateinit var tvRoomTitle: TextView
+    private lateinit var tvRoomSubtitle: TextView
     private lateinit var tvId: TextView
     private lateinit var tvWaiting: TextView
     private lateinit var btnCopy: Button
@@ -66,7 +66,7 @@ class LearnerActivity : Activity() {
                     showConnectedActions()
                 }
                 ScreenShareService.ACTION_ENDED -> {
-                    showEnded("本次帮助已结束")
+                    showEnded("房间号已失效")
                 }
                 ScreenShareService.ACTION_ERROR -> {
                     val code = intent.getStringExtra(ScreenShareService.EXTRA_ERROR_CODE)
@@ -81,6 +81,8 @@ class LearnerActivity : Activity() {
         setContentView(R.layout.activity_learner)
         Ui.creamBars(this)
 
+        tvRoomTitle = findViewById(R.id.tvRoomTitle)
+        tvRoomSubtitle = findViewById(R.id.tvRoomSubtitle)
         tvId = findViewById(R.id.tvId)
         tvWaiting = findViewById(R.id.tvWaiting)
         btnCopy = findViewById(R.id.btnCopy)
@@ -92,6 +94,9 @@ class LearnerActivity : Activity() {
         projectionResultCode = intent.getIntExtra(EXTRA_RESULT_CODE, RESULT_CANCELED)
         @Suppress("DEPRECATION")
         projectionResultData = intent.getParcelableExtra(EXTRA_RESULT_DATA)
+        serviceStarted = savedInstanceState?.getBoolean(STATE_SERVICE_STARTED) ?: false
+        paired = savedInstanceState?.getBoolean(STATE_PAIRED) ?: false
+        ended = savedInstanceState?.getBoolean(STATE_ENDED) ?: false
         if (projectionResultCode != RESULT_OK || projectionResultData == null) {
             Toast.makeText(this, "没有获得屏幕共享授权", Toast.LENGTH_SHORT).show()
             finish()
@@ -106,7 +111,9 @@ class LearnerActivity : Activity() {
         }
 
         showOverlayBlocked()
-        if (Settings.canDrawOverlays(this)) {
+        if (ended) {
+            showEnded("房间号已失效")
+        } else if (Settings.canDrawOverlays(this)) {
             ScreenShareService.currentId?.let(::showId)
         }
     }
@@ -127,12 +134,21 @@ class LearnerActivity : Activity() {
             @Suppress("DEPRECATION")
             registerReceiver(idReceiver, filter)
         }
-        if (ScreenShareService.isConnected) showConnectedActions()
+        if (ScreenShareService.isConnected || ScreenShareService.isPaired) {
+            showConnectedActions()
+        }
+        if (serviceStarted && !ScreenShareService.isRunning) {
+            showEnded("房间号已失效")
+        }
     }
 
     override fun onResume() {
         super.onResume()
         if (ended || runtimeRequestPending) return
+        if (serviceStarted && !ScreenShareService.isRunning) {
+            showEnded("房间号已失效")
+            return
+        }
 
         if (!Settings.canDrawOverlays(this)) {
             showOverlayGuide()
@@ -211,6 +227,8 @@ class LearnerActivity : Activity() {
     }
 
     private fun prepareRoom() {
+        tvRoomTitle.text = "正在准备共享"
+        tvRoomSubtitle.text = "家人连接后会直接看到你的屏幕"
         tvId.text = "正在生成…"
         tvId.textSize = 48f
         tvWaiting.text = "正在准备房间…"
@@ -223,7 +241,9 @@ class LearnerActivity : Activity() {
 
     private fun showOverlayBlocked() {
         if (serviceStarted || ended) return
-        tvId.text = "先开启悬浮窗"
+        tvRoomTitle.text = "先开启悬浮窗"
+        tvRoomSubtitle.text = "开启后才能生成房间号"
+        tvId.text = "还需要一个权限"
         tvId.textSize = 24f
         tvWaiting.text = "手动开启后才能生成房间号"
         tvWaiting.setTextColor(getColor(R.color.muted))
@@ -239,30 +259,22 @@ class LearnerActivity : Activity() {
         val dialog = Dialog(this)
         dialog.setContentView(R.layout.dialog_overlay_guide)
         dialog.setCancelable(false)
-        dialog.window?.apply {
-            setBackgroundDrawable(ColorDrawable(Color.TRANSPARENT))
-            addFlags(WindowManager.LayoutParams.FLAG_DIM_BEHIND)
-            setDimAmount(0.55f)
-            setGravity(Gravity.BOTTOM)
-        }
+        Ui.styleBottomSheet(dialog, dialog.findViewById(R.id.overlayGuideSheet), 0.55f)
 
         guideFlipper = dialog.findViewById<ViewFlipper>(R.id.guideFlipper).apply {
             inAnimation = AnimationUtils.loadAnimation(this@LearnerActivity, R.anim.guide_in)
             outAnimation = AnimationUtils.loadAnimation(this@LearnerActivity, R.anim.guide_out)
             displayedChild = 0
         }
-        guideDots = listOf(
-            dialog.findViewById(R.id.guideDot1),
-            dialog.findViewById(R.id.guideDot2),
-            dialog.findViewById(R.id.guideDot3)
-        )
+        val guideDotRow = dialog.findViewById<ViewGroup>(R.id.guideDots)
+        guideDots = (0 until guideDotRow.childCount).map { guideDotRow.getChildAt(it) }
         updateGuideDots(0)
         startGuideAnimation()
 
         dialog.findViewById<Button>(R.id.btnOpenOverlay).setOnClickListener {
             Toast.makeText(
                 this,
-                "在设置里找到「指一下」，打开显示在上层的开关",
+                "在设置里打开“显示在其他应用的上层”，然后返回指一下",
                 Toast.LENGTH_LONG
             ).show()
             dialog.dismiss()
@@ -282,6 +294,7 @@ class LearnerActivity : Activity() {
             WindowManager.LayoutParams.MATCH_PARENT,
             WindowManager.LayoutParams.WRAP_CONTENT
         )
+        dialog.findViewById<View>(R.id.overlayGuideSheet).requestApplyInsets()
     }
 
     private fun dismissOverlayGuide() {
@@ -298,11 +311,11 @@ class LearnerActivity : Activity() {
                 if (overlayDialog?.isShowing != true) return
                 flipper.showNext()
                 updateGuideDots(flipper.displayedChild)
-                guideHandler.postDelayed(this, 3000)
+                guideHandler.postDelayed(this, 3200)
             }
         }
         guideAdvance = advance
-        guideHandler.postDelayed(advance, 3000)
+        guideHandler.postDelayed(advance, 3200)
     }
 
     private fun stopGuideAnimation() {
@@ -332,7 +345,13 @@ class LearnerActivity : Activity() {
 
     private fun showId(id: String) {
         if (ended) return
+        if (paired || ScreenShareService.isConnected || ScreenShareService.isPaired) {
+            showConnectedActions()
+            return
+        }
         dismissOverlayGuide()
+        tvRoomTitle.text = "把房间号告诉家人"
+        tvRoomSubtitle.text = "家人输入房间号，就能看到你的屏幕"
         currentId = id
         tvId.text = id.chunked(3).joinToString(" ")
         tvId.textSize = 48f
@@ -348,11 +367,19 @@ class LearnerActivity : Activity() {
     }
 
     private fun showConnectedActions() {
+        if (ended) return
         paired = true
+        currentId = null
         dotAnimator?.cancel()
         waitDot.alpha = 1f
+        dismissOverlayGuide()
+        tvRoomTitle.text = "家人已连接"
+        tvRoomSubtitle.text = "屏幕正在共享，可以切回要操作的 App"
+        tvId.text = "正在共享屏幕"
+        tvId.textSize = 24f
         tvWaiting.text = "家人已连上，可以切回要操作的 App"
         tvWaiting.setTextColor(getColor(R.color.green))
+        btnCopy.visibility = View.GONE
         btnHome.visibility = View.VISIBLE
         btnRequestAgain.visibility = View.GONE
     }
@@ -378,9 +405,12 @@ class LearnerActivity : Activity() {
     }
 
     private fun showEnded(message: String) {
-        if (ended) return
         ended = true
+        paired = false
+        currentId = null
         dotAnimator?.cancel()
+        tvRoomTitle.text = "本次帮助已结束"
+        tvRoomSubtitle.text = "旧房间号已经失效"
         tvId.text = message
         tvId.textSize = 24f
         tvWaiting.text = "可以再次请求帮助，或关闭应用"
@@ -453,9 +483,19 @@ class LearnerActivity : Activity() {
         super.onDestroy()
     }
 
+    override fun onSaveInstanceState(outState: Bundle) {
+        outState.putBoolean(STATE_SERVICE_STARTED, serviceStarted)
+        outState.putBoolean(STATE_PAIRED, paired)
+        outState.putBoolean(STATE_ENDED, ended)
+        super.onSaveInstanceState(outState)
+    }
+
     companion object {
         const val EXTRA_RESULT_CODE = "projection_result_code"
         const val EXTRA_RESULT_DATA = "projection_result_data"
         private const val REQ_RUNTIME_PERMISSIONS = 301
+        private const val STATE_SERVICE_STARTED = "service_started"
+        private const val STATE_PAIRED = "paired"
+        private const val STATE_ENDED = "ended"
     }
 }

@@ -2,6 +2,20 @@
 
 All notable public changes are recorded here. The project follows semantic versioning once a stable release exists.
 
+## [0.9.5] - 2026-12-09
+
+### Changed
+
+- Gave the helper microphone control a solid dark background so it remains visible over bright screen content.
+- Hid and cleared the learner room code immediately after the helper connects.
+- Detect a stopped sharing service when the learner returns to the room screen and show the ended state instead of stale connection information.
+- Extended bottom sheets behind the system navigation area so the sheet keeps one continuous surface.
+- Replaced the overlay permission guide with a four-screen animated walkthrough showing where to tap and how to return.
+
+### Fixed
+
+- Prevented a consumed room code from being mistaken for an active session.
+
 ## [0.9.4] - 2026-12-09
 
 ### Added

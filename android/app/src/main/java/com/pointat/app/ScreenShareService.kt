@@ -114,6 +114,8 @@ class ScreenShareService : Service() {
         }
 
         isRunning = true
+        isPaired = false
+        isConnected = false
         currentId = null
         IceConfig.prefetch(this)
         startSignaling()
@@ -134,7 +136,9 @@ class ScreenShareService : Service() {
 
             override fun onPaired(role: String, id: String) {
                 if (role == "learner") {
+                    isPaired = true
                     sendBroadcast(Intent(ACTION_PAIRED).setPackage(packageName))
+                    currentId = null
                     startRtc()
                 }
             }
@@ -405,6 +409,7 @@ class ScreenShareService : Service() {
         rtc = null
         setSpeaker(false)
         sessionStarted = false
+        isPaired = false
         isConnected = false
         remoteSet = false
         pendingCandidates.clear()
@@ -536,6 +541,10 @@ class ScreenShareService : Service() {
 
         @Volatile
         var isConnected = false
+            private set
+
+        @Volatile
+        var isPaired = false
             private set
 
         @Volatile
