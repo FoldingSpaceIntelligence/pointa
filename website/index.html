@@ -16,8 +16,8 @@
   <link rel="canonical" href="https://pointat.foldingspace.tech/">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="assets/favicon.svg?v=20261209-icon-sync" type="image/svg+xml">
-  <link rel="stylesheet" href="styles.css?v=20261209-icon-sync">
-  <script src="app.js?v=20261209-icon-sync" defer></script>
+  <link rel="stylesheet" href="styles.css?v=20261209-prototype">
+  <script src="app.js?v=20261209-prototype" defer></script>
   <title>指点一下 · pointat</title>
 </head>
 <body>
@@ -113,48 +113,67 @@
     </section>
 
     <section class="demo section" id="demo">
-      <div class="demo-grid">
-        <div class="demo-visual">
-          <div class="demo-phone">
-            <img src="assets/overlay.jpg" width="405" height="900" alt="她的手机屏幕，家人的笔迹圈在 Gmail 图标上">
-            <svg class="demo-marks" viewBox="0 0 405 900" aria-hidden="true">
-              <circle class="demo-ring" cx="156" cy="620" r="42"/>
-              <circle class="demo-dot" cx="156" cy="620" r="6"/>
-            </svg>
-            <span class="demo-chip"><span data-i18n="demoMarkLabel">指在这里</span></span>
-            <span class="demo-clock" aria-hidden="true">3s</span>
-          </div>
-          <p class="demo-caption"><span></span><span data-i18n="demoCaption">她的屏幕 · 你的笔迹</span></p>
+      <div class="demo-heading">
+        <div>
+          <p class="section-kicker" data-i18n="demoKicker">在线交互原型</p>
+          <h2 data-i18n="demoTitle">不用看录屏，直接试一遍。</h2>
         </div>
-        <div class="demo-copy">
-          <p class="section-kicker" data-i18n="demoKicker">它怎么工作</p>
-          <h2 data-i18n="demoTitle">看见，比解释快。</h2>
-          <p data-i18n="demoLede">她点「我不会」拿到 6 位数字；你输入后看见她的屏幕、听见她说话，然后在那一格上画一圈。所有痕迹 3 秒后淡出。</p>
-          <ol class="demo-beats">
-            <li>
-              <span class="demo-step">01</span>
-              <div>
-                <h3 data-i18n="demoBeat1Title">她说：我不会</h3>
-                <p data-i18n="demoBeat1Body">点绿色按钮，得到 6 位数字，然后回到真正要操作的 App。</p>
-              </div>
-            </li>
-            <li>
-              <span class="demo-step">02</span>
-              <div>
-                <h3 data-i18n="demoBeat2Title">你输入数字</h3>
-                <p data-i18n="demoBeat2Body">6 位输满自动连上。你看见她的屏幕，也能听见她说话。</p>
-              </div>
-            </li>
-            <li>
-              <span class="demo-step">03</span>
-              <div>
-                <h3 data-i18n="demoBeat3Title">你直接指</h3>
-                <p data-i18n="demoBeat3Body">拖动画一笔，轻点是一个脉冲圈。不用解释「上面那个、右边一点」。</p>
-              </div>
-            </li>
-          </ol>
-          <p class="demo-note" data-i18n="demoNote">每一笔只留 3 秒，不留历史，也不替她点。</p>
+        <div class="demo-intro">
+          <p data-i18n="demoLede">两台手机已经放进网页。点击「我不会」，再在另一台输入房间号，就能体验一次完整的远程指点。</p>
+          <a class="prototype-open" href="prototype/" target="_blank" rel="noreferrer">
+            <span data-i18n="prototypeOpen">全屏打开</span>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </a>
         </div>
+      </div>
+
+      <div class="prototype-shell">
+        <div class="prototype-bar">
+          <span class="prototype-live"><i></i><span data-i18n="prototypeBadge">可交互</span></span>
+          <span data-i18n="prototypeFrameHint">两台手机 · 一次完整的帮助</span>
+        </div>
+        <iframe
+          class="prototype-frame"
+          src="prototype/?embed=1"
+          title="指点一下双机交互原型"
+          allow="clipboard-write"
+          scrolling="no"></iframe>
+        <div class="prototype-mobile">
+          <img src="assets/logo-mark.svg" width="64" height="64" alt="">
+          <strong data-i18n="prototypeMobileTitle">交互原型</strong>
+          <p data-i18n="prototypeMobileBody">建议在桌面打开双机联动；手机上可直接进入全屏原型。</p>
+          <a class="prototype-open" href="prototype/">
+            <span data-i18n="prototypeMobileOpen">打开交互原型</span>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </a>
+        </div>
+      </div>
+
+      <div class="prototype-notes">
+        <ol class="prototype-steps">
+          <li>
+            <span>01</span>
+            <div>
+              <h3 data-i18n="demoBeat1Title">她说：我不会</h3>
+              <p data-i18n="demoBeat1Body">点绿色按钮，得到 6 位数字，然后回到真正要操作的 App。</p>
+            </div>
+          </li>
+          <li>
+            <span>02</span>
+            <div>
+              <h3 data-i18n="demoBeat2Title">你输入数字</h3>
+              <p data-i18n="demoBeat2Body">6 位输满自动连上。你看见她的屏幕，也能听见她说话。</p>
+            </div>
+          </li>
+          <li>
+            <span>03</span>
+            <div>
+              <h3 data-i18n="demoBeat3Title">你直接指</h3>
+              <p data-i18n="demoBeat3Body">拖动画一笔，轻点是一个脉冲圈。不用解释「上面那个、右边一点」。</p>
+            </div>
+          </li>
+        </ol>
+        <p class="demo-note" data-i18n="demoNote">这是网页原型，屏幕画面、语音与网络为模拟；所有痕迹 3 秒后消失。</p>
       </div>
     </section>
 

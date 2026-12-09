@@ -35,7 +35,8 @@ docker build --build-arg NGINX_IMAGE=nginx:1.27-alpine -t pointat-website .
 
 ## Launch additions
 
-- `index.html#demo`: live 3-second pointing animation (no video needed)
+- `index.html#demo`: embedded two-phone interactive prototype
+- `prototype/`: standalone full-screen interactive prototype
 - `index.html#download`: public self-host build + build-from-source cards
 - `press.html`: media kit with facts, screenshots, logo, social cards
 - `assets/og-launch.png` (1200×630) and `assets/x-header.png` (1500×500)

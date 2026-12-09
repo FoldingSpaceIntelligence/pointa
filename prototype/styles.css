@@ -135,6 +135,7 @@ body::after{
   letter-spacing:.015em;
   color:var(--ink);
 }
+.left h1 .point{color:var(--coral);}
 .left h1 .dot{color:var(--coral);}
 
 .subtitle{
