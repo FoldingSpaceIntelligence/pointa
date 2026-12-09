@@ -294,6 +294,11 @@ function applyLanguage(language) {
     }
   });
 
+  const heroBrand = document.querySelector('[data-i18n="heroTitleA"]');
+  if (heroBrand && language === "zh") {
+    heroBrand.innerHTML = '指<span class="brand-point">点</span>一下，';
+  }
+
   document.querySelectorAll("[data-i18n-aria-label]").forEach((element) => {
     const value = dictionary[element.dataset.i18nAriaLabel];
     if (value) {

@@ -128,10 +128,17 @@ img {
   font-weight: 700;
 }
 
+.brand-point {
+  color: var(--coral);
+}
+
 .brand-mark {
+  display: block;
+  flex: none;
   width: 30px;
   height: 30px;
-  color: var(--ink);
+  border-radius: 7px;
+  box-shadow: 0 2px 7px rgba(23, 23, 19, 0.1);
 }
 
 .main-nav {
@@ -2178,10 +2185,12 @@ h1 > span {
   background: var(--paper-soft);
 }
 
-.press-logo svg {
+.press-logo img {
   flex: none;
   width: 96px;
   height: 96px;
+  border-radius: 22px;
+  box-shadow: 0 10px 24px rgba(23, 23, 19, 0.12);
 }
 
 .press-logo strong {
