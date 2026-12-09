@@ -2,6 +2,18 @@
 
 All notable public changes are recorded here. The project follows semantic versioning once a stable release exists.
 
+## [0.9.4] - 2026-12-09
+
+### Added
+
+- Added a one-tap "return to phone home" action after the helper connects.
+- Added "request help again" and "close app" actions to the ended state.
+
+### Changed
+
+- Built-in server addresses are masked in the settings sheet.
+- User-defined server addresses remain visible and editable.
+
 ## [0.9.3] - 2026-12-09
 
 ### Changed

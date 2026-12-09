@@ -15,6 +15,21 @@ object ServerConfig {
 
     val DEFAULT_URL: String = BuildConfig.DEFAULT_SERVER_URL
 
+    fun hasCustomServer(context: Context): Boolean {
+        val saved = context.applicationContext
+            .getSharedPreferences(PREFS, Context.MODE_PRIVATE)
+            .getString(KEY_SERVER, null)
+            ?.trim()
+            .orEmpty()
+        return saved.isNotBlank() && saved != DEFAULT_URL
+    }
+
+    fun customServerUrl(context: Context): String = context.applicationContext
+        .getSharedPreferences(PREFS, Context.MODE_PRIVATE)
+        .getString(KEY_SERVER, null)
+        ?.trim()
+        .orEmpty()
+
     fun wsUrl(context: Context): String {
         val prefs = context.applicationContext
             .getSharedPreferences(PREFS, Context.MODE_PRIVATE)

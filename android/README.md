@@ -28,7 +28,7 @@ M4 双机音视频与 M5 公网实测需要真实设备；本机 Agent 模拟器
 ## 前置
 
 1. Mac 跑信令：`cd ../server && npm start`（监听 `0.0.0.0:8080`，保持运行）
-2. 开源版默认空：首次启动弹窗填服务器地址；也可长按 logo 修改
+2. 开源版默认空：首次启动在品牌底部面板填写服务器地址；也可长按 logo 修改
    （实测填 `ws://10.0.2.2:8080` 后直接连上，见 `screenshots/19-*`、`20-*`）
 3. 两台安卓手机与 Mac 同一 WiFi；macOS 防火墙允许 node 的 8080 入站
 4. 同一 APK 装到两台手机
@@ -76,7 +76,7 @@ export POINTAT_SERVER_URL='wss://<你的信令域名>'
 
 targetSdk 已升到 35；`Ui.creamBars` 在 Android 15+ 用 insets 给内容加 padding（状态栏/导航栏不遮内容），通话页用沉浸式。双模拟器 API 36 验证：首页、她、通话页布局正常（`screenshots/22-*` ~ `25-*`）。
 
-## 模拟器与真机端到端验证（Release v0.9.3）
+## 模拟器与真机端到端验证（Release v0.9.4）
 
 2026-12-08，一台 API 36 模拟器，同一个 App 先后当 learner/teacher，跑通：
 

@@ -34,6 +34,8 @@ class LearnerActivity : Activity() {
     private lateinit var tvId: TextView
     private lateinit var tvWaiting: TextView
     private lateinit var btnCopy: Button
+    private lateinit var btnHome: Button
+    private lateinit var btnRequestAgain: Button
     private lateinit var btnBack: Button
     private lateinit var waitDot: View
 
@@ -61,11 +63,7 @@ class LearnerActivity : Activity() {
                     showId(id)
                 }
                 ScreenShareService.ACTION_PAIRED -> {
-                    paired = true
-                    dotAnimator?.cancel()
-                    waitDot.alpha = 1f
-                    tvWaiting.text = "家人已连上，可以切回要操作的 App"
-                    tvWaiting.setTextColor(getColor(R.color.green))
+                    showConnectedActions()
                 }
                 ScreenShareService.ACTION_ENDED -> {
                     showEnded("本次帮助已结束")
@@ -86,6 +84,8 @@ class LearnerActivity : Activity() {
         tvId = findViewById(R.id.tvId)
         tvWaiting = findViewById(R.id.tvWaiting)
         btnCopy = findViewById(R.id.btnCopy)
+        btnHome = findViewById(R.id.btnHome)
+        btnRequestAgain = findViewById(R.id.btnRequestAgain)
         btnBack = findViewById(R.id.btnIdCancel)
         waitDot = findViewById(R.id.waitDot)
 
@@ -99,7 +99,11 @@ class LearnerActivity : Activity() {
         }
 
         btnCopy.setOnClickListener { copyId() }
-        btnBack.setOnClickListener { stopShareAndFinish() }
+        btnHome.setOnClickListener { goToPhoneHome() }
+        btnRequestAgain.setOnClickListener { requestHelpAgain() }
+        btnBack.setOnClickListener {
+            if (ended) closeApp() else stopShareAndFinish()
+        }
 
         showOverlayBlocked()
         if (Settings.canDrawOverlays(this)) {
@@ -123,6 +127,7 @@ class LearnerActivity : Activity() {
             @Suppress("DEPRECATION")
             registerReceiver(idReceiver, filter)
         }
+        if (ScreenShareService.isConnected) showConnectedActions()
     }
 
     override fun onResume() {
@@ -211,6 +216,8 @@ class LearnerActivity : Activity() {
         tvWaiting.text = "正在准备房间…"
         tvWaiting.setTextColor(getColor(R.color.muted))
         btnCopy.visibility = View.GONE
+        btnHome.visibility = View.GONE
+        btnRequestAgain.visibility = View.GONE
         btnBack.text = "取消并停止共享"
     }
 
@@ -221,6 +228,8 @@ class LearnerActivity : Activity() {
         tvWaiting.text = "手动开启后才能生成房间号"
         tvWaiting.setTextColor(getColor(R.color.muted))
         btnCopy.visibility = View.GONE
+        btnHome.visibility = View.GONE
+        btnRequestAgain.visibility = View.GONE
         btnBack.text = "停止共享并返回"
     }
 
@@ -328,12 +337,24 @@ class LearnerActivity : Activity() {
         tvId.text = id.chunked(3).joinToString(" ")
         tvId.textSize = 48f
         btnCopy.visibility = View.VISIBLE
+        btnRequestAgain.visibility = View.GONE
+        btnHome.visibility = if (paired || ScreenShareService.isConnected) View.VISIBLE else View.GONE
         if (!paired) {
             tvWaiting.text =
                 if (micDenied) "等家人输入房间号（麦克风未开启）" else "等家人输入房间号"
             tvWaiting.setTextColor(getColor(R.color.muted))
             startWaitingDot()
         }
+    }
+
+    private fun showConnectedActions() {
+        paired = true
+        dotAnimator?.cancel()
+        waitDot.alpha = 1f
+        tvWaiting.text = "家人已连上，可以切回要操作的 App"
+        tvWaiting.setTextColor(getColor(R.color.green))
+        btnHome.visibility = View.VISIBLE
+        btnRequestAgain.visibility = View.GONE
     }
 
     private fun setRoomVisible(visible: Boolean) {
@@ -362,11 +383,40 @@ class LearnerActivity : Activity() {
         dotAnimator?.cancel()
         tvId.text = message
         tvId.textSize = 24f
-        tvWaiting.text = "点下方按钮返回首页"
+        tvWaiting.text = "可以再次请求帮助，或关闭应用"
         tvWaiting.setTextColor(getColor(R.color.muted))
         btnCopy.visibility = View.GONE
-        btnBack.text = "返回首页"
+        btnHome.visibility = View.GONE
+        btnRequestAgain.visibility = View.VISIBLE
+        btnBack.text = "关闭应用"
         dismissOverlayGuide()
+    }
+
+    private fun goToPhoneHome() {
+        startActivity(
+            Intent(Intent.ACTION_MAIN)
+                .addCategory(Intent.CATEGORY_HOME)
+                .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+        )
+    }
+
+    private fun requestHelpAgain() {
+        ended = true
+        dismissOverlayGuide()
+        ScreenShareService.stop(this)
+        startActivity(
+            Intent(this, MainActivity::class.java)
+                .putExtra(MainActivity.EXTRA_REQUEST_CAPTURE, true)
+                .addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_SINGLE_TOP)
+        )
+        finish()
+    }
+
+    private fun closeApp() {
+        ended = true
+        dismissOverlayGuide()
+        ScreenShareService.stop(this)
+        finishAffinity()
     }
 
     private fun copyId() {

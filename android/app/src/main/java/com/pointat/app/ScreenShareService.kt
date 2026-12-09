@@ -325,10 +325,19 @@ class ScreenShareService : Service() {
         override fun onAddTrack(receiver: RtpReceiver?, streams: Array<MediaStream>?) {}
 
         override fun onConnectionChange(newState: PeerConnection.PeerConnectionState?) {
+            isConnected = newState == PeerConnection.PeerConnectionState.CONNECTED
             if (newState == PeerConnection.PeerConnectionState.CONNECTED) {
                 main.post {
                     overlay?.setConnected(true)
                     updateNotification("家人已连接")
+                }
+            } else if (newState == PeerConnection.PeerConnectionState.DISCONNECTED ||
+                newState == PeerConnection.PeerConnectionState.FAILED ||
+                newState == PeerConnection.PeerConnectionState.CLOSED
+            ) {
+                main.post {
+                    overlay?.setConnected(false)
+                    updateNotification("等待家人…")
                 }
             }
         }
@@ -396,6 +405,7 @@ class ScreenShareService : Service() {
         rtc = null
         setSpeaker(false)
         sessionStarted = false
+        isConnected = false
         remoteSet = false
         pendingCandidates.clear()
         overlay?.setConnected(false)
@@ -522,6 +532,10 @@ class ScreenShareService : Service() {
 
         @Volatile
         var isRunning = false
+            private set
+
+        @Volatile
+        var isConnected = false
             private set
 
         @Volatile

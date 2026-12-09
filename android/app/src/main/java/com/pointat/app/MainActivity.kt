@@ -50,9 +50,13 @@ class MainActivity : Activity() {
             true
         }
 
-        if (!ServerConfig.isConfigured(this)) {
-            showServerConfig(PendingAction.NONE, firstRun = true)
-        }
+        handleEntryIntent(intent)
+    }
+
+    override fun onNewIntent(intent: Intent) {
+        super.onNewIntent(intent)
+        setIntent(intent)
+        handleEntryIntent(intent)
     }
 
     override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
@@ -82,6 +86,18 @@ class MainActivity : Activity() {
         startActivityForResult(intent, REQ_CAPTURE)
     }
 
+    private fun handleEntryIntent(intent: Intent) {
+        val requestCapture = intent.getBooleanExtra(EXTRA_REQUEST_CAPTURE, false)
+        when {
+            !ServerConfig.isConfigured(this) ->
+                showServerConfig(
+                    if (requestCapture) PendingAction.LEARNER else PendingAction.NONE,
+                    firstRun = true
+                )
+            requestCapture -> findViewById<View>(R.id.btnLearner).post { requestCapture() }
+        }
+    }
+
     private fun showServerConfig(
         pendingAction: PendingAction,
         firstRun: Boolean = false
@@ -100,21 +116,59 @@ class MainActivity : Activity() {
 
         val input = dialog.findViewById<EditText>(R.id.etServerUrl)
         val error = dialog.findViewById<TextView>(R.id.tvServerError)
+        val title = dialog.findViewById<TextView>(R.id.tvServerTitle)
+        val body = dialog.findViewById<TextView>(R.id.tvServerBody)
         val save = dialog.findViewById<Button>(R.id.btnServerSave)
         val cancel = dialog.findViewById<Button>(R.id.btnServerCancel)
+        var editingCustom =
+            ServerConfig.DEFAULT_URL.isBlank() || ServerConfig.hasCustomServer(this)
 
-        input.setText(ServerConfig.wsUrl(this))
-        dialog.findViewById<TextView>(R.id.tvServerTitle).text =
-            if (firstRun) "连接自建服务器" else "服务器地址"
-        dialog.findViewById<TextView>(R.id.tvServerBody).text =
-            if (firstRun) {
-                "开源版不内置服务器。两台手机需要填写同一个信令地址。"
+        fun renderMode() {
+            error.visibility = View.GONE
+            if (editingCustom) {
+                title.text = if (firstRun) "连接自建服务器" else "设置自定义服务器"
+                body.text = if (firstRun) {
+                    "开源版不内置服务器。两台手机需要填写同一个信令地址。"
+                } else {
+                    "当前使用你自己设置的服务器。两台手机必须填写同一个地址。"
+                }
+                input.isEnabled = true
+                input.alpha = 1f
+                input.isLongClickable = true
+                input.inputType =
+                    android.text.InputType.TYPE_CLASS_TEXT or
+                    android.text.InputType.TYPE_TEXT_VARIATION_URI
+                input.setText(
+                    if (ServerConfig.hasCustomServer(this)) {
+                        ServerConfig.customServerUrl(this)
+                    } else {
+                        ""
+                    }
+                )
+                input.requestFocus()
+                input.setSelection(input.text.length)
+                save.text = if (pendingAction == PendingAction.NONE) "保存" else "保存并继续"
+                cancel.text = "取消"
             } else {
-                "修改后，下一次共享会使用新地址。两台手机必须填写同一个服务器。"
+                title.text = "服务器地址"
+                body.text = "当前使用 App 内置服务器，地址已隐藏。普通用户无需修改。"
+                input.setText("wss://••••••••••••••••")
+                input.clearFocus()
+                input.isEnabled = false
+                input.alpha = 1f
+                input.isLongClickable = false
+                save.text = "设置自定义服务器"
+                cancel.text = "关闭"
             }
-        save.text = if (pendingAction == PendingAction.NONE) "保存" else "保存并继续"
+        }
 
         save.setOnClickListener {
+            if (!editingCustom) {
+                editingCustom = true
+                renderMode()
+                return@setOnClickListener
+            }
+
             val url = input.text.toString().trim()
             if (!url.startsWith("ws://") && !url.startsWith("wss://")) {
                 error.text = "地址需要以 ws:// 或 wss:// 开头"
@@ -142,6 +196,7 @@ class MainActivity : Activity() {
             if (serverDialog === dialog) serverDialog = null
         }
 
+        renderMode()
         serverDialog = dialog
         dialog.show()
         dialog.window?.setLayout(
@@ -150,7 +205,8 @@ class MainActivity : Activity() {
         )
     }
 
-    private companion object {
-        const val REQ_CAPTURE = 200
+    companion object {
+        const val EXTRA_REQUEST_CAPTURE = "request_learner_capture"
+        private const val REQ_CAPTURE = 200
     }
 }
