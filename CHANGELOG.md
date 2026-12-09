@@ -2,6 +2,13 @@
 
 All notable public changes are recorded here. The project follows semantic versioning once a stable release exists.
 
+## [0.9.6] - 2026-12-09
+
+### Changed
+
+- Moved the active-help overlay from the bottom edge to the top center so it no longer sits over bottom navigation.
+- Kept the overlay below the status bar and display cutout, with a larger dedicated stop target.
+
 ## [0.9.5] - 2026-12-09
 
 ### Changed

@@ -76,7 +76,7 @@ export POINTAT_SERVER_URL='wss://<你的信令域名>'
 
 targetSdk 已升到 35；`Ui.creamBars` 在 Android 15+ 用 insets 给内容加 padding（状态栏/导航栏不遮内容），通话页用沉浸式。双模拟器 API 36 验证：首页、她、通话页布局正常（`screenshots/22-*` ~ `25-*`）。
 
-## 模拟器与真机端到端验证（Release v0.9.5）
+## 模拟器与真机端到端验证（Release v0.9.6）
 
 2026-12-08，一台 API 36 模拟器，同一个 App 先后当 learner/teacher，跑通：
 
@@ -89,7 +89,7 @@ targetSdk 已升到 35；`Ui.creamBars` 在 Android 15+ 用 insets 给内容加 
 截图在 [`screenshots/`](screenshots/)：
 
 - `03-fullscreen-consent.png`：只有整屏，没有「单个应用」
-- `04-id-and-pill.png`：服务端数字 + 底部「共享中 · 结束」胶囊
+- 悬浮胶囊固定在状态栏下方、顶部居中，显示「共享中 · 结束」
 - `08-overlay-over-launcher.png`：老师笔迹经 DataChannel 落到她**桌面**上
 - `06-call-connected.png` / `07-teacher-draw.png`：老师端「已连接」和画线
 

@@ -28,7 +28,7 @@ Two phones, one app:
 | iOS | Research and product design |
 | Public Android build | Self-hosted server required |
 
-The current Android package is `0.9.5`. A public build intentionally has no default signaling server. Users run their own service or choose their own deployment.
+The current Android package is `0.9.6`. A public build intentionally has no default signaling server. Users run their own service or choose their own deployment.
 
 ## Why the product is small
 

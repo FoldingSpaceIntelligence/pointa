@@ -3,17 +3,19 @@ package com.pointat.app
 import android.content.Context
 import android.content.Intent
 import android.graphics.PixelFormat
+import android.os.Build
 import android.provider.Settings
 import android.util.Log
 import android.view.Gravity
 import android.view.LayoutInflater
 import android.view.View
+import android.view.WindowInsets
 import android.view.WindowManager
 
 /**
  * 两个悬浮窗：
  *   1. 全屏批注层：不接收触摸，笔迹 3 秒淡出
- *   2. 底部小胶囊：可触摸，点「结束」停止共享
+ *   2. 顶部小胶囊：可触摸，点「结束」停止共享
  */
 class OverlayController(private val context: Context) {
 
@@ -105,8 +107,29 @@ class OverlayController(private val context: Context) {
             WindowManager.LayoutParams.FLAG_LAYOUT_IN_SCREEN,
         PixelFormat.TRANSLUCENT
     ).apply {
-        gravity = Gravity.BOTTOM or Gravity.CENTER_HORIZONTAL
-        y = (26 * context.resources.displayMetrics.density).toInt()
+        gravity = Gravity.TOP or Gravity.CENTER_HORIZONTAL
+        y = topInsetPx() + (12 * context.resources.displayMetrics.density).toInt()
+    }
+
+    private fun topInsetPx(): Int {
+        if (Build.VERSION.SDK_INT >= 30) {
+            val insets = windowManager.currentWindowMetrics.windowInsets
+                .getInsetsIgnoringVisibility(
+                    WindowInsets.Type.statusBars() or WindowInsets.Type.displayCutout()
+                )
+            return insets.top
+        }
+
+        val id = context.resources.getIdentifier(
+            "status_bar_height",
+            "dimen",
+            "android"
+        )
+        return if (id > 0) {
+            context.resources.getDimensionPixelSize(id)
+        } else {
+            (24 * context.resources.displayMetrics.density).toInt()
+        }
     }
 
     private companion object {
