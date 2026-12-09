@@ -32,3 +32,20 @@ docker build --build-arg NGINX_IMAGE=nginx:1.27-alpine -t pointat-website .
 - Keep iOS marked as research until a physical-device proof of concept exists.
 - Use real product screenshots rather than synthetic device mockups.
 - Check Chinese and English at 375px, 768px, and desktop widths.
+
+## Launch additions
+
+- `index.html#demo`: live 3-second pointing animation (no video needed)
+- `index.html#download`: public self-host build + build-from-source cards
+- `press.html`: media kit with facts, screenshots, logo, social cards
+- `assets/og-launch.png` (1200×630) and `assets/x-header.png` (1500×500)
+
+Regenerate the social cards after copy changes:
+
+```bash
+./scripts/social-assets.sh
+```
+
+Requires Chrome/Edge. In a sandboxed environment the script uses `--no-sandbox --use-mock-keychain` and a temporary profile; this is only for local rendering.
+
+After adding the launch video, put it at `assets/demo.mp4` and follow `docs/LAUNCH.md` §9.

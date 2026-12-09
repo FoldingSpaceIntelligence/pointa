@@ -9,7 +9,11 @@
   <meta property="og:description" content="看见家人的屏幕，直接指给她看。开源 Android 远程指点工具。">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://pointat.foldingspace.tech/">
-  <meta property="og:image" content="https://pointat.foldingspace.tech/assets/og-pointat.jpg">
+  <meta property="og:image" content="https://pointat.foldingspace.tech/assets/og-launch.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:image" content="https://pointat.foldingspace.tech/assets/og-launch.png">
+  <link rel="canonical" href="https://pointat.foldingspace.tech/">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="styles.css">
@@ -30,10 +34,10 @@
     </a>
 
     <nav class="main-nav" aria-label="Primary">
+      <a href="#demo" data-i18n="navDemo">演示</a>
       <a href="#how" data-i18n="navHow">怎么用</a>
-      <a href="#privacy" data-i18n="navBoundary">边界</a>
+      <a href="#download" data-i18n="navDownload">下载</a>
       <a href="#open-source" data-i18n="navOpenSource">开源</a>
-      <a href="#roadmap" data-i18n="navRoadmap">路线图</a>
     </nav>
 
     <div class="header-actions">
@@ -44,6 +48,10 @@
           <path d="M8 19c-3 .9-3-1.5-4.2-2"/>
         </svg>
         <span data-i18n="github">GitHub</span>
+      </a>
+      <a class="star-badge" href="https://github.com/FoldingSpaceIntelligence/pointat" target="_blank" rel="noreferrer" data-github-stars data-i18n-aria-label="starAria" hidden>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.2 14.6 9l6.4.6-4.8 4.3 1.4 6.3L12 17l-5.6 3.2 1.4-6.3L3 9.6 9.4 9 12 3.2Z"/></svg>
+        <span data-star-count>—</span>
       </a>
     </div>
   </header>
@@ -58,18 +66,22 @@
         </h1>
         <p class="hero-lede" data-i18n="heroLede">远程教家人用手机时，看见她的屏幕，直接指在那一格上。只指，不控制；痕迹 3 秒后消失。</p>
         <div class="hero-actions">
-          <a class="button button-primary" href="https://github.com/FoldingSpaceIntelligence/pointat" target="_blank" rel="noreferrer">
+          <a class="button button-primary" href="#demo">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m10 8.4 5.4 3.6-5.4 3.6Z"/></svg>
+            <span data-i18n="heroPrimary">看它怎么工作</span>
+          </a>
+          <a class="button button-secondary" href="https://github.com/FoldingSpaceIntelligence/pointat" target="_blank" rel="noreferrer">
             <svg viewBox="0 0 24 24" aria-hidden="true">
               <path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3.3-.4 6.8-1.6 6.8-7A5.4 5.4 0 0 0 19.3 3 5 5 0 0 0 19.2 0S18 0 15 1a13.4 13.4 0 0 0-7 0C5 0 3.8 0 3.8 0a5 5 0 0 0-.1 3A5.4 5.4 0 0 0 2.2 7.5c0 5.4 3.5 6.6 6.8 7A4.8 4.8 0 0 0 8 18v4"/>
               <path d="M8 19c-3 .9-3-1.5-4.2-2"/>
             </svg>
             <span data-i18n="viewGithub">查看 GitHub</span>
           </a>
-          <a class="button button-secondary" href="#roadmap">
-            <span data-i18n="seeRoadmap">看下一步做什么</span>
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
-          </a>
         </div>
+        <a class="hero-download" href="#download">
+          <span data-i18n="heroDownload">或者，直接下载 Android 版</span>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v12M7 11l5 5 5-5M5 20h14"/></svg>
+        </a>
         <ul class="hero-proof" aria-label="Product boundaries">
           <li>
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg>
@@ -101,6 +113,52 @@
           <span data-i18n="annotationNote">指在这里 · 3 秒后消失</span>
         </div>
         <div class="stage-stamp" aria-hidden="true">OPEN<br>SOURCE</div>
+      </div>
+    </section>
+
+    <section class="demo section" id="demo">
+      <div class="demo-grid">
+        <div class="demo-visual">
+          <div class="demo-phone">
+            <img src="assets/overlay.jpg" width="405" height="900" alt="她的手机屏幕，家人的笔迹圈在 Gmail 图标上">
+            <svg class="demo-marks" viewBox="0 0 405 900" aria-hidden="true">
+              <circle class="demo-ring" cx="156" cy="620" r="42"/>
+              <circle class="demo-dot" cx="156" cy="620" r="6"/>
+            </svg>
+            <span class="demo-chip"><span data-i18n="demoMarkLabel">指在这里</span></span>
+            <span class="demo-clock" aria-hidden="true">3s</span>
+          </div>
+          <p class="demo-caption"><span></span><span data-i18n="demoCaption">她的屏幕 · 你的笔迹</span></p>
+        </div>
+        <div class="demo-copy">
+          <p class="section-kicker" data-i18n="demoKicker">它怎么工作</p>
+          <h2 data-i18n="demoTitle">看见，比解释快。</h2>
+          <p data-i18n="demoLede">她点「我不会」拿到 6 位数字；你输入后看见她的屏幕、听见她说话，然后在那一格上画一圈。所有痕迹 3 秒后淡出。</p>
+          <ol class="demo-beats">
+            <li>
+              <span class="demo-step">01</span>
+              <div>
+                <h3 data-i18n="demoBeat1Title">她说：我不会</h3>
+                <p data-i18n="demoBeat1Body">点绿色按钮，得到 6 位数字，然后回到真正要操作的 App。</p>
+              </div>
+            </li>
+            <li>
+              <span class="demo-step">02</span>
+              <div>
+                <h3 data-i18n="demoBeat2Title">你输入数字</h3>
+                <p data-i18n="demoBeat2Body">6 位输满自动连上。你看见她的屏幕，也能听见她说话。</p>
+              </div>
+            </li>
+            <li>
+              <span class="demo-step">03</span>
+              <div>
+                <h3 data-i18n="demoBeat3Title">你直接指</h3>
+                <p data-i18n="demoBeat3Body">拖动画一笔，轻点是一个脉冲圈。不用解释「上面那个、右边一点」。</p>
+              </div>
+            </li>
+          </ol>
+          <p class="demo-note" data-i18n="demoNote">每一笔只留 3 秒，不留历史，也不替她点。</p>
+        </div>
       </div>
     </section>
 
@@ -276,6 +334,65 @@
       </div>
     </section>
 
+    <section class="download section" id="download">
+      <div class="section-heading split-heading">
+        <div>
+          <p class="section-kicker" data-i18n="downloadKicker">下载</p>
+          <h2 data-i18n="downloadTitle">装上，试一次真正的帮助。</h2>
+        </div>
+        <p data-i18n="downloadIntro">公开版不内置服务器，需要你自建；官方托管目前只给家人和少量朋友。</p>
+      </div>
+
+      <div class="download-grid">
+        <article class="download-card download-card-primary">
+          <div class="download-meta">
+            <span class="download-tag" data-i18n="downloadPublicTag">公开自建版</span>
+            <span class="download-version">v0.9.4</span>
+          </div>
+          <h3 data-i18n="downloadPublicTitle">下载 APK，连上你自己的服务</h3>
+          <p data-i18n="downloadPublicBody">和官方版是同一套代码。信令服务和 TURN 需要自己部署，地址不写进 APK。</p>
+          <ul class="download-points">
+            <li data-i18n="downloadPoint1">整屏共享 · 双向语音 · 跨 App 指点</li>
+            <li data-i18n="downloadPoint2">6 位数字，单次有效，10 分钟过期</li>
+            <li data-i18n="downloadPoint3">WebRTC 加密；不需要账号，不录像</li>
+          </ul>
+          <div class="download-actions">
+            <a class="button button-light" href="https://github.com/FoldingSpaceIntelligence/pointat/releases/latest" target="_blank" rel="noreferrer">
+              <span data-i18n="downloadPublicCta">下载 APK</span>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v12M7 11l5 5 5-5M5 20h14"/></svg>
+            </a>
+            <a class="button button-outline-light" href="https://github.com/FoldingSpaceIntelligence/pointat/blob/main/docs/SERVER.md" target="_blank" rel="noreferrer">
+              <span data-i18n="downloadGuideCta">自建指南</span>
+            </a>
+          </div>
+        </article>
+
+        <article class="download-card">
+          <div class="download-meta">
+            <span class="download-tag" data-i18n="downloadBuildTag">自己构建</span>
+            <span class="download-version">MIT</span>
+          </div>
+          <h3 data-i18n="downloadBuildTitle">从源码到一台能用的服务器</h3>
+          <p data-i18n="downloadBuildBody">Android 用 Gradle 构建；服务端是 Node + Docker Compose，一台广州服务器就能跑。</p>
+          <ul class="download-points">
+            <li data-i18n="downloadBuildPoint1">android/：Kotlin + WebRTC 客户端</li>
+            <li data-i18n="downloadBuildPoint2">server/：6 位数字配对与 SDP/ICE 转发</li>
+            <li data-i18n="downloadBuildPoint3">infra/：Docker Compose + coturn</li>
+          </ul>
+          <div class="download-actions">
+            <a class="button button-primary" href="https://github.com/FoldingSpaceIntelligence/pointat/blob/main/README.md" target="_blank" rel="noreferrer">
+              <span data-i18n="downloadBuildCta">构建说明</span>
+            </a>
+            <a class="button button-secondary" href="https://github.com/FoldingSpaceIntelligence/pointat/blob/main/infra/docker-compose.public.yml" target="_blank" rel="noreferrer">
+              <span data-i18n="downloadComposeCta">Compose 文件</span>
+            </a>
+          </div>
+        </article>
+      </div>
+
+      <p class="download-note" data-i18n="downloadNote">公开仓库和公开 APK 都不包含官方域名或 TURN 凭据。官方托管是邀请制，不开放公开注册。</p>
+    </section>
+
     <section class="roadmap section" id="roadmap">
       <div class="section-heading split-heading">
         <div>
@@ -362,6 +479,8 @@
     <div class="footer-links">
       <a href="https://github.com/FoldingSpaceIntelligence/pointat/blob/main/README.zh-CN.md" data-i18n="footerChineseReadme">中文 README</a>
       <a href="https://github.com/FoldingSpaceIntelligence/pointat/blob/main/README.md" data-i18n="footerEnglishReadme">English README</a>
+      <a href="press.html" data-i18n="pressKit">媒体资料</a>
+      <a href="https://twitter.com/intent/tweet?text=pointat%20%E2%80%94%20open-source%20Android%20app%20for%20helping%20family%20remotely%3A%20see%20their%20screen%2C%20talk%2C%20and%20point.%20Pointing%20only%2C%20no%20control.%20Marks%20fade%20in%203%20seconds.&amp;url=https%3A%2F%2Fpointat.foldingspace.tech%2F" target="_blank" rel="noreferrer" data-i18n="shareOnX">分享到 X</a>
       <a href="https://github.com/FoldingSpaceIntelligence/pointat/blob/main/SECURITY.md" data-i18n="footerSecurity">安全</a>
       <a href="https://github.com/FoldingSpaceIntelligence/pointat/blob/main/LICENSE" data-i18n="footerLicense">MIT License</a>
     </div>

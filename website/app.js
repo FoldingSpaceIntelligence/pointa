@@ -94,7 +94,48 @@ const translations = {
     footerChineseReadme: "中文 README",
     footerEnglishReadme: "English README",
     footerSecurity: "安全",
-    footerLicense: "MIT License"
+    footerLicense: "MIT License",
+    navDemo: "演示",
+    navDownload: "下载",
+    heroPrimary: "看它怎么工作",
+    heroDownload: "或者，直接下载 Android 版",
+    demoKicker: "它怎么工作",
+    demoTitle: "看见，比解释快。",
+    demoLede: "她点「我不会」拿到 6 位数字；你输入后看见她的屏幕、听见她说话，然后在那一格上画一圈。所有痕迹 3 秒后淡出。",
+    demoBeat1Title: "她说：我不会",
+    demoBeat1Body: "点绿色按钮，得到 6 位数字，然后回到真正要操作的 App。",
+    demoBeat2Title: "你输入数字",
+    demoBeat2Body: "6 位输满自动连上。你看见她的屏幕，也能听见她说话。",
+    demoBeat3Title: "你直接指",
+    demoBeat3Body: "拖动画一笔，轻点是一个脉冲圈。不用解释「上面那个、右边一点」。",
+    demoMarkLabel: "指在这里",
+    demoCaption: "她的屏幕 · 你的笔迹",
+    demoNote: "每一笔只留 3 秒，不留历史，也不替她点。",
+    downloadKicker: "下载",
+    downloadTitle: "装上，试一次真正的帮助。",
+    downloadIntro: "公开版不内置服务器，需要你自建；官方托管目前只给家人和少量朋友。",
+    downloadPublicTag: "公开自建版",
+    downloadPublicTitle: "下载 APK，连上你自己的服务",
+    downloadPublicBody: "和官方版是同一套代码。信令服务和 TURN 需要自己部署，地址不写进 APK。",
+    downloadPoint1: "整屏共享 · 双向语音 · 跨 App 指点",
+    downloadPoint2: "6 位数字，单次有效，10 分钟过期",
+    downloadPoint3: "WebRTC 加密；不需要账号，不录像",
+    downloadPublicCta: "下载 APK",
+    downloadGuideCta: "自建指南",
+    downloadBuildTag: "自己构建",
+    downloadBuildTitle: "从源码到一台能用的服务器",
+    downloadBuildBody: "Android 用 Gradle 构建；服务端是 Node + Docker Compose，一台广州服务器就能跑。",
+    downloadBuildPoint1: "android/：Kotlin + WebRTC 客户端",
+    downloadBuildPoint2: "server/：6 位数字配对与 SDP/ICE 转发",
+    downloadBuildPoint3: "infra/：Docker Compose + coturn",
+    downloadBuildCta: "构建说明",
+    downloadComposeCta: "Compose 文件",
+    downloadOfficialTag: "官方托管",
+    downloadOfficialBody: "只给家人和少量朋友，邀请制，不开放公开注册。想自己用，请自建或从源码构建。",
+    downloadNote: "公开仓库和公开 APK 都不包含官方域名或 TURN 凭据。官方托管是邀请制，不开放公开注册。",
+    starAria: "在 GitHub 上给项目一个 Star",
+    shareOnX: "分享到 X",
+    pressKit: "媒体资料"
   },
   en: {
     skipLink: "Skip to main content",
@@ -191,7 +232,48 @@ const translations = {
     footerChineseReadme: "Chinese README",
     footerEnglishReadme: "English README",
     footerSecurity: "Security",
-    footerLicense: "MIT License"
+    footerLicense: "MIT License",
+    navDemo: "Demo",
+    navDownload: "Download",
+    heroPrimary: "See how it works",
+    heroDownload: "Or download the Android build",
+    demoKicker: "How it works",
+    demoTitle: "Seeing beats explaining.",
+    demoLede: "She taps “I need help” and gets a six-digit code. You enter it, see her screen, hear her, and draw on the exact spot. Every mark fades after three seconds.",
+    demoBeat1Title: "She says: I need help",
+    demoBeat1Body: "Tap the green button, get a six-digit code, then return to the app she actually needs.",
+    demoBeat2Title: "You enter the code",
+    demoBeat2Body: "It connects automatically after six digits. You see her screen and hear her voice.",
+    demoBeat3Title: "You point directly",
+    demoBeat3Body: "Drag to draw, tap for a pulse. No more “the one above, a little to the right.”",
+    demoMarkLabel: "Point here",
+    demoCaption: "Her screen · your marks",
+    demoNote: "Every mark lasts three seconds. No history, and no tapping for her.",
+    downloadKicker: "Download",
+    downloadTitle: "Install it and try a real help session.",
+    downloadIntro: "The public build has no default server, so you host your own. Official hosting is invite-only for family and a few friends.",
+    downloadPublicTag: "Public self-hosted build",
+    downloadPublicTitle: "Download the APK, point it at your server",
+    downloadPublicBody: "Same codebase as the official build. You deploy signaling and TURN; no address is baked into the APK.",
+    downloadPoint1: "Full-screen sharing · two-way voice · cross-app pointing",
+    downloadPoint2: "Six-digit codes, single use, ten-minute expiry",
+    downloadPoint3: "Encrypted WebRTC; no account, no recording",
+    downloadPublicCta: "Download APK",
+    downloadGuideCta: "Self-host guide",
+    downloadBuildTag: "Build it yourself",
+    downloadBuildTitle: "From source to a working server",
+    downloadBuildBody: "Build Android with Gradle; run the Node signaling service and coturn with Docker Compose on one server.",
+    downloadBuildPoint1: "android/: Kotlin + WebRTC client",
+    downloadBuildPoint2: "server/: six-digit pairing and SDP/ICE relay",
+    downloadBuildPoint3: "infra/: Docker Compose + coturn",
+    downloadBuildCta: "Build instructions",
+    downloadComposeCta: "Compose file",
+    downloadOfficialTag: "Official hosting",
+    downloadOfficialBody: "Invite-only for family and a few friends; no public sign-up. To use it yourself, self-host or build from source.",
+    downloadNote: "The public repository and public APKs contain no official domain or TURN credentials. Official hosting is invite-only.",
+    starAria: "Star the project on GitHub",
+    shareOnX: "Share on X",
+    pressKit: "Press kit"
   }
 };
 
@@ -246,3 +328,30 @@ document.querySelector("[data-language-toggle]")?.addEventListener("click", () =
 });
 
 applyLanguage(initialLanguage);
+
+(async function loadGitHubStars() {
+  const badge = document.querySelector("[data-github-stars]");
+  const value = badge?.querySelector("[data-star-count]");
+  if (!badge || !value) return;
+  const cacheKey = "pointat-star-count";
+  const paint = (count) => {
+    if (typeof count !== "number" || count < 1) return;
+    value.textContent = count >= 1000 ? `${(count / 1000).toFixed(1).replace(/\.0$/, "")}k` : String(count);
+    badge.hidden = false;
+  };
+  const cached = sessionStorage.getItem(cacheKey);
+  if (cached && !Number.isNaN(Number(cached))) paint(Number(cached));
+  try {
+    const response = await fetch("https://api.github.com/repos/FoldingSpaceIntelligence/pointat", {
+      headers: { Accept: "application/vnd.github+json" }
+    });
+    if (!response.ok) return;
+    const data = await response.json();
+    if (typeof data.stargazers_count === "number") {
+      sessionStorage.setItem(cacheKey, String(data.stargazers_count));
+      paint(data.stargazers_count);
+    }
+  } catch (_) {
+    /* progressive enhancement only */
+  }
+})();

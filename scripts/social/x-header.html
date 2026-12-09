@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<style>
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; width: 1500px; height: 500px; overflow: hidden; }
+  body {
+    position: relative;
+    background:
+      linear-gradient(rgba(23,23,19,.045) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(23,23,19,.045) 1px, transparent 1px),
+      #f3eee2;
+    background-size: 72px 72px;
+    color: #171713;
+    font-family: "Avenir Next", "PingFang SC", "Hiragino Sans GB", sans-serif;
+  }
+  .grain { position: absolute; inset: 0; opacity: .12;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.16'/%3E%3C/svg%3E"); }
+  .brand { position: absolute; left: 76px; top: 62px; display: flex; align-items: center; gap: 16px; font-size: 30px; font-weight: 700; }
+  .brand svg { width: 52px; height: 52px; }
+  .brand b { font-weight: 400; color: #57564f; font-size: 25px; }
+  .kicker { position: absolute; left: 78px; top: 152px; color: #0d664b; font-size: 15px; font-weight: 700; letter-spacing: .22em; }
+  h1 { position: absolute; left: 72px; top: 188px; margin: 0; font-family: "Songti SC", "STSong", "Iowan Old Style", Georgia, serif; font-size: 108px; font-weight: 400; line-height: 1; letter-spacing: -.02em; }
+  h1 em { font-style: normal; color: #ff5032; }
+  .lede { position: absolute; left: 78px; top: 330px; margin: 0; color: #57564f; font-size: 25px; }
+  .url { position: absolute; left: 78px; bottom: 58px; color: #57564f; font-size: 16px; letter-spacing: .04em; }
+  .rules { position: absolute; right: 86px; top: 116px; display: flex; flex-direction: column; gap: 14px; align-items: flex-end; }
+  .rules span { padding: 10px 20px; border: 1px solid rgba(23,23,19,.2); border-radius: 999px; background: rgba(255,253,248,.55); font-size: 18px; color: #171713; }
+  .rules span:nth-child(2) { border-color: #ff5032; color: #ff5032; }
+  .mark { position: absolute; right: 64px; bottom: 34px; width: 118px; height: 118px; opacity: .9; }
+</style>
+</head>
+<body>
+  <div class="grain"></div>
+  <div class="brand">
+    <svg viewBox="0 0 32 32"><circle cx="16" cy="16" r="12" fill="none" stroke="#171713" stroke-width="1.8"/><path d="M16 8.5a7.5 7.5 0 0 1 7.5 7.5" fill="none" stroke="#ff5032" stroke-width="3" stroke-linecap="round"/><circle cx="16" cy="16" r="2.5" fill="#171713"/></svg>
+    <span>指一下 <b>pointat</b></span>
+  </div>
+  <div class="kicker">开源 · ANDROID · 可自建</div>
+  <h1>看见，<em>比解释快。</em></h1>
+  <p class="lede">远程教家人用手机：看她的屏幕，直接指给她看。</p>
+  <div class="rules">
+    <span>只指，不控制</span>
+    <span>痕迹 3 秒消失</span>
+    <span>不录像 · 不注册</span>
+  </div>
+  <svg class="mark" viewBox="0 0 120 120" aria-hidden="true">
+    <circle cx="60" cy="60" r="46" fill="none" stroke="#171713" stroke-width="2"/>
+    <path d="M60 24a36 36 0 0 1 36 36" fill="none" stroke="#ff5032" stroke-width="7" stroke-linecap="round"/>
+    <circle cx="60" cy="60" r="9" fill="#171713"/>
+  </svg>
+  <div class="url">pointat.foldingspace.tech</div>
+</body>
+</html>
