@@ -35,8 +35,7 @@ jobs:
         with:
           distribution: temurin
           java-version: "17"
-      - uses: gradle/actions/setup-gradle@v4
-      - run: ./gradlew test assembleDebug
+      - run: ./gradlew --no-daemon test assembleDebug
 
   website:
     runs-on: ubuntu-latest
