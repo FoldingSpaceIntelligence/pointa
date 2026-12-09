@@ -2,16 +2,16 @@
 
 This is an engineering checklist, not legal advice. Confirm current requirements with Xiaomi and the relevant regulator before submitting.
 
-## Is pointat a standalone app?
+## Is pointa a standalone app?
 
-No. pointat uses:
+No. pointa uses:
 
 - a WebSocket signaling server;
 - WebRTC media and optional TURN relay;
 - microphone and screen capture;
 - a network path between two devices.
 
-No login does not make an app offline. pointat cannot honestly be submitted as a fully standalone/offline app while keeping its remote-help functionality.
+No login does not make an app offline. pointa cannot honestly be submitted as a fully standalone/offline app while keeping its remote-help functionality.
 
 ## APP filing
 

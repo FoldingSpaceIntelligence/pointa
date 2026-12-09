@@ -1,4 +1,4 @@
-# 指点一下 · pointat
+# 指点一下 · pointa
 
 [English](README.md) · [官网](https://pointat.foldingspace.tech) · [路线图](docs/ROADMAP.md)
 
@@ -27,7 +27,7 @@
 | iOS | 技术研究与产品设计 |
 | 公开 Android 包 | 需要自建信令服务 |
 
-当前 Android 版本为 `0.9.7`。公开构建不内置默认服务器地址，使用前需要填写自己的信令地址。
+当前 Android 版本为 `0.9.8`。公开构建不内置默认服务器地址，使用前需要填写自己的信令地址。
 
 ## 产品边界
 

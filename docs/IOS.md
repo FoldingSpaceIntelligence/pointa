@@ -12,7 +12,7 @@ The iOS product therefore needs a different interaction loop. The first goal is 
 - App Group storage for coordination with the containing app.
 - WebRTC for screen frames, voice, and annotation messages.
 - Voice conversation while the helper is connected.
-- In-app screen review and markup when both people are inside the pointat app.
+- In-app screen review and markup when both people are inside the pointa app.
 - StoreKit 2 for a paid overseas edition.
 
 ## What iOS will not copy directly
@@ -41,7 +41,7 @@ Limits:
 
 ### B. Guided in-app mode
 
-The learner switches to a dedicated in-app guide view. The helper can mark up the streamed screen, and the learner sees the marks within pointat.
+The learner switches to a dedicated in-app guide view. The helper can mark up the streamed screen, and the learner sees the marks within pointa.
 
 Benefits:
 
@@ -63,7 +63,7 @@ Investigate whether iOS offers any documented, review-safe way to present an ass
 3. Verify battery, thermal behavior, and latency at 720p/10fps and 1080p/10fps.
 4. Connect to the existing signaling protocol where possible.
 5. Measure whether the learner can keep using a target app while broadcasting.
-6. Document exactly what the learner sees when pointat is not in the foreground.
+6. Document exactly what the learner sees when pointa is not in the foreground.
 
 ## Commercial model
 

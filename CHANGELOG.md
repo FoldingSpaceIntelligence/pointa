@@ -2,6 +2,15 @@
 
 All notable public changes are recorded here. The project follows semantic versioning once a stable release exists.
 
+## [0.9.8] - 2026-12-09
+
+### Changed
+
+- Updated the English project name to `pointa`; the English lockup is `POINTA` with a red `T`.
+- Added an official brand page and shared icon geometry across the website and Android app.
+- Matched the Android home-screen mark to the launcher icon.
+- Replaced the ended-session “close app” action with “return home”.
+
 ## [0.9.7] - 2026-12-09
 
 ### Changed

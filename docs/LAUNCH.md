@@ -8,7 +8,7 @@
 
 **中文**：指点一下是一个开源的 Android 远程指点工具：看见家人的屏幕，直接指给她看。只指，不控制；痕迹 3 秒消失；可以自己部署。
 
-**English**：pointat is an open-source Android app for helping family remotely: see their screen, talk, and point at the next step. Pointing only, no control. Every mark fades in three seconds. Self-hostable.
+**English**：pointa is an open-source Android app for helping family remotely: see their screen, talk, and point at the next step. Pointing only, no control. Every mark fades in three seconds. Self-hostable.
 
 **只打三句话**（所有物料反复重复）：
 
@@ -116,7 +116,7 @@
 **1/9**
 > My mom is 62. She can't use her phone. On a video call I can see her screen — but I can't point.
 >
-> So I built pointat: she shows a 6-digit code, I see her screen, talk to her, and draw. Every mark disappears in 3 seconds.
+> So I built pointa: she shows a 6-digit code, I see her screen, talk to her, and draw. Every mark disappears in 3 seconds.
 >
 > You can point. You can't tap.
 >
@@ -132,7 +132,7 @@
 > – voice instructions: "the one above, a little to the right" never lands
 > – screen sharing alone: I can see, but I can't point
 >
-> pointat is the smallest thing that works.
+> pointa is the smallest thing that works.
 
 **4/9**
 > How it works:
@@ -170,7 +170,7 @@
 > – tested on physical Android devices; more vendor reports welcome
 
 **8/9**
-> pointat is MIT-licensed.
+> pointa is MIT-licensed.
 >
 > – repo: github.com/FoldingSpaceIntelligence/pointat
 > – self-host guide: docs/SERVER.md
@@ -265,7 +265,7 @@
 | 12–20s | 她的屏幕（真实录屏）+ 你的手指画圈 | 你说：点这里。圈 3 秒后消失 |
 | 20–26s | 特写：圈停在 Gmail 上，然后淡出 | 字幕：**只指，不控制** |
 | 26–32s | 她的手机：自己点开 Gmail | 她说：会了。（真实或字幕） |
-| 32–38s | 品牌卡：指点一下 pointat | 字幕：开源 · Android · 可自建 |
+| 32–38s | 品牌卡：指点一下 pointa | 字幕：开源 · Android · 可自建 |
 | 38–40s | GitHub / 官网 | 字幕：给爸妈的手机，留一点耐心。 |
 
 **必拍镜头**（每镜 3–5 秒，横竖各一版）：

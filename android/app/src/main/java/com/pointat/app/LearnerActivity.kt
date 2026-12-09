@@ -107,7 +107,7 @@ class LearnerActivity : Activity() {
         btnHome.setOnClickListener { goToPhoneHome() }
         btnRequestAgain.setOnClickListener { requestHelpAgain() }
         btnBack.setOnClickListener {
-            if (ended) closeApp() else stopShareAndFinish()
+            if (ended) returnHome() else stopShareAndFinish()
         }
 
         showOverlayBlocked()
@@ -413,12 +413,12 @@ class LearnerActivity : Activity() {
         tvRoomSubtitle.text = "旧房间号已经失效"
         tvId.text = message
         tvId.textSize = 24f
-        tvWaiting.text = "可以再次请求帮助，或关闭应用"
+        tvWaiting.text = "可以再次请求帮助，或返回首页"
         tvWaiting.setTextColor(getColor(R.color.muted))
         btnCopy.visibility = View.GONE
         btnHome.visibility = View.GONE
         btnRequestAgain.visibility = View.VISIBLE
-        btnBack.text = "关闭应用"
+        btnBack.text = "返回首页"
         dismissOverlayGuide()
     }
 
@@ -442,11 +442,15 @@ class LearnerActivity : Activity() {
         finish()
     }
 
-    private fun closeApp() {
+    private fun returnHome() {
         ended = true
         dismissOverlayGuide()
         ScreenShareService.stop(this)
-        finishAffinity()
+        startActivity(
+            Intent(this, MainActivity::class.java)
+                .addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_SINGLE_TOP)
+        )
+        finish()
     }
 
     private fun copyId() {
@@ -474,7 +478,7 @@ class LearnerActivity : Activity() {
 
     @Suppress("DEPRECATION")
     override fun onBackPressed() {
-        stopShareAndFinish()
+        if (ended) returnHome() else stopShareAndFinish()
     }
 
     override fun onDestroy() {

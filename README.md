@@ -1,10 +1,10 @@
-# 指点一下 · pointat
+# 指点一下 · pointa
 
 [中文](README.zh-CN.md) · [Website](https://pointat.foldingspace.tech) · [Roadmap](docs/ROADMAP.md)
 
 **An open-source Android tool for showing family members where to tap.**
 
-pointat began with a familiar problem: trying to teach a parent how to use a phone from far away. A phone call cannot show which button they are looking at, and the person helping cannot see whether an instruction worked. pointat makes that feedback visible.
+pointa began with a familiar problem: trying to teach a parent how to use a phone from far away. A phone call cannot show which button they are looking at, and the person helping cannot see whether an instruction worked. pointa makes that feedback visible.
 
 Two phones, one app:
 
@@ -14,7 +14,7 @@ Two phones, one app:
 4. The learner receives a six-digit room code.
 5. The helper enters the code, sees the learner's screen, speaks, and points directly. Every mark fades after three seconds.
 
-**pointat only points. It does not control the phone, record the screen, or require an account.**
+**pointa only points. It does not control the phone, record the screen, or require an account.**
 
 ## Project status
 
@@ -28,7 +28,7 @@ Two phones, one app:
 | iOS | Research and product design |
 | Public Android build | Self-hosted server required |
 
-The current Android package is `0.9.7`. A public build intentionally has no default signaling server. Users run their own service or choose their own deployment.
+The current Android package is `0.9.8`. A public build intentionally has no default signaling server. Users run their own service or choose their own deployment.
 
 ## Why the product is small
 

@@ -141,7 +141,8 @@ const translations = {
     downloadNote: "公开仓库和公开 APK 都不包含官方域名或 TURN 凭据。官方托管是邀请制，不开放公开注册。",
     starAria: "在 GitHub 上给项目一个 Star",
     shareOnX: "分享到 X",
-    pressKit: "媒体资料"
+    pressKit: "媒体资料",
+    brandGuide: "品牌规范"
   },
   en: {
     skipLink: "Skip to main content",
@@ -167,14 +168,14 @@ const translations = {
     howKicker: "One complete help session",
     howTitle: "From “I don't know” to “I've got it” with one extra step.",
     step1Title: "She says: I need help",
-    step1Body: "Open pointat, tap the green button, and receive a six-digit code. Then return to the app she actually needs.",
+    step1Body: "Open pointa, tap the green button, and receive a six-digit code. Then return to the app she actually needs.",
     step2Title: "You enter the code",
     step2Body: "The app connects automatically after six digits. You can see her screen and hear her voice.",
     step3Title: "You point directly",
     step3Body: "Drag to draw a line or tap for a pulse. No more “the one above, a little to the right.” Just show her.",
     originKicker: "Where it began",
     originQuote: "“Is it the top one or the bottom one?”",
-    originBody: "pointat did not begin with remote control. It began with a call that would not land. I could not see my mother's screen, and she could not tell which button I meant. The task was small; the frustration was real.",
+    originBody: "pointa did not begin with remote control. It began with a call that would not land. I could not see my mother's screen, and she could not tell which button I meant. The task was small; the frustration was real.",
     originBody2: "The first version does one thing: let her show the screen to someone she trusts, and let that person point. No account, no device list, no taking over the phone.",
     originSignature: "A small tool made for family · still small, but useful",
     boundaryKicker: "Product boundary",
@@ -285,7 +286,8 @@ const translations = {
     downloadNote: "The public repository and public APKs contain no official domain or TURN credentials. Official hosting is invite-only.",
     starAria: "Star the project on GitHub",
     shareOnX: "Share on X",
-    pressKit: "Press kit"
+    pressKit: "Press kit",
+    brandGuide: "Brand"
   }
 };
 
@@ -324,12 +326,12 @@ function applyLanguage(language) {
   }
 
   document.title = language === "zh"
-    ? "指点一下 · pointat"
-    : "pointat · Point once, help clearly";
+    ? "指点一下 · pointa"
+    : "pointa · Point once, help clearly";
 
   const description = language === "zh"
-    ? "指点一下 pointat 是一个开源 Android 远程指点工具：看见家人的屏幕，直接指给她看。只指，不控制；不录像；3 秒后消失。"
-    : "pointat is an open-source Android tool for helping family remotely: see their screen and point directly at the next step. No control, no recording, three-second marks.";
+    ? "指点一下 pointa 是一个开源 Android 远程指点工具：看见家人的屏幕，直接指给她看。只指，不控制；不录像；3 秒后消失。"
+    : "pointa is an open-source Android tool for helping family remotely: see their screen and point directly at the next step. No control, no recording, three-second marks.";
   document.querySelector('meta[name="description"]')?.setAttribute("content", description);
 }
 

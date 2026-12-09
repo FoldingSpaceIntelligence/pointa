@@ -30,7 +30,7 @@ The workflow recreates the ignored `android/release.keystore` and `android/keyst
 4. Create and push an annotated tag:
 
 ```bash
-git tag -a v0.9.2 -m "pointat v0.9.2"
+git tag -a v0.9.2 -m "pointa v0.9.2"
 git push origin v0.9.2
 ```
 

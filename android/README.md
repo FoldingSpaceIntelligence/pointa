@@ -76,7 +76,7 @@ export POINTAT_SERVER_URL='wss://<你的信令域名>'
 
 targetSdk 已升到 35；`Ui.creamBars` 在 Android 15+ 用 insets 给内容加 padding（状态栏/导航栏不遮内容），通话页用沉浸式。双模拟器 API 36 验证：首页、她、通话页布局正常（`screenshots/22-*` ~ `25-*`）。
 
-## 模拟器与真机端到端验证（Release v0.9.7）
+## 模拟器与真机端到端验证（Release v0.9.8）
 
 2026-12-08，一台 API 36 模拟器，同一个 App 先后当 learner/teacher，跑通：
 
