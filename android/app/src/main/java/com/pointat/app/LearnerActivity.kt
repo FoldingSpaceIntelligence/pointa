@@ -1,25 +1,34 @@
 package com.pointat.app
 
+import android.Manifest
 import android.animation.ObjectAnimator
 import android.animation.ValueAnimator
 import android.app.Activity
+import android.app.Dialog
 import android.content.BroadcastReceiver
 import android.content.ClipData
 import android.content.ClipboardManager
 import android.content.Context
 import android.content.Intent
 import android.content.IntentFilter
+import android.content.pm.PackageManager
+import android.graphics.Color
+import android.graphics.drawable.ColorDrawable
+import android.net.Uri
+import android.os.Build
 import android.os.Bundle
+import android.os.Handler
+import android.os.Looper
+import android.provider.Settings
+import android.view.Gravity
 import android.view.View
+import android.view.WindowManager
+import android.view.animation.AnimationUtils
 import android.widget.Button
 import android.widget.TextView
 import android.widget.Toast
+import android.widget.ViewFlipper
 
-/**
- * Room screen shown after Android has approved screen sharing for this session.
- * Permissions and start-sharing confirmation live on MainActivity, so repeat use
- * goes directly from the home sheet to this room.
- */
 class LearnerActivity : Activity() {
 
     private lateinit var tvId: TextView
@@ -28,10 +37,21 @@ class LearnerActivity : Activity() {
     private lateinit var btnBack: Button
     private lateinit var waitDot: View
 
+    private var projectionResultCode = RESULT_CANCELED
+    private var projectionResultData: Intent? = null
     private var currentId: String? = null
     private var paired = false
     private var ended = false
+    private var serviceStarted = false
+    private var runtimeRequestPending = false
+    private var micDenied = false
     private var dotAnimator: ObjectAnimator? = null
+
+    private var overlayDialog: Dialog? = null
+    private var guideFlipper: ViewFlipper? = null
+    private var guideDots: List<View> = emptyList()
+    private val guideHandler = Handler(Looper.getMainLooper())
+    private var guideAdvance: Runnable? = null
 
     private val idReceiver = object : BroadcastReceiver() {
         override fun onReceive(context: Context?, intent: Intent?) {
@@ -69,22 +89,35 @@ class LearnerActivity : Activity() {
         btnBack = findViewById(R.id.btnIdCancel)
         waitDot = findViewById(R.id.waitDot)
 
+        projectionResultCode = intent.getIntExtra(EXTRA_RESULT_CODE, RESULT_CANCELED)
+        @Suppress("DEPRECATION")
+        projectionResultData = intent.getParcelableExtra(EXTRA_RESULT_DATA)
+        if (projectionResultCode != RESULT_OK || projectionResultData == null) {
+            Toast.makeText(this, "没有获得屏幕共享授权", Toast.LENGTH_SHORT).show()
+            finish()
+            return
+        }
+
         btnCopy.setOnClickListener { copyId() }
         btnBack.setOnClickListener { stopShareAndFinish() }
 
-        ScreenShareService.currentId?.let(::showId)
+        showOverlayBlocked()
+        if (Settings.canDrawOverlays(this)) {
+            ScreenShareService.currentId?.let(::showId)
+        }
     }
 
     override fun onStart() {
         super.onStart()
-        setRoomVisible(true)
+        if (ScreenShareService.isRunning) setRoomVisible(true)
+
         val filter = IntentFilter().apply {
             addAction(ScreenShareService.ACTION_ID)
             addAction(ScreenShareService.ACTION_PAIRED)
             addAction(ScreenShareService.ACTION_ENDED)
             addAction(ScreenShareService.ACTION_ERROR)
         }
-        if (android.os.Build.VERSION.SDK_INT >= 33) {
+        if (Build.VERSION.SDK_INT >= 33) {
             registerReceiver(idReceiver, filter, Context.RECEIVER_NOT_EXPORTED)
         } else {
             @Suppress("DEPRECATION")
@@ -92,19 +125,213 @@ class LearnerActivity : Activity() {
         }
     }
 
+    override fun onResume() {
+        super.onResume()
+        if (ended || runtimeRequestPending) return
+
+        if (!Settings.canDrawOverlays(this)) {
+            showOverlayGuide()
+        } else {
+            dismissOverlayGuide()
+            continueStartFlow()
+        }
+    }
+
     override fun onStop() {
         try { unregisterReceiver(idReceiver) } catch (_: Exception) { }
-        setRoomVisible(false)
+        if (ScreenShareService.isRunning) setRoomVisible(false)
         super.onStop()
+    }
+
+    override fun onRequestPermissionsResult(
+        requestCode: Int,
+        permissions: Array<out String>,
+        grantResults: IntArray
+    ) {
+        super.onRequestPermissionsResult(requestCode, permissions, grantResults)
+        if (requestCode != REQ_RUNTIME_PERMISSIONS) return
+        runtimeRequestPending = false
+        micDenied = checkSelfPermission(Manifest.permission.RECORD_AUDIO) !=
+            PackageManager.PERMISSION_GRANTED
+        startScreenShare()
+    }
+
+    private fun continueStartFlow() {
+        if (ended || serviceStarted || runtimeRequestPending) return
+
+        if (!Settings.canDrawOverlays(this)) {
+            showOverlayBlocked()
+            showOverlayGuide()
+            return
+        }
+
+        val missing = mutableListOf<String>()
+        if (checkSelfPermission(Manifest.permission.RECORD_AUDIO) != PackageManager.PERMISSION_GRANTED) {
+            missing.add(Manifest.permission.RECORD_AUDIO)
+        }
+        if (Build.VERSION.SDK_INT >= 33 &&
+            checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED
+        ) {
+            missing.add(Manifest.permission.POST_NOTIFICATIONS)
+        }
+
+        if (missing.isNotEmpty()) {
+            runtimeRequestPending = true
+            prepareRoom()
+            requestPermissions(missing.toTypedArray(), REQ_RUNTIME_PERMISSIONS)
+        } else {
+            micDenied = false
+            startScreenShare()
+        }
+    }
+
+    private fun startScreenShare() {
+        if (ended || serviceStarted) return
+        val resultData = projectionResultData ?: run {
+            showEnded("屏幕共享授权已失效")
+            return
+        }
+
+        prepareRoom()
+        tvWaiting.text = "正在生成房间号…"
+        startForegroundService(
+            Intent(this, ScreenShareService::class.java).apply {
+                action = ScreenShareService.ACTION_START
+                putExtra(ScreenShareService.EXTRA_RESULT_CODE, projectionResultCode)
+                putExtra(ScreenShareService.EXTRA_RESULT_DATA, resultData)
+            }
+        )
+        serviceStarted = true
+        tvWaiting.postDelayed({ if (!ended) setRoomVisible(true) }, 350)
+    }
+
+    private fun prepareRoom() {
+        tvId.text = "正在生成…"
+        tvId.textSize = 48f
+        tvWaiting.text = "正在准备房间…"
+        tvWaiting.setTextColor(getColor(R.color.muted))
+        btnCopy.visibility = View.GONE
+        btnBack.text = "取消并停止共享"
+    }
+
+    private fun showOverlayBlocked() {
+        if (serviceStarted || ended) return
+        tvId.text = "先开启悬浮窗"
+        tvId.textSize = 24f
+        tvWaiting.text = "手动开启后才能生成房间号"
+        tvWaiting.setTextColor(getColor(R.color.muted))
+        btnCopy.visibility = View.GONE
+        btnBack.text = "停止共享并返回"
+    }
+
+    private fun showOverlayGuide() {
+        if (overlayDialog?.isShowing == true) return
+
+        val dialog = Dialog(this)
+        dialog.setContentView(R.layout.dialog_overlay_guide)
+        dialog.setCancelable(false)
+        dialog.window?.apply {
+            setBackgroundDrawable(ColorDrawable(Color.TRANSPARENT))
+            addFlags(WindowManager.LayoutParams.FLAG_DIM_BEHIND)
+            setDimAmount(0.55f)
+            setGravity(Gravity.BOTTOM)
+        }
+
+        guideFlipper = dialog.findViewById<ViewFlipper>(R.id.guideFlipper).apply {
+            inAnimation = AnimationUtils.loadAnimation(this@LearnerActivity, R.anim.guide_in)
+            outAnimation = AnimationUtils.loadAnimation(this@LearnerActivity, R.anim.guide_out)
+            displayedChild = 0
+        }
+        guideDots = listOf(
+            dialog.findViewById(R.id.guideDot1),
+            dialog.findViewById(R.id.guideDot2),
+            dialog.findViewById(R.id.guideDot3)
+        )
+        updateGuideDots(0)
+        startGuideAnimation()
+
+        dialog.findViewById<Button>(R.id.btnOpenOverlay).setOnClickListener {
+            Toast.makeText(
+                this,
+                "在设置里找到「指一下」，打开显示在上层的开关",
+                Toast.LENGTH_LONG
+            ).show()
+            dialog.dismiss()
+            openOverlaySettings()
+        }
+        dialog.findViewById<Button>(R.id.btnStopWithoutOverlay).setOnClickListener {
+            stopShareAndFinish()
+        }
+        dialog.setOnDismissListener {
+            stopGuideAnimation()
+            if (overlayDialog === dialog) overlayDialog = null
+        }
+
+        overlayDialog = dialog
+        dialog.show()
+        dialog.window?.setLayout(
+            WindowManager.LayoutParams.MATCH_PARENT,
+            WindowManager.LayoutParams.WRAP_CONTENT
+        )
+    }
+
+    private fun dismissOverlayGuide() {
+        overlayDialog?.dismiss()
+        overlayDialog = null
+        stopGuideAnimation()
+    }
+
+    private fun startGuideAnimation() {
+        stopGuideAnimation()
+        val advance = object : Runnable {
+            override fun run() {
+                val flipper = guideFlipper ?: return
+                if (overlayDialog?.isShowing != true) return
+                flipper.showNext()
+                updateGuideDots(flipper.displayedChild)
+                guideHandler.postDelayed(this, 3000)
+            }
+        }
+        guideAdvance = advance
+        guideHandler.postDelayed(advance, 3000)
+    }
+
+    private fun stopGuideAnimation() {
+        guideAdvance?.let { guideHandler.removeCallbacks(it) }
+        guideAdvance = null
+    }
+
+    private fun updateGuideDots(index: Int) {
+        guideDots.forEachIndexed { i, dot ->
+            dot.setBackgroundResource(
+                if (i == index) R.drawable.bg_dot_active else R.drawable.bg_dot_inactive
+            )
+        }
+    }
+
+    private fun openOverlaySettings() {
+        val intent = Intent(
+            Settings.ACTION_MANAGE_OVERLAY_PERMISSION,
+            Uri.parse("package:$packageName")
+        )
+        try {
+            startActivity(intent)
+        } catch (_: Exception) {
+            startActivity(Intent(Settings.ACTION_MANAGE_OVERLAY_PERMISSION))
+        }
     }
 
     private fun showId(id: String) {
         if (ended) return
+        dismissOverlayGuide()
         currentId = id
         tvId.text = id.chunked(3).joinToString(" ")
+        tvId.textSize = 48f
         btnCopy.visibility = View.VISIBLE
         if (!paired) {
-            tvWaiting.text = "等家人输入房间号"
+            tvWaiting.text =
+                if (micDenied) "等家人输入房间号（麦克风未开启）" else "等家人输入房间号"
+            tvWaiting.setTextColor(getColor(R.color.muted))
             startWaitingDot()
         }
     }
@@ -139,6 +366,7 @@ class LearnerActivity : Activity() {
         tvWaiting.setTextColor(getColor(R.color.muted))
         btnCopy.visibility = View.GONE
         btnBack.text = "返回首页"
+        dismissOverlayGuide()
     }
 
     private fun copyId() {
@@ -158,18 +386,26 @@ class LearnerActivity : Activity() {
     }
 
     private fun stopShareAndFinish() {
+        ended = true
+        dismissOverlayGuide()
         ScreenShareService.stop(this)
         finish()
     }
 
     @Suppress("DEPRECATION")
     override fun onBackPressed() {
-        if (ScreenShareService.isRunning) ScreenShareService.stop(this)
-        super.onBackPressed()
+        stopShareAndFinish()
     }
 
     override fun onDestroy() {
         dotAnimator?.cancel()
+        stopGuideAnimation()
         super.onDestroy()
+    }
+
+    companion object {
+        const val EXTRA_RESULT_CODE = "projection_result_code"
+        const val EXTRA_RESULT_DATA = "projection_result_data"
+        private const val REQ_RUNTIME_PERMISSIONS = 301
     }
 }

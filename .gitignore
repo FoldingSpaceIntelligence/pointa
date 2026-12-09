@@ -9,4 +9,8 @@ local.properties
 *.iml
 android/release.keystore
 android/keystore.properties
+
+# Local release artifacts
 dist/
+*.apk
+*.aab

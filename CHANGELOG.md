@@ -2,6 +2,20 @@
 
 All notable public changes are recorded here. The project follows semantic versioning once a stable release exists.
 
+## [0.9.3] - 2026-12-09
+
+### Changed
+
+- Tapping "I need help" now opens Android's screen-sharing confirmation immediately for all returning users.
+- Microphone and notification permissions moved from the home flow to the room flow.
+- Added a mandatory styled overlay-permission guide with a three-step animated walkthrough.
+- Replaced the system server-address dialog with a branded in-app sheet and inline validation.
+- Added the running app version to the home screen.
+
+### Fixed
+
+- Screen capture no longer starts until the required overlay permission is enabled.
+
 ## [0.9.2] - 2026-12-09
 
 ### Changed

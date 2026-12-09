@@ -88,7 +88,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="2dp"
-                android:text="让家人看看我的屏幕"
+                android:text="家人会看到屏幕，但不能控制"
                 android:textColor="@color/white_72"
                 android:textSize="12sp" />
         </LinearLayout>
@@ -148,6 +148,16 @@
         android:layout_height="wrap_content"
         android:layout_gravity="center_horizontal"
         android:text="不录像 · 不控制手机"
+        android:textColor="@color/muted"
+        android:textSize="10.5sp" />
+
+    <TextView
+        android:id="@+id/tvVersion"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center_horizontal"
+        android:layout_marginTop="6dp"
+        android:text="指一下"
         android:textColor="@color/muted"
         android:textSize="10.5sp" />
 </LinearLayout>

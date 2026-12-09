@@ -8,10 +8,11 @@ pointat began with a familiar problem: trying to teach a parent how to use a pho
 
 Two phones, one app:
 
-1. The learner taps **I need help** and confirms screen sharing in the home bottom sheet.
-2. First use only: the app opens the required microphone, notification, and overlay permissions. Later taps skip this setup.
-3. Android shows its required screen-sharing consent dialog. After approval, the learner receives a six-digit room code.
-4. The helper enters the code, sees the learner's screen, speaks, and points directly. Every mark fades after three seconds.
+1. The learner taps **I need help** and Android immediately asks for screen-sharing consent.
+2. Microphone and notification permissions are requested on the room screen.
+3. The overlay permission is mandatory. A visual walkthrough blocks the room until the learner enables it.
+4. The learner receives a six-digit room code.
+5. The helper enters the code, sees the learner's screen, speaks, and points directly. Every mark fades after three seconds.
 
 **pointat only points. It does not control the phone, record the screen, or require an account.**
 
@@ -27,7 +28,7 @@ Two phones, one app:
 | iOS | Research and product design |
 | Public Android build | Self-hosted server required |
 
-The current Android package is `0.9.2`. A public build intentionally has no default signaling server. Users run their own service or choose their own deployment.
+The current Android package is `0.9.3`. A public build intentionally has no default signaling server. Users run their own service or choose their own deployment.
 
 ## Why the product is small
 
@@ -137,6 +138,8 @@ Contributions are welcome, especially device testing, accessibility feedback, Ch
 Read [CONTRIBUTING.md](CONTRIBUTING.md) before opening a pull request. Security issues should follow [SECURITY.md](SECURITY.md), not the public issue tracker.
 
 Release tags and signing setup are documented in [docs/RELEASE.md](docs/RELEASE.md).
+
+China Android store and APP filing notes are in [docs/STORE.md](docs/STORE.md).
 
 ## License
 

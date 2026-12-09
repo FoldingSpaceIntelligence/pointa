@@ -95,11 +95,11 @@ app/src/main/java/.../
 
 ### 3.3 她的流程
 
-1. 首页点「我不会」，在当前页面弹出底部确认面板，不先跳新页面。
-2. 首次：同一个底部面板依次请求麦克风、通知和「显示在其他应用上层」；完成后保存一次性配置。
-3. 从第二次起，点「我不会」直接显示共享确认，不再经过权限页。
-4. 用户点「现在开始共享」后，Android 再显示系统录屏授权。**只请求整个屏幕**：Android 14+ 用 `MediaProjectionConfig.createConfigForDefaultDisplay()`，不出现「单个应用」选项。
-5. 前台服务启动（`foregroundServiceType="mediaProjection"`）。
+1. 首页点「我不会」，Android 立即显示整屏共享确认。**只请求整个屏幕**：Android 14+ 用 `MediaProjectionConfig.createConfigForDefaultDisplay()`，不出现「单个应用」选项。
+2. 批准后进入房间页；在房间页请求麦克风和通知。
+3. 检查悬浮窗权限。未开启时显示不可跳过的底部抽屉，用三步动画说明“找到指一下 → 打开开关 → 返回继续”。
+4. 悬浮窗开启前不启动屏幕采集、不生成房间号。
+5. 权限齐全后启动前台服务（`foregroundServiceType="mediaProjection"`）。
 6. 信令服务分配 6 位房间号；大字号显示 + 复制。
 7. 她切到要操作的 App；悬浮胶囊常驻；批注层全屏、不挡触摸。
 8. 收到 DataChannel 的 stroke/point，画出来，3 秒淡出。
