@@ -41,7 +41,7 @@ Two phones, one app:
 | iOS | Research and product design |
 | Public Android build | Official server included; custom server optional |
 
-The current Android package is `0.9.10`. The release APK includes the official signaling server, so a first-time user can start without deploying infrastructure. Advanced users can still switch to their own server.
+The current Android package is `0.9.11`. The release APK includes the official signaling server, so a first-time user can start without deploying infrastructure. Advanced users can still switch to their own server.
 
 ## Why the product is small
 
