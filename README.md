@@ -1,8 +1,21 @@
-# 指点一下 · pointa
+<p align="center">
+  <a href="https://pointat.foldingspace.tech/brand.html">
+    <img src="website/assets/og-launch.png" width="100%" alt="指点一下 pointa: an open-source Android remote-guidance tool">
+  </a>
+</p>
 
-[中文](README.zh-CN.md) · [Website](https://pointat.foldingspace.tech) · [Roadmap](docs/ROADMAP.md)
+<h1 align="center">pointa · 指点一下</h1>
 
-**An open-source Android tool for showing family members where to tap.**
+<p align="center"><strong>English brand: pointa · 中文品牌：指点一下</strong></p>
+
+<p align="center">An open-source Android remote-guidance tool that lets you see a family member's screen and point directly to the next step.</p>
+
+<p align="center">
+  <a href="README.zh-CN.md">中文</a> ·
+  <a href="https://pointat.foldingspace.tech">Website</a> ·
+  <a href="https://pointat.foldingspace.tech/brand.html">Brand</a> ·
+  <a href="docs/ROADMAP.md">Roadmap</a>
+</p>
 
 pointa began with a familiar problem: trying to teach a parent how to use a phone from far away. A phone call cannot show which button they are looking at, and the person helping cannot see whether an instruction worked. pointa makes that feedback visible.
 

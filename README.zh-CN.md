@@ -1,8 +1,21 @@
-# 指点一下 · pointa
+<p align="center">
+  <a href="https://pointat.foldingspace.tech/brand.html">
+    <img src="website/assets/og-launch.png" width="100%" alt="指点一下 pointa: 开源 Android 远程指点工具">
+  </a>
+</p>
 
-[English](README.md) · [官网](https://pointat.foldingspace.tech) · [路线图](docs/ROADMAP.md)
+<h1 align="center">指点一下 · pointa</h1>
 
-**一个开源的 Android「远程指点」工具，帮家人看清应该点哪里。**
+<p align="center"><strong>中文品牌：指点一下 · English brand: pointa</strong></p>
+
+<p align="center">一个开源的 Android 远程指点工具：看见家人的屏幕，直接指给她看。</p>
+
+<p align="center">
+  <a href="README.md">English</a> ·
+  <a href="https://pointat.foldingspace.tech">官网</a> ·
+  <a href="https://pointat.foldingspace.tech/brand.html">品牌规范</a> ·
+  <a href="docs/ROADMAP.md">路线图</a>
+</p>
 
 指点一下来自一个很具体的场景：远程教妈妈操作手机。电话里说不清“点哪里”，也看不到她屏幕上的反馈，原本很小的操作很容易变成双方都着急。指点一下把反馈补上：看见她的屏幕，直接说，直接指。
 
