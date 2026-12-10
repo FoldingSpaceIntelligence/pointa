@@ -1,5 +1,5 @@
 <p align="center">
-  <a href="https://pointat.foldingspace.tech/brand.html">
+  <a href="https://pointa.foldingspace.tech/brand.html">
     <img src="website/assets/og-launch.png" width="100%" alt="指点一下 pointa: an open-source Android remote-guidance tool">
   </a>
 </p>
@@ -12,8 +12,8 @@
 
 <p align="center">
   <a href="README.zh-CN.md">中文</a> ·
-  <a href="https://pointat.foldingspace.tech">Website</a> ·
-  <a href="https://pointat.foldingspace.tech/brand.html">Brand</a> ·
+  <a href="https://pointa.foldingspace.tech">Website</a> ·
+  <a href="https://pointa.foldingspace.tech/brand.html">Brand</a> ·
   <a href="docs/ROADMAP.md">Roadmap</a>
 </p>
 

@@ -8,16 +8,16 @@
   <meta property="og:title" content="指点一下 · pointa">
   <meta property="og:description" content="看见家人的屏幕，直接指给她看。开源 Android 远程指点工具。">
   <meta property="og:type" content="website">
-  <meta property="og:url" content="https://pointat.foldingspace.tech/">
-  <meta property="og:image" content="https://pointat.foldingspace.tech/assets/og-launch.png?v=20261210-pointa">
+  <meta property="og:url" content="https://pointa.foldingspace.tech/">
+  <meta property="og:image" content="https://pointa.foldingspace.tech/assets/og-launch.png?v=20261210-real-shots">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta name="twitter:image" content="https://pointat.foldingspace.tech/assets/og-launch.png?v=20261210-pointa">
-  <link rel="canonical" href="https://pointat.foldingspace.tech/">
+  <meta name="twitter:image" content="https://pointa.foldingspace.tech/assets/og-launch.png?v=20261210-real-shots">
+  <link rel="canonical" href="https://pointa.foldingspace.tech/">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="assets/favicon.svg?v=20261210-pointa" type="image/svg+xml">
-  <link rel="stylesheet" href="styles.css?v=20261210-pointa">
-  <script src="app.js?v=20261210-pointa" defer></script>
+  <link rel="stylesheet" href="styles.css?v=20261210-real-shots">
+  <script src="app.js?v=20261210-real-shots" defer></script>
   <script src="particles.js?v=20261210-pointa" defer></script>
   <title>指点一下 · pointa</title>
 </head>
@@ -96,21 +96,83 @@
         </ul>
       </div>
 
-      <div class="hero-visual" aria-label="pointa Android app screenshots">
+      <div class="hero-visual screenshot-carousel" data-screenshot-carousel aria-roledescription="carousel" data-i18n-aria-label="carouselLabel">
         <div class="visual-word" aria-hidden="true">poin<span>t</span>a</div>
-        <figure class="phone phone-back">
-          <img src="assets/learner.jpg" width="405" height="900" alt="指点一下两步共享屏幕的界面">
-          <figcaption data-i18n="imgLearner">她只需要两步</figcaption>
-        </figure>
-        <figure class="phone phone-front">
-          <img src="assets/home.jpg" width="405" height="900" alt="指点一下首页的“我不会”和“我来教”两个入口">
-          <figcaption data-i18n="imgHome">两个选择，没有多余入口</figcaption>
-        </figure>
-        <div class="annotation-callout">
-          <span class="annotation-dot"></span>
-          <span data-i18n="annotationNote">指在这里 · 3 秒后消失</span>
+        <div class="carousel-viewport" data-carousel-viewport tabindex="0" data-i18n-aria-label="carouselViewport">
+          <div class="carousel-track" data-carousel-track>
+            <figure class="screenshot-slide is-active" data-carousel-slide aria-hidden="false">
+              <div class="screenshot-phone">
+                <img src="assets/screenshots/pointa-home.jpg" width="1280" height="2772" alt="指点一下首页，提供“我不会”和“我来教”两个入口" data-i18n-alt="shotHomeAlt" decoding="async" fetchpriority="high">
+              </div>
+              <figcaption class="carousel-caption">
+                <span class="carousel-number">01</span>
+                <span data-i18n="shotHomeCaption">首页 · 两个入口</span>
+              </figcaption>
+            </figure>
+            <figure class="screenshot-slide" data-carousel-slide aria-hidden="true">
+              <div class="screenshot-phone">
+                <img src="assets/screenshots/learner-start.jpg" width="1280" height="2772" alt="她选择“我不会”后，Android 请求共享整个屏幕" data-i18n-alt="shotStartAlt" loading="lazy" decoding="async">
+              </div>
+              <figcaption class="carousel-caption">
+                <span class="carousel-number">02</span>
+                <span data-i18n="shotStartCaption">我不会 · 共享屏幕</span>
+              </figcaption>
+            </figure>
+            <figure class="screenshot-slide" data-carousel-slide aria-hidden="true">
+              <div class="screenshot-phone">
+                <img src="assets/screenshots/learner-room.jpg" width="1280" height="2772" alt="她拿到一个六位房间号，等待家人连接" data-i18n-alt="shotRoomAlt" loading="lazy" decoding="async">
+              </div>
+              <figcaption class="carousel-caption">
+                <span class="carousel-number">03</span>
+                <span data-i18n="shotRoomCaption">我不会 · 房间号</span>
+              </figcaption>
+            </figure>
+            <figure class="screenshot-slide" data-carousel-slide aria-hidden="true">
+              <div class="screenshot-phone">
+                <img src="assets/screenshots/learner-guide.jpg" width="1280" height="2772" alt="家人连接后，在她的屏幕上圈出下一步" data-i18n-alt="shotLearnerGuideAlt" loading="lazy" decoding="async">
+              </div>
+              <figcaption class="carousel-caption">
+                <span class="carousel-number">04</span>
+                <span data-i18n="shotLearnerGuideCaption">我不会 · 正在指导</span>
+              </figcaption>
+            </figure>
+            <figure class="screenshot-slide" data-carousel-slide aria-hidden="true">
+              <div class="screenshot-phone">
+                <img src="assets/screenshots/helper-room.jpg" width="1280" height="2772" alt="家人输入六位房间号，准备连接" data-i18n-alt="shotHelperRoomAlt" loading="lazy" decoding="async">
+              </div>
+              <figcaption class="carousel-caption">
+                <span class="carousel-number">05</span>
+                <span data-i18n="shotHelperRoomCaption">我来教 · 输入房间号</span>
+              </figcaption>
+            </figure>
+            <figure class="screenshot-slide" data-carousel-slide aria-hidden="true">
+              <div class="screenshot-phone">
+                <img src="assets/screenshots/helper-guide.jpg" width="1280" height="2772" alt="家人看到她的屏幕，并通过红点和圈直接指点" data-i18n-alt="shotHelperGuideAlt" loading="lazy" decoding="async">
+              </div>
+              <figcaption class="carousel-caption">
+                <span class="carousel-number">06</span>
+                <span data-i18n="shotHelperGuideCaption">我来教 · 正在指导</span>
+              </figcaption>
+            </figure>
+          </div>
         </div>
-        <div class="stage-stamp" aria-hidden="true">OPEN<br>SOURCE</div>
+        <div class="carousel-controls">
+          <button class="carousel-arrow" type="button" data-carousel-prev data-i18n-aria-label="carouselPrev">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>
+          </button>
+          <div class="carousel-dots" aria-label="Screenshot navigation">
+            <button class="is-active" type="button" data-carousel-dot="0" data-i18n-aria-label="carouselGo1" aria-current="true"></button>
+            <button type="button" data-carousel-dot="1" data-i18n-aria-label="carouselGo2"></button>
+            <button type="button" data-carousel-dot="2" data-i18n-aria-label="carouselGo3"></button>
+            <button type="button" data-carousel-dot="3" data-i18n-aria-label="carouselGo4"></button>
+            <button type="button" data-carousel-dot="4" data-i18n-aria-label="carouselGo5"></button>
+            <button type="button" data-carousel-dot="5" data-i18n-aria-label="carouselGo6"></button>
+          </div>
+          <button class="carousel-arrow" type="button" data-carousel-next data-i18n-aria-label="carouselNext">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </button>
+        </div>
+        <div class="stage-stamp" aria-hidden="true">REAL<br>APP</div>
       </div>
     </section>
 
@@ -131,12 +193,21 @@
 
       <div class="prototype-shell">
         <div class="prototype-bar">
-          <span class="prototype-live"><i></i><span data-i18n="prototypeBadge">可交互</span></span>
-          <span data-i18n="prototypeFrameHint">两台手机 · 一次完整的帮助</span>
+          <span class="window-controls" aria-hidden="true">
+            <i class="window-dot window-close"></i>
+            <i class="window-dot window-minimize"></i>
+            <i class="window-dot window-zoom"></i>
+          </span>
+          <span class="prototype-window-title">
+            <span class="prototype-live"><i></i><span data-i18n="prototypeBadge">可交互</span></span>
+            <span class="prototype-title-rule" aria-hidden="true"></span>
+            <span data-i18n="prototypeFrameHint">两台手机 · 一次完整的帮助</span>
+          </span>
+          <span class="prototype-window-meta" aria-hidden="true">poin<span>t</span>a / demo</span>
         </div>
         <iframe
           class="prototype-frame"
-          src="prototype/?embed=1"
+          src="prototype/?embed=1&amp;v=20261210-embed-fit"
           title="指点一下双机交互原型"
           allow="clipboard-write"
           scrolling="no"></iframe>
@@ -494,7 +565,7 @@
       <a href="https://github.com/FoldingSpaceIntelligence/pointa/blob/main/README.md" data-i18n="footerEnglishReadme">English README</a>
       <a href="press.html" data-i18n="pressKit">媒体资料</a>
       <a href="brand.html" data-i18n="brandGuide">品牌规范</a>
-      <a href="https://twitter.com/intent/tweet?text=pointa%20%E2%80%94%20open-source%20Android%20app%20for%20helping%20family%20remotely%3A%20see%20their%20screen%2C%20talk%2C%20and%20point.%20Pointing%20only%2C%20no%20control.%20Marks%20fade%20in%203%20seconds.&amp;url=https%3A%2F%2Fpointat.foldingspace.tech%2F" target="_blank" rel="noreferrer" data-i18n="shareOnX">分享到 X</a>
+      <a href="https://twitter.com/intent/tweet?text=pointa%20%E2%80%94%20open-source%20Android%20app%20for%20helping%20family%20remotely%3A%20see%20their%20screen%2C%20talk%2C%20and%20point.%20Pointing%20only%2C%20no%20control.%20Marks%20fade%20in%203%20seconds.&amp;url=https%3A%2F%2Fpointa.foldingspace.tech%2F" target="_blank" rel="noreferrer" data-i18n="shareOnX">分享到 X</a>
       <a href="https://github.com/FoldingSpaceIntelligence/pointa/blob/main/SECURITY.md" data-i18n="footerSecurity">安全</a>
       <a href="https://github.com/FoldingSpaceIntelligence/pointa/blob/main/LICENSE" data-i18n="footerLicense">MIT License</a>
     </div>
@@ -509,7 +580,7 @@
     "codeRepository": "https://github.com/FoldingSpaceIntelligence/pointa",
     "programmingLanguage": ["Kotlin", "JavaScript"],
     "license": "https://opensource.org/license/mit",
-    "url": "https://pointat.foldingspace.tech/"
+    "url": "https://pointa.foldingspace.tech/"
   }
   </script>
 </body>

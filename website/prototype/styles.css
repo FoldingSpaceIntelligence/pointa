@@ -933,12 +933,24 @@ body.embed .actions{
 }
 body.embed .rule-pill{display:none;}
 body.embed .layout{
+  position:relative;
   display:block;
-  min-height:calc(100vh - 26px);
+  min-height:0;
+  height:calc(100vh - 26px);
   padding:0;
 }
 body.embed .stage{
-  padding-top:18px;
+  position:absolute;
+  top:18px; left:50%;
+  width:max-content;
+  max-width:none;
+  padding-top:0;
+  flex-direction:row;
+  align-items:flex-start;
+  justify-content:center;
+  gap:18px;
+  transform:translateX(-50%) scale(var(--embed-scale,.84));
+  transform-origin:top center;
 }
 body.embed .device-label{
   padding-left:6px;

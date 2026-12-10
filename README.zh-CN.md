@@ -1,5 +1,5 @@
 <p align="center">
-  <a href="https://pointat.foldingspace.tech/brand.html">
+  <a href="https://pointa.foldingspace.tech/brand.html">
     <img src="website/assets/og-launch.png" width="100%" alt="指点一下 pointa: 开源 Android 远程指点工具">
   </a>
 </p>
@@ -12,8 +12,8 @@
 
 <p align="center">
   <a href="README.md">English</a> ·
-  <a href="https://pointat.foldingspace.tech">官网</a> ·
-  <a href="https://pointat.foldingspace.tech/brand.html">品牌规范</a> ·
+  <a href="https://pointa.foldingspace.tech">官网</a> ·
+  <a href="https://pointa.foldingspace.tech/brand.html">品牌规范</a> ·
   <a href="docs/ROADMAP.md">路线图</a>
 </p>
 

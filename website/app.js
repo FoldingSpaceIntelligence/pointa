@@ -17,9 +17,28 @@ const translations = {
     proofNoControl: "不远程控制",
     proofNoRecording: "不录像",
     proofNoAccount: "不需要账号",
-    imgLearner: "她只需要两步",
-    imgHome: "两个选择，没有多余入口",
-    annotationNote: "指在这里 · 3 秒后消失",
+    carouselLabel: "指点一下真实 App 截图轮播",
+    carouselViewport: "真实 App 截图轮播，可左右滑动",
+    carouselPrev: "上一张截图",
+    carouselNext: "下一张截图",
+    carouselGo1: "查看第 1 张截图：首页",
+    carouselGo2: "查看第 2 张截图：共享屏幕",
+    carouselGo3: "查看第 3 张截图：房间号",
+    carouselGo4: "查看第 4 张截图：她的手机正在被指点",
+    carouselGo5: "查看第 5 张截图：输入房间号",
+    carouselGo6: "查看第 6 张截图：家人的指点画面",
+    shotHomeCaption: "首页 · 两个入口",
+    shotStartCaption: "我不会 · 共享屏幕",
+    shotRoomCaption: "我不会 · 房间号",
+    shotLearnerGuideCaption: "我不会 · 正在指导",
+    shotHelperRoomCaption: "我来教 · 输入房间号",
+    shotHelperGuideCaption: "我来教 · 正在指导",
+    shotHomeAlt: "指点一下首页，提供“我不会”和“我来教”两个入口",
+    shotStartAlt: "她选择“我不会”后，Android 请求共享整个屏幕",
+    shotRoomAlt: "她拿到一个六位房间号，等待家人连接",
+    shotLearnerGuideAlt: "家人连接后，在她的屏幕上圈出下一步",
+    shotHelperRoomAlt: "家人输入六位房间号，准备连接",
+    shotHelperGuideAlt: "家人看到她的屏幕，并通过红点和圈直接指点",
     howKicker: "一次完整的帮助",
     howTitle: "从“我不会”到“我会了”，只多一个步骤。",
     step1Title: "她说：我不会",
@@ -162,9 +181,28 @@ const translations = {
     proofNoControl: "No remote control",
     proofNoRecording: "No recording",
     proofNoAccount: "No account",
-    imgLearner: "Two steps for the person asking",
-    imgHome: "Two choices, no extra navigation",
-    annotationNote: "Point here · gone in 3 seconds",
+    carouselLabel: "Real pointa app screenshot carousel",
+    carouselViewport: "Real app screenshots. Swipe left or right to browse.",
+    carouselPrev: "Previous screenshot",
+    carouselNext: "Next screenshot",
+    carouselGo1: "Show screenshot 1: Home",
+    carouselGo2: "Show screenshot 2: Screen sharing",
+    carouselGo3: "Show screenshot 3: Room code",
+    carouselGo4: "Show screenshot 4: Her screen being guided",
+    carouselGo5: "Show screenshot 5: Entering the room code",
+    carouselGo6: "Show screenshot 6: The helper pointing",
+    shotHomeCaption: "Home · two choices",
+    shotStartCaption: "I need help · share screen",
+    shotRoomCaption: "I need help · room code",
+    shotLearnerGuideCaption: "I need help · being guided",
+    shotHelperRoomCaption: "I can help · enter code",
+    shotHelperGuideCaption: "I can help · guiding",
+    shotHomeAlt: "pointa home screen with I need help and I can help choices",
+    shotStartAlt: "Android asks to share the entire screen after she taps I need help",
+    shotRoomAlt: "A six-digit room code is shown while waiting for a family member",
+    shotLearnerGuideAlt: "A family member circles the next step on her screen",
+    shotHelperRoomAlt: "The helper enters the six-digit room code",
+    shotHelperGuideAlt: "The helper sees her screen and points with a red dot and circle",
     howKicker: "One complete help session",
     howTitle: "From “I don't know” to “I've got it” with one extra step.",
     step1Title: "She says: I need help",
@@ -296,6 +334,109 @@ const storedLanguage = localStorage.getItem("pointat-language");
 const queryLanguage = new URLSearchParams(window.location.search).get("lang");
 const initialLanguage = queryLanguage === "en" || storedLanguage === "en" ? "en" : fallbackLanguage;
 
+function setupScreenshotCarousel() {
+  const root = document.querySelector("[data-screenshot-carousel]");
+  if (!root) return;
+
+  const viewport = root.querySelector("[data-carousel-viewport]");
+  const track = root.querySelector("[data-carousel-track]");
+  const slides = Array.from(root.querySelectorAll("[data-carousel-slide]"));
+  const dots = Array.from(root.querySelectorAll("[data-carousel-dot]"));
+  const previous = root.querySelector("[data-carousel-prev]");
+  const next = root.querySelector("[data-carousel-next]");
+  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+  let current = 0;
+  let timer = null;
+  let pointerStart = null;
+
+  if (!viewport || !track || slides.length < 2) return;
+
+  function paint(index) {
+    current = (index + slides.length) % slides.length;
+    track.style.transform = `translate3d(-${current * 100}%, 0, 0)`;
+    slides.forEach((slide, slideIndex) => {
+      const active = slideIndex === current;
+      slide.classList.toggle("is-active", active);
+      slide.setAttribute("aria-hidden", String(!active));
+    });
+    dots.forEach((dot, dotIndex) => {
+      const active = dotIndex === current;
+      dot.classList.toggle("is-active", active);
+      if (active) dot.setAttribute("aria-current", "true");
+      else dot.removeAttribute("aria-current");
+    });
+  }
+
+  function stop() {
+    window.clearInterval(timer);
+    timer = null;
+  }
+
+  function start() {
+    stop();
+    if (reducedMotion.matches || document.hidden) return;
+    timer = window.setInterval(() => paint(current + 1), 5200);
+  }
+
+  function move(index) {
+    paint(index);
+    start();
+  }
+
+  previous?.addEventListener("click", () => move(current - 1));
+  next?.addEventListener("click", () => move(current + 1));
+  dots.forEach((dot, index) => dot.addEventListener("click", () => move(index)));
+
+  root.addEventListener("pointerenter", stop);
+  root.addEventListener("pointerleave", start);
+  root.addEventListener("focusin", stop);
+  root.addEventListener("focusout", (event) => {
+    if (!root.contains(event.relatedTarget)) start();
+  });
+
+  viewport.addEventListener("pointerdown", (event) => {
+    if (event.target.closest("button") || event.button !== 0) return;
+    pointerStart = { x: event.clientX, y: event.clientY };
+    viewport.setPointerCapture?.(event.pointerId);
+    stop();
+  });
+
+  viewport.addEventListener("pointerup", (event) => {
+    if (!pointerStart) return;
+    const x = event.clientX - pointerStart.x;
+    const y = event.clientY - pointerStart.y;
+    pointerStart = null;
+    if (Math.abs(x) > 38 && Math.abs(x) > Math.abs(y)) move(current + (x < 0 ? 1 : -1));
+    else start();
+  });
+
+  viewport.addEventListener("pointercancel", () => {
+    pointerStart = null;
+    start();
+  });
+
+  viewport.addEventListener("keydown", (event) => {
+    if (event.key === "ArrowLeft") {
+      event.preventDefault();
+      move(current - 1);
+    }
+    if (event.key === "ArrowRight") {
+      event.preventDefault();
+      move(current + 1);
+    }
+  });
+
+  document.addEventListener("visibilitychange", () => {
+    if (document.hidden) stop();
+    else start();
+  });
+  if (reducedMotion.addEventListener) reducedMotion.addEventListener("change", start);
+  else reducedMotion.addListener?.(start);
+
+  paint(0);
+  start();
+}
+
 function applyLanguage(language) {
   const dictionary = translations[language] ?? translations[fallbackLanguage];
   document.documentElement.lang = language === "zh" ? "zh-CN" : "en";
@@ -306,6 +447,11 @@ function applyLanguage(language) {
     if (value) {
       element.textContent = value;
     }
+  });
+
+  document.querySelectorAll("[data-i18n-alt]").forEach((element) => {
+    const value = dictionary[element.dataset.i18nAlt];
+    if (value) element.setAttribute("alt", value);
   });
 
   const heroBrand = document.querySelector('[data-i18n="heroTitleA"]');
@@ -346,6 +492,7 @@ document.querySelector("[data-language-toggle]")?.addEventListener("click", () =
   setLanguage(current === "en" ? "zh" : "en");
 });
 
+setupScreenshotCarousel();
 applyLanguage(initialLanguage);
 
 (async function loadGitHubStars() {

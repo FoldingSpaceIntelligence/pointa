@@ -14,6 +14,29 @@
   const $$ = (sel, root = document) => Array.from(root.querySelectorAll(sel));
   const clamp01 = v => Math.min(1, Math.max(0, v));
 
+  function fitEmbeddedStage() {
+    if (!document.body.classList.contains("embed")) return;
+    const layout = $(".layout");
+    const stage = $(".stage");
+    if (!layout || !stage) return;
+
+    const availableWidth = layout.clientWidth;
+    const availableHeight = window.innerHeight - 54;
+    const stageWidth = stage.offsetWidth;
+    const stageHeight = stage.offsetHeight;
+    if (!stageWidth || !stageHeight) return;
+
+    const scale = Math.min(0.84, availableWidth / stageWidth, availableHeight / stageHeight);
+    stage.style.setProperty("--embed-scale", Math.max(0.55, scale).toFixed(4));
+    layout.style.height = `${Math.ceil(stageHeight * Math.max(0.55, scale) + 18)}px`;
+  }
+
+  if (document.body.classList.contains("embed")) {
+    requestAnimationFrame(fitEmbeddedStage);
+    window.addEventListener("load", fitEmbeddedStage);
+    window.addEventListener("resize", fitEmbeddedStage);
+  }
+
   /* ---------------- 模拟「她正在用的 App」 ---------------- */
 
   const STATUS = `<div class="statusbar"><span class="sb-time">10:24</span><span class="sb-icons"><span class="sb-signal"><i></i><i></i><i></i><i></i></span><svg class="sb-wifi" viewBox="0 0 15 11" fill="none" aria-hidden="true"><path d="M1.2 3.6C5.2.2 9.8.2 13.8 3.6" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/><path d="M3.6 6.1c2.3-1.8 5.5-1.8 7.8 0" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/><circle cx="7.5" cy="9.1" r="1.2" fill="currentColor"/></svg><span class="sb-battery"></span></span></div>`;
