@@ -1,4 +1,4 @@
-package com.pointat.app
+package com.pointa.app
 
 import android.content.Context
 import org.webrtc.DefaultVideoDecoderFactory

@@ -1,4 +1,4 @@
-package com.pointat.app
+package com.pointa.app
 
 import android.app.Activity
 import android.app.Dialog

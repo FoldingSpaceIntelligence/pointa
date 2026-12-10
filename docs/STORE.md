@@ -2,6 +2,18 @@
 
 This is an engineering checklist, not legal advice. Confirm current requirements with Xiaomi and the relevant regulator before submitting.
 
+## Canonical app identity
+
+Use `com.pointa.app` consistently when preparing store listings and APP filing materials:
+
+| Platform | Identifier |
+|---|---|
+| Android | `com.pointa.app` |
+| iOS | `com.pointa.app` |
+| HarmonyOS | `com.pointa.app` |
+
+The old `com.pointat.app` package belongs to pre-0.10 test builds and must not be used for new store listings or APP filing.
+
 ## Is pointa a standalone app?
 
 No. pointa uses:

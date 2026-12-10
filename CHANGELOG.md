@@ -2,6 +2,13 @@
 
 All notable public changes are recorded here. The project follows semantic versioning once a stable release exists.
 
+## [0.10.0] - 2026-12-11
+
+### Changed
+
+- Unified the Android package identity under `com.pointa.app` for the new pointa brand.
+- Reserved `com.pointa.app` as the canonical identifier for future Android, iOS, and Harmony releases.
+
 ## [0.9.11] - 2026-12-10
 
 ### Changed

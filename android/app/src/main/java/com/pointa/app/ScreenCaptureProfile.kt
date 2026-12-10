@@ -1,4 +1,4 @@
-package com.pointat.app
+package com.pointa.app
 
 import kotlin.math.max
 import kotlin.math.roundToInt

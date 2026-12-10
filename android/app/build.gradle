@@ -29,7 +29,7 @@ def encodedServerUrl = pointatServerUrl ? encodeBuiltinServerUrl(pointatServerUr
 def escapedEncodedServerUrl = encodedServerUrl.replace('\\', '\\\\').replace('"', '\\"')
 
 android {
-    namespace 'com.pointat.app'
+    namespace 'com.pointa.app'
     signingConfigs {
         debug {
             storeFile rootProject.file('debug.keystore')
@@ -51,11 +51,11 @@ android {
     compileSdk 35
 
     defaultConfig {
-        applicationId "com.pointat.app"
+        applicationId "com.pointa.app"
         minSdk 26
         targetSdk 35
-        versionCode 17
-        versionName "0.9.11"
+        versionCode 18
+        versionName "0.10.0"
         buildConfigField "String", "DEFAULT_SERVER_URL_OBFUSCATED", "\"${escapedEncodedServerUrl}\""
     }
 

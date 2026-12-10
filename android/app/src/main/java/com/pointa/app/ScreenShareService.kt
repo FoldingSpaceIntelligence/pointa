@@ -1,4 +1,4 @@
-package com.pointat.app
+package com.pointa.app
 
 import android.app.Notification
 import android.app.NotificationChannel
@@ -567,14 +567,14 @@ class ScreenShareService : Service() {
         private const val CHANNEL_ID = "screen_share"
         private const val NOTIFICATION_ID = 1001
 
-        const val ACTION_START = "com.pointat.app.action.START_SHARE"
-        const val ACTION_STOP = "com.pointat.app.action.STOP_SHARE"
-        const val ACTION_DEMO = "com.pointat.app.action.DEMO_ANNOTATION"
-        const val ACTION_SET_ROOM_VISIBLE = "com.pointat.app.action.SET_ROOM_VISIBLE"
-        const val ACTION_ID = "com.pointat.app.action.ID"
-        const val ACTION_PAIRED = "com.pointat.app.action.PAIRED"
-        const val ACTION_ENDED = "com.pointat.app.action.ENDED"
-        const val ACTION_ERROR = "com.pointat.app.action.ERROR"
+        const val ACTION_START = "com.pointa.app.action.START_SHARE"
+        const val ACTION_STOP = "com.pointa.app.action.STOP_SHARE"
+        const val ACTION_DEMO = "com.pointa.app.action.DEMO_ANNOTATION"
+        const val ACTION_SET_ROOM_VISIBLE = "com.pointa.app.action.SET_ROOM_VISIBLE"
+        const val ACTION_ID = "com.pointa.app.action.ID"
+        const val ACTION_PAIRED = "com.pointa.app.action.PAIRED"
+        const val ACTION_ENDED = "com.pointa.app.action.ENDED"
+        const val ACTION_ERROR = "com.pointa.app.action.ERROR"
         const val EXTRA_RESULT_CODE = "result_code"
         const val EXTRA_RESULT_DATA = "result_data"
         const val EXTRA_ROOM_VISIBLE = "room_visible"

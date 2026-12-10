@@ -1,4 +1,4 @@
-package com.pointat.app
+package com.pointa.app
 
 import org.junit.Assert.assertEquals
 import org.junit.Test

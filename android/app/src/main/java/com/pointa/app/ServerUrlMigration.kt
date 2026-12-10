@@ -1,4 +1,4 @@
-package com.pointat.app
+package com.pointa.app
 
 internal data class ServerUrlResolution(
     val url: String,
