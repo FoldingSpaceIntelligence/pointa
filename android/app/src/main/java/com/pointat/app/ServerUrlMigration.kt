@@ -3,6 +3,7 @@ package com.pointat.app
 internal data class ServerUrlResolution(
     val url: String,
     val persistUrl: Boolean,
+    val clearSavedUrl: Boolean,
     val persistMigration: Boolean,
 )
 
@@ -19,6 +20,7 @@ internal object ServerUrlMigration {
             return ServerUrlResolution(
                 url = current,
                 persistUrl = false,
+                clearSavedUrl = false,
                 persistMigration = false,
             )
         }
@@ -27,6 +29,7 @@ internal object ServerUrlMigration {
             return ServerUrlResolution(
                 url = current.ifEmpty { builtIn },
                 persistUrl = false,
+                clearSavedUrl = false,
                 persistMigration = false,
             )
         }
@@ -34,7 +37,8 @@ internal object ServerUrlMigration {
         val adoptBuiltIn = current.isEmpty() || current.startsWith("ws://")
         return ServerUrlResolution(
             url = if (adoptBuiltIn) builtIn else current,
-            persistUrl = adoptBuiltIn,
+            persistUrl = false,
+            clearSavedUrl = adoptBuiltIn && current.isNotEmpty(),
             persistMigration = true,
         )
     }

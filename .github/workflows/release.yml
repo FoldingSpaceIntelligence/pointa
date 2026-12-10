@@ -38,38 +38,58 @@ jobs:
           ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
           ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
           ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+          POINTAT_SERVER_URL: ${{ secrets.POINTAT_SERVER_URL }}
         run: |
           set -euo pipefail
-          for name in ANDROID_KEYSTORE_BASE64 ANDROID_KEYSTORE_PASSWORD ANDROID_KEY_ALIAS ANDROID_KEY_PASSWORD; do
+          for name in ANDROID_KEYSTORE_BASE64 ANDROID_KEYSTORE_PASSWORD ANDROID_KEY_ALIAS ANDROID_KEY_PASSWORD POINTAT_SERVER_URL; do
             if [[ -z "${!name:-}" ]]; then
               echo "Missing GitHub Actions secret: $name" >&2
               exit 1
             fi
           done
+          if [[ "$POINTAT_SERVER_URL" != wss://* ]]; then
+            echo "POINTAT_SERVER_URL must start with wss://" >&2
+            exit 1
+          fi
           printf '%s' "$ANDROID_KEYSTORE_BASE64" | base64 --decode > android/release.keystore
           printf 'storeFile=release.keystore\nstorePassword=%s\nkeyAlias=%s\nkeyPassword=%s\n' \
             "$ANDROID_KEYSTORE_PASSWORD" \
             "$ANDROID_KEY_ALIAS" \
             "$ANDROID_KEY_PASSWORD" > android/keystore.properties
 
-      - name: Build public self-host APK
+      - name: Build official APK
         working-directory: android
         env:
-          POINTAT_SERVER_URL: ""
+          POINTAT_SERVER_URL: ${{ secrets.POINTAT_SERVER_URL }}
         run: ./gradlew --no-daemon test assembleRelease
 
       - name: Package release assets
+        env:
+          POINTAT_SERVER_URL: ${{ secrets.POINTAT_SERVER_URL }}
         run: |
           set -euo pipefail
           mkdir -p dist
-          apk_name="pointa-${GITHUB_REF_NAME}-selfhost.apk"
+          apk_name="pointa-${GITHUB_REF_NAME}.apk"
           cp android/app/build/outputs/apk/release/app-release.apk "dist/$apk_name"
           (
             cd dist
             sha256sum "$apk_name" > "$apk_name.sha256"
           )
-          grep -F 'DEFAULT_SERVER_URL = ""' \
-            android/app/build/generated/source/buildConfig/release/com/pointat/app/BuildConfig.java
+          build_config="android/app/build/generated/source/buildConfig/release/com/pointat/app/BuildConfig.java"
+          if grep -F 'DEFAULT_SERVER_URL_OBFUSCATED = ""' "$build_config" >/dev/null; then
+            echo "Official APK is missing its encoded server URL" >&2
+            exit 1
+          fi
+          if grep -F -- "$POINTAT_SERVER_URL" "$build_config" >/dev/null; then
+            echo "Official server URL leaked into generated BuildConfig" >&2
+            exit 1
+          fi
+          while IFS= read -r dex; do
+            if unzip -p "dist/$apk_name" "$dex" | strings | grep -F -- "$POINTAT_SERVER_URL" >/dev/null; then
+              echo "Official server URL leaked as plaintext into $dex" >&2
+              exit 1
+            fi
+          done < <(unzip -Z1 "dist/$apk_name" | grep -E '^classes[0-9]*\.dex$')
 
       - name: Write release notes
         run: |
@@ -77,13 +97,13 @@ jobs:
           version="${GITHUB_REF_NAME#v}"
           notes_file="$RUNNER_TEMP/release-notes.md"
           {
-            echo "# pointa ${GITHUB_REF_NAME} - self-hosted Android build"
+            echo "# pointa ${GITHUB_REF_NAME} - official Android build"
             echo
-            echo "This is the public self-hosted Android build."
+            echo "This APK includes the official signaling server, so no server setup is required."
             echo
-            echo "- No official signaling server is embedded."
-            echo "- On first launch, enter your own ws:// or wss:// signaling URL."
-            echo "- Both phones must use the same signaling server."
+            echo "- The official WSS endpoint is encoded in the build and decoded at runtime."
+            echo "- The endpoint is not a secret; it protects against casual plaintext inspection, not a determined client inspection."
+            echo "- Advanced users can still switch to their own signaling server from the hidden server settings entry."
             echo "- The APK and SHA-256 checksum are attached below."
             echo
             echo "## What's changed"
@@ -98,7 +118,7 @@ jobs:
         run: |
           set -euo pipefail
           tag="${GITHUB_REF_NAME}"
-          title="pointa ${tag} - self-hosted Android build"
+          title="pointa ${tag} - official Android build"
           if gh release view "$tag" >/dev/null 2>&1; then
             gh release upload "$tag" dist/* --clobber
             gh release edit "$tag" --title "$title" --notes-file "$RELEASE_NOTES_FILE" --latest

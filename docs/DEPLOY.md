@@ -2,14 +2,14 @@
 
 目标：两台手机**不在同一个 WiFi**（家里 / 4G）也能连。正式形态需要一个公网可达的信令服务 + TURN。
 
-## 0. 开源 vs 官方服务（不暴露服务器）
+## 0. 开源与官方服务
 
-原则：**开源仓库和公开 APK 里不出现任何官方服务器地址。**
+原则：**官方地址不写进源码；发布包只保存运行时解码的编码值。**
 
-- 开源版：`DEFAULT_SERVER_URL` 默认为空；首次启动弹窗让用户填**自己**的服务器地址（`ws://` 或 `wss://`）。公开的 GitHub Release 发这个版本。
-- 官方/私有版：构建时仅通过 `POINTAT_SERVER_URL` 环境变量注入 `BuildConfig.DEFAULT_SERVER_URL`，APK 只内部发，不提交、不公开。
-- **APK 里的字符串可以被反编译提取**，所以不要把官方地址放进公开包，也不要试图“藏”在代码里。
-- 公开仓库提供 `infra/` 自建方案；官方服务与开源代码解耦。
+- 官方发布：GitHub Actions 从 `POINTAT_SERVER_URL` Secret 读取 `wss://` 地址，Gradle 编码为 `DEFAULT_SERVER_URL_OBFUSCATED`，客户端在运行时解码。
+- 本地开发：未提供 `POINTAT_SERVER_URL` 时默认地址为空，首次启动让用户填写自己的服务器。
+- **编码不是安全边界**：它能避免域名以明文直接出现，但客户端最终必须能恢复地址。
+- 对外发布只保留一个 APK；自建服务器是运行时切换能力，不再单独发布自建版 APK。
 
 ## 1. 广州 VPS 一键部署
 
@@ -57,7 +57,7 @@ docker compose -f docker-compose.public.yml logs -f coturn
 
 ## 2. 打包
 
-### 2.1 公开的自建版（无官方地址）
+### 2.1 本地/自建调试版（无官方地址）
 
 ```bash
 cd android
@@ -67,7 +67,7 @@ cd android
 
 首启会弹窗要求填服务器地址；不填不能进入两个主流程。
 
-### 2.2 官方/私有版（注入默认地址）
+### 2.2 官方版（从 GitHub Secret 注入）
 
 只从构建环境读取，不把地址写进源码或公开配置：
 
@@ -76,7 +76,7 @@ export POINTAT_SERVER_URL='wss://<你的信令域名>'
 ./gradlew assembleRelease
 ```
 
-生成的 `BuildConfig.DEFAULT_SERVER_URL` 会作为默认地址；用户仍可长按 logo 修改。`POINTAT_SERVER_URL` 未设置时得到空值，即公开自建版。
+生成的 `BuildConfig.DEFAULT_SERVER_URL_OBFUSCATED` 会在运行时解码为默认地址；用户仍可长按 logo 修改。`POINTAT_SERVER_URL` 未设置时得到空值，即本地自建版。
 正式发布请用自己的 keystore（`android/keystore.properties` 已 gitignore）。
 
 ## 3. 免费 / 低成本信令方案（可选）

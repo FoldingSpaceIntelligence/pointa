@@ -1,6 +1,6 @@
 # Release process
 
-Public Android releases are built by `.github/workflows/release.yml` when a version tag is pushed.
+The official Android APK is built by `.github/workflows/release.yml` when a version tag is pushed.
 
 ## Version source
 
@@ -19,8 +19,10 @@ versionName:  0.9.2
 - `ANDROID_KEYSTORE_PASSWORD`
 - `ANDROID_KEY_ALIAS`
 - `ANDROID_KEY_PASSWORD`
+- `POINTAT_SERVER_URL`
 
 The workflow recreates the ignored `android/release.keystore` and `android/keystore.properties` files at build time. Signing material must never be committed.
+`POINTAT_SERVER_URL` must be the official `wss://` signaling endpoint. Gradle encodes it into `BuildConfig.DEFAULT_SERVER_URL_OBFUSCATED`, and the client decodes it at runtime.
 
 ## Publish a release
 
@@ -34,12 +36,13 @@ git tag -a v0.9.2 -m "pointa v0.9.2"
 git push origin v0.9.2
 ```
 
-The workflow verifies the tag, builds a public self-host APK with
-`POINTAT_SERVER_URL=''`, generates a SHA-256 file, and creates or updates the
-GitHub Release.
+The workflow verifies the tag, builds the official APK with the
+`POINTAT_SERVER_URL` secret, checks that the endpoint did not leak as plaintext,
+generates a SHA-256 file, and creates or updates the GitHub Release with one APK.
 
 ## Release boundary
 
-- Public releases contain no official signaling server or TURN credentials.
-- Official/private APKs are built separately with `POINTAT_SERVER_URL` in a private environment.
-- Do not attach private APKs to public releases.
+- The release APK includes the official signaling endpoint in encoded form.
+- The encoding prevents casual string inspection; it is not a security boundary.
+- The client still needs server-side limits and abuse controls for the official endpoint.
+- Self-hosting remains a runtime option, not a separate APK.

@@ -4,8 +4,8 @@ import android.content.Context
 
 /**
  * 服务器地址：
- * - 开源版默认空，首次启动弹窗让用户填（自建服务器）；
- * - 官方私有包在构建时注入 BuildConfig.DEFAULT_SERVER_URL（不入公开仓库）；
+ * - 官方包在构建时从 GitHub Secret 注入并编码到 BuildConfig；
+ * - 默认地址只在运行时解码，用户仍然可以改为自己的服务器；
  * - 运行时长按首页 logo 可改，两台手机填同一个。
  */
 object ServerConfig {
@@ -13,7 +13,8 @@ object ServerConfig {
     private const val KEY_SERVER = "server_url"
     private const val KEY_DEFAULT_SERVER_MIGRATION = "default_server_url_migrated_v1"
 
-    val DEFAULT_URL: String = BuildConfig.DEFAULT_SERVER_URL
+    val DEFAULT_URL: String =
+        BuiltinServerUrl.decode(BuildConfig.DEFAULT_SERVER_URL_OBFUSCATED)
 
     fun hasCustomServer(context: Context): Boolean {
         val saved = context.applicationContext
@@ -38,9 +39,10 @@ object ServerConfig {
             defaultUrl = DEFAULT_URL,
             migrationDone = prefs.getBoolean(KEY_DEFAULT_SERVER_MIGRATION, false),
         )
-        if (result.persistUrl || result.persistMigration) {
+        if (result.persistUrl || result.clearSavedUrl || result.persistMigration) {
             prefs.edit().apply {
                 if (result.persistUrl) putString(KEY_SERVER, result.url)
+                if (result.clearSavedUrl) remove(KEY_SERVER)
                 if (result.persistMigration) putBoolean(KEY_DEFAULT_SERVER_MIGRATION, true)
             }.apply()
         }

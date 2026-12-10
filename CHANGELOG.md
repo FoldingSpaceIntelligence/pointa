@@ -2,6 +2,13 @@
 
 All notable public changes are recorded here. The project follows semantic versioning once a stable release exists.
 
+## [Unreleased]
+
+### Changed
+
+- Release builds now read the official WSS endpoint from a GitHub Actions secret, encode it in the APK, and decode it only at runtime.
+- Android releases now publish one official APK with the built-in service while keeping the custom-server override for self-hosting.
+
 ## [0.9.10] - 2026-12-10
 
 ### Changed

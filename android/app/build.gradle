@@ -5,12 +5,28 @@ apply plugin: 'org.jetbrains.kotlin.android'
 
 def keystorePropsFile = rootProject.file('keystore.properties')
 
-// 公开构建默认不带服务地址；私有构建仅从环境变量注入。
+// 官方构建从 CI Secret 注入地址，并编码后写入 BuildConfig。
 def pointatServerUrl = (System.getenv('POINTAT_SERVER_URL') ?: '').trim()
-if (pointatServerUrl && !pointatServerUrl.startsWith('ws://') && !pointatServerUrl.startsWith('wss://')) {
-    throw new GradleException('POINTAT_SERVER_URL must start with ws:// or wss://')
+if (pointatServerUrl && !pointatServerUrl.startsWith('wss://')) {
+    throw new GradleException('POINTAT_SERVER_URL must start with wss://')
 }
-def escapedServerUrl = pointatServerUrl.replace('\\', '\\\\').replace('"', '\\"')
+
+def encodeBuiltinServerUrl = { String value ->
+    byte[] key = [
+        0x50, 0x4f, 0x49, 0x4e, 0x54, 0x41, 0x2e, 0x57,
+        0x53, 0x53, 0x2e, 0x56, 0x31, 0x2e, 0x32, 0x30
+    ] as byte[]
+    byte[] input = value.getBytes(java.nio.charset.StandardCharsets.UTF_8)
+    byte[] output = new byte[input.length]
+    for (int i = 0; i < input.length; i++) {
+        int mixed = (input[i] & 0xff) ^ (key[i % key.length] & 0xff) ^ ((i * 29) & 0xff)
+        output[i] = (byte) mixed
+    }
+    return java.util.Base64.getUrlEncoder().withoutPadding().encodeToString(output)
+}
+
+def encodedServerUrl = pointatServerUrl ? encodeBuiltinServerUrl(pointatServerUrl) : ''
+def escapedEncodedServerUrl = encodedServerUrl.replace('\\', '\\\\').replace('"', '\\"')
 
 android {
     namespace 'com.pointat.app'
@@ -40,7 +56,7 @@ android {
         targetSdk 35
         versionCode 16
         versionName "0.9.10"
-        buildConfigField "String", "DEFAULT_SERVER_URL", "\"${escapedServerUrl}\""
+        buildConfigField "String", "DEFAULT_SERVER_URL_OBFUSCATED", "\"${escapedEncodedServerUrl}\""
     }
 
     buildTypes {

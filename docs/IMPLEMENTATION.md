@@ -202,12 +202,12 @@ app/src/main/java/.../
 - **公网一键 compose**：`infra/docker-compose.public.yml`（signal + Caddy 自动 HTTPS/wss + coturn host network）已就绪，`docker compose config` 与 Caddyfile 校验通过；需 Linux VPS + 域名。
 - **信令断线韧性（已验证）**：老师端已拿到远端画面后 WS 断开不再直接结束，提示「信号弱，画面继续」；双模拟器实测杀掉信令服务后视频/批注仍继续（`android/screenshots/17-*`、`18-*`）。
 - **交互/视觉 v0.8.0**：首页 tagline；她的权限页文案/主按钮「开始共享屏幕」；降低首次使用理解成本。
-- **官方服务**：广州服务器 + Dokploy（signal Application + coturn Compose）+ Cloudflare DNS；真实域名和 TURN 凭据只保存在私有部署环境，官方 APK 构建时通过 `POINTAT_SERVER_URL` 注入；手册 `docs/SERVER.md`。二维码入口已按用户要求移除，回归 6 位数字。
+- **官方服务**：广州服务器 + Dokploy（signal Application + coturn Compose）+ Cloudflare DNS；官方地址来自 GitHub Actions Secret，构建时编码后写入 APK 并在运行时解码；手册 `docs/SERVER.md`。二维码入口已按用户要求移除，回归 6 位数字。
 - **M5 已部署并验证**：
   - App 从信令服务 `/ice` 拉 STUN/TURN（`IceConfig`），服务端 `TURN_*` 配置已支持并有测试；公网部署见 [`DEPLOY.md`](DEPLOY.md)。
   - 一键流程：她的「我不会」→ 首页底部权限/共享确认 → Android 整屏授权 → 房间号；他的数字输完自动连。
   - 已构建签名 Release APK（v0.6.0，本地测试 keystore；正式发布换自己的 keystore）。
-  - 开源版 `DEFAULT_SERVER_URL` 为空、首启填地址；官方私有版构建时只从 `POINTAT_SERVER_URL` 环境变量注入，公开仓库不出现官方地址。
+  - 未提供 `POINTAT_SERVER_URL` 的本地构建默认地址为空、首启填地址；官方发布构建从 Secret 读取 WSS 地址并保存编码值，客户端运行时解码。
   - 真正跨网（4G ↔ 家里 WiFi）还需要部署 VPS + 域名 + coturn 后实测。
 
 ## 8. 开放问题

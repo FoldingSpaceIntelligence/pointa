@@ -39,9 +39,9 @@ Two phones, one app:
 | Chinese | Available |
 | English app UI | In progress |
 | iOS | Research and product design |
-| Public Android build | Self-hosted server required |
+| Public Android build | Official server included; custom server optional |
 
-The current Android package is `0.9.8`. A public build intentionally has no default signaling server. Users run their own service or choose their own deployment.
+The current Android package is `0.9.10`. The release APK includes the official signaling server, so a first-time user can start without deploying infrastructure. Advanced users can still switch to their own server.
 
 ## Why the product is small
 
@@ -92,22 +92,20 @@ cd android
 ./gradlew assembleDebug
 ```
 
-Public/self-hosted release build:
+Official release builds receive the WSS endpoint from the `POINTAT_SERVER_URL` GitHub Actions secret. The build encodes it as `DEFAULT_SERVER_URL_OBFUSCATED`; the client decodes it only at runtime.
 
 ```bash
 cd android
-POINTAT_SERVER_URL='' ./gradlew assembleRelease
-```
-
-This produces a build whose first launch asks for a signaling server URL. Both phones must use the same URL.
-
-Private builds can inject a default address at build time:
-
-```bash
 POINTAT_SERVER_URL='wss://your-signal.example.com' ./gradlew assembleRelease
 ```
 
-Do not publish an APK that contains a private service address. APK strings can be extracted.
+Omit `POINTAT_SERVER_URL` for a local build that asks for a signaling server on first launch:
+
+```bash
+./gradlew assembleRelease
+```
+
+The encoding prevents casual plaintext inspection; it is not a secret boundary. A client that can connect to the endpoint can eventually recover it.
 
 ## Self-hosting
 

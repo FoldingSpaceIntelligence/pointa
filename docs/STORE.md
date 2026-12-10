@@ -36,7 +36,7 @@ Expected materials usually include:
 - Disclose screen sharing, microphone, notifications, and overlay access with clear in-app purpose text.
 - Explain that the helper can see the learner's screen but cannot control the device.
 - Provide a reachable privacy policy and support channel.
-- Use the official service build for store submission; do not submit the public self-host APK.
+- Use the official release APK for store submission. It includes the official service by default, while advanced users may switch to a self-hosted server.
 
 ## Current product advantages
 

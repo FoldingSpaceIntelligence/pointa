@@ -28,7 +28,7 @@ M4 双机音视频与 M5 公网实测需要真实设备；本机 Agent 模拟器
 ## 前置
 
 1. Mac 跑信令：`cd ../server && npm start`（监听 `0.0.0.0:8080`，保持运行）
-2. 开源版默认空：首次启动在品牌底部面板填写服务器地址；也可长按 logo 修改
+2. 本地构建默认空：首次启动在品牌底部面板填写服务器地址；也可长按 logo 修改。官方发布包会从 GitHub Actions Secret 解码默认 WSS 地址
    （实测填 `ws://10.0.2.2:8080` 后直接连上，见 `screenshots/19-*`、`20-*`）
 3. 两台安卓手机与 Mac 同一 WiFi；macOS 防火墙允许 node 的 8080 入站
 4. 同一 APK 装到两台手机
@@ -40,17 +40,17 @@ cd android
 # 新建 local.properties（已被 gitignore）
 # sdk.dir=/Users/<you>/Library/Android/sdk
 
-# 公开自建版：默认服务器为空，首启让用户填
+# 本地/自建调试版：默认服务器为空，首启让用户填
 ./gradlew assembleRelease
 
-# 官方/私有版：只从环境变量注入默认地址（不写入源码）
+# 官方发布版：只从 CI Secret 注入默认地址，构建时编码（不写入源码）
 export POINTAT_SERVER_URL='wss://<你的信令域名>'
 ./gradlew assembleRelease
 
 # app/build/outputs/apk/release/app-release.apk
 ```
 
-`POINTAT_SERVER_URL` 默认空；不要把它写入 Gradle 文件、`local.properties` 或公开 CI 配置。
+`POINTAT_SERVER_URL` 默认空，且注入值必须使用 `wss://`。不要把真实地址写入 Gradle 文件、`local.properties` 或公开 CI 配置；编码后的值仍不是安全边界。
 
 - 本仓库自带一份 debug keystore；release keystore 只在本地生成，不提交。
 - 正式发布请生成自己的 keystore（见 `docs/DEPLOY.md`）。
@@ -68,7 +68,7 @@ export POINTAT_SERVER_URL='wss://<你的信令域名>'
 ## 公网（M5）
 
 1. 按 [`docs/DEPLOY.md`](../docs/DEPLOY.md) 部署 VPS + Caddy(wss) + coturn。
-2. 私有包构建时由 `POINTAT_SERVER_URL` 注入 `wss://`；自建版首启弹窗填，或长按 logo 改。
+2. 官方包从 `POINTAT_SERVER_URL` Secret 注入并编码 `wss://`；本地自建版首启弹窗填，或长按 logo 改。
 3. `./gradlew assembleRelease`，两台手机安装同包。
 4. 一台用 4G、一台家里 WiFi 验证；看 coturn 日志有 relay 分配。
 
@@ -117,7 +117,7 @@ targetSdk 已升到 35；`Ui.creamBars` 在 Android 15+ 用 insets 给内容加 
 
 ## 已知限制
 
-- 官方公网服务已经验证，但公开仓库/公开 APK 不包含官方地址，自建用户需要配置自己的信令服务
+- 官方公网服务已经验证；发布 APK 使用官方默认地址，自建用户仍可在 App 内切换自己的信令服务
 - 无断线重连；6 位数字单次、10 分钟过期
 - 他的视频 `SCALE_ASPECT_FILL`，画面可能轻微裁切
 - targetSdk 35；已处理 edge-to-edge insets

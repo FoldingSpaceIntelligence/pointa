@@ -37,7 +37,7 @@
 
 ### T-7：把「可被传播」的地基做完
 
-- [ ] GitHub Release `v0.9.4`：self-host APK + `.sha256` + 发布说明（必须能直接下载，不能让用户去翻 `dist/`）
+- [ ] GitHub Release：单一官方 APK + `.sha256` + 发布说明（必须能直接下载，不能让用户去翻 `dist/`）
 - [ ] README 首屏：一句话 + 40 秒视频/GIF + 两张截图 + `Download / Self-host` 两个链接
 - [ ] 官网部署：`website/` 的 demo、download、press、OG/X header 上线
 - [ ] X 账号：头像、横幅（`website/assets/x-header.png`）、bio、置顶

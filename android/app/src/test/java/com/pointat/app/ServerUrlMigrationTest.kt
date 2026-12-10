@@ -15,7 +15,8 @@ class ServerUrlMigrationTest {
         )
 
         assertEquals("wss://signal.example.com", result.url)
-        assertTrue(result.persistUrl)
+        assertFalse(result.persistUrl)
+        assertTrue(result.clearSavedUrl)
         assertTrue(result.persistMigration)
     }
 
@@ -28,7 +29,8 @@ class ServerUrlMigrationTest {
         )
 
         assertEquals("wss://signal.example.com", result.url)
-        assertTrue(result.persistUrl)
+        assertFalse(result.persistUrl)
+        assertFalse(result.clearSavedUrl)
         assertTrue(result.persistMigration)
     }
 
@@ -42,6 +44,7 @@ class ServerUrlMigrationTest {
 
         assertEquals("wss://custom.example.com", result.url)
         assertFalse(result.persistUrl)
+        assertFalse(result.clearSavedUrl)
         assertTrue(result.persistMigration)
     }
 
@@ -55,6 +58,7 @@ class ServerUrlMigrationTest {
 
         assertEquals("ws://192.168.3.5:8080", result.url)
         assertFalse(result.persistUrl)
+        assertFalse(result.clearSavedUrl)
         assertFalse(result.persistMigration)
     }
 
@@ -68,6 +72,7 @@ class ServerUrlMigrationTest {
 
         assertEquals("ws://192.168.3.5:8080", result.url)
         assertFalse(result.persistUrl)
+        assertFalse(result.clearSavedUrl)
         assertFalse(result.persistMigration)
     }
 }

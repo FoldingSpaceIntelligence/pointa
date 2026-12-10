@@ -38,9 +38,9 @@
 | 中文界面 | 已可用 |
 | 英文界面 | 整理中 |
 | iOS | 技术研究与产品设计 |
-| 公开 Android 包 | 需要自建信令服务 |
+| 公开 Android 包 | 已内置官方服务，也可切换自建 |
 
-当前 Android 版本为 `0.9.8`。公开构建不内置默认服务器地址，使用前需要填写自己的信令地址。
+当前 Android 版本为 `0.9.10`。发布 APK 已内置官方信令服务，首次使用不再需要自己部署；高级用户仍然可以切换为自己的服务器。
 
 ## 产品边界
 
@@ -89,22 +89,20 @@ cd android
 ./gradlew assembleDebug
 ```
 
-公开自建版：
+官方发布包由 GitHub Actions 从 `POINTAT_SERVER_URL` Secret 读取 WSS 地址，构建时编码为 `DEFAULT_SERVER_URL_OBFUSCATED`，客户端只在运行时解码：
 
 ```bash
 cd android
-POINTAT_SERVER_URL='' ./gradlew assembleRelease
-```
-
-首次启动会要求填写信令地址，两台手机必须填写同一个地址。
-
-私有构建可以在构建时注入默认地址：
-
-```bash
 POINTAT_SERVER_URL='wss://your-signal.example.com' ./gradlew assembleRelease
 ```
 
-不要把带私有服务地址的 APK 公开。APK 中的字符串可以被提取。
+不提供 `POINTAT_SERVER_URL` 时构建本地版本，首次启动会要求填写信令地址：
+
+```bash
+./gradlew assembleRelease
+```
+
+编码只能避免域名以明文直接出现，不是安全边界；客户端最终仍然可以恢复它需要连接的地址。
 
 ## 自托管
 

@@ -8,9 +8,9 @@ This roadmap separates shipped work from planned work. Dates are intentions, not
 - [x] Six-digit pairing and self-hosted signaling service.
 - [x] Public WSS and TURN path.
 - [x] Correct annotation mapping across different aspect ratios.
-- [x] Keep official signaling credentials outside the public repository.
+- [x] Keep the official signaling endpoint in a GitHub Actions secret and encode it in release builds.
 - [ ] Collect physical-device reports across Xiaomi, OPPO, vivo, Honor, Huawei, Samsung, and Google devices.
-- [ ] Make the public self-host APK and release instructions easier to find.
+- [ ] Ship one official APK with the built-in service and optional custom-server override.
 - [ ] Add a short first-run explanation for overlay permission and Android's system screen-sharing consent.
 
 ## Next: v0.10 bilingual and accessibility
@@ -25,7 +25,7 @@ This roadmap separates shipped work from planned work. Dates are intentions, not
 
 ## Next: v1.0 trustworthy public release
 
-- [ ] Produce a reproducible public APK with no default server.
+- [ ] Produce a reproducible official APK with a secret-backed, runtime-decoded endpoint.
 - [ ] Add a proper release signing process and checksum.
 - [ ] Add Android instrumentation tests for pairing and overlay behavior.
 - [ ] Verify TURN credentials can rotate without rebuilding the app.
