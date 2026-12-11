@@ -12,9 +12,9 @@ profiles, and APP filing materials:
 | Product | Platform | Market | Identifier | Price |
 |---|---|---|---|---|
 | 指点一下 | Android | Mainland China | `com.pointa.app` | Free |
-| pointa | Android | Google Play / overseas | `com.pointa.app.global` | Paid up front |
+| pointa | Android | Google Play / overseas | `com.pointa.app.global` | US$4.99 paid up front |
 | 指点一下 | iOS | Mainland China | `com.pointa.app.cn` | Free |
-| pointa | iOS | Outside mainland China | `com.pointa.app.global` | Paid up front |
+| pointa | iOS | Outside mainland China | `com.pointa.app.global` | US$4.99 paid up front |
 | 指点一下 | HarmonyOS | Mainland China | `com.pointa.app.hos` | Free |
 
 The platform and release strategy is defined in [PLATFORMS.md](PLATFORMS.md).
@@ -47,17 +47,34 @@ record is not a submitted or approved release.
 
 | Store | Record ID | Listing name | Identifier | Current state |
 |---|---|---|---|---|
-| Google Play | `4974105262012220112` | pointa | `com.pointa.app.global` | Draft; paid app selected |
-| App Store Connect | `6845852957` | 指点一下 | `com.pointa.app.cn` | Free; Mainland China only; no build uploaded |
-| App Store Connect | `6845853338` | pointa: remote help | `com.pointa.app.global` | Paid price not set; 174 regions outside Mainland China; no build uploaded |
+| Google Play | `4974105262012220112` | pointa | `com.pointa.app.global` | Draft; merchant agreement submitted; US$4.99 price saved; 173 regions targeted; no build uploaded |
+| App Store Connect | `6845852957` | 指点一下 | `com.pointa.app.cn` | Free; Mainland China only; listing and privacy complete; no build uploaded |
+| App Store Connect | `6845853338` | pointa: remote help | `com.pointa.app.global` | US$4.99; 174 regions outside Mainland China; listing and privacy complete; no build uploaded |
+| Xiaomi Open Platform | `2882303761520626008` | 指点一下 | `com.pointa.app` | Application shell created; no APK or review submission |
 
 Apple's global `pointa` listing name was already in use, so the overseas App
 Store record uses `pointa: remote help`. The in-app brand remains `pointa`, and
 the listing name can be changed later if the name becomes available.
 
-Initial Android price/payment setup, overseas iOS price, privacy answers,
-screenshots, builds, and review submissions still need to be completed for each
-record.
+The Google Play store listing draft contains the English title, descriptions,
+512x512 icon, 1024x500 feature graphic, and six real Android screenshots. The
+app-content declarations are complete, including privacy, no login, no ads,
+content rating, target audience, data safety, government/financial/health
+declarations, and Advertising ID. The merchant profile is staged with the
+company payments profile, Computer Software category, website, support email,
+and `POINTA` statement name. The merchant agreement has been submitted, the
+US$4.99 price has been saved, and 173 eligible regions have been targeted.
+Mainland China is not available to paid Google Play apps, so it remains
+unselected.
+
+Both App Store records use Utilities and Productivity categories and have
+completed listing/privacy data. The overseas app is priced at US$4.99 and
+excludes Mainland China. The domestic app is free and limited to Mainland
+China. Neither App Store record has a build or screenshots yet.
+
+The Xiaomi application shell exists so the domestic package identity can be
+validated, but no APK has been uploaded and no review has been submitted. Wait
+for APP filing before submitting the domestic release.
 
 ## HarmonyOS release signing
 
