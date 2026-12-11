@@ -103,7 +103,7 @@ export class ProtocolError extends Error {
   }
 }
 
-function isRecord(value: object | null): boolean {
+function isRecord(value: unknown): boolean {
   return value !== null && typeof value === 'object' && !Array.isArray(value);
 }
 
@@ -144,9 +144,9 @@ export function createByeMessage(): ByeMessage {
 }
 
 export function parseServerMessage(raw: string): ServerMessage {
-  let parsed: object | null = null;
+  let parsed: unknown = null;
   try {
-    parsed = JSON.parse(raw) as object;
+    parsed = JSON.parse(raw);
   } catch (_) {
     throw new ProtocolError('server message is not valid JSON');
   }
@@ -154,7 +154,7 @@ export function parseServerMessage(raw: string): ServerMessage {
     throw new ProtocolError('server message must be an object');
   }
 
-  const value = parsed as Record<string, object>;
+  const value = parsed as Record<string, unknown>;
   const type = value.type;
   if (typeof type !== 'string') {
     throw new ProtocolError('server message is missing type');
@@ -180,7 +180,7 @@ export function parseServerMessage(raw: string): ServerMessage {
 
   if (type === 'signal') {
     const data = value.data;
-    if (!isRecord(data as object) || typeof (data as Record<string, object>).kind !== 'string') {
+    if (!isRecord(data) || typeof (data as Record<string, unknown>).kind !== 'string') {
       throw new ProtocolError('invalid signal message');
     }
     return parsed as ServerSignalMessage;
@@ -194,9 +194,9 @@ export function parseServerMessage(raw: string): ServerMessage {
 }
 
 export function parseAnnotationMessage(raw: string): AnnotationMessage | null {
-  let parsed: object | null = null;
+  let parsed: unknown = null;
   try {
-    parsed = JSON.parse(raw) as object;
+    parsed = JSON.parse(raw);
   } catch (_) {
     return null;
   }
@@ -204,7 +204,7 @@ export function parseAnnotationMessage(raw: string): AnnotationMessage | null {
     return null;
   }
 
-  const value = parsed as Record<string, object>;
+  const value = parsed as Record<string, unknown>;
   const type = value.type;
   if (type === 'clear') {
     return { type: 'clear' };
