@@ -20,7 +20,7 @@ M4 双机音视频与 M5 公网实测需要真实设备；本机 Agent 模拟器
 ## 技术栈
 
 - Gradle 9.3.1 / AGP 8.13.1 / Kotlin 2.1.20 / JDK 17
-- `compileSdk 35`、`minSdk 26`、`targetSdk 35`（已处理 edge-to-edge insets）
+- `compileSdk 36`、`minSdk 26`、`targetSdk 36`（已处理 edge-to-edge insets）
 - `io.getstream:stream-webrtc-android:1.3.10` + OkHttp 4.12
 - XML + 平台 View；不引入 Compose
 - STUN/TURN：从信令服务 `/ice` 拉取，缓存进程内
@@ -72,9 +72,9 @@ export POINTAT_SERVER_URL='wss://<你的信令域名>'
 3. `./gradlew assembleDomesticRelease`，两台手机安装同包。
 4. 一台用 4G、一台家里 WiFi 验证；看 coturn 日志有 relay 分配。
 
-### targetSdk 35 / edge-to-edge
+### targetSdk 36 / edge-to-edge
 
-targetSdk 已升到 35；`Ui.creamBars` 在 Android 15+ 用 insets 给内容加 padding（状态栏/导航栏不遮内容），通话页用沉浸式。双模拟器 API 36 验证：首页、她、通话页布局正常（`screenshots/22-*` ~ `25-*`）。
+targetSdk 已升到 36；`Ui.creamBars` 在 Android 15+ 用 insets 给内容加 padding（状态栏/导航栏不遮内容），通话页用沉浸式。双模拟器 API 36 验证：首页、她、通话页布局正常（`screenshots/22-*` ~ `25-*`）。
 
 ## 模拟器与真机端到端验证（Release v0.9.8）
 
@@ -120,6 +120,6 @@ targetSdk 已升到 35；`Ui.creamBars` 在 Android 15+ 用 insets 给内容加 
 - 官方公网服务已经验证；发布 APK 使用官方默认地址，自建用户仍可在 App 内切换自己的信令服务
 - 无断线重连；6 位数字单次、10 分钟过期
 - 他的视频 `SCALE_ASPECT_FILL`，画面可能轻微裁切
-- targetSdk 35；已处理 edge-to-edge insets
+- targetSdk 36；已处理 edge-to-edge insets
 - release APK 测试签名，仅测试
 - 本机模拟器运行时验证受限；真机为准

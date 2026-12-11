@@ -89,7 +89,7 @@ See [server deployment](docs/SERVER.md) and [protocol](docs/PROTOCOL.md) for det
 
 ## Build Android
 
-Requirements: JDK 17 and an Android SDK with API 35.
+Requirements: JDK 17 and an Android SDK with API 36.
 
 ```bash
 cd android

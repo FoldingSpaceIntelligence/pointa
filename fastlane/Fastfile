@@ -1,4 +1,7 @@
 require "socket"
+require "uri"
+require "faraday"
+require "google/apis/options"
 
 default_platform(:android)
 
@@ -26,9 +29,25 @@ def google_play_key_path
   ENV["GOOGLE_PLAY_JSON_KEY"] || "~/.config/pointa/google-play-service-account.json"
 end
 
-def check_google_play_network!
+def configure_google_proxy!
   proxy = ENV["HTTPS_PROXY"] || ENV["https_proxy"] || ENV["ALL_PROXY"] || ENV["all_proxy"]
-  return unless proxy.to_s.empty?
+  return if proxy.to_s.empty?
+
+  Faraday.default_connection = Faraday.new do |connection|
+    connection.proxy = proxy
+    connection.adapter Faraday.default_adapter
+  end
+  Google::Apis::ClientOptions.default.proxy_url = proxy
+end
+
+def check_google_play_network!
+  configure_google_proxy!
+  proxy = ENV["HTTPS_PROXY"] || ENV["https_proxy"] || ENV["ALL_PROXY"] || ENV["all_proxy"]
+  unless proxy.to_s.empty?
+    proxy_uri = URI(proxy)
+    Socket.tcp(proxy_uri.host, proxy_uri.port, connect_timeout: 5) { |socket| socket.close }
+    return
+  end
 
   Socket.tcp("oauth2.googleapis.com", 443, connect_timeout: 10) { |socket| socket.close }
 rescue StandardError

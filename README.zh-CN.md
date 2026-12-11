@@ -86,7 +86,7 @@ npm start
 
 ## 构建 Android
 
-需要 JDK 17 和 Android SDK API 35。
+需要 JDK 17 和 Android SDK API 36。
 
 ```bash
 cd android

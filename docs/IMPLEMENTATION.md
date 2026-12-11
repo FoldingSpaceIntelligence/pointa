@@ -64,7 +64,7 @@ docker compose up -d --build
 
 ### 3.1 工程
 
-- Kotlin，`minSdk 26`（`TYPE_APPLICATION_OVERLAY` 从 26 开始），`compileSdk 35`，`targetSdk 35`（已处理 edge-to-edge insets）。
+- Kotlin，`minSdk 26`（`TYPE_APPLICATION_OVERLAY` 从 26 开始），`compileSdk 36`，`targetSdk 36`（已处理 edge-to-edge insets）。
 - 实际构建：Gradle 9.3.1 + AGP 8.13.1 + Kotlin 2.1.20，XML + 平台 View。
 - 单 `app` 模块；两个 Activity / 一个 Activity 多状态都可以，但页面只允许两个。
 - 不引入账号 SDK、推送、统计。
