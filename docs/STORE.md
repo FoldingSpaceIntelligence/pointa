@@ -47,7 +47,7 @@ record is not a submitted or approved release.
 
 | Store | Record ID | Listing name | Identifier | Current state |
 |---|---|---|---|---|
-| Google Play | `4974105262012220112` | pointa | `com.pointa.app.global` | Draft; merchant agreement submitted; US$4.99 price saved; 173 regions targeted; no build uploaded |
+| Google Play | `4974105262012220112` | pointa | `com.pointa.app.global` | Draft; merchant agreement submitted; US$4.99 price saved; 173 regions targeted; versionCode 19 uploaded to internal testing |
 | App Store Connect | `6845852957` | 指点一下 | `com.pointa.app.cn` | Free; Mainland China only; listing and privacy complete; no build uploaded |
 | App Store Connect | `6845853338` | pointa: remote help | `com.pointa.app.global` | US$4.99; 174 regions outside Mainland China; listing and privacy complete; no build uploaded |
 | Xiaomi Open Platform | `2882303761520626008` | 指点一下 | `com.pointa.app` | Application shell created; no APK or review submission |
@@ -65,7 +65,8 @@ company payments profile, Computer Software category, website, support email,
 and `POINTA` statement name. The merchant agreement has been submitted, the
 US$4.99 price has been saved, and 173 eligible regions have been targeted.
 Mainland China is not available to paid Google Play apps, so it remains
-unselected.
+unselected. The targetSdk 36 global AAB was uploaded to the internal testing
+track with Fastlane; no production build has been submitted for review.
 
 Both App Store records use Utilities and Productivity categories and have
 completed listing/privacy data. The overseas app is priced at US$4.99 and

@@ -20,6 +20,11 @@ If a separate service account is needed later:
 Copy `fastlane/.env.example` to `fastlane/.env`, then set the real
 `POINTAT_SERVER_URL` and `GOOGLE_PLAY_JSON_KEY` path.
 
+On macOS, GUI apps may use a system proxy that Ruby and Fastlane do not read
+automatically. If Sparkle or another proxy listens locally, also set
+`HTTP_PROXY` and `HTTPS_PROXY` in `fastlane/.env`. The Fastfile applies these
+to both Google authentication and Android Publisher API requests.
+
 Validate the credential without uploading anything:
 
 ```bash
