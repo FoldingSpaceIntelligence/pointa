@@ -58,10 +58,11 @@ Then open `http://127.0.0.1:4173/`.
 
 ### iOS and HarmonyOS
 
-Native client directories are not yet present. The first contribution is a
-time-boxed feasibility spike with physical-device evidence, documented in a
-draft pull request against `dev`. Follow the platform plans in
-[PLATFORMS.md](docs/PLATFORMS.md).
+The `ios/` and `harmony/` directories currently contain planning placeholders,
+not working clients. The first contribution is a time-boxed feasibility spike
+with physical-device evidence, documented in a draft pull request against
+`dev`. Follow the platform plans in [PLATFORMS.md](docs/PLATFORMS.md) and the
+platform readmes.
 
 ## Branch and pull-request flow
 
