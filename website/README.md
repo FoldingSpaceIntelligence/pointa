@@ -28,8 +28,13 @@ docker build --build-arg NGINX_IMAGE=nginx:1.27-alpine -t pointa-website .
 
 ## Content rules
 
-- Do not add production signaling domains, TURN credentials, or private APK links.
+- Do not add production signaling domains, TURN credentials, private APK links,
+  or company deployment records.
+- The public Android release may include an encoded official endpoint generated
+  by a protected release workflow. The plaintext endpoint must not appear in
+  source, public configuration, screenshots, or documentation.
 - Keep iOS marked as research until a physical-device proof of concept exists.
+- HarmonyOS must be marked as planned until a native client passes physical-device validation.
 - Use real product screenshots rather than synthetic device mockups.
 - Check Chinese and English at 375px, 768px, and desktop widths.
 
@@ -37,7 +42,7 @@ docker build --build-arg NGINX_IMAGE=nginx:1.27-alpine -t pointa-website .
 
 - `index.html#demo`: embedded two-phone interactive prototype
 - `prototype/`: standalone full-screen interactive prototype
-- `index.html#download`: public self-host build + build-from-source cards
+- `index.html#download`: official Android build + self-host/build-from-source option
 - `press.html`: media kit with facts, screenshots, logo, social cards
 - `brand.html`: icon, lockup, color, spacing, and download guidance
 - `particles.js`: lightweight hero particle field with reduced-motion support

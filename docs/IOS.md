@@ -6,6 +6,25 @@ iOS should not be treated as a line-by-line port of the Android overlay experien
 
 The iOS product therefore needs a different interaction loop. The first goal is a trustworthy technical proof of concept, not a promise of parity.
 
+## Product split
+
+iOS will ship as two separate App Store products:
+
+| Storefront | Product name | Bundle ID | Business model |
+|---|---|---|---|
+| Mainland China | 指点一下 | `com.pointa.app.cn` | Free |
+| Outside mainland China | pointa | `com.pointa.app.global` | Paid up front |
+
+The two listings need separate App IDs, provisioning profiles, App Store
+Connect records, product metadata, and regional availability. They can share
+the company's Apple Distribution certificate and the same source codebase. See
+[PLATFORMS.md](PLATFORMS.md) for the complete platform matrix.
+
+The overseas `pointa` listing is a one-time paid download. The base product
+should not depend on a second in-app purchase to unlock its advertised core
+features. Any later relay or hosting plan must be priced transparently and
+must follow the App Review rules in force at that time.
+
 ## What iOS can provide
 
 - ReplayKit Broadcast Upload Extension for screen frames.
@@ -13,7 +32,8 @@ The iOS product therefore needs a different interaction loop. The first goal is 
 - WebRTC for screen frames, voice, and annotation messages.
 - Voice conversation while the helper is connected.
 - In-app screen review and markup when both people are inside the pointa app.
-- StoreKit 2 for a paid overseas edition.
+- Separate App Store pricing and regional availability for the free domestic
+  and paid overseas listings.
 
 ## What iOS will not copy directly
 
@@ -67,11 +87,14 @@ Investigate whether iOS offers any documented, review-safe way to present an ass
 
 ## Commercial model
 
-An overseas iOS edition may use StoreKit 2:
+The mainland-China `指点一下` edition is free. The overseas `pointa` edition is
+a paid app with a one-time upfront purchase.
 
-- One-time purchase for the helper.
-- Free learner mode.
-- Optional hosted relay plan only if its ongoing cost is transparent.
+- Do not mix a free listing and a paid listing through regional pricing of one
+  App Store record; use the two Bundle IDs above.
+- Keep core remote-help functionality available after the upfront purchase.
+- If a hosted relay plan is introduced later, make its ongoing cost and limits
+  transparent.
 
 Do not gate basic safety or privacy information behind payment. Do not bypass Apple's in-app purchase rules for digital features.
 

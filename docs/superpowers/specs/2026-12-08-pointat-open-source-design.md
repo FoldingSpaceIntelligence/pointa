@@ -30,7 +30,10 @@ One static page supports Chinese and English through a client-side dictionary an
 
 ## Privacy and open-source boundary
 
-The website never includes official signaling domains, TURN credentials, or private APK links. Public releases use the self-host build with no default server. Deployment configuration remains outside the repository.
+The website never includes official signaling domains, TURN credentials, or
+private APK links. The public Android release may use an encoded endpoint
+injected by a protected release workflow; plaintext production configuration
+remains outside the repository. Self-hosting remains an optional public path.
 
 ## Delivery
 

@@ -15,6 +15,17 @@ body:
       label: Proposed change
     validations:
       required: true
+  - type: checkboxes
+    id: platforms
+    attributes:
+      label: Affected platforms
+      options:
+        - label: Android
+        - label: iOS
+        - label: HarmonyOS
+        - label: Shared protocol
+        - label: Signaling server
+        - label: Website or documentation
   - type: textarea
     id: alternatives
     attributes:
@@ -28,3 +39,10 @@ body:
           required: true
         - label: I understand that iOS may need a different interaction than Android.
           required: true
+        - label: I understand that native capture, permissions, and UI may differ by platform.
+          required: true
+  - type: textarea
+    id: implementation
+    attributes:
+      label: Implementation, release, or private-resource impact
+      description: Explain whether this needs protocol changes, store work, signing, deployment access, or only public code.

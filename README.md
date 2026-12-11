@@ -38,10 +38,14 @@ Two phones, one app:
 | WebRTC screen and audio | Working over public WSS and TURN |
 | Chinese | Available |
 | English app UI | In progress |
-| iOS | Research and product design |
+| iOS | ReplayKit research; free China and paid overseas variants planned |
+| HarmonyOS | Signing identity ready; native client feasibility planned |
 | Public Android build | Official server included; custom server optional |
 
 The current Android package is `0.10.0`. The release APK includes the official signaling server, so a first-time user can start without deploying infrastructure. Advanced users can still switch to their own server.
+
+The source-of-truth plan for Android, iOS, HarmonyOS, market variants, and
+release identity is [docs/PLATFORMS.md](docs/PLATFORMS.md).
 
 ## Why the product is small
 
@@ -146,11 +150,18 @@ Read [docs/ROADMAP.md](docs/ROADMAP.md) and [docs/IOS.md](docs/IOS.md).
 
 Contributions are welcome, especially device testing, accessibility feedback, Chinese/English copy review, Android compatibility reports, and self-hosting documentation.
 
-Read [CONTRIBUTING.md](CONTRIBUTING.md) before opening a pull request. Security issues should follow [SECURITY.md](SECURITY.md), not the public issue tracker.
+Read [CONTRIBUTING.md](CONTRIBUTING.md) and
+[docs/COLLABORATION.md](docs/COLLABORATION.md) before opening a pull request.
+The collaboration guide explains the public/private boundary, branch and review
+rules, and how an external iOS developer can work without production secrets.
+Security issues should follow [SECURITY.md](SECURITY.md), not the public issue
+tracker.
 
 Release tags and signing setup are documented in [docs/RELEASE.md](docs/RELEASE.md).
 
 China Android store and APP filing notes are in [docs/STORE.md](docs/STORE.md).
+Platform responsibilities and the three-platform roadmap are in
+[docs/PLATFORMS.md](docs/PLATFORMS.md).
 
 ## License
 

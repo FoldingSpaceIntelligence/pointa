@@ -8,7 +8,7 @@
 
 **中文**：指点一下是一个开源的 Android 远程指点工具：看见家人的屏幕，直接指给她看。只指，不控制；痕迹 3 秒消失；可以自己部署。
 
-**English**：pointa is an open-source Android app for helping family remotely: see their screen, talk, and point at the next step. Pointing only, no control. Every mark fades in three seconds. Self-hostable.
+**English**：pointa is an open-source Android app for helping family remotely: see their screen, talk, and point at the next step. Pointing only, no control. Every mark fades in three seconds. The official build works out of the box; self-hosting remains optional.
 
 **只打三句话**（所有物料反复重复）：
 
@@ -166,7 +166,7 @@
 >
 > – Android hides overlays above the system Settings on some devices (a platform limit)
 > – iOS needs a different interaction model; not supported
-> – the public build needs a self-hosted signaling server + TURN
+> – self-hosting a signaling server + TURN remains available for advanced users
 > – tested on physical Android devices; more vendor reports welcome
 
 **8/9**
@@ -174,7 +174,7 @@
 >
 > – repo: github.com/FoldingSpaceIntelligence/pointa
 > – self-host guide: docs/SERVER.md
-> – public APK: Releases (self-host build)
+> – public APK: Releases (official build with custom-server option)
 >
 > If you have a parent who asks "which button?", this is for you.
 
@@ -238,7 +238,7 @@
 >
 > – 部分 Android 系统设置页会盖住悬浮层（平台限制）
 > – iOS 需要另一套交互，暂不支持
-> – 公开版需要自建信令 + TURN
+> – 高级用户可以自行部署信令 + TURN，官方包可直接使用
 > – 真机验证过，欢迎更多机型反馈
 
 **8/8**
@@ -343,7 +343,7 @@
 1. **不要承诺远程控制**：产品故意不做；被问就回答「只指，不控制」。
 2. **Settings 遮挡**：部分 Android 系统设置页会盖住悬浮层；视频里避开，FAQ 里承认。
 3. **iOS**：明确「研究中」，不要暗示即将支持。
-4. **自建门槛**：公开版需要服务器；官方托管是邀请制；不要把它说成开箱即用。
+4. **自建门槛**：官方包可以直接使用，自建信令 + TURN 是给高级用户的可选路径；不要把它说成唯一的下载方式。
 5. **隐私/安全审查**：所有权限、服务器职责、TURN 中继要能一句话说清。
 6. **商店/备案**：中国大陆应用商店和 APP 备案是另一条线，见 `docs/STORE.md`，别混进这次发布。
 7. **社区规则**：HN/Reddit/V2EX 都反感硬广；用「我做了个东西，想听反馈」的姿态。

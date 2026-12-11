@@ -37,10 +37,14 @@
 | 公网 WebRTC / TURN | 已验证 |
 | 中文界面 | 已可用 |
 | 英文界面 | 整理中 |
-| iOS | 技术研究与产品设计 |
+| iOS | ReplayKit 技术研究；国内免费版和海外付费版待实现 |
+| HarmonyOS | 签名身份已完成；原生客户端可行性验证待开始 |
 | 公开 Android 包 | 已内置官方服务，也可切换自建 |
 
 当前 Android 版本为 `0.10.0`。发布 APK 已内置官方信令服务，首次使用不再需要自己部署；高级用户仍然可以切换为自己的服务器。
+
+Android、iOS、HarmonyOS、地区版本和发布身份的统一定义见
+[docs/PLATFORMS.md](docs/PLATFORMS.md)。
 
 ## 产品边界
 
@@ -141,11 +145,12 @@ MediaProjection + 麦克风                  屏幕渲染 + 麦克风
 
 ## 参与贡献
 
-欢迎设备测试、无障碍反馈、中英文文案校对、Android 兼容性报告和自托管文档改进。提交 PR 前请阅读 [CONTRIBUTING.md](CONTRIBUTING.md)。安全问题请按 [SECURITY.md](SECURITY.md) 私下报告，不要先建公开 issue。
+欢迎设备测试、无障碍反馈、中英文文案校对、平台兼容性报告和自托管文档改进。提交 PR 前请阅读 [CONTRIBUTING.md](CONTRIBUTING.md) 和 [协作规范](docs/COLLABORATION.md)。协作规范写明了公开代码与私有资源边界、分支与评审规则，以及外部 iOS 开发者如何在不接触生产凭据的前提下参与。安全问题请按 [SECURITY.md](SECURITY.md) 私下报告，不要先建公开 issue。
 
 版本标签、签名 Secrets 和自动发布流程见 [docs/RELEASE.md](docs/RELEASE.md)。
 
 国内安卓商店与 APP 备案说明见 [docs/STORE.md](docs/STORE.md)。
+三端职责、产品身份和推进顺序见 [docs/PLATFORMS.md](docs/PLATFORMS.md)。
 
 ## License
 

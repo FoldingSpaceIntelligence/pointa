@@ -1,18 +1,62 @@
-# China Android store notes
+# App identity and store notes
 
-This is an engineering checklist, not legal advice. Confirm current requirements with Xiaomi and the relevant regulator before submitting.
+This is an engineering checklist, not legal advice. Confirm current
+requirements with each distribution platform and the relevant regulator before
+submitting.
 
 ## Canonical app identity
 
-Use `com.pointa.app` consistently when preparing store listings and APP filing materials:
+Use the following identifiers when preparing builds, store listings, signing
+profiles, and APP filing materials:
 
-| Platform | Identifier |
+| Product | Platform | Market | Identifier | Price |
+|---|---|---|---|---|
+| 指点一下 | Android | Mainland China | `com.pointa.app` | Free |
+| pointa | Android | Google Play / overseas | `com.pointa.app.global` | Paid up front |
+| 指点一下 | iOS | Mainland China | `com.pointa.app.cn` | Free |
+| pointa | iOS | Outside mainland China | `com.pointa.app.global` | Paid up front |
+| 指点一下 | HarmonyOS | Mainland China | `com.pointa.app.hos` | Free |
+
+The platform and release strategy is defined in [PLATFORMS.md](PLATFORMS.md).
+Each identifier above still needs the corresponding store record and release
+evidence before it can be described as shipped.
+
+The Chinese and overseas iOS products use separate App Store Connect records.
+They may share the same Apple Distribution certificate, but each app needs its
+own App ID and provisioning profile. The overseas product is a paid download,
+not a free app with an in-app unlock.
+
+Android market builds should use separate application ID flavors so domestic
+store metadata, pricing, and release checks cannot accidentally ship under the
+overseas identity.
+
+HarmonyOS requires its package name to differ from the Android package name.
+`com.pointa.app.hos` is therefore the HarmonyOS identity; it should not be
+replaced with `com.pointa.app` in an AppGallery project.
+
+The old `com.pointat.app` package belongs to pre-0.10 test builds and must not
+be used for new store listings or APP filing.
+
+Private signing keys, keystores, profiles, and passwords must stay outside the
+repository.
+
+## HarmonyOS release signing
+
+The HarmonyOS release signing identity was created on 2026-12-11:
+
+| Item | Value |
 |---|---|
-| Android | `com.pointa.app` |
-| iOS | `com.pointa.app` |
-| HarmonyOS | `com.pointa.app` |
+| AppGallery APP ID | `6917624142341202375` |
+| Package name | `com.pointa.app.hos` |
+| Certificate | `pointa-harmony-release-20261211` |
+| Profile | `pointa-harmony-release-profile-20261211` |
+| Certificate SHA-1 | `75:9B:6B:20:45:98:5D:C9:9D:20:3D:23:A1:0C:FB:99:51:FA:88:5F` |
+| Certificate SHA-256 | `29:2F:22:25:5B:B5:08:98:66:98:3F:58:26:E3:97:29:F1:DE:70:B8:21:8A:59:14:72:BE:CE:62:0F:0E:A9:FC` |
+| Certificate MD5 | `8A:73:B0:C3:61:F9:51:A4:61:E8:63:7C:3E:0A:E3:DC` |
+| Expiry | 2029-12-11 |
 
-The old `com.pointat.app` package belongs to pre-0.10 test builds and must not be used for new store listings or APP filing.
+The `.p12`, issued `.cer`, CSR, password, and `.p7b` profile are stored in the
+company's signing-material directory, not in this repository.
 
 ## Is pointa a standalone app?
 
@@ -40,6 +84,9 @@ Expected materials usually include:
 - service domain and backend details;
 - privacy policy and permission explanations;
 - APP filing number once issued.
+
+For the mainland-China `指点一下` filing, use the domestic identifiers above.
+Do not file the overseas iOS Bundle ID as the domestic app identity.
 
 ## Xiaomi review considerations
 
