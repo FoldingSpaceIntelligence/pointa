@@ -1,4 +1,14 @@
+require "socket"
+
 default_platform(:android)
+
+REPO_ROOT = File.expand_path("..", __dir__)
+
+def repo_path(path)
+  return path if path.start_with?("/")
+
+  File.join(REPO_ROOT, path)
+end
 
 def required_env(name)
   value = ENV[name].to_s.strip
@@ -7,7 +17,7 @@ def required_env(name)
 end
 
 def required_file!(label, path)
-  expanded = File.expand_path(path)
+  expanded = repo_path(path)
   UI.user_error!("#{label} not found at #{expanded}. See fastlane/LOCAL.md.") unless File.file?(expanded)
   expanded
 end
@@ -16,16 +26,30 @@ def google_play_key_path
   ENV["GOOGLE_PLAY_JSON_KEY"] || "~/.config/pointa/google-play-service-account.json"
 end
 
+def check_google_play_network!
+  proxy = ENV["HTTPS_PROXY"] || ENV["https_proxy"] || ENV["ALL_PROXY"] || ENV["all_proxy"]
+  return unless proxy.to_s.empty?
+
+  Socket.tcp("oauth2.googleapis.com", 443, connect_timeout: 10) { |socket| socket.close }
+rescue StandardError
+  UI.user_error!(
+    "Cannot reach oauth2.googleapis.com:443. Route terminal traffic through the VPN/proxy, " \
+    "then rerun `fastlane android validate_credentials`."
+  )
+end
+
 def android_release_env!
   server_url = required_env("POINTAT_SERVER_URL")
   UI.user_error!("POINTAT_SERVER_URL must start with wss://") unless server_url.start_with?("wss://")
   required_file!("Android release keystore config", "android/keystore.properties")
   required_file!("Google Play service-account JSON", google_play_key_path)
+  check_google_play_network!
 end
 
 platform :android do
   desc "Validate the Google Play service-account JSON without uploading anything"
   lane :validate_credentials do
+    check_google_play_network!
     validate_play_store_json_key(
       json_key: required_file!("Google Play service-account JSON", google_play_key_path)
     )
@@ -54,11 +78,11 @@ platform :android do
 
     gradle(
       tasks: ["clean", "test", "bundleGlobalRelease"],
-      project_dir: "android"
+      project_dir: repo_path("android")
     )
 
     aab = lane_context[SharedValues::GRADLE_AAB_OUTPUT_PATH] ||
-          "android/app/build/outputs/bundle/globalRelease/app-global-release.aab"
+          repo_path("android/app/build/outputs/bundle/globalRelease/app-global-release.aab")
     aab = required_file!("Global Android App Bundle", aab)
 
     upload_to_play_store(
@@ -98,7 +122,7 @@ platform :ios do
       in_house: false
     )
 
-    output_directory = File.expand_path("ios/build")
+    output_directory = repo_path("ios/build")
     build_options = {
       scheme: scheme,
       export_method: "app-store",
@@ -106,8 +130,8 @@ platform :ios do
       output_name: "pointa",
       clean: true
     }
-    build_options[:workspace] = File.expand_path(workspace) unless workspace.to_s.empty?
-    build_options[:project] = File.expand_path(project) unless project.to_s.empty?
+    build_options[:workspace] = repo_path(workspace) unless workspace.to_s.empty?
+    build_options[:project] = repo_path(project) unless project.to_s.empty?
 
     build_app(build_options)
 
