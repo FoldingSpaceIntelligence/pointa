@@ -30,7 +30,8 @@ References:
 3. Pure protocol validation for room IDs, server messages, points, and strokes.
 4. Screen-capture probe that records a local MP4 for permission and lifecycle
    testing.
-5. Bun tests for deterministic protocol logic.
+5. Bun tests for deterministic protocol logic and live interoperability with
+   the repository's signaling server.
 
 ## WebRTC decision gate
 

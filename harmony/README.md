@@ -36,6 +36,8 @@ Implemented feasibility slices:
 - request or join a six-digit room;
 - parse registered, paired, signal, peer-left, expired, and error messages;
 - validate normalized point and stroke annotations;
+- exercise register, join, pairing, and SDP forwarding against the real
+  reference signaling server;
 - request HarmonyOS system screen-capture consent;
 - record a local H.264/AAC MP4 probe for device validation.
 
