@@ -39,7 +39,7 @@ Two phones, one app:
 | Chinese | Available |
 | English app UI | In progress |
 | iOS | ReplayKit research; free China and paid overseas variants planned |
-| HarmonyOS | Signing identity ready; native client feasibility planned |
+| HarmonyOS | Signing identity and DevEco scaffold ready; screen-capture and WebRTC feasibility in progress |
 | Public Android build | Official server included; custom server optional |
 
 The current Android package is `0.10.0`. The release APK includes the official signaling server, so a first-time user can start without deploying infrastructure. Advanced users can still switch to their own server.

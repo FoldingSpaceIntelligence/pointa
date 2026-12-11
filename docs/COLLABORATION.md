@@ -181,6 +181,7 @@ apply.
 | Shared protocol | Server tests, compatibility notes, affected-client tests |
 | Android behavior | `./gradlew test assembleDebug`, physical-device check |
 | iOS behavior | XCTest and physical-device check |
+| HarmonyOS protocol | `cd harmony/protocol && bun test` |
 | HarmonyOS behavior | Platform unit tests and physical-device check |
 | Website | Responsive check at 375px, 768px, and desktop |
 | Release or signing | Dry-run build, checksum, secret scan, rollback note |

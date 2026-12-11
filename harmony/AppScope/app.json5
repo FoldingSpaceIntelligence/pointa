@@ -1,0 +1,10 @@
+{
+  "app": {
+    "bundleName": "com.pointa.app.hos",
+    "vendor": "FoldingSpace Intelligence Limited",
+    "versionCode": 1,
+    "versionName": "0.1.0",
+    "icon": "$media:app_icon",
+    "label": "$string:app_name"
+  }
+}

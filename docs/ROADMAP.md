@@ -48,12 +48,14 @@ See [IOS.md](IOS.md) for technical constraints.
 
 ## Next: HarmonyOS feasibility
 
+- [x] Add a DevEco project scaffold and tested signaling protocol layer.
 - [ ] Validate screen capture, microphone, and visible consent behavior on physical HarmonyOS devices.
 - [ ] Verify a supported WebRTC transport path and background behavior.
-- [ ] Scaffold the ArkTS/ArkUI client under `harmony/` after the spike passes.
+- [ ] Select and validate a WebRTC library or native adaptation.
 - [ ] Add AppGallery privacy, permission, and release checks.
 
-See [PLATFORMS.md](PLATFORMS.md) for the platform boundary and capability ladder.
+See [HARMONY.md](HARMONY.md) for current evidence and
+[PLATFORMS.md](PLATFORMS.md) for the platform boundary and capability ladder.
 
 ## Community
 

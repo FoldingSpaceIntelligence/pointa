@@ -1,0 +1,28 @@
+{
+  "string": [
+    {
+      "name": "module_desc",
+      "value": "指点一下 HarmonyOS 可行性客户端"
+    },
+    {
+      "name": "entry_ability_desc",
+      "value": "指点一下主界面"
+    },
+    {
+      "name": "entry_ability_label",
+      "value": "指点一下"
+    },
+    {
+      "name": "internet_reason",
+      "value": "连接家庭房间和 WebRTC 信令服务"
+    },
+    {
+      "name": "network_reason",
+      "value": "检查网络连接状态"
+    },
+    {
+      "name": "microphone_reason",
+      "value": "在远程指点时进行语音通话"
+    }
+  ]
+}

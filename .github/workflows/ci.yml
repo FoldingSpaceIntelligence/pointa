@@ -42,3 +42,13 @@ jobs:
     steps:
       - uses: actions/checkout@v5
       - run: docker build -t pointa-website website
+
+  harmony-protocol:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: "1.3.14"
+      - run: bun test
+        working-directory: harmony/protocol

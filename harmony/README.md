@@ -1,10 +1,10 @@
-# HarmonyOS client planning placeholder
+# HarmonyOS feasibility client
 
-Status: **planning only, not implemented**.
+Status: **in active feasibility development, not ready for distribution**.
 
-This directory reserves the HarmonyOS platform boundary and records the first
-feasibility plan. It intentionally contains no DevEco project, ArkTS source, or
-release artifact yet.
+The repository now contains a DevEco Studio project skeleton, the shared
+six-digit signaling flow, a local screen-capture probe, and protocol tests. It
+does not yet contain a working WebRTC media path or a production-ready app.
 
 ## Product identity
 
@@ -12,51 +12,95 @@ release artifact yet.
 |---|---|---|---|
 | Mainland China | 指点一下 | `com.pointa.app.hos` | Free |
 
-The HarmonyOS package name must remain distinct from the Android package. The
-release signing identity exists, but that does not imply a working client or
-AppGallery approval.
+The package name must remain distinct from the Android package. APP filing and
+AppGallery review are still release gates.
 
-## First milestone
-
-The first contribution is a focused feasibility spike:
-
-1. Verify screen capture and the visible system consent experience.
-2. Verify microphone capture and playback.
-3. Measure foreground and background behavior during a remote-help session.
-4. Prove a supported WebRTC transport path.
-5. Confirm annotation delivery and lifecycle behavior.
-6. Review AppGallery permission, privacy, and distribution requirements.
-
-Use a physical HarmonyOS device. Emulator output is not sufficient evidence for
-screen capture, microphone, or background behavior.
-
-## Planned direction
-
-Use ArkTS and ArkUI for the native surface unless the spike proves a supported
-alternative. Do not copy Android APIs, overlay assumptions, or the Android
-package name into this client.
-
-After the spike passes, the planned implementation areas are:
+## What exists
 
 ```text
 harmony/
-├── AppScope/
-├── entry/                main application module
-├── protocol/             shared contract tests and mappings
-└── docs/                 device evidence and setup notes
+├── AppScope/                  application identity and icon
+├── entry/                     ArkTS stage-model application
+│   └── src/main/ets/
+│       ├── capture/           AVScreenCaptureRecorder probe
+│       ├── protocol/          tested signaling and annotation parsing
+│       ├── signaling/         WebSocket client
+│       ├── pages/             room-code and capture test UI
+│       └── entryability/      app lifecycle
+└── protocol/                  Bun tests for pure protocol logic
 ```
 
-These paths are not created yet.
+Implemented feasibility slices:
 
-## Collaboration boundary
+- connect to the existing WebSocket signaling service;
+- request or join a six-digit room;
+- parse registered, paired, signal, peer-left, expired, and error messages;
+- validate normalized point and stroke annotations;
+- request HarmonyOS system screen-capture consent;
+- record a local H.264/AAC MP4 probe for device validation.
 
-- Start on `spike/harmony-capture` or a focused feature branch.
+Not implemented:
+
+- WebRTC peer connection, encoded media transport, or remote rendering;
+- voice streaming through the app;
+- annotation overlay while using another app;
+- AppGallery signing setup in the local project;
+- a physical-device evidence run;
+- store submission or public distribution.
+
+## Local toolchain
+
+The project requires DevEco Studio and a HarmonyOS SDK with API 15 or newer.
+This workstation currently does not have `devecostudio`, `hvigorw`, `ohpm`, or
+`hdc`, so the HAP cannot be compiled or installed here yet.
+
+Check the local toolchain:
+
+```bash
+./scripts/check-toolchain.sh
+```
+
+Protocol tests do not require the HarmonyOS SDK:
+
+```bash
+cd harmony/protocol
+bun test
+```
+
+After installing DevEco Studio:
+
+1. Open the `harmony/` directory as a project.
+2. Let DevEco download the compatible API 15 SDK.
+3. Configure a local debug signing certificate.
+4. Run `hvigorw assembleHap` or use the IDE Run action.
+5. Test screen capture and microphone permission on a physical device.
+
+Do not commit `.p12`, `.cer`, `.p7b`, passwords, HAP files, or store
+credentials.
+
+## First device gate
+
+The first device run is successful only if:
+
+1. The app launches from a clean install.
+2. The signaling service returns a six-digit room code.
+3. A second client can join the room.
+4. HarmonyOS shows its system screen-capture privacy UI.
+5. The probe records a local MP4 and stops cleanly from both the app and the
+   system capsule.
+6. Microphone permission behavior is recorded.
+7. The device model, OS version, and logs are added to the evidence note.
+
+The WebRTC path remains blocked until a library strategy passes license,
+maintenance, and physical-device review. See [HarmonyOS plan](../docs/HARMONY.md).
+
+## Collaboration
+
+- Start from `spike/harmony-capture` or a focused feature branch.
 - Open a draft pull request against `dev`.
-- Document the device model, HarmonyOS version, consent UI, and test result.
-- Keep distribution signing material private.
-- Do not upload a final domestic package or claim AppGallery availability
-  before APP filing and store review.
+- Keep media experiments separate from the tested room protocol layer.
+- Never add production signaling URLs or TURN credentials to source.
+- Do not claim AppGallery availability before filing and review.
 
 See [platform strategy](../docs/PLATFORMS.md), [store notes](../docs/STORE.md),
 and [collaboration rules](../docs/COLLABORATION.md).
-

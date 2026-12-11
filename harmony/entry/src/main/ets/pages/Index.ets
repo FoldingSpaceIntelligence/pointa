@@ -1,0 +1,208 @@
+import { common } from '@kit.AbilityKit';
+import { ScreenCaptureProbe } from '../capture/ScreenCaptureProbe';
+import { ServerMessage } from '../protocol/messages';
+import { SignalingClient } from '../signaling/SignalingClient';
+
+@Entry
+@Component
+struct Index {
+  @State private serverUrl: string = 'wss://your-signal.example.com';
+  @State private roomId: string = '';
+  @State private joinId: string = '';
+  @State private status: string = '未连接';
+  @State private role: string = 'idle';
+  @State private captureStatus: string = '录屏探针未启动';
+
+  private signaling: SignalingClient | undefined = undefined;
+  private capture: ScreenCaptureProbe = new ScreenCaptureProbe();
+
+  aboutToDisappear(): void {
+    this.signaling?.close();
+  }
+
+  private createClient(): SignalingClient {
+    return new SignalingClient({
+      onConnected: () => {
+        this.status = '信令服务已连接';
+      },
+      onMessage: (message: ServerMessage) => {
+        switch (message.type) {
+          case 'registered':
+            this.roomId = message.id;
+            this.role = 'learner';
+            this.status = '等待家人输入数字';
+            break;
+          case 'paired':
+            this.role = message.role;
+            this.roomId = message.id;
+            this.status = message.role === 'learner' ? '家人已加入' : '已连接家人';
+            break;
+          case 'peer-left':
+            this.status = `对方已离开：${message.reason}`;
+            break;
+          case 'expired':
+            this.roomId = '';
+            this.status = '数字已过期';
+            break;
+          case 'error':
+            this.status = `信令错误：${message.code}`;
+            break;
+          default:
+            break;
+        }
+      },
+      onFailure: (message: string) => {
+        this.status = `连接失败：${message}`;
+      },
+      onClosed: () => {
+        this.status = '信令连接已关闭';
+      }
+    });
+  }
+
+  private startLearner(): void {
+    this.roomId = '';
+    this.role = 'learner';
+    this.status = '正在申请房间数字';
+    this.signaling?.close();
+    this.signaling = this.createClient();
+    this.signaling.connect(this.serverUrl, 'learner');
+  }
+
+  private startTeacher(): void {
+    if (!/^\d{6}$/.test(this.joinId.trim())) {
+      this.status = '请输入 6 位数字';
+      return;
+    }
+    this.role = 'teacher';
+    this.status = '正在加入家庭房间';
+    this.signaling?.close();
+    this.signaling = this.createClient();
+    this.signaling.connect(this.serverUrl, 'teacher', this.joinId.trim());
+  }
+
+  private endSession(): void {
+    this.signaling?.bye();
+    this.signaling?.close();
+    this.roomId = '';
+    this.role = 'idle';
+    this.status = '已结束';
+  }
+
+  private async toggleCapture(): Promise<void> {
+    const context = this.getUIContext().getHostContext() as common.UIAbilityContext;
+    if (this.capture.isActive()) {
+      await this.capture.stop();
+      this.captureStatus = '录屏探针已停止';
+      return;
+    }
+    await this.capture.start(context, (message: string) => {
+      this.captureStatus = message;
+    });
+  }
+
+  build() {
+    Scroll() {
+      Column({ space: 18 }) {
+        Text('pointa')
+          .fontSize(34)
+          .fontWeight(FontWeight.Bold)
+          .fontColor('#1A1917')
+        Text('HarmonyOS feasibility client')
+          .fontSize(15)
+          .fontColor('#6B675F')
+        Text(this.status)
+          .fontSize(15)
+          .fontColor('#0E6B58')
+          .width('100%')
+          .padding(14)
+          .backgroundColor('#EDF7F3')
+          .borderRadius(12)
+
+        TextInput({ text: this.serverUrl, placeholder: 'wss://signal.example.com' })
+          .onChange((value: string) => {
+            this.serverUrl = value.trim();
+          })
+
+        Divider()
+
+        Text('我不会')
+          .fontSize(22)
+          .fontWeight(FontWeight.Medium)
+        Text('生成一个 6 位数字，等待家人加入')
+          .fontSize(14)
+          .fontColor('#6B675F')
+        Button('生成房间数字')
+          .width('100%')
+          .backgroundColor('#0E6B58')
+          .fontColor(Color.White)
+          .onClick(() => {
+            this.startLearner();
+          })
+        if (this.roomId.length > 0) {
+          Text(this.roomId)
+            .fontSize(42)
+            .fontWeight(FontWeight.Bold)
+            .fontColor('#FF4D2E')
+            .letterSpacing(8)
+        }
+
+        Divider()
+
+        Text('我来教')
+          .fontSize(22)
+          .fontWeight(FontWeight.Medium)
+        TextInput({ text: this.joinId, placeholder: '输入家人的 6 位数字' })
+          .type(InputType.Number)
+          .maxLength(6)
+          .onChange((value: string) => {
+            this.joinId = value;
+          })
+        Button('加入房间')
+          .width('100%')
+          .backgroundColor('#FF4D2E')
+          .fontColor(Color.White)
+          .onClick(() => {
+            this.startTeacher();
+          })
+
+        Divider()
+
+        Text('录屏验证')
+          .fontSize(22)
+          .fontWeight(FontWeight.Medium)
+        Text('仅验证系统录屏授权和设备行为，不发送屏幕内容')
+          .fontSize(14)
+          .fontColor('#6B675F')
+        Text(this.captureStatus)
+          .fontSize(14)
+          .fontColor('#6B675F')
+        Button(this.capture.isActive() ? '停止录屏探针' : '启动录屏探针')
+          .width('100%')
+          .backgroundColor('#1A1917')
+          .fontColor(Color.White)
+          .onClick(() => {
+            this.toggleCapture();
+          })
+
+        Button('结束当前连接')
+          .width('100%')
+          .backgroundColor('#EFEAE2')
+          .fontColor('#1A1917')
+          .onClick(() => {
+            this.endSession();
+          })
+
+        Text('WebRTC 媒体链路尚未接入。当前版本只验证信令、房间流程、系统录屏授权和本地录制。')
+          .fontSize(13)
+          .fontColor('#8A857C')
+          .width('100%')
+      }
+      .width('100%')
+      .padding(24)
+    }
+    .width('100%')
+    .height('100%')
+    .backgroundColor('#FBF9F4')
+  }
+}

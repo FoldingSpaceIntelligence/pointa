@@ -45,7 +45,7 @@ cd android
 ./gradlew test assembleDebug
 ```
 
-Requirements: JDK 17 and Android SDK API 35.
+Requirements: JDK 17 and Android SDK API 36.
 
 ### Website
 
@@ -58,11 +58,12 @@ Then open `http://127.0.0.1:4173/`.
 
 ### iOS and HarmonyOS
 
-The `ios/` and `harmony/` directories currently contain planning placeholders,
-not working clients. The first contribution is a time-boxed feasibility spike
-with physical-device evidence, documented in a draft pull request against
-`dev`. Follow the platform plans in [PLATFORMS.md](docs/PLATFORMS.md) and the
-platform readmes.
+The `ios/` directory is still a planning placeholder. `harmony/` now contains a
+DevEco project scaffold, tested signaling protocol logic, and a local screen
+capture probe, but it is not a usable remote-help client yet. The next
+contribution must include physical-device evidence in a draft pull request
+against `dev`. Follow the platform plans in [PLATFORMS.md](docs/PLATFORMS.md),
+[HARMONY.md](docs/HARMONY.md), and the platform readmes.
 
 ## Branch and pull-request flow
 

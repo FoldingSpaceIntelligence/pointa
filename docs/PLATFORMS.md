@@ -32,7 +32,7 @@ listing already exists.
 | Android | Google Play / overseas | pointa | `com.pointa.app.global` | US$4.99 paid up front | Draft listing, declarations, merchant agreement, and 173-region availability complete; versionCode 19 internal-testing AAB uploaded |
 | iOS | Mainland China | 指点一下 | `com.pointa.app.cn` | Free | Free price and China-only availability set; no build |
 | iOS | Overseas App Store | pointa: remote help | `com.pointa.app.global` | US$4.99 paid up front | Price, listing, privacy, and 174-region availability set; no build |
-| HarmonyOS | Mainland China | 指点一下 | `com.pointa.app.hos` | Free | Signing ready; client planned |
+| HarmonyOS | Mainland China | 指点一下 | `com.pointa.app.hos` | Free | DevEco scaffold, signaling, and capture probe in progress; WebRTC pending |
 
 Android and iOS may use related identifiers because the stores are separate
 ecosystems. The market variants still need separate build configurations,
@@ -53,7 +53,7 @@ together.
 ```text
 android/        current Kotlin/XML client
 ios/            native Swift client, added by the iOS implementation PR
-harmony/        HarmonyOS client, added after the platform spike
+harmony/        HarmonyOS feasibility scaffold and capture/protocol spike
 server/         signaling reference service
 website/        public project site
 docs/           protocol, platform, contribution, and release documentation
@@ -195,7 +195,7 @@ A platform feature is complete only when:
 1. Stabilize the shared contract and Android behavior.
 2. Complete the iOS ReplayKit spike with an external iOS contributor.
 3. Split Android domestic and global build variants when store work begins.
-4. Run the HarmonyOS feasibility spike and scaffold the native client.
+4. Run the HarmonyOS capture and WebRTC feasibility spike in the native scaffold.
 5. Add platform code ownership and CI jobs as each real directory lands.
 6. Evaluate shared non-UI code only after duplication is measured.
 
