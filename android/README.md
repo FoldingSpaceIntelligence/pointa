@@ -41,13 +41,13 @@ cd android
 # sdk.dir=/Users/<you>/Library/Android/sdk
 
 # 本地/自建调试版：默认服务器为空，首启让用户填
-./gradlew assembleRelease
+./gradlew assembleDomesticRelease
 
 # 官方发布版：只从 CI Secret 注入默认地址，构建时编码（不写入源码）
 export POINTAT_SERVER_URL='wss://<你的信令域名>'
-./gradlew assembleRelease
+./gradlew assembleDomesticRelease
 
-# app/build/outputs/apk/release/app-release.apk
+# app/build/outputs/apk/domestic/release/app-domestic-release.apk
 ```
 
 `POINTAT_SERVER_URL` 默认空，且注入值必须使用 `wss://`。不要把真实地址写入 Gradle 文件、`local.properties` 或公开 CI 配置；编码后的值仍不是安全边界。
@@ -69,7 +69,7 @@ export POINTAT_SERVER_URL='wss://<你的信令域名>'
 
 1. 按 [`docs/DEPLOY.md`](../docs/DEPLOY.md) 部署 VPS + Caddy(wss) + coturn。
 2. 官方包从 `POINTAT_SERVER_URL` Secret 注入并编码 `wss://`；本地自建版首启弹窗填，或长按 logo 改。
-3. `./gradlew assembleRelease`，两台手机安装同包。
+3. `./gradlew assembleDomesticRelease`，两台手机安装同包。
 4. 一台用 4G、一台家里 WiFi 验证；看 coturn 日志有 relay 分配。
 
 ### targetSdk 35 / edge-to-edge

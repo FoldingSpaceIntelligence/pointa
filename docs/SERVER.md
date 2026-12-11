@@ -97,8 +97,8 @@ curl "https://${SIGNAL_DOMAIN}/ice"
 ```bash
 cd android
 export POINTAT_SERVER_URL="wss://${SIGNAL_DOMAIN}"
-./gradlew assembleRelease
-# app/build/outputs/apk/release/app-release.apk
+./gradlew assembleDomesticRelease
+# app/build/outputs/apk/domestic/release/app-domestic-release.apk
 ```
 
 安装即用，无需配置服务器；首页长按 logo 仍可临时改地址。公开版仍然是默认空、首启填地址。

@@ -59,6 +59,17 @@ android {
         buildConfigField "String", "DEFAULT_SERVER_URL_OBFUSCATED", "\"${escapedEncodedServerUrl}\""
     }
 
+    flavorDimensions "market"
+    productFlavors {
+        domestic {
+            dimension "market"
+        }
+        global {
+            dimension "market"
+            applicationIdSuffix ".global"
+        }
+    }
+
     buildTypes {
         debug {
             signingConfig signingConfigs.debug

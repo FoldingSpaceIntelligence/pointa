@@ -97,13 +97,13 @@ cd android
 
 ```bash
 cd android
-POINTAT_SERVER_URL='wss://your-signal.example.com' ./gradlew assembleRelease
+POINTAT_SERVER_URL='wss://your-signal.example.com' ./gradlew assembleDomesticRelease
 ```
 
 不提供 `POINTAT_SERVER_URL` 时构建本地版本，首次启动会要求填写信令地址：
 
 ```bash
-./gradlew assembleRelease
+./gradlew assembleDomesticRelease
 ```
 
 编码只能避免域名以明文直接出现，不是安全边界；客户端最终仍然可以恢复它需要连接的地址。

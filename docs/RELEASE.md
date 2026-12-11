@@ -24,6 +24,35 @@ versionName:  0.9.2
 The workflow recreates the ignored `android/release.keystore` and `android/keystore.properties` files at build time. Signing material must never be committed.
 `POINTAT_SERVER_URL` must be the official `wss://` signaling endpoint. Gradle encodes it into `BuildConfig.DEFAULT_SERVER_URL_OBFUSCATED`, and the client decodes it at runtime.
 
+## Local Store Uploads
+
+Fastlane configuration lives in `fastlane/`. It uploads binaries only and does
+not overwrite the store listing maintained in the consoles.
+
+The Android project has two product flavors:
+
+- `domestic`: `com.pointa.app`, used by the public GitHub release;
+- `global`: `com.pointa.app.global`, used by Google Play.
+
+After completing the one-time setup in [fastlane/README.md](../fastlane/README.md),
+upload the signed global bundle to internal testing with:
+
+```bash
+fastlane android play_internal
+```
+
+To create a draft on another track:
+
+```bash
+fastlane android play_upload track:production release_status:draft
+```
+
+The TestFlight lane is defined for the future native iOS project:
+
+```bash
+fastlane ios beta
+```
+
 ## Publish a release
 
 1. Update `versionCode`, `versionName`, and the matching section in `CHANGELOG.md`.

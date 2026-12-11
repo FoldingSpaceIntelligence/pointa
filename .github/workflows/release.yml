@@ -61,7 +61,7 @@ jobs:
         working-directory: android
         env:
           POINTAT_SERVER_URL: ${{ secrets.POINTAT_SERVER_URL }}
-        run: ./gradlew --no-daemon test assembleRelease
+        run: ./gradlew --no-daemon test assembleDomesticRelease
 
       - name: Package release assets
         env:
@@ -70,12 +70,12 @@ jobs:
           set -euo pipefail
           mkdir -p dist
           apk_name="pointa-${GITHUB_REF_NAME}.apk"
-          cp android/app/build/outputs/apk/release/app-release.apk "dist/$apk_name"
+          cp android/app/build/outputs/apk/domestic/release/app-domestic-release.apk "dist/$apk_name"
           (
             cd dist
             sha256sum "$apk_name" > "$apk_name.sha256"
           )
-          build_config="android/app/build/generated/source/buildConfig/release/com/pointat/app/BuildConfig.java"
+          build_config="android/app/build/generated/source/buildConfig/domestic/release/com/pointa/app/BuildConfig.java"
           if grep -F 'DEFAULT_SERVER_URL_OBFUSCATED = ""' "$build_config" >/dev/null; then
             echo "Official APK is missing its encoded server URL" >&2
             exit 1

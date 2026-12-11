@@ -1,0 +1,116 @@
+default_platform(:android)
+
+def required_env(name)
+  value = ENV[name].to_s.strip
+  UI.user_error!("Missing #{name}. See fastlane/README.md for local setup.") if value.empty?
+  value
+end
+
+def required_file!(label, path)
+  expanded = File.expand_path(path)
+  UI.user_error!("#{label} not found at #{expanded}. See fastlane/README.md.") unless File.file?(expanded)
+  expanded
+end
+
+def android_release_env!
+  server_url = required_env("POINTAT_SERVER_URL")
+  UI.user_error!("POINTAT_SERVER_URL must start with wss://") unless server_url.start_with?("wss://")
+  required_file!("Android release keystore config", "android/keystore.properties")
+  required_file!(
+    "Google Play service-account JSON",
+    ENV["GOOGLE_PLAY_JSON_KEY"] || "~/.config/pointa/google-play-service-account.json"
+  )
+end
+
+platform :android do
+  desc "Build the signed global AAB and upload it to the Play internal testing track"
+  lane :play_internal do
+    upload_android_to_play(track: "internal", release_status: "completed")
+  end
+
+  desc "Build the signed global AAB and upload it to a Play track without changing listing data"
+  desc "Example: fastlane android play_upload track:production release_status:draft"
+  lane :play_upload do |options|
+    track = (options[:track] || ENV["PLAY_TRACK"] || "internal").to_s
+    release_status = (options[:release_status] || ENV["PLAY_RELEASE_STATUS"] || "draft").to_s
+    upload_android_to_play(track: track, release_status: release_status)
+  end
+
+  private_lane :upload_android_to_play do |options|
+    android_release_env!
+
+    allowed_statuses = %w[completed draft halted inProgress]
+    unless allowed_statuses.include?(options[:release_status])
+      UI.user_error!("release_status must be one of: #{allowed_statuses.join(", ")}")
+    end
+
+    gradle(
+      tasks: ["clean", "test", "bundleGlobalRelease"],
+      project_dir: "android"
+    )
+
+    aab = lane_context[SharedValues::GRADLE_AAB_OUTPUT_PATH] ||
+          "android/app/build/outputs/bundle/globalRelease/app-global-release.aab"
+    aab = required_file!("Global Android App Bundle", aab)
+
+    upload_to_play_store(
+      package_name: "com.pointa.app.global",
+      aab: aab,
+      track: options[:track],
+      release_status: options[:release_status],
+      json_key: required_file!(
+        "Google Play service-account JSON",
+        ENV["GOOGLE_PLAY_JSON_KEY"] || "~/.config/pointa/google-play-service-account.json"
+      ),
+      skip_upload_apk: true,
+      skip_upload_metadata: true,
+      skip_upload_changelogs: true,
+      skip_upload_images: true,
+      skip_upload_screenshots: true
+    )
+  end
+end
+
+platform :ios do
+  desc "Build a signed IPA and upload it to TestFlight once ios/ is present"
+  lane :beta do |options|
+    workspace = options[:workspace] || ENV["IOS_WORKSPACE"]
+    project = options[:project] || ENV["IOS_PROJECT"]
+    scheme = options[:scheme] || ENV["IOS_SCHEME"]
+    bundle_id = options[:bundle_id] || ENV["IOS_BUNDLE_ID"] || "com.pointa.app.global"
+
+    if (workspace.to_s.empty? && project.to_s.empty?) || scheme.to_s.empty?
+      UI.user_error!("Set IOS_WORKSPACE or IOS_PROJECT plus IOS_SCHEME after adding the iOS app.")
+    end
+
+    api_key = app_store_connect_api_key(
+      key_id: required_env("APP_STORE_CONNECT_KEY_ID"),
+      issuer_id: required_env("APP_STORE_CONNECT_ISSUER_ID"),
+      key_filepath: required_file!(
+        "App Store Connect API key",
+        required_env("APP_STORE_CONNECT_KEY_PATH")
+      ),
+      in_house: false
+    )
+
+    output_directory = File.expand_path("ios/build")
+    build_options = {
+      scheme: scheme,
+      export_method: "app-store",
+      output_directory: output_directory,
+      output_name: "pointa",
+      clean: true
+    }
+    build_options[:workspace] = File.expand_path(workspace) unless workspace.to_s.empty?
+    build_options[:project] = File.expand_path(project) unless project.to_s.empty?
+
+    build_app(build_options)
+
+    upload_to_testflight(
+      api_key: api_key,
+      ipa: File.join(output_directory, "pointa.ipa"),
+      app_identifier: bundle_id,
+      skip_waiting_for_build_processing: true
+    )
+  end
+end

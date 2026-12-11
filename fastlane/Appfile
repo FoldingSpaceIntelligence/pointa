@@ -1,0 +1,14 @@
+for_platform :android do
+  package_name "com.pointa.app.global"
+  json_key_file(
+    ENV["GOOGLE_PLAY_JSON_KEY"] ||
+      File.expand_path("~/.config/pointa/google-play-service-account.json")
+  )
+end
+
+for_platform :ios do
+  app_identifier ENV["IOS_BUNDLE_ID"] || "com.pointa.app.global"
+  apple_id ENV["APPLE_ID"] if ENV["APPLE_ID"] && !ENV["APPLE_ID"].empty?
+  team_id ENV["APPLE_TEAM_ID"] if ENV["APPLE_TEAM_ID"] && !ENV["APPLE_TEAM_ID"].empty?
+  itc_team_id ENV["APP_STORE_CONNECT_TEAM_ID"] if ENV["APP_STORE_CONNECT_TEAM_ID"] && !ENV["APP_STORE_CONNECT_TEAM_ID"].empty?
+end

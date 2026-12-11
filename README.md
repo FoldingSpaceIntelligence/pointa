@@ -93,20 +93,20 @@ Requirements: JDK 17 and an Android SDK with API 35.
 
 ```bash
 cd android
-./gradlew assembleDebug
+./gradlew assembleDomesticDebug
 ```
 
 Official release builds receive the WSS endpoint from the `POINTAT_SERVER_URL` GitHub Actions secret. The build encodes it as `DEFAULT_SERVER_URL_OBFUSCATED`; the client decodes it only at runtime.
 
 ```bash
 cd android
-POINTAT_SERVER_URL='wss://your-signal.example.com' ./gradlew assembleRelease
+POINTAT_SERVER_URL='wss://your-signal.example.com' ./gradlew assembleDomesticRelease
 ```
 
 Omit `POINTAT_SERVER_URL` for a local build that asks for a signaling server on first launch:
 
 ```bash
-./gradlew assembleRelease
+./gradlew assembleDomesticRelease
 ```
 
 The encoding prevents casual plaintext inspection; it is not a secret boundary. A client that can connect to the endpoint can eventually recover it.

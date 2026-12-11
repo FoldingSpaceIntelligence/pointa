@@ -9,6 +9,9 @@ local.properties
 *.iml
 android/release.keystore
 android/keystore.properties
+fastlane/credentials/
+fastlane/report.xml
+fastlane/test_output/
 
 # Local release artifacts
 dist/

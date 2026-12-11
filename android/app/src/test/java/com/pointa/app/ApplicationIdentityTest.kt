@@ -1,11 +1,16 @@
 package com.pointa.app
 
-import org.junit.Assert.assertEquals
+import org.junit.Assert.assertTrue
 import org.junit.Test
 
 class ApplicationIdentityTest {
     @Test
     fun `application id uses pointa brand`() {
-        assertEquals("com.pointa.app", BuildConfig.APPLICATION_ID)
+        assertTrue(
+            BuildConfig.APPLICATION_ID in setOf(
+                "com.pointa.app",
+                "com.pointa.app.global",
+            ),
+        )
     }
 }

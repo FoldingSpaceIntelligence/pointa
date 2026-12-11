@@ -63,8 +63,8 @@ docker compose -f docker-compose.public.yml logs -f coturn
 
 ```bash
 cd android
-./gradlew assembleRelease
-# app/build/outputs/apk/release/app-release.apk
+./gradlew assembleDomesticRelease
+# app/build/outputs/apk/domestic/release/app-domestic-release.apk
 ```
 
 首启会弹窗要求填服务器地址；不填不能进入两个主流程。
@@ -75,7 +75,7 @@ cd android
 
 ```bash
 export POINTAT_SERVER_URL='wss://<你的信令域名>'
-./gradlew assembleRelease
+./gradlew assembleDomesticRelease
 ```
 
 生成的 `BuildConfig.DEFAULT_SERVER_URL_OBFUSCATED` 会在运行时解码为默认地址；用户仍可长按 logo 修改。`POINTAT_SERVER_URL` 未设置时得到空值，即本地自建版。
