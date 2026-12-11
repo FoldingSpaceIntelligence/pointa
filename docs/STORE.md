@@ -40,6 +40,25 @@ be used for new store listings or APP filing.
 Private signing keys, keystores, profiles, and passwords must stay outside the
 repository.
 
+## Created store records
+
+The following records were created on 2026-12-11 as empty app shells. A created
+record is not a submitted or approved release.
+
+| Store | Record ID | Listing name | Identifier | Current state |
+|---|---|---|---|---|
+| Google Play | `4974105262012220112` | pointa | `com.pointa.app.global` | Draft; paid app selected |
+| App Store Connect | `6845852957` | 指点一下 | `com.pointa.app.cn` | Free; Mainland China only; no build uploaded |
+| App Store Connect | `6845853338` | pointa: remote help | `com.pointa.app.global` | Paid price not set; 174 regions outside Mainland China; no build uploaded |
+
+Apple's global `pointa` listing name was already in use, so the overseas App
+Store record uses `pointa: remote help`. The in-app brand remains `pointa`, and
+the listing name can be changed later if the name becomes available.
+
+Initial Android price/payment setup, overseas iOS price, privacy answers,
+screenshots, builds, and review submissions still need to be completed for each
+record.
+
 ## HarmonyOS release signing
 
 The HarmonyOS release signing identity was created on 2026-12-11:

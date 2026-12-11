@@ -29,14 +29,18 @@ listing already exists.
 | Platform | Market | Working name | Identifier | Price | Status |
 |---|---|---|---|---|---|
 | Android | Mainland China | 指点一下 | `com.pointa.app` | Free | Current reference client |
-| Android | Google Play / overseas | pointa | `com.pointa.app.global` | Paid up front | Planned flavor |
-| iOS | Mainland China | 指点一下 | `com.pointa.app.cn` | Free | Research / planned |
-| iOS | Overseas App Store | pointa | `com.pointa.app.global` | Paid up front | Research / planned |
+| Android | Google Play / overseas | pointa | `com.pointa.app.global` | Paid up front | Draft store record; build not uploaded |
+| iOS | Mainland China | 指点一下 | `com.pointa.app.cn` | Free | Free price and China-only availability set; no build |
+| iOS | Overseas App Store | pointa: remote help | `com.pointa.app.global` | Paid up front | Record outside China; price not set; no build |
 | HarmonyOS | Mainland China | 指点一下 | `com.pointa.app.hos` | Free | Signing ready; client planned |
 
 Android and iOS may use related identifiers because the stores are separate
 ecosystems. The market variants still need separate build configurations,
 listing records, signing profiles where required, and release evidence.
+
+Apple's global `pointa` listing name was already in use, so the overseas App
+Store listing currently uses `pointa: remote help`. The in-app brand remains
+`pointa`.
 
 Do not use the legacy `com.pointat.app` identifier for any new listing.
 
