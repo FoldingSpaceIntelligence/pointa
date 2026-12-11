@@ -15,6 +15,14 @@ For _fastlane_ installation instructions, see [Installing _fastlane_](https://do
 
 ## Android
 
+### android validate_credentials
+
+```sh
+[bundle exec] fastlane android validate_credentials
+```
+
+Validate the Google Play service-account JSON without uploading anything
+
 ### android play_internal
 
 ```sh

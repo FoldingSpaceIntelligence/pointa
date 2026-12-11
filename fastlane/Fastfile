@@ -2,27 +2,35 @@ default_platform(:android)
 
 def required_env(name)
   value = ENV[name].to_s.strip
-  UI.user_error!("Missing #{name}. See fastlane/README.md for local setup.") if value.empty?
+  UI.user_error!("Missing #{name}. See fastlane/LOCAL.md for local setup.") if value.empty?
   value
 end
 
 def required_file!(label, path)
   expanded = File.expand_path(path)
-  UI.user_error!("#{label} not found at #{expanded}. See fastlane/README.md.") unless File.file?(expanded)
+  UI.user_error!("#{label} not found at #{expanded}. See fastlane/LOCAL.md.") unless File.file?(expanded)
   expanded
+end
+
+def google_play_key_path
+  ENV["GOOGLE_PLAY_JSON_KEY"] || "~/.config/pointa/google-play-service-account.json"
 end
 
 def android_release_env!
   server_url = required_env("POINTAT_SERVER_URL")
   UI.user_error!("POINTAT_SERVER_URL must start with wss://") unless server_url.start_with?("wss://")
   required_file!("Android release keystore config", "android/keystore.properties")
-  required_file!(
-    "Google Play service-account JSON",
-    ENV["GOOGLE_PLAY_JSON_KEY"] || "~/.config/pointa/google-play-service-account.json"
-  )
+  required_file!("Google Play service-account JSON", google_play_key_path)
 end
 
 platform :android do
+  desc "Validate the Google Play service-account JSON without uploading anything"
+  lane :validate_credentials do
+    validate_play_store_json_key(
+      json_key: required_file!("Google Play service-account JSON", google_play_key_path)
+    )
+  end
+
   desc "Build the signed global AAB and upload it to the Play internal testing track"
   lane :play_internal do
     upload_android_to_play(track: "internal", release_status: "completed")
@@ -58,10 +66,7 @@ platform :android do
       aab: aab,
       track: options[:track],
       release_status: options[:release_status],
-      json_key: required_file!(
-        "Google Play service-account JSON",
-        ENV["GOOGLE_PLAY_JSON_KEY"] || "~/.config/pointa/google-play-service-account.json"
-      ),
+      json_key: required_file!("Google Play service-account JSON", google_play_key_path),
       skip_upload_apk: true,
       skip_upload_metadata: true,
       skip_upload_changelogs: true,

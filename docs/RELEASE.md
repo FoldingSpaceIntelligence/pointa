@@ -34,8 +34,14 @@ The Android project has two product flavors:
 - `domestic`: `com.pointa.app`, used by the public GitHub release;
 - `global`: `com.pointa.app.global`, used by Google Play.
 
-After completing the one-time setup in [fastlane/README.md](../fastlane/README.md),
-upload the signed global bundle to internal testing with:
+After completing the one-time setup in [fastlane/LOCAL.md](../fastlane/LOCAL.md),
+validate the Google Play credential without uploading anything:
+
+```bash
+fastlane android validate_credentials
+```
+
+Then upload the signed global bundle to internal testing with:
 
 ```bash
 fastlane android play_internal
