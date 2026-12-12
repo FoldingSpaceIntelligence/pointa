@@ -42,6 +42,7 @@ final class WebRTCSession: NSObject {
     private var dataChannel: RTCDataChannel?
     private var pendingCandidates: [RTCIceCandidate] = []
     private var hasRemoteDescription = false
+    private var captureOutputSize: ScreenCaptureEncoderProfile.Size?
 
     init(role: Role, iceServers: [WebRTCIceServer]) {
         self.role = role
@@ -173,6 +174,7 @@ final class WebRTCSession: NSObject {
     }
 
     func capture(pixelBuffer: CVPixelBuffer, timestampNs: Int64, rotation: RTCVideoRotation = ._0) {
+        updateCaptureOutputFormatIfNeeded(for: pixelBuffer)
         videoCapturer?.capture(
             pixelBuffer,
             timestampNs: timestampNs,
@@ -258,12 +260,28 @@ final class WebRTCSession: NSObject {
         guard let videoSource else {
             return
         }
-        videoSource.adaptOutputFormat(toWidth: 1280, height: 720, fps: 15)
         let track = Self.factory.videoTrack(
             with: videoSource,
             trackId: "pointa-screen"
         )
         peerConnection.add(track, streamIds: ["pointa"])
+    }
+
+    private func updateCaptureOutputFormatIfNeeded(for pixelBuffer: CVPixelBuffer) {
+        guard let videoSource,
+              let size = ScreenCaptureEncoderProfile.outputSize(
+                  width: CVPixelBufferGetWidth(pixelBuffer),
+                  height: CVPixelBufferGetHeight(pixelBuffer)
+              ),
+              size != captureOutputSize else {
+            return
+        }
+        captureOutputSize = size
+        videoSource.adaptOutputFormat(
+            toWidth: Int32(size.width),
+            height: Int32(size.height),
+            fps: 15
+        )
     }
 
     private func createAnnotationChannel() {

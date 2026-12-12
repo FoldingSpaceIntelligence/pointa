@@ -6,7 +6,7 @@ struct HomeView: View {
 
     @State private var pendingMode: HomeViewModel.Mode?
     @State private var showServerSettings = false
-    @State private var showLearnerBroadcastPrompt = false
+    @State private var learnerNavigationScheduled = false
 
     private var displayName: String {
         Bundle.main.object(forInfoDictionaryKey: "CFBundleDisplayName") as? String
@@ -30,13 +30,21 @@ struct HomeView: View {
 
             roleCard(
                 title: "我不会",
-                subtitle: "家人会看到屏幕，但不能控制",
+                subtitle: "点击后开始共享屏幕",
                 symbol: "questionmark",
                 foreground: .white,
                 background: Color.pointaGreen,
                 iconBackground: Color.white.opacity(0.15)
             ) {
                 choose(.learner)
+            }
+            .overlay {
+                if !model.needsServerURL, !model.isScreenSharing {
+                    BroadcastPickerTriggerView()
+                        .frame(maxWidth: .infinity, maxHeight: .infinity)
+                        .clipShape(RoundedRectangle(cornerRadius: 26, style: .continuous))
+                        .accessibilityLabel("我不会，开始共享屏幕")
+                }
             }
 
             roleCard(
@@ -93,22 +101,18 @@ struct HomeView: View {
             .presentationDetents([.height(380)])
             .presentationDragIndicator(.visible)
         }
-        .sheet(isPresented: $showLearnerBroadcastPrompt) {
-            learnerBroadcastPrompt
-                .presentationDetents([.height(330)])
-                .presentationDragIndicator(.visible)
-                .interactiveDismissDisabled(false)
-        }
         .onAppear {
             model.startReplayKitReceiver()
+            learnerNavigationScheduled = false
         }
         .onChange(of: model.isScreenSharing) { _, sharing in
-            guard sharing, showLearnerBroadcastPrompt else {
+            guard sharing, !learnerNavigationScheduled else {
                 return
             }
-            showLearnerBroadcastPrompt = false
+            learnerNavigationScheduled = true
+            model.mode = .learner
             Task {
-                try? await Task.sleep(for: .milliseconds(350))
+                try? await Task.sleep(for: .milliseconds(220))
                 navigate(.learner)
             }
         }
@@ -192,42 +196,10 @@ struct HomeView: View {
         model.mode = mode
         switch mode {
         case .learner:
-            if model.isScreenSharing {
-                navigate(.learner)
-            } else {
-                showLearnerBroadcastPrompt = true
-            }
+            navigate(.learner)
         case .teacher:
             navigate(.teacher)
         }
-    }
-
-    private var learnerBroadcastPrompt: some View {
-        VStack(spacing: 18) {
-            VStack(spacing: 7) {
-                Text("先开始共享屏幕")
-                    .font(.system(size: 22, weight: .bold))
-                    .foregroundStyle(Color.pointaInk)
-                Text("点击下方录制按钮，在系统弹窗里选择“指点一下”，完成后会自动进入房间号页面")
-                    .font(.system(size: 13))
-                    .foregroundStyle(Color.pointaMuted)
-                    .multilineTextAlignment(.center)
-            }
-
-            BroadcastStartButton()
-
-            Button("取消") {
-                showLearnerBroadcastPrompt = false
-                model.mode = .learner
-            }
-            .font(.system(size: 14))
-            .foregroundStyle(Color.pointaMuted)
-            .frame(maxWidth: .infinity, minHeight: 44)
-        }
-        .padding(.horizontal, 24)
-        .padding(.top, 24)
-        .padding(.bottom, 14)
-        .background(Color.pointaCanvas.ignoresSafeArea())
     }
 }
 

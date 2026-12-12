@@ -67,7 +67,7 @@ final class HomeViewModel: ObservableObject {
     private var annotationExpiryTask: Task<Void, Never>?
     private var strokeExpiryTasks: [String: Task<Void, Never>] = [:]
     private var screenSharingExpiryTask: Task<Void, Never>?
-    private let pointerLens = PointerLensPiPController()
+    private let pointerLens: any PointerLensControlling
     private static let customServerKey = "pointa.ios.customServerURL"
 
     var needsServerURL: Bool {
@@ -88,16 +88,20 @@ final class HomeViewModel: ObservableObject {
         phase != .idle || roomCode != nil
     }
 
-    init(environment: [String: String] = ProcessInfo.processInfo.environment) {
+    init(
+        environment: [String: String] = ProcessInfo.processInfo.environment,
+        pointerLens: (any PointerLensControlling)? = nil
+    ) {
         serverURL = ServerConfiguration.bundledURL?.absoluteString
             ?? environment["POINTAT_SERVER_URL"]
             ?? UserDefaults.standard.string(forKey: Self.customServerKey)
             ?? ""
+        self.pointerLens = pointerLens ?? PointerLensPiPController()
 
-        pointerLens.onActiveChanged = { [weak self] active in
+        self.pointerLens.onActiveChanged = { [weak self] active in
             self?.isPointerLensActive = active
         }
-        pointerLens.onError = { [weak self] message in
+        self.pointerLens.onError = { [weak self] message in
             self?.pointerLensError = message
         }
     }
@@ -415,7 +419,7 @@ final class HomeViewModel: ObservableObject {
         }
     }
 
-    private func handleAnnotationData(_ data: Data) {
+    func handleAnnotationData(_ data: Data) {
         guard let raw = String(data: data, encoding: .utf8),
               let message = try? AnnotationMessage(jsonString: raw) else {
             return
@@ -438,6 +442,7 @@ final class HomeViewModel: ObservableObject {
     private func present(_ annotation: PointAnnotation) {
         annotationExpiryTask?.cancel()
         remoteAnnotationPoint = annotation
+        refreshPointerLensAnnotations()
         let ttl = annotation.ttl
         annotationExpiryTask = Task { [weak self] in
             try? await Task.sleep(for: .milliseconds(ttl))

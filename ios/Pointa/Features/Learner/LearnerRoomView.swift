@@ -10,6 +10,11 @@ struct LearnerRoomView: View {
 
     var body: some View {
         ZStack {
+            PointerLensPiPHost(displayLayer: model.pointerLensDisplayLayer)
+                .frame(maxWidth: .infinity, maxHeight: .infinity)
+                .ignoresSafeArea()
+                .accessibilityHidden(true)
+
             Color.pointaCanvas.ignoresSafeArea()
 
             VStack(spacing: 0) {
@@ -36,11 +41,6 @@ struct LearnerRoomView: View {
             .padding(.horizontal, 24)
             .padding(.top, 28)
             .padding(.bottom, 24)
-
-            PointerLensPiPHost(displayLayer: model.pointerLensDisplayLayer)
-                .frame(width: 1, height: 1)
-                .opacity(0.01)
-                .allowsHitTesting(false)
         }
         .navigationBarBackButtonHidden(true)
         .onAppear {

@@ -15,10 +15,12 @@
 		197A932CCCC253364EB99D06 /* ServerConfiguration.swift in Sources */ = {isa = PBXBuildFile; fileRef = 90CD6B55AB1C1509EC7A4906 /* ServerConfiguration.swift */; };
 		206541D2DC361C9C204D9490 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 6CA968B1EED0B8BEF0BD4DB2 /* Assets.xcassets */; };
 		212B39C6742D47627506ABB8 /* WebRTCSession.swift in Sources */ = {isa = PBXBuildFile; fileRef = 663CEA12395AFAB05AF8A48B /* WebRTCSession.swift */; };
+		21E4AD943B3722FD148581A0 /* ScreenCaptureEncoderProfileTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1A71D7C81A44A0121FAE8BE9 /* ScreenCaptureEncoderProfileTests.swift */; };
 		32FDE97DFE16A3AD5BFAA25D /* BroadcastPickerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = CC7ADB952F38DEB4ACBEBEEA /* BroadcastPickerView.swift */; };
 		351930DAB4D13AEA7A6B3AFB /* SessionCallView.swift in Sources */ = {isa = PBXBuildFile; fileRef = D5618FC7C4088EEA86E88DFE /* SessionCallView.swift */; };
 		3E0655A77AAAC7ABE1A4B7B3 /* PointerLensOverlay.swift in Sources */ = {isa = PBXBuildFile; fileRef = 72A7B44965C03C7DA9151160 /* PointerLensOverlay.swift */; };
 		4DC05792F3F7936BD4A62958 /* SampleHandler.swift in Sources */ = {isa = PBXBuildFile; fileRef = 647C875E20EB74AE534145E5 /* SampleHandler.swift */; };
+		69327AAF713277795FB18DFF /* HomeViewModelTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 29147CDEFF46CA85E6429C4F /* HomeViewModelTests.swift */; };
 		6AF2F7C1F6BAA08C43F08038 /* LearnerRoomView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9B0FA337018BCDC3BAB3F5BC /* LearnerRoomView.swift */; };
 		6DA93B61A06C3316592F10F3 /* HomeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 86C125432E47F988B7282D57 /* HomeView.swift */; };
 		76D3319AD410E42BD08E48EE /* WebRTCSignalMapper.swift in Sources */ = {isa = PBXBuildFile; fileRef = A237BBC5E26D5243D9BBBA44 /* WebRTCSignalMapper.swift */; };
@@ -33,10 +35,12 @@
 		B054AD20E1106FBFB3F03905 /* HomeViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 75DC3870EFA2D6ED6646DA66 /* HomeViewModel.swift */; };
 		BC9900341967905B9ED6171C /* ServerSettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 26E676D30FFB6742529EACC4 /* ServerSettingsView.swift */; };
 		C93820FB6B2F82FB93F51EE5 /* PointerLensLabView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6D1EED10E1153ACD548FDD7D /* PointerLensLabView.swift */; };
+		D1DE737932939C39640C2043 /* ScreenCaptureEncoderProfile.swift in Sources */ = {isa = PBXBuildFile; fileRef = E344D2C1D08A32E84EB62AC0 /* ScreenCaptureEncoderProfile.swift */; };
 		D3F6CF4A1B53F214BF30320F /* PointerLensGeometryTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = AEF777A5A40B2E6F1162499E /* PointerLensGeometryTests.swift */; };
 		DBE316164E58FFB95616CFB8 /* WebRTCSignalMapperTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = F9781B9E2EBE531053E0A4B3 /* WebRTCSignalMapperTests.swift */; };
 		DFE99EE8F24712B5D685F84C /* ProtocolMessages.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2A066500159CA328A2F8F1FB /* ProtocolMessages.swift */; };
 		F7CC9285B8F4A8DB4130EA4D /* PointaBroadcast.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = DE45FDF88218644C2C3B6393 /* PointaBroadcast.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		FE5F1CA76D7E685D3FC3D3BD /* BroadcastPickerTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 62BABBC0B087C6804B324EA9 /* BroadcastPickerTests.swift */; };
 		FE6818ACF52B98EB969820FB /* IceConfigurationLoaderTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6D224EFECC800BC829069902 /* IceConfigurationLoaderTests.swift */; };
 /* End PBXBuildFile section */
 
@@ -73,7 +77,9 @@
 
 /* Begin PBXFileReference section */
 		10EE60D93F8BCFCEC776D2DC /* PointaApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PointaApp.swift; sourceTree = "<group>"; };
+		1A71D7C81A44A0121FAE8BE9 /* ScreenCaptureEncoderProfileTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScreenCaptureEncoderProfileTests.swift; sourceTree = "<group>"; };
 		26E676D30FFB6742529EACC4 /* ServerSettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ServerSettingsView.swift; sourceTree = "<group>"; };
+		29147CDEFF46CA85E6429C4F /* HomeViewModelTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomeViewModelTests.swift; sourceTree = "<group>"; };
 		2A066500159CA328A2F8F1FB /* ProtocolMessages.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProtocolMessages.swift; sourceTree = "<group>"; };
 		2BB4F74CBBDA584AEBF8EED2 /* PointerLensGeometry.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PointerLensGeometry.swift; sourceTree = "<group>"; };
 		30739A14B5933A6E3E2A539A /* PointaTests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = PointaTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
@@ -84,6 +90,7 @@
 		471C8BBA0DCF195708F0DF4A /* RemoteVideoSurface.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RemoteVideoSurface.swift; sourceTree = "<group>"; };
 		5A393CA7B5DB15BE3E9A1853 /* ProtocolMessagesTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProtocolMessagesTests.swift; sourceTree = "<group>"; };
 		60C890689E79611629856D68 /* TeacherKeypadView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TeacherKeypadView.swift; sourceTree = "<group>"; };
+		62BABBC0B087C6804B324EA9 /* BroadcastPickerTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BroadcastPickerTests.swift; sourceTree = "<group>"; };
 		647C875E20EB74AE534145E5 /* SampleHandler.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SampleHandler.swift; sourceTree = "<group>"; };
 		655DA5EC229EDD9B5ADE61FF /* IceConfigurationLoader.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = IceConfigurationLoader.swift; sourceTree = "<group>"; };
 		663CEA12395AFAB05AF8A48B /* WebRTCSession.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WebRTCSession.swift; sourceTree = "<group>"; };
@@ -106,6 +113,7 @@
 		D0AFC3656782D1D4BD083F73 /* ServerConfigurationTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ServerConfigurationTests.swift; sourceTree = "<group>"; };
 		D5618FC7C4088EEA86E88DFE /* SessionCallView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SessionCallView.swift; sourceTree = "<group>"; };
 		DE45FDF88218644C2C3B6393 /* PointaBroadcast.appex */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = "wrapper.app-extension"; path = PointaBroadcast.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		E344D2C1D08A32E84EB62AC0 /* ScreenCaptureEncoderProfile.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScreenCaptureEncoderProfile.swift; sourceTree = "<group>"; };
 		F44FC5E8FE88550CFD12F312 /* ReplayKitFrameReceiver.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ReplayKitFrameReceiver.swift; sourceTree = "<group>"; };
 		F8E2B99514BE0B7E21EB3D72 /* RootView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RootView.swift; sourceTree = "<group>"; };
 		F9781B9E2EBE531053E0A4B3 /* WebRTCSignalMapperTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WebRTCSignalMapperTests.swift; sourceTree = "<group>"; };
@@ -186,9 +194,12 @@
 		8DECCD9471ECE8DF2F3538BE /* PointaTests */ = {
 			isa = PBXGroup;
 			children = (
+				62BABBC0B087C6804B324EA9 /* BroadcastPickerTests.swift */,
+				29147CDEFF46CA85E6429C4F /* HomeViewModelTests.swift */,
 				6D224EFECC800BC829069902 /* IceConfigurationLoaderTests.swift */,
 				AEF777A5A40B2E6F1162499E /* PointerLensGeometryTests.swift */,
 				5A393CA7B5DB15BE3E9A1853 /* ProtocolMessagesTests.swift */,
+				1A71D7C81A44A0121FAE8BE9 /* ScreenCaptureEncoderProfileTests.swift */,
 				D0AFC3656782D1D4BD083F73 /* ServerConfigurationTests.swift */,
 				F9781B9E2EBE531053E0A4B3 /* WebRTCSignalMapperTests.swift */,
 			);
@@ -261,6 +272,7 @@
 			isa = PBXGroup;
 			children = (
 				655DA5EC229EDD9B5ADE61FF /* IceConfigurationLoader.swift */,
+				E344D2C1D08A32E84EB62AC0 /* ScreenCaptureEncoderProfile.swift */,
 				90CD6B55AB1C1509EC7A4906 /* ServerConfiguration.swift */,
 				6BB5A491FE092EEDAA550DC2 /* SignalingClient.swift */,
 				663CEA12395AFAB05AF8A48B /* WebRTCSession.swift */,
@@ -419,9 +431,12 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				FE5F1CA76D7E685D3FC3D3BD /* BroadcastPickerTests.swift in Sources */,
+				69327AAF713277795FB18DFF /* HomeViewModelTests.swift in Sources */,
 				FE6818ACF52B98EB969820FB /* IceConfigurationLoaderTests.swift in Sources */,
 				D3F6CF4A1B53F214BF30320F /* PointerLensGeometryTests.swift in Sources */,
 				A230D44BF0045D1DCA13209D /* ProtocolMessagesTests.swift in Sources */,
+				21E4AD943B3722FD148581A0 /* ScreenCaptureEncoderProfileTests.swift in Sources */,
 				9BAD0F63C9305B685266BB72 /* ServerConfigurationTests.swift in Sources */,
 				DBE316164E58FFB95616CFB8 /* WebRTCSignalMapperTests.swift in Sources */,
 			);
@@ -454,6 +469,7 @@
 				0CF0A445E4BF034758D836F9 /* RemoteVideoView.swift in Sources */,
 				03EE2852AC9CDED918083283 /* ReplayKitFrameReceiver.swift in Sources */,
 				7F6FB161C2B5AC9057668B97 /* RootView.swift in Sources */,
+				D1DE737932939C39640C2043 /* ScreenCaptureEncoderProfile.swift in Sources */,
 				197A932CCCC253364EB99D06 /* ServerConfiguration.swift in Sources */,
 				BC9900341967905B9ED6171C /* ServerSettingsView.swift in Sources */,
 				351930DAB4D13AEA7A6B3AFB /* SessionCallView.swift in Sources */,

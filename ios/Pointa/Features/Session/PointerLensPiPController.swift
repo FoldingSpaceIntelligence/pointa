@@ -4,7 +4,26 @@ import SwiftUI
 import UIKit
 
 @MainActor
-final class PointerLensPiPController: NSObject {
+protocol PointerLensControlling: AnyObject {
+    var displayLayer: AVSampleBufferDisplayLayer { get }
+    var onActiveChanged: ((Bool) -> Void)? { get set }
+    var onError: ((String) -> Void)? { get set }
+
+    func start() -> Bool
+    func stop()
+    func update(
+        image: CGImage,
+        target: CGPoint?,
+        strokes: [StrokeAnnotation]
+    )
+    func updateAnnotations(
+        target: CGPoint?,
+        strokes: [StrokeAnnotation]
+    )
+}
+
+@MainActor
+final class PointerLensPiPController: NSObject, PointerLensControlling {
     let displayLayer = AVSampleBufferDisplayLayer()
 
     var onActiveChanged: ((Bool) -> Void)?

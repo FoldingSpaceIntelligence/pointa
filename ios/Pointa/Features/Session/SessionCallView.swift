@@ -6,6 +6,8 @@ struct SessionCallView: View {
 
     @State private var waitExpired = false
     @State private var returnedHome = false
+    @State private var controlsVisible = true
+    @State private var hideControlsTask: Task<Void, Never>?
 
     var body: some View {
         ZStack {
@@ -83,35 +85,58 @@ struct SessionCallView: View {
                     .clipShape(Capsule())
                     .padding(.bottom, 112)
 
-                HStack(spacing: 26) {
-                    Button {
-                        model.toggleMicrophone()
-                    } label: {
-                        Image(systemName: model.isMicrophoneMuted ? "mic.slash.fill" : "mic.fill")
-                            .font(.system(size: 22, weight: .medium))
-                            .foregroundStyle(Color.white)
-                            .frame(width: 58, height: 58)
-                            .background(Color.white.opacity(0.16))
-                            .clipShape(Circle())
-                    }
-                    .buttonStyle(.plain)
-                    .accessibilityLabel(model.isMicrophoneMuted ? "打开麦克风" : "关闭麦克风")
+                Group {
+                    if controlsVisible {
+                        HStack(spacing: 26) {
+                            Button {
+                                model.toggleMicrophone()
+                                scheduleControlsHide()
+                            } label: {
+                                Image(systemName: model.isMicrophoneMuted ? "mic.slash.fill" : "mic.fill")
+                                    .font(.system(size: 22, weight: .medium))
+                                    .foregroundStyle(Color.white)
+                                    .frame(width: 58, height: 58)
+                                    .background(Color.white.opacity(0.16))
+                                    .clipShape(Circle())
+                            }
+                            .buttonStyle(.plain)
+                            .accessibilityLabel(model.isMicrophoneMuted ? "打开麦克风" : "关闭麦克风")
 
-                    Button {
-                        model.endSession()
-                        returnHome()
-                    } label: {
-                        Image(systemName: "phone.down.fill")
-                            .font(.system(size: 22, weight: .semibold))
-                            .foregroundStyle(Color.white)
-                            .frame(width: 60, height: 60)
-                            .background(Color.pointaCoral)
-                            .clipShape(Circle())
+                            Button {
+                                model.endSession()
+                                returnHome()
+                            } label: {
+                                Image(systemName: "phone.down.fill")
+                                    .font(.system(size: 22, weight: .semibold))
+                                    .foregroundStyle(Color.white)
+                                    .frame(width: 60, height: 60)
+                                    .background(Color.pointaCoral)
+                                    .clipShape(Circle())
+                            }
+                            .buttonStyle(.plain)
+                            .accessibilityLabel("挂断")
+                        }
+                        .transition(.opacity.combined(with: .scale(scale: 0.92)))
+                    } else {
+                        HStack {
+                            Spacer()
+                            Button {
+                                showControls()
+                            } label: {
+                                Text("控制")
+                                    .font(.system(size: 11, weight: .semibold))
+                                    .foregroundStyle(Color.white)
+                                    .frame(width: 52, height: 40)
+                                    .background(Color.black.opacity(0.58))
+                                    .clipShape(RoundedRectangle(cornerRadius: 12, style: .continuous))
+                            }
+                            .buttonStyle(.plain)
+                            .accessibilityLabel("显示通话控制")
+                        }
+                        .padding(.horizontal, 16)
                     }
-                    .buttonStyle(.plain)
-                    .accessibilityLabel("挂断")
                 }
-                .padding(.bottom, 30)
+                .padding(.bottom, controlsVisible ? 30 : 84)
             }
         }
         .navigationBarBackButtonHidden(true)
@@ -126,11 +151,44 @@ struct SessionCallView: View {
                 waitExpired = true
             }
         }
-        .onChange(of: model.phase) { _, phase in
-            if phase == .idle {
-                returnHome()
+        .onAppear {
+            if model.phase == .paired {
+                scheduleControlsHide()
             }
         }
+        .onDisappear {
+            hideControlsTask?.cancel()
+        }
+        .onChange(of: model.phase) { _, phase in
+            switch phase {
+            case .idle:
+                returnHome()
+            case .paired:
+                scheduleControlsHide()
+            default:
+                break
+            }
+        }
+    }
+
+    private func scheduleControlsHide() {
+        hideControlsTask?.cancel()
+        hideControlsTask = Task {
+            try? await Task.sleep(for: .seconds(2.5))
+            guard !Task.isCancelled, model.phase == .paired else {
+                return
+            }
+            withAnimation(.easeOut(duration: 0.2)) {
+                controlsVisible = false
+            }
+        }
+    }
+
+    private func showControls() {
+        withAnimation(.easeOut(duration: 0.18)) {
+            controlsVisible = true
+        }
+        scheduleControlsHide()
     }
 
     private func returnHome() {
