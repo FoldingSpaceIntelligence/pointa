@@ -1,12 +1,14 @@
 import { common } from '@kit.AbilityKit';
 import { ScreenCaptureProbe } from '../capture/ScreenCaptureProbe';
+import { BUILTIN_SERVER_URL } from '../config/BuiltinServerUrl';
 import { ServerMessage } from '../protocol/messages';
 import { SignalingClient } from '../signaling/SignalingClient';
 
 @Entry
 @Component
 struct Index {
-  @State private serverUrl: string = 'wss://your-signal.example.com';
+  @State private serverUrl: string = BUILTIN_SERVER_URL;
+  @State private serverConfigured: boolean = BUILTIN_SERVER_URL.length > 0;
   @State private roomId: string = '';
   @State private joinId: string = '';
   @State private status: string = '未连接';
@@ -21,11 +23,11 @@ struct Index {
   }
 
   private createClient(): SignalingClient {
-    return new SignalingClient({
-      onConnected: () => {
+    return new SignalingClient(
+      (): void => {
         this.status = '信令服务已连接';
       },
-      onMessage: (message: ServerMessage) => {
+      (message: ServerMessage): void => {
         switch (message.type) {
           case 'registered':
             this.roomId = message.id;
@@ -51,16 +53,20 @@ struct Index {
             break;
         }
       },
-      onFailure: (message: string) => {
+      (message: string): void => {
         this.status = `连接失败：${message}`;
       },
-      onClosed: () => {
+      (): void => {
         this.status = '信令连接已关闭';
       }
-    });
+    );
   }
 
   private startLearner(): void {
+    if (this.serverUrl.length === 0) {
+      this.status = '请先配置信令服务';
+      return;
+    }
     this.roomId = '';
     this.role = 'learner';
     this.status = '正在申请房间数字';
@@ -70,6 +76,10 @@ struct Index {
   }
 
   private startTeacher(): void {
+    if (this.serverUrl.length === 0) {
+      this.status = '请先配置信令服务';
+      return;
+    }
     if (!/^\d{6}$/.test(this.joinId.trim())) {
       this.status = '请输入 6 位数字';
       return;
@@ -119,10 +129,20 @@ struct Index {
           .backgroundColor('#EDF7F3')
           .borderRadius(12)
 
-        TextInput({ text: this.serverUrl, placeholder: 'wss://signal.example.com' })
-          .onChange((value: string) => {
-            this.serverUrl = value.trim();
-          })
+        if (this.serverConfigured) {
+          Text('官方连接服务已配置')
+            .fontSize(14)
+            .fontColor('#6B675F')
+            .width('100%')
+            .padding(12)
+            .backgroundColor('#EFEAE2')
+            .borderRadius(10)
+        } else {
+          TextInput({ text: this.serverUrl, placeholder: 'wss://signal.example.com' })
+            .onChange((value: string) => {
+              this.serverUrl = value.trim();
+            })
+        }
 
         Divider()
 

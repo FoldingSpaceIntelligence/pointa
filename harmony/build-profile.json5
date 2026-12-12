@@ -4,8 +4,10 @@
     "products": [
       {
         "name": "default",
+        "compileSdkVersion": "26.0.1",
         "signingConfig": "default",
         "compatibleSdkVersion": "5.0.3(15)",
+        "targetSdkVersion": "26.0.1",
         "runtimeOS": "HarmonyOS"
       }
     ],

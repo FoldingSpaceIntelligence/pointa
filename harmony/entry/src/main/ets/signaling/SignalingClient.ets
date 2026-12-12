@@ -15,19 +15,23 @@ import {
 const DOMAIN = 0x0000;
 const TAG = 'PointaSignal';
 
-export interface SignalingEvents {
-  onConnected(): void;
-  onMessage(message: ServerMessage): void;
-  onFailure(message: string): void;
-  onClosed(): void;
-}
-
 export class SignalingClient {
   private socket: webSocket.WebSocket | undefined = undefined;
-  private events: SignalingEvents;
+  private onConnected: () => void;
+  private onMessage: (message: ServerMessage) => void;
+  private onFailure: (message: string) => void;
+  private onClosed: () => void;
 
-  constructor(events: SignalingEvents) {
-    this.events = events;
+  constructor(
+    onConnected: () => void,
+    onMessage: (message: ServerMessage) => void,
+    onFailure: (message: string) => void,
+    onClosed: () => void
+  ) {
+    this.onConnected = onConnected;
+    this.onMessage = onMessage;
+    this.onFailure = onFailure;
+    this.onClosed = onClosed;
   }
 
   connect(url: string, role: 'learner' | 'teacher', roomId: string = ''): void {
@@ -35,10 +39,10 @@ export class SignalingClient {
     this.socket = webSocket.createWebSocket();
     this.socket.on('open', (error: BusinessError) => {
       if (error) {
-        this.events.onFailure(error.message);
+        this.onFailure(error.message);
         return;
       }
-      this.events.onConnected();
+      this.onConnected();
       if (role === 'learner') {
         this.register();
       } else {
@@ -47,31 +51,31 @@ export class SignalingClient {
     });
     this.socket.on('message', (error: BusinessError, value: string | ArrayBuffer) => {
       if (error) {
-        this.events.onFailure(error.message);
+        this.onFailure(error.message);
         return;
       }
       if (typeof value !== 'string') {
-        this.events.onFailure('unexpected binary signaling message');
+        this.onFailure('unexpected binary signaling message');
         return;
       }
       try {
-        this.events.onMessage(parseServerMessage(value));
+        this.onMessage(parseServerMessage(value));
       } catch (error) {
         const message = error instanceof Error ? error.message : 'invalid server message';
-        this.events.onFailure(message);
+        this.onFailure(message);
       }
     });
     this.socket.on('close', () => {
       this.socket = undefined;
-      this.events.onClosed();
+      this.onClosed();
     });
     this.socket.on('error', (error: BusinessError) => {
       hilog.error(DOMAIN, TAG, 'WebSocket error: %{public}s', error.message);
-      this.events.onFailure(error.message);
+      this.onFailure(error.message);
     });
     this.socket.connect(url, (error: BusinessError, connected: boolean) => {
       if (error) {
-        this.events.onFailure(error.message);
+        this.onFailure(error.message);
         return;
       }
       hilog.info(DOMAIN, TAG, 'connect result: %{public}s', String(connected));
@@ -108,12 +112,12 @@ export class SignalingClient {
 
   private send(message: ClientMessage): void {
     if (!this.socket) {
-      this.events.onFailure('signaling socket is not connected');
+      this.onFailure('signaling socket is not connected');
       return;
     }
     this.socket.send(JSON.stringify(message), (error: BusinessError) => {
       if (error) {
-        this.events.onFailure(error.message);
+        this.onFailure(error.message);
       }
     });
   }

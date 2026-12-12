@@ -52,9 +52,9 @@ Not implemented:
 
 ## Local toolchain
 
-The project requires DevEco Studio and a HarmonyOS SDK with API 15 or newer.
-This workstation currently does not have `devecostudio`, `hvigorw`, `ohpm`, or
-`hdc`, so the HAP cannot be compiled or installed here yet.
+The project can be built with DevEco Studio or Huawei Command Line Tools
+26.0.1, which bundles the HarmonyOS 26.0.1 SDK. The project remains compatible
+with API 15 devices.
 
 Check the local toolchain:
 
@@ -69,13 +69,33 @@ cd harmony/protocol
 bun test
 ```
 
-After installing DevEco Studio:
+Build with the command-line tools:
 
-1. Open the `harmony/` directory as a project.
-2. Let DevEco download the compatible API 15 SDK.
-3. Configure a local debug signing certificate.
-4. Run `hvigorw assembleHap` or use the IDE Run action.
-5. Test screen capture and microphone permission on a physical device.
+```bash
+export DEVECO_SDK_HOME=/path/to/command-line-tools/sdk
+export PATH="/path/to/command-line-tools/bin:$PATH"
+
+ohpm install --all
+hvigorw assembleHap --mode module \
+  -p product=default \
+  -p module=entry@default \
+  -p buildMode=debug \
+  --no-daemon
+```
+
+Public builds must not embed a signaling endpoint. Official test and release
+builds generate the encoded endpoint before compiling:
+
+```bash
+POINTAT_SERVER_URL='wss://<private-endpoint>' \
+  node scripts/generate-server-config.mjs
+
+# Build here, then restore the checked-in empty value.
+node scripts/generate-server-config.mjs --clear
+```
+
+Sign the resulting HAP with the Huawei release certificate and profile. Keep
+the keystore, profile, password, and signed HAP outside Git.
 
 Do not commit `.p12`, `.cer`, `.p7b`, passwords, HAP files, or store
 credentials.
