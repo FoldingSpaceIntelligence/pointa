@@ -102,6 +102,34 @@ final class ProtocolMessagesTests: XCTestCase {
         XCTAssertEqual(value.ttl, 3000)
     }
 
+    func testAndroidPointWithoutMetadataUsesSafeDefaults() throws {
+        let message = try AnnotationMessage(
+            jsonString: #"{"type":"point","x":0.42,"y":0.64}"#
+        )
+
+        guard case .point(let point) = message else {
+            return XCTFail("expected point")
+        }
+        XCTAssertFalse(point.id.isEmpty)
+        XCTAssertEqual(point.point.x, 0.42, accuracy: 0.0001)
+        XCTAssertEqual(point.point.y, 0.64, accuracy: 0.0001)
+        XCTAssertEqual(point.ttl, 3000)
+    }
+
+    func testAndroidStrokeWithoutMetadataUsesSafeDefaults() throws {
+        let message = try AnnotationMessage(
+            jsonString: #"{"type":"stroke","points":[[0.1,0.2],[0.3,0.4]],"width":7}"#
+        )
+
+        guard case .stroke(let stroke) = message else {
+            return XCTFail("expected stroke")
+        }
+        XCTAssertFalse(stroke.id.isEmpty)
+        XCTAssertEqual(stroke.points.count, 2)
+        XCTAssertEqual(stroke.width, 7, accuracy: 0.0001)
+        XCTAssertEqual(stroke.ttl, 3000)
+    }
+
     private func jsonObject(_ value: String) throws -> [String: Any] {
         let data = try XCTUnwrap(value.data(using: .utf8))
         return try XCTUnwrap(

@@ -18,37 +18,31 @@ struct BroadcastPickerView: UIViewRepresentable {
 
 struct BroadcastStartButton: View {
     var body: some View {
-        HStack(spacing: 16) {
-            VStack(alignment: .leading, spacing: 4) {
-                Text("开始共享屏幕")
-                    .font(.system(size: 17, weight: .bold))
-                    .foregroundStyle(Color.pointaInk)
-                Text("点击右侧录制按钮，再选择“指点一下”")
-                    .font(.system(size: 12))
-                    .foregroundStyle(Color.pointaMuted)
-                    .fixedSize(horizontal: false, vertical: true)
-            }
-
-            Spacer(minLength: 0)
-            BroadcastPickerView()
-                .frame(width: 72, height: 72)
-                .background(Color.pointaCanvas)
-                .clipShape(Circle())
-                .overlay {
-                    Circle()
-                        .stroke(Color.pointaCoral, lineWidth: 3)
+        ZStack {
+            HStack(spacing: 12) {
+                Image(systemName: "record.circle")
+                    .font(.system(size: 22, weight: .semibold))
+                VStack(alignment: .leading, spacing: 3) {
+                    Text("开始共享屏幕")
+                        .font(.system(size: 17, weight: .bold))
+                    Text("点击这里，在系统弹窗选择“指点一下”")
+                        .font(.system(size: 12))
+                        .opacity(0.78)
                 }
-                .shadow(color: Color.pointaCoral.opacity(0.22), radius: 10, y: 5)
+                Spacer(minLength: 0)
+            }
+            .foregroundStyle(Color.white)
+            .padding(.horizontal, 18)
+            .frame(maxWidth: .infinity, minHeight: 76)
+            .background(Color.pointaGreen)
+            .clipShape(RoundedRectangle(cornerRadius: 18, style: .continuous))
+
+            BroadcastPickerView()
+                .opacity(0.02)
+                .frame(maxWidth: .infinity, maxHeight: .infinity)
         }
-        .padding(.horizontal, 18)
-        .padding(.vertical, 14)
         .frame(maxWidth: .infinity)
-        .background(Color.white)
-        .clipShape(RoundedRectangle(cornerRadius: 18, style: .continuous))
-        .overlay {
-            RoundedRectangle(cornerRadius: 18, style: .continuous)
-                .stroke(Color.pointaCoral.opacity(0.55), lineWidth: 1.5)
-        }
+        .contentShape(RoundedRectangle(cornerRadius: 18, style: .continuous))
         .accessibilityElement(children: .combine)
         .accessibilityLabel("开始共享屏幕")
         .accessibilityHint("打开系统广播选择器")

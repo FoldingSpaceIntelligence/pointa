@@ -73,7 +73,12 @@ class LearnerActivity : Activity() {
                 ScreenShareService.ACTION_ENDED -> {
                     startRequested = false
                     serviceStarted = false
-                    showEnded("这通连接已经结束")
+                    Toast.makeText(
+                        this@LearnerActivity,
+                        "家人已结束这次帮助",
+                        Toast.LENGTH_SHORT
+                    ).show()
+                    returnHome()
                 }
                 ScreenShareService.ACTION_ERROR -> {
                     startRequested = false

@@ -277,25 +277,28 @@ enum AnnotationMessage: Equatable, Sendable {
         case "clear":
             self = .clear
         case "point":
-            guard let id = value["id"] as? String,
-                  let x = value["x"] as? Double,
+            guard let x = value["x"] as? Double,
                   let y = value["y"] as? Double,
-                  let point = AnnotationPoint(x: x, y: y),
-                  let ttl = value["ttl"] as? Int,
-                  ttl > 0 else {
+                  let point = AnnotationPoint(x: x, y: y) else {
                 throw ProtocolError.invalidMessage("invalid point annotation")
             }
-            self = .point(PointAnnotation(id: id, point: point, ttl: min(ttl, 3000)))
+            let id = value["id"] as? String ?? "android-point-\(UUID().uuidString)"
+            let ttl = value["ttl"] as? Int ?? 3000
+            self = .point(
+                PointAnnotation(
+                    id: id,
+                    point: point,
+                    ttl: min(max(ttl, 1), 3000)
+                )
+            )
         case "stroke":
-            guard let id = value["id"] as? String,
-                  let rawPoints = value["points"] as? [[Double]],
-                  !rawPoints.isEmpty,
-                  let width = value["width"] as? Double,
-                  width > 0,
-                  let ttl = value["ttl"] as? Int,
-                  ttl > 0 else {
+            guard let rawPoints = value["points"] as? [[Double]],
+                  !rawPoints.isEmpty else {
                 throw ProtocolError.invalidMessage("invalid stroke annotation")
             }
+            let id = value["id"] as? String ?? "android-stroke-\(UUID().uuidString)"
+            let width = value["width"] as? Double ?? 7
+            let ttl = value["ttl"] as? Int ?? 3000
             let points = rawPoints.compactMap { values -> AnnotationPoint? in
                 guard values.count == 2 else {
                     return nil
@@ -309,8 +312,8 @@ enum AnnotationMessage: Equatable, Sendable {
                 StrokeAnnotation(
                     id: id,
                     points: points,
-                    width: min(width, 64),
-                    ttl: min(ttl, 3000)
+                    width: min(max(width, 1), 64),
+                    ttl: min(max(ttl, 1), 3000)
                 )
             )
         default:
