@@ -30,17 +30,17 @@ pointa 只指点，不控制手机，不录像，不要求账号。
 
 ## 分支与构建
 
-长期分支只有 `main`。`main` 必须能通过 CI。不设 `develop`，也不设长期 `release/*`。发布是打在 `main` 上的附注标签 `vX.Y.Z`，不是一条分支。标签必须等于 `android/app/build.gradle` 的 `versionName`，每次上架 APK 都要提高 `versionCode`。
+长期分支是 `dev` 和 `main`。日常开发从最新的 `dev` 建短分支，功能变更通过 PR 合回 `dev`。`dev` 必须能通过 CI。`main` 只接收已经验证过的 `dev` 变更，或发布相关的合并。不要把功能分支直接合进 `main`。不设长期 `release/*`。发布是打在 `main` 上的附注标签 `vX.Y.Z`，不是一条分支。标签必须等于 `android/app/build.gradle` 的 `versionName`，每次上架 APK 都要提高 `versionCode`。
 
-开始改代码前，从最新的 `main` 建短分支：
+开始改代码前，从最新的 `dev` 建短分支：
 
 ```text
 <type>/<kebab-topic>
 ```
 
-`type` 与下面的 commit type 相同，例如 `fix/learner-mic`、`feat/call-controls`。一个分支一件事。合回 `main` 用 PR。代理不要 push、不要开 PR、不要 force-push，除非用户在当次对话里明确要求。
+`type` 与下面的 commit type 相同，例如 `fix/learner-mic`、`feat/call-controls`。一个分支一件事。合回 `dev` 用 PR。代理不要 push、不要开 PR、不要 force-push，除非用户在当次对话里明确要求。
 
-CI（`.github/workflows/ci.yml`）在推送到 `main` 和所有 PR 上跑三项。改了哪一块，就在本地跑对应命令，再声称完成：
+CI（`.github/workflows/ci.yml`）在推送到 `main`、`dev` 和所有 PR 上跑三项。改了哪一块，就在本地跑对应命令，再声称完成：
 
 | 范围 | 命令 |
 |---|---|
@@ -69,7 +69,7 @@ docs: add bilingual brand header to READMEs
 
 正文写为什么，不要罗列文件名。一次提交一件事。版本发布提交用 `release: vX.Y.Z`。
 
-用户没有明确要求提交时，不要 `git commit`，不要 `git push`。不要改 git config，不要 `--no-verify`，不要 force-push `main`。提交说明用 HEREDOC 传入。
+用户没有明确要求提交时，不要 `git commit`，不要 `git push`。不要改 git config，不要 `--no-verify`，不要 force-push `dev` 或 `main`。提交说明用 HEREDOC 传入。
 
 ## 代理协作
 
