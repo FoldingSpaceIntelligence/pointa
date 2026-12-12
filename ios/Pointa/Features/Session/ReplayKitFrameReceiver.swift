@@ -12,6 +12,7 @@ final class ReplayKitFrameReceiver {
     func start(onFrame: @escaping (CVPixelBuffer, Int64, CGImage) -> Void) {
         stop()
         self.onFrame = onFrame
+        discardStaleFrame()
         timer = Timer.scheduledTimer(withTimeInterval: 0.1, repeats: true) { [weak self] _ in
             Task { @MainActor in
                 self?.readLatestFrame()
@@ -75,6 +76,22 @@ final class ReplayKitFrameReceiver {
             Int64(Date().timeIntervalSince1970 * 1_000_000_000),
             cgImage
         )
+    }
+
+    private func discardStaleFrame() {
+        lastModificationDate = nil
+        guard let container = FileManager.default.containerURL(
+            forSecurityApplicationGroupIdentifier: appGroupIdentifier
+        ) else {
+            return
+        }
+        let url = container.appendingPathComponent("pointa-screen-frame.jpg")
+        if FileManager.default.fileExists(atPath: url.path) {
+            try? FileManager.default.removeItem(at: url)
+        }
+        if FileManager.default.fileExists(atPath: url.path) {
+            lastModificationDate = Date()
+        }
     }
 
     private var appGroupIdentifier: String {
