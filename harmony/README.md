@@ -40,12 +40,18 @@ Implemented feasibility slices:
   reference signaling server;
 - request HarmonyOS system screen-capture consent;
 - record a local H.264/AAC MP4 probe for device validation.
+- calculate pointer-lens focus regions and normalized annotation mapping;
+- exercise a draggable, resizable ArkUI pointer-lens lab inside the app.
+- run a standard WebRTC session inside ArkWeb with `RTCPeerConnection`,
+  microphone, system screen-capture consent, and an `annotations` DataChannel;
 
 Not implemented:
 
-- WebRTC peer connection, encoded media transport, or remote rendering;
+- production background screen sharing while the HAP is outside the foreground;
+- native WebRTC transport as a replacement for the ArkWeb feasibility path;
 - voice streaming through the app;
 - annotation overlay while using another app;
+- Picture in Picture or system float-view integration for the pointer lens;
 - AppGallery signing setup in the local project;
 - a physical-device evidence run;
 - store submission or public distribution.

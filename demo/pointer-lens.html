@@ -1,0 +1,815 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>指点镜交互示意</title>
+  <style>
+    :root {
+      --canvas: #eee7da;
+      --paper: #faf7ef;
+      --ink: #211e19;
+      --muted: #6d675d;
+      --line: #cfc5b4;
+      --orange: #e94f2c;
+      --orange-soft: #ffdfd4;
+      --green: #17695a;
+      --blue: #4c6f91;
+      --phone: #171816;
+      --screen: #f7f8f5;
+      --shadow: 0 24px 70px rgba(45, 39, 30, 0.18);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      color: var(--ink);
+      background:
+        linear-gradient(rgba(74, 68, 57, 0.055) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(74, 68, 57, 0.055) 1px, transparent 1px),
+        var(--canvas);
+      background-size: 28px 28px;
+      font-family: "Avenir Next", "PingFang SC", sans-serif;
+      letter-spacing: 0;
+    }
+
+    button {
+      font: inherit;
+    }
+
+    .page {
+      width: min(1180px, calc(100% - 36px));
+      margin: 0 auto;
+      padding: 54px 0 76px;
+    }
+
+    .eyebrow {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 18px;
+      color: var(--green);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
+    .eyebrow::before {
+      width: 28px;
+      height: 2px;
+      background: var(--green);
+      content: "";
+    }
+
+    h1 {
+      max-width: 850px;
+      margin: 0;
+      font-family: "Songti SC", "STSong", serif;
+      font-size: clamp(36px, 5.8vw, 68px);
+      font-weight: 700;
+      line-height: 1.03;
+    }
+
+    .intro {
+      max-width: 760px;
+      margin: 22px 0 0;
+      color: var(--muted);
+      font-size: 18px;
+      line-height: 1.75;
+    }
+
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      margin: 34px 0 26px;
+      padding-top: 22px;
+      border-top: 1px solid var(--line);
+    }
+
+    .toolbar-label {
+      margin-right: 5px;
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .mode-switch {
+      display: flex;
+      gap: 4px;
+      padding: 4px;
+      background: rgba(255, 255, 255, 0.48);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+    }
+
+    .mode-switch button {
+      min-height: 38px;
+      padding: 0 16px;
+      color: var(--muted);
+      background: transparent;
+      border: 0;
+      border-radius: 7px;
+      cursor: pointer;
+    }
+
+    .mode-switch button[aria-pressed="true"] {
+      color: var(--paper);
+      background: var(--ink);
+    }
+
+    .replay {
+      min-height: 46px;
+      margin-left: auto;
+      padding: 0 18px;
+      color: var(--ink);
+      background: var(--orange-soft);
+      border: 1px solid #e7b6a8;
+      border-radius: 9px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .comparison {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 84px minmax(0, 1fr);
+      gap: 24px;
+      align-items: center;
+    }
+
+    .example {
+      min-width: 0;
+    }
+
+    .example-title {
+      display: flex;
+      align-items: baseline;
+      gap: 12px;
+      margin: 0 0 14px;
+      font-family: "Songti SC", "STSong", serif;
+      font-size: clamp(23px, 3vw, 32px);
+    }
+
+    .example-index {
+      color: var(--orange);
+      font-family: "Avenir Next", sans-serif;
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+    }
+
+    .example-copy {
+      min-height: 50px;
+      margin: 0 0 18px;
+      color: var(--muted);
+      font-size: 15px;
+      line-height: 1.65;
+    }
+
+    .phone-shell {
+      position: relative;
+      width: min(100%, 356px);
+      aspect-ratio: 356 / 708;
+      margin: 0 auto;
+      padding: 10px;
+      overflow: hidden;
+      background: var(--phone);
+      border: 1px solid #050505;
+      border-radius: 46px;
+      box-shadow: var(--shadow);
+    }
+
+    .phone-speaker {
+      position: absolute;
+      top: 19px;
+      left: 50%;
+      z-index: 8;
+      width: 82px;
+      height: 22px;
+      background: #050505;
+      border-radius: 999px;
+      transform: translateX(-50%);
+    }
+
+    .phone-screen {
+      position: relative;
+      height: 100%;
+      overflow: hidden;
+      background: var(--screen);
+      border-radius: 37px;
+    }
+
+    .status-bar {
+      display: flex;
+      justify-content: space-between;
+      padding: 14px 22px 8px;
+      color: #222;
+      font-size: 10px;
+      font-weight: 700;
+    }
+
+    .app-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 58px;
+      padding: 4px 16px 10px;
+      border-bottom: 1px solid #e0e2df;
+    }
+
+    .back {
+      color: #4d7f6c;
+      font-size: 22px;
+    }
+
+    .app-title {
+      font-size: 17px;
+      font-weight: 700;
+    }
+
+    .target-button {
+      position: relative;
+      z-index: 2;
+      min-width: 52px;
+      height: 32px;
+      color: white;
+      background: #248c69;
+      border-radius: 16px;
+      font-size: 13px;
+      line-height: 32px;
+      text-align: center;
+    }
+
+    .hero-photo {
+      position: relative;
+      height: 230px;
+      margin: 12px;
+      overflow: hidden;
+      background:
+        linear-gradient(135deg, rgba(255, 255, 255, 0.15), transparent 35%),
+        linear-gradient(155deg, #91b7a8 0 28%, #d6ae75 28% 48%, #cf725c 48% 66%, #6d7f85 66%);
+    }
+
+    .hero-photo::after {
+      position: absolute;
+      right: 22px;
+      bottom: 20px;
+      width: 92px;
+      height: 136px;
+      background: rgba(245, 236, 218, 0.88);
+      border-radius: 50% 50% 10% 10% / 38% 38% 8% 8%;
+      box-shadow: -72px 64px 0 -38px rgba(64, 75, 73, 0.32);
+      content: "";
+      transform: rotate(6deg);
+    }
+
+    .photo-meta {
+      padding: 4px 18px 14px;
+    }
+
+    .photo-title {
+      margin-bottom: 8px;
+      font-size: 17px;
+      font-weight: 700;
+    }
+
+    .photo-detail {
+      color: #727971;
+      font-size: 11px;
+      line-height: 1.55;
+    }
+
+    .list-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 50px;
+      padding: 0 18px;
+      border-top: 1px solid #e2e4e1;
+      color: #343834;
+      font-size: 13px;
+    }
+
+    .chevron {
+      width: 7px;
+      height: 7px;
+      border-top: 1.5px solid #9ca19d;
+      border-right: 1.5px solid #9ca19d;
+      transform: rotate(45deg);
+    }
+
+    .voice-bubble {
+      position: absolute;
+      right: 14px;
+      bottom: 86px;
+      left: 72px;
+      z-index: 5;
+      padding: 14px 16px;
+      color: var(--paper);
+      background: rgba(31, 29, 26, 0.92);
+      border-radius: 16px 16px 4px 16px;
+      box-shadow: 0 12px 28px rgba(31, 29, 26, 0.22);
+      font-size: 13px;
+      line-height: 1.55;
+      opacity: 0;
+      transform: translateY(12px);
+      transition: opacity 240ms ease, transform 240ms ease;
+    }
+
+    .voice-bubble strong {
+      color: #ff9a7e;
+    }
+
+    .example.is-voice .voice-bubble {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .system-mark {
+      position: absolute;
+      top: 55px;
+      right: 79px;
+      z-index: 6;
+      width: 76px;
+      height: 42px;
+      border: 3px solid var(--orange);
+      border-radius: 50%;
+      opacity: 0;
+      pointer-events: none;
+      transform: rotate(-7deg) scale(0.82);
+    }
+
+    .example.is-system .system-mark {
+      opacity: 1;
+      animation: markPulse 1.25s cubic-bezier(.2, .8, .25, 1);
+    }
+
+    .lens {
+      position: absolute;
+      top: 52%;
+      right: 12px;
+      z-index: 10;
+      width: 190px;
+      padding: 8px;
+      color: var(--ink);
+      background: rgba(250, 247, 239, 0.98);
+      border: 1px solid rgba(33, 30, 25, 0.22);
+      border-radius: 18px;
+      box-shadow: 0 18px 40px rgba(24, 21, 18, 0.27);
+      cursor: grab;
+      opacity: 0;
+      touch-action: none;
+      transform: translateY(18px) scale(0.92);
+      transition: opacity 260ms ease, transform 300ms cubic-bezier(.2, .9, .25, 1.1);
+      user-select: none;
+    }
+
+    .example.is-lens .lens {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+
+    .lens:active {
+      cursor: grabbing;
+    }
+
+    .lens-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 2px 7px;
+      color: var(--muted);
+      font-size: 9px;
+      font-weight: 800;
+      letter-spacing: 0.07em;
+    }
+
+    .lens-live {
+      color: var(--green);
+    }
+
+    .lens-screen {
+      position: relative;
+      height: 164px;
+      overflow: hidden;
+      background: #f7f8f5;
+      border: 1px solid #d5d8d4;
+      border-radius: 10px;
+    }
+
+    .mini-status {
+      height: 15px;
+      padding: 4px 8px;
+      color: #777;
+      font-size: 4px;
+    }
+
+    .mini-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 24px;
+      padding: 0 7px;
+      border-bottom: 1px solid #dfe1de;
+      font-size: 6px;
+      font-weight: 700;
+    }
+
+    .mini-button {
+      position: relative;
+      z-index: 2;
+      width: 29px;
+      height: 15px;
+      color: white;
+      background: #248c69;
+      border-radius: 8px;
+      font-size: 5px;
+      line-height: 15px;
+      text-align: center;
+    }
+
+    .mini-photo {
+      height: 82px;
+      margin: 5px 6px;
+      background: linear-gradient(155deg, #91b7a8 0 28%, #d6ae75 28% 48%, #cf725c 48% 66%, #6d7f85 66%);
+    }
+
+    .mini-row {
+      height: 19px;
+      margin: 0 6px;
+      border-top: 1px solid #e0e2df;
+    }
+
+    .lens-mark {
+      position: absolute;
+      top: 16px;
+      right: 4px;
+      width: 42px;
+      height: 27px;
+      border: 2.5px solid var(--orange);
+      border-radius: 50%;
+      pointer-events: none;
+      animation: lensPulse 1.25s ease-in-out infinite;
+      transform: rotate(-8deg);
+    }
+
+    .lens-caption {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 3px 2px;
+      font-size: 11px;
+      font-weight: 700;
+      line-height: 1.35;
+    }
+
+    .lens-dot {
+      flex: 0 0 auto;
+      width: 8px;
+      height: 8px;
+      background: var(--orange);
+      border-radius: 50%;
+      box-shadow: 0 0 0 4px var(--orange-soft);
+    }
+
+    .drag-hint {
+      margin-top: 5px;
+      color: var(--muted);
+      font-size: 8px;
+      text-align: right;
+    }
+
+    .middle-note {
+      color: var(--muted);
+      text-align: center;
+    }
+
+    .middle-note::before,
+    .middle-note::after {
+      display: block;
+      width: 46px;
+      height: 1px;
+      margin: 11px auto;
+      background: var(--line);
+      content: "";
+    }
+
+    .middle-note strong {
+      display: block;
+      color: var(--orange);
+      font-family: "Songti SC", serif;
+      font-size: 24px;
+    }
+
+    .closing {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 36px;
+      margin-top: 58px;
+      padding-top: 28px;
+      border-top: 1px solid var(--line);
+    }
+
+    .closing h2 {
+      margin: 0 0 12px;
+      font-family: "Songti SC", serif;
+      font-size: 30px;
+    }
+
+    .closing p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 15px;
+      line-height: 1.75;
+    }
+
+    .boundary {
+      padding-left: 24px;
+      border-left: 3px solid var(--orange);
+    }
+
+    .boundary strong {
+      display: block;
+      margin-bottom: 8px;
+      color: var(--ink);
+      font-size: 15px;
+    }
+
+    @keyframes lensPulse {
+      0%, 100% {
+        opacity: 0.75;
+        transform: rotate(-8deg) scale(0.96);
+      }
+      50% {
+        opacity: 1;
+        transform: rotate(-8deg) scale(1.08);
+      }
+    }
+
+    @keyframes markPulse {
+      0% {
+        opacity: 0;
+        transform: rotate(-7deg) scale(0.7);
+      }
+      25% {
+        opacity: 1;
+      }
+      75% {
+        opacity: 1;
+        transform: rotate(-7deg) scale(1.08);
+      }
+      100% {
+        opacity: 0;
+        transform: rotate(-7deg) scale(1.18);
+      }
+    }
+
+    @media (max-width: 820px) {
+      .page {
+        padding-top: 34px;
+      }
+
+      .comparison {
+        grid-template-columns: 1fr;
+      }
+
+      .middle-note {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+      }
+
+      .middle-note::before,
+      .middle-note::after {
+        width: 46px;
+        margin: 0;
+      }
+
+      .middle-note strong {
+        font-size: 18px;
+      }
+
+      .closing {
+        grid-template-columns: 1fr;
+      }
+
+      .boundary {
+        padding: 20px 0 0;
+        border-top: 3px solid var(--orange);
+        border-left: 0;
+      }
+
+      .replay {
+        margin-left: 0;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        scroll-behavior: auto !important;
+        animation-duration: 0.001ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.001ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <div class="eyebrow">Pointa interaction study</div>
+    <h1>老师说“点右上角”，<br>到底是哪一个？</h1>
+    <p class="intro">
+      “指点镜”不是把红圈盖进微信。它是一扇浮在外面的小窗，里面显示老师看到的同一块屏幕，并在真正的位置上圈出来。先看只靠语音，再看指点镜。
+    </p>
+
+    <div class="toolbar" role="group" aria-label="演示控制">
+      <span class="toolbar-label">看两种效果</span>
+      <div class="mode-switch">
+        <button id="voiceMode" type="button" aria-pressed="false">只靠语音</button>
+        <button id="lensMode" type="button" aria-pressed="true">用指点镜</button>
+      </div>
+      <button class="replay" id="replay" type="button">老师圈一下</button>
+    </div>
+
+    <section class="comparison" aria-label="语音与指点镜对比">
+      <article id="voiceExample" class="example">
+        <h2 class="example-title">
+          <span class="example-index">01 / 语音</span>
+          知道“右上角”，还是不确定
+        </h2>
+        <p class="example-copy">
+          老师说的是屏幕右上角的绿色“完成”按钮。学习者听到“右上角”，却还要猜是返回箭头、三个点，还是完成按钮。
+        </p>
+        <div class="phone-shell">
+          <div class="phone-speaker"></div>
+          <div class="phone-screen">
+            <div class="status-bar"><span>10:24</span><span>5G&nbsp;&nbsp;84%</span></div>
+            <div class="app-head">
+              <div class="back">‹</div>
+              <div class="app-title">照片</div>
+              <div class="target-button">完成</div>
+            </div>
+            <div class="hero-photo"></div>
+            <div class="photo-meta">
+              <div class="photo-title">海边合影</div>
+              <div class="photo-detail">今天 09:18 · 相册</div>
+            </div>
+            <div class="list-row"><span>共享</span><span class="chevron"></span></div>
+            <div class="list-row"><span>添加到相簿</span><span class="chevron"></span></div>
+            <div class="list-row"><span>删除照片</span><span class="chevron"></span></div>
+            <div class="voice-bubble">
+              老师：<strong>“点右上角那个按钮”</strong><br>
+              右上角有三个元素，到底是哪一个？
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <div class="middle-note" aria-hidden="true"><strong>换成</strong></div>
+
+      <article id="lensExample" class="example is-lens">
+        <h2 class="example-title">
+          <span class="example-index">02 / 指点镜</span>
+          小窗里保留位置，再放大目标
+        </h2>
+        <p class="example-copy">
+          小窗是老师共享画面的副本。红圈落在原画面的右上角，放大后能看清圈的是“完成”。它还能拖动，不会挡住学习者操作。
+        </p>
+        <div class="phone-shell">
+          <div class="phone-speaker"></div>
+          <div class="phone-screen">
+            <div class="status-bar"><span>10:24</span><span>5G&nbsp;&nbsp;84%</span></div>
+            <div class="app-head">
+              <div class="back">‹</div>
+              <div class="app-title">照片</div>
+              <div class="target-button">完成</div>
+            </div>
+            <div class="hero-photo"></div>
+            <div class="photo-meta">
+              <div class="photo-title">海边合影</div>
+              <div class="photo-detail">今天 09:18 · 相册</div>
+            </div>
+            <div class="list-row"><span>共享</span><span class="chevron"></span></div>
+            <div class="list-row"><span>添加到相簿</span><span class="chevron"></span></div>
+            <div class="list-row"><span>删除照片</span><span class="chevron"></span></div>
+
+            <div class="system-mark" aria-hidden="true"></div>
+            <div class="lens" id="lens" role="img" aria-label="可拖动的指点镜，显示老师圈住了右上角完成按钮">
+              <div class="lens-head">
+                <span>POINTA · 指点镜</span>
+                <span class="lens-live">家人正在帮你</span>
+              </div>
+              <div class="lens-screen">
+                <div class="mini-status">10:24</div>
+                <div class="mini-head">
+                  <span>‹</span>
+                  <span>照片</span>
+                  <span class="mini-button">完成</span>
+                </div>
+                <div class="mini-photo"></div>
+                <div class="mini-row"></div>
+                <div class="mini-row"></div>
+                <div class="lens-mark"></div>
+              </div>
+              <div class="lens-caption">
+                <span class="lens-dot"></span>
+                <span>老师圈的是右上角“完成”</span>
+              </div>
+              <div class="drag-hint">按住小窗可以拖走</div>
+            </div>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <section class="closing">
+      <div>
+        <h2>它能解决什么</h2>
+        <p>
+          它把“按钮长什么样”和“按钮在整屏的哪个位置”同时放在老师圈出的画面里。学习者不用再把“右上角”翻译成自己的猜测，也能看到圈内按钮的文字、颜色和形状。
+        </p>
+      </div>
+      <div class="boundary">
+        <strong>它和 Android 全屏悬浮层的区别</strong>
+        <p>
+          Android 的红圈可以直接盖在目标按钮上。指点镜是独立小窗，圈画只出现在小窗内；学习者需要把小窗和实际屏幕对照。它更接近“视频会议批注 + 画中画”，但能在 iOS 和鸿蒙 NEXT 上合法落地。
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const voiceExample = document.querySelector("#voiceExample");
+    const lensExample = document.querySelector("#lensExample");
+    const voiceMode = document.querySelector("#voiceMode");
+    const lensMode = document.querySelector("#lensMode");
+    const replay = document.querySelector("#replay");
+    const lens = document.querySelector("#lens");
+    const phoneScreen = lens.closest(".phone-screen");
+
+    function setMode(mode) {
+      const isVoice = mode === "voice";
+      voiceExample.classList.toggle("is-voice", isVoice);
+      voiceExample.classList.toggle("is-system", !isVoice);
+      lensExample.classList.toggle("is-lens", !isVoice);
+      voiceMode.setAttribute("aria-pressed", String(isVoice));
+      lensMode.setAttribute("aria-pressed", String(!isVoice));
+    }
+
+    voiceMode.addEventListener("click", () => setMode("voice"));
+    lensMode.addEventListener("click", () => setMode("lens"));
+
+    replay.addEventListener("click", () => {
+      voiceExample.classList.remove("is-system");
+      requestAnimationFrame(() => {
+        voiceExample.classList.add("is-system");
+      });
+      lensExample.classList.remove("is-lens");
+      requestAnimationFrame(() => {
+        lensExample.classList.add("is-lens");
+      });
+    });
+
+    let dragging = false;
+    let offsetX = 0;
+    let offsetY = 0;
+
+    lens.addEventListener("pointerdown", (event) => {
+      dragging = true;
+      const rect = lens.getBoundingClientRect();
+      offsetX = event.clientX - rect.left;
+      offsetY = event.clientY - rect.top;
+      lens.setPointerCapture(event.pointerId);
+    });
+
+    lens.addEventListener("pointermove", (event) => {
+      if (!dragging) return;
+      const parentRect = phoneScreen.getBoundingClientRect();
+      const lensRect = lens.getBoundingClientRect();
+      const maxLeft = parentRect.width - lensRect.width - 5;
+      const maxTop = parentRect.height - lensRect.height - 5;
+      const left = Math.max(5, Math.min(maxLeft, event.clientX - parentRect.left - offsetX));
+      const top = Math.max(45, Math.min(maxTop, event.clientY - parentRect.top - offsetY));
+      lens.style.left = `${left}px`;
+      lens.style.top = `${top}px`;
+      lens.style.right = "auto";
+    });
+
+    lens.addEventListener("pointerup", () => {
+      dragging = false;
+    });
+
+    lens.addEventListener("pointercancel", () => {
+      dragging = false;
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,4 @@
+POINTA_BUNDLE_IDENTIFIER = com.pointa.app.global
+POINTA_DISPLAY_NAME = pointa
+POINTA_APP_GROUP_ID = group.com.pointa.app.global
+POINTA_SERVER_URL_OBFUSCATED =

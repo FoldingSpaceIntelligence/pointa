@@ -1,0 +1,992 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		03EE2852AC9CDED918083283 /* ReplayKitFrameReceiver.swift in Sources */ = {isa = PBXBuildFile; fileRef = F44FC5E8FE88550CFD12F312 /* ReplayKitFrameReceiver.swift */; };
+		07BF70FED201692BFEB800C8 /* SignalingClient.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6BB5A491FE092EEDAA550DC2 /* SignalingClient.swift */; };
+		0CF0A445E4BF034758D836F9 /* RemoteVideoView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BECD439BA4C3A1C915630E7E /* RemoteVideoView.swift */; };
+		152F217CD909FD8F37F2D1FD /* WebRTC in Frameworks */ = {isa = PBXBuildFile; productRef = DC55C9D5A4BA38C7D849B333 /* WebRTC */; };
+		197A932CCCC253364EB99D06 /* ServerConfiguration.swift in Sources */ = {isa = PBXBuildFile; fileRef = 90CD6B55AB1C1509EC7A4906 /* ServerConfiguration.swift */; };
+		206541D2DC361C9C204D9490 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 6CA968B1EED0B8BEF0BD4DB2 /* Assets.xcassets */; };
+		212B39C6742D47627506ABB8 /* WebRTCSession.swift in Sources */ = {isa = PBXBuildFile; fileRef = 663CEA12395AFAB05AF8A48B /* WebRTCSession.swift */; };
+		32FDE97DFE16A3AD5BFAA25D /* BroadcastPickerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = CC7ADB952F38DEB4ACBEBEEA /* BroadcastPickerView.swift */; };
+		3E0655A77AAAC7ABE1A4B7B3 /* PointerLensOverlay.swift in Sources */ = {isa = PBXBuildFile; fileRef = 72A7B44965C03C7DA9151160 /* PointerLensOverlay.swift */; };
+		4DC05792F3F7936BD4A62958 /* SampleHandler.swift in Sources */ = {isa = PBXBuildFile; fileRef = 647C875E20EB74AE534145E5 /* SampleHandler.swift */; };
+		6DA93B61A06C3316592F10F3 /* HomeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 86C125432E47F988B7282D57 /* HomeView.swift */; };
+		76D3319AD410E42BD08E48EE /* WebRTCSignalMapper.swift in Sources */ = {isa = PBXBuildFile; fileRef = A237BBC5E26D5243D9BBBA44 /* WebRTCSignalMapper.swift */; };
+		7F6FB161C2B5AC9057668B97 /* RootView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F8E2B99514BE0B7E21EB3D72 /* RootView.swift */; };
+		8BFF7ACF1440E5A758160563 /* IceConfigurationLoader.swift in Sources */ = {isa = PBXBuildFile; fileRef = 655DA5EC229EDD9B5ADE61FF /* IceConfigurationLoader.swift */; };
+		8C0EB5775A5B5F42D8B4423B /* RemoteVideoSurface.swift in Sources */ = {isa = PBXBuildFile; fileRef = 471C8BBA0DCF195708F0DF4A /* RemoteVideoSurface.swift */; };
+		8D0B623A78D4C8667AD0BA10 /* PointerLensGeometry.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2BB4F74CBBDA584AEBF8EED2 /* PointerLensGeometry.swift */; };
+		94A030A6B5955F87B623E156 /* PointaApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 10EE60D93F8BCFCEC776D2DC /* PointaApp.swift */; };
+		9BAD0F63C9305B685266BB72 /* ServerConfigurationTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = D0AFC3656782D1D4BD083F73 /* ServerConfigurationTests.swift */; };
+		A230D44BF0045D1DCA13209D /* ProtocolMessagesTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5A393CA7B5DB15BE3E9A1853 /* ProtocolMessagesTests.swift */; };
+		B054AD20E1106FBFB3F03905 /* HomeViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 75DC3870EFA2D6ED6646DA66 /* HomeViewModel.swift */; };
+		C93820FB6B2F82FB93F51EE5 /* PointerLensLabView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6D1EED10E1153ACD548FDD7D /* PointerLensLabView.swift */; };
+		D3F6CF4A1B53F214BF30320F /* PointerLensGeometryTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = AEF777A5A40B2E6F1162499E /* PointerLensGeometryTests.swift */; };
+		DBE316164E58FFB95616CFB8 /* WebRTCSignalMapperTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = F9781B9E2EBE531053E0A4B3 /* WebRTCSignalMapperTests.swift */; };
+		DFE99EE8F24712B5D685F84C /* ProtocolMessages.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2A066500159CA328A2F8F1FB /* ProtocolMessages.swift */; };
+		F7CC9285B8F4A8DB4130EA4D /* PointaBroadcast.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = DE45FDF88218644C2C3B6393 /* PointaBroadcast.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		FE6818ACF52B98EB969820FB /* IceConfigurationLoaderTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6D224EFECC800BC829069902 /* IceConfigurationLoaderTests.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		1CECA0EA010B7041AE54B928 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = A12DF3FDD10D40FBF7710E3D /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 9606AD74D35D9711321E54FB;
+			remoteInfo = PointaBroadcast;
+		};
+		1F272580A787210BF45F437E /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = A12DF3FDD10D40FBF7710E3D /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 3DA38041CDA1E9AADAC2C1D2;
+			remoteInfo = Pointa;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		C7AEC501CCFF48E82F457F10 /* Embed Foundation Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (
+				F7CC9285B8F4A8DB4130EA4D /* PointaBroadcast.appex in Embed Foundation Extensions */,
+			);
+			name = "Embed Foundation Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
+
+/* Begin PBXFileReference section */
+		10EE60D93F8BCFCEC776D2DC /* PointaApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PointaApp.swift; sourceTree = "<group>"; };
+		2A066500159CA328A2F8F1FB /* ProtocolMessages.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProtocolMessages.swift; sourceTree = "<group>"; };
+		2BB4F74CBBDA584AEBF8EED2 /* PointerLensGeometry.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PointerLensGeometry.swift; sourceTree = "<group>"; };
+		30739A14B5933A6E3E2A539A /* PointaTests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = PointaTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		3339CC14E301FEE5BB188BBF /* Pointa.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = Pointa.entitlements; sourceTree = "<group>"; };
+		3EC46DFE1619A70A0EDDA122 /* Global.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = Global.xcconfig; sourceTree = "<group>"; };
+		4253E9BCC8F78A61AEB88AFA /* Domestic.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = Domestic.xcconfig; sourceTree = "<group>"; };
+		43CB42EDFA1D6B8243C606B8 /* PointaBroadcast.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = PointaBroadcast.entitlements; sourceTree = "<group>"; };
+		471C8BBA0DCF195708F0DF4A /* RemoteVideoSurface.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RemoteVideoSurface.swift; sourceTree = "<group>"; };
+		5A393CA7B5DB15BE3E9A1853 /* ProtocolMessagesTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProtocolMessagesTests.swift; sourceTree = "<group>"; };
+		647C875E20EB74AE534145E5 /* SampleHandler.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SampleHandler.swift; sourceTree = "<group>"; };
+		655DA5EC229EDD9B5ADE61FF /* IceConfigurationLoader.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = IceConfigurationLoader.swift; sourceTree = "<group>"; };
+		663CEA12395AFAB05AF8A48B /* WebRTCSession.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WebRTCSession.swift; sourceTree = "<group>"; };
+		6BB5A491FE092EEDAA550DC2 /* SignalingClient.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SignalingClient.swift; sourceTree = "<group>"; };
+		6CA968B1EED0B8BEF0BD4DB2 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		6D1EED10E1153ACD548FDD7D /* PointerLensLabView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PointerLensLabView.swift; sourceTree = "<group>"; };
+		6D224EFECC800BC829069902 /* IceConfigurationLoaderTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = IceConfigurationLoaderTests.swift; sourceTree = "<group>"; };
+		72A7B44965C03C7DA9151160 /* PointerLensOverlay.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PointerLensOverlay.swift; sourceTree = "<group>"; };
+		75DC3870EFA2D6ED6646DA66 /* HomeViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomeViewModel.swift; sourceTree = "<group>"; };
+		86C125432E47F988B7282D57 /* HomeView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomeView.swift; sourceTree = "<group>"; };
+		90CD6B55AB1C1509EC7A4906 /* ServerConfiguration.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ServerConfiguration.swift; sourceTree = "<group>"; };
+		A061260E0737770E3A6FFB08 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
+		A237BBC5E26D5243D9BBBA44 /* WebRTCSignalMapper.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WebRTCSignalMapper.swift; sourceTree = "<group>"; };
+		AEF777A5A40B2E6F1162499E /* PointerLensGeometryTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PointerLensGeometryTests.swift; sourceTree = "<group>"; };
+		B8B04F25674642DC4B0D4747 /* Pointa.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = Pointa.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		BECD439BA4C3A1C915630E7E /* RemoteVideoView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RemoteVideoView.swift; sourceTree = "<group>"; };
+		CC7ADB952F38DEB4ACBEBEEA /* BroadcastPickerView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BroadcastPickerView.swift; sourceTree = "<group>"; };
+		D0AFC3656782D1D4BD083F73 /* ServerConfigurationTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ServerConfigurationTests.swift; sourceTree = "<group>"; };
+		DE45FDF88218644C2C3B6393 /* PointaBroadcast.appex */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = "wrapper.app-extension"; path = PointaBroadcast.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		F44FC5E8FE88550CFD12F312 /* ReplayKitFrameReceiver.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ReplayKitFrameReceiver.swift; sourceTree = "<group>"; };
+		F8E2B99514BE0B7E21EB3D72 /* RootView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RootView.swift; sourceTree = "<group>"; };
+		F9781B9E2EBE531053E0A4B3 /* WebRTCSignalMapperTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WebRTCSignalMapperTests.swift; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		03128AD4B5C99177622AAE8B /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				152F217CD909FD8F37F2D1FD /* WebRTC in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		0BBED5505F7EA0E2B1C3D3D4 /* Resources */ = {
+			isa = PBXGroup;
+			children = (
+				6CA968B1EED0B8BEF0BD4DB2 /* Assets.xcassets */,
+				3339CC14E301FEE5BB188BBF /* Pointa.entitlements */,
+			);
+			path = Resources;
+			sourceTree = "<group>";
+		};
+		232B4FEB5188180F5BD25378 = {
+			isa = PBXGroup;
+			children = (
+				6EA4E5675FDEE1258594C8F6 /* Config */,
+				C3A086743E54108BE6808F22 /* Pointa */,
+				32E5AAACB4013880B36CBE87 /* PointaBroadcast */,
+				8DECCD9471ECE8DF2F3538BE /* PointaTests */,
+				C03AF5D2CF324E7647326132 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		32E5AAACB4013880B36CBE87 /* PointaBroadcast */ = {
+			isa = PBXGroup;
+			children = (
+				A061260E0737770E3A6FFB08 /* Info.plist */,
+				43CB42EDFA1D6B8243C606B8 /* PointaBroadcast.entitlements */,
+				647C875E20EB74AE534145E5 /* SampleHandler.swift */,
+			);
+			path = PointaBroadcast;
+			sourceTree = "<group>";
+		};
+		3BF9CC40C2AFF4D72096F307 /* Session */ = {
+			isa = PBXGroup;
+			children = (
+				CC7ADB952F38DEB4ACBEBEEA /* BroadcastPickerView.swift */,
+				471C8BBA0DCF195708F0DF4A /* RemoteVideoSurface.swift */,
+				BECD439BA4C3A1C915630E7E /* RemoteVideoView.swift */,
+				F44FC5E8FE88550CFD12F312 /* ReplayKitFrameReceiver.swift */,
+			);
+			path = Session;
+			sourceTree = "<group>";
+		};
+		6EA4E5675FDEE1258594C8F6 /* Config */ = {
+			isa = PBXGroup;
+			children = (
+				4253E9BCC8F78A61AEB88AFA /* Domestic.xcconfig */,
+				3EC46DFE1619A70A0EDDA122 /* Global.xcconfig */,
+			);
+			path = Config;
+			sourceTree = "<group>";
+		};
+		8DECCD9471ECE8DF2F3538BE /* PointaTests */ = {
+			isa = PBXGroup;
+			children = (
+				6D224EFECC800BC829069902 /* IceConfigurationLoaderTests.swift */,
+				AEF777A5A40B2E6F1162499E /* PointerLensGeometryTests.swift */,
+				5A393CA7B5DB15BE3E9A1853 /* ProtocolMessagesTests.swift */,
+				D0AFC3656782D1D4BD083F73 /* ServerConfigurationTests.swift */,
+				F9781B9E2EBE531053E0A4B3 /* WebRTCSignalMapperTests.swift */,
+			);
+			path = PointaTests;
+			sourceTree = "<group>";
+		};
+		B0122411DCCBE5D7FDD71D3C /* Home */ = {
+			isa = PBXGroup;
+			children = (
+				86C125432E47F988B7282D57 /* HomeView.swift */,
+				75DC3870EFA2D6ED6646DA66 /* HomeViewModel.swift */,
+			);
+			path = Home;
+			sourceTree = "<group>";
+		};
+		B0F7BA71AC3ADB1C295D8446 /* PointerLens */ = {
+			isa = PBXGroup;
+			children = (
+				2BB4F74CBBDA584AEBF8EED2 /* PointerLensGeometry.swift */,
+				6D1EED10E1153ACD548FDD7D /* PointerLensLabView.swift */,
+				72A7B44965C03C7DA9151160 /* PointerLensOverlay.swift */,
+			);
+			path = PointerLens;
+			sourceTree = "<group>";
+		};
+		C03AF5D2CF324E7647326132 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				B8B04F25674642DC4B0D4747 /* Pointa.app */,
+				DE45FDF88218644C2C3B6393 /* PointaBroadcast.appex */,
+				30739A14B5933A6E3E2A539A /* PointaTests.xctest */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		C3A086743E54108BE6808F22 /* Pointa */ = {
+			isa = PBXGroup;
+			children = (
+				F2FDFF5EF9B665E47288C719 /* App */,
+				DB840700D0F9BD0C2E2E1CFB /* Features */,
+				DD6FEE79B42D85706BE3051D /* Networking */,
+				EF5D4B5E53BA83CAD6C88845 /* Protocol */,
+				0BBED5505F7EA0E2B1C3D3D4 /* Resources */,
+			);
+			path = Pointa;
+			sourceTree = "<group>";
+		};
+		DB840700D0F9BD0C2E2E1CFB /* Features */ = {
+			isa = PBXGroup;
+			children = (
+				B0122411DCCBE5D7FDD71D3C /* Home */,
+				B0F7BA71AC3ADB1C295D8446 /* PointerLens */,
+				3BF9CC40C2AFF4D72096F307 /* Session */,
+			);
+			path = Features;
+			sourceTree = "<group>";
+		};
+		DD6FEE79B42D85706BE3051D /* Networking */ = {
+			isa = PBXGroup;
+			children = (
+				655DA5EC229EDD9B5ADE61FF /* IceConfigurationLoader.swift */,
+				90CD6B55AB1C1509EC7A4906 /* ServerConfiguration.swift */,
+				6BB5A491FE092EEDAA550DC2 /* SignalingClient.swift */,
+				663CEA12395AFAB05AF8A48B /* WebRTCSession.swift */,
+				A237BBC5E26D5243D9BBBA44 /* WebRTCSignalMapper.swift */,
+			);
+			path = Networking;
+			sourceTree = "<group>";
+		};
+		EF5D4B5E53BA83CAD6C88845 /* Protocol */ = {
+			isa = PBXGroup;
+			children = (
+				2A066500159CA328A2F8F1FB /* ProtocolMessages.swift */,
+			);
+			path = Protocol;
+			sourceTree = "<group>";
+		};
+		F2FDFF5EF9B665E47288C719 /* App */ = {
+			isa = PBXGroup;
+			children = (
+				10EE60D93F8BCFCEC776D2DC /* PointaApp.swift */,
+				F8E2B99514BE0B7E21EB3D72 /* RootView.swift */,
+			);
+			path = App;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		2DAA123A72FF04F09B08A41C /* PointaTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 869B2189EA18DCBD530226AF /* Build configuration list for PBXNativeTarget "PointaTests" */;
+			buildPhases = (
+				1BECCE60A4102578E66D15CB /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				5522ACB4046FAB5D01740C22 /* PBXTargetDependency */,
+			);
+			name = PointaTests;
+			packageProductDependencies = (
+			);
+			productName = PointaTests;
+			productReference = 30739A14B5933A6E3E2A539A /* PointaTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+		3DA38041CDA1E9AADAC2C1D2 /* Pointa */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 0A9F26C4D1AD4C97A462BE43 /* Build configuration list for PBXNativeTarget "Pointa" */;
+			buildPhases = (
+				AD76BF0EE4AEEC1F0A3DA97C /* Sources */,
+				76A324EA18C0A13C557231B7 /* Resources */,
+				03128AD4B5C99177622AAE8B /* Frameworks */,
+				C7AEC501CCFF48E82F457F10 /* Embed Foundation Extensions */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				B62EE95AC965132871AE9C60 /* PBXTargetDependency */,
+			);
+			name = Pointa;
+			packageProductDependencies = (
+				DC55C9D5A4BA38C7D849B333 /* WebRTC */,
+			);
+			productName = Pointa;
+			productReference = B8B04F25674642DC4B0D4747 /* Pointa.app */;
+			productType = "com.apple.product-type.application";
+		};
+		9606AD74D35D9711321E54FB /* PointaBroadcast */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 3B612E2534E9A6CB6C5E3F7A /* Build configuration list for PBXNativeTarget "PointaBroadcast" */;
+			buildPhases = (
+				1E1F256B8A405FC9EE197381 /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = PointaBroadcast;
+			packageProductDependencies = (
+			);
+			productName = PointaBroadcast;
+			productReference = DE45FDF88218644C2C3B6393 /* PointaBroadcast.appex */;
+			productType = "com.apple.product-type.app-extension";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		A12DF3FDD10D40FBF7710E3D /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 2600;
+				TargetAttributes = {
+				};
+			};
+			buildConfigurationList = B3DC9587CA3F0FC53A55FFB6 /* Build configuration list for PBXProject "Pointa" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				en,
+			);
+			mainGroup = 232B4FEB5188180F5BD25378;
+			minimizedProjectReferenceProxies = 1;
+			packageReferences = (
+				089A091DF6B3960DAB8FFF3E /* XCRemoteSwiftPackageReference "WebRTC" */,
+			);
+			preferredProjectObjectVersion = 77;
+			productRefGroup = C03AF5D2CF324E7647326132 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				3DA38041CDA1E9AADAC2C1D2 /* Pointa */,
+				9606AD74D35D9711321E54FB /* PointaBroadcast */,
+				2DAA123A72FF04F09B08A41C /* PointaTests */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		76A324EA18C0A13C557231B7 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				206541D2DC361C9C204D9490 /* Assets.xcassets in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		1BECCE60A4102578E66D15CB /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				FE6818ACF52B98EB969820FB /* IceConfigurationLoaderTests.swift in Sources */,
+				D3F6CF4A1B53F214BF30320F /* PointerLensGeometryTests.swift in Sources */,
+				A230D44BF0045D1DCA13209D /* ProtocolMessagesTests.swift in Sources */,
+				9BAD0F63C9305B685266BB72 /* ServerConfigurationTests.swift in Sources */,
+				DBE316164E58FFB95616CFB8 /* WebRTCSignalMapperTests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		1E1F256B8A405FC9EE197381 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				4DC05792F3F7936BD4A62958 /* SampleHandler.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		AD76BF0EE4AEEC1F0A3DA97C /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				32FDE97DFE16A3AD5BFAA25D /* BroadcastPickerView.swift in Sources */,
+				6DA93B61A06C3316592F10F3 /* HomeView.swift in Sources */,
+				B054AD20E1106FBFB3F03905 /* HomeViewModel.swift in Sources */,
+				8BFF7ACF1440E5A758160563 /* IceConfigurationLoader.swift in Sources */,
+				94A030A6B5955F87B623E156 /* PointaApp.swift in Sources */,
+				8D0B623A78D4C8667AD0BA10 /* PointerLensGeometry.swift in Sources */,
+				C93820FB6B2F82FB93F51EE5 /* PointerLensLabView.swift in Sources */,
+				3E0655A77AAAC7ABE1A4B7B3 /* PointerLensOverlay.swift in Sources */,
+				DFE99EE8F24712B5D685F84C /* ProtocolMessages.swift in Sources */,
+				8C0EB5775A5B5F42D8B4423B /* RemoteVideoSurface.swift in Sources */,
+				0CF0A445E4BF034758D836F9 /* RemoteVideoView.swift in Sources */,
+				03EE2852AC9CDED918083283 /* ReplayKitFrameReceiver.swift in Sources */,
+				7F6FB161C2B5AC9057668B97 /* RootView.swift in Sources */,
+				197A932CCCC253364EB99D06 /* ServerConfiguration.swift in Sources */,
+				07BF70FED201692BFEB800C8 /* SignalingClient.swift in Sources */,
+				212B39C6742D47627506ABB8 /* WebRTCSession.swift in Sources */,
+				76D3319AD410E42BD08E48EE /* WebRTCSignalMapper.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		5522ACB4046FAB5D01740C22 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 3DA38041CDA1E9AADAC2C1D2 /* Pointa */;
+			targetProxy = 1F272580A787210BF45F437E /* PBXContainerItemProxy */;
+		};
+		B62EE95AC965132871AE9C60 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 9606AD74D35D9711321E54FB /* PointaBroadcast */;
+			targetProxy = 1CECA0EA010B7041AE54B928 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		0773C640EC06DB619D0ABBE8 /* ReleaseGlobal */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = 3EC46DFE1619A70A0EDDA122 /* Global.xcconfig */;
+			buildSettings = {
+				APPLICATION_EXTENSION_API_ONLY = YES;
+				CODE_SIGN_ENTITLEMENTS = PointaBroadcast/PointaBroadcast.entitlements;
+				INFOPLIST_FILE = PointaBroadcast/Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = "$(POINTA_BUNDLE_IDENTIFIER).broadcast";
+				SDKROOT = iphoneos;
+				SKIP_INSTALL = YES;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = ReleaseGlobal;
+		};
+		1851C3B70FC5487A4A77E6A5 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 1;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				DEVELOPMENT_LANGUAGE = "zh-Hans";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MARKETING_VERSION = 0.1.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Release;
+		};
+		33B1612693D0FDE00289322F /* DebugGlobal */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = 3EC46DFE1619A70A0EDDA122 /* Global.xcconfig */;
+			buildSettings = {
+				APPLICATION_EXTENSION_API_ONLY = YES;
+				CODE_SIGN_ENTITLEMENTS = PointaBroadcast/PointaBroadcast.entitlements;
+				INFOPLIST_FILE = PointaBroadcast/Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = "$(POINTA_BUNDLE_IDENTIFIER).broadcast";
+				SDKROOT = iphoneos;
+				SKIP_INSTALL = YES;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = DebugGlobal;
+		};
+		3CE1D495640E4EDDBDABEAE9 /* DebugGlobal */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = 3EC46DFE1619A70A0EDDA122 /* Global.xcconfig */;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = Pointa/Resources/Pointa.entitlements;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = Pointa/Resources/Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = "$(POINTA_BUNDLE_IDENTIFIER)";
+				PRODUCT_NAME = Pointa;
+				SDKROOT = iphoneos;
+				SUPPORTS_MACCATALYST = NO;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = DebugGlobal;
+		};
+		513C0E4A67CB83CC90C93086 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = 4253E9BCC8F78A61AEB88AFA /* Domestic.xcconfig */;
+			buildSettings = {
+				APPLICATION_EXTENSION_API_ONLY = YES;
+				CODE_SIGN_ENTITLEMENTS = PointaBroadcast/PointaBroadcast.entitlements;
+				INFOPLIST_FILE = PointaBroadcast/Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = "$(POINTA_BUNDLE_IDENTIFIER).broadcast";
+				SDKROOT = iphoneos;
+				SKIP_INSTALL = YES;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		5CE186A73BAA3E41E1E4003F /* ReleaseGlobal */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = 3EC46DFE1619A70A0EDDA122 /* Global.xcconfig */;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = "$(POINTA_BUNDLE_IDENTIFIER).tests";
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Pointa.app/Pointa";
+			};
+			name = ReleaseGlobal;
+		};
+		7608C04DB0977AB26FCF4446 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = 4253E9BCC8F78A61AEB88AFA /* Domestic.xcconfig */;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = "$(POINTA_BUNDLE_IDENTIFIER).tests";
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Pointa.app/Pointa";
+			};
+			name = Debug;
+		};
+		815319F8619D49D2880FBAF1 /* Release */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = 4253E9BCC8F78A61AEB88AFA /* Domestic.xcconfig */;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = "$(POINTA_BUNDLE_IDENTIFIER).tests";
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Pointa.app/Pointa";
+			};
+			name = Release;
+		};
+		8858B42BB3FBA3D481FE911F /* DebugGlobal */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 1;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				DEVELOPMENT_LANGUAGE = "zh-Hans";
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"DEBUG=1",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MARKETING_VERSION = 0.1.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
+			};
+			name = DebugGlobal;
+		};
+		A98294FD1B18F595FF45A144 /* Release */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = 4253E9BCC8F78A61AEB88AFA /* Domestic.xcconfig */;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = Pointa/Resources/Pointa.entitlements;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = Pointa/Resources/Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = "$(POINTA_BUNDLE_IDENTIFIER)";
+				PRODUCT_NAME = Pointa;
+				SDKROOT = iphoneos;
+				SUPPORTS_MACCATALYST = NO;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		B013F78A363812FB1686C55D /* ReleaseGlobal */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = 3EC46DFE1619A70A0EDDA122 /* Global.xcconfig */;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = Pointa/Resources/Pointa.entitlements;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = Pointa/Resources/Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = "$(POINTA_BUNDLE_IDENTIFIER)";
+				PRODUCT_NAME = Pointa;
+				SDKROOT = iphoneos;
+				SUPPORTS_MACCATALYST = NO;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = ReleaseGlobal;
+		};
+		B43A9DEFB6E56553C68B88A8 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = 4253E9BCC8F78A61AEB88AFA /* Domestic.xcconfig */;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = Pointa/Resources/Pointa.entitlements;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = Pointa/Resources/Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = "$(POINTA_BUNDLE_IDENTIFIER)";
+				PRODUCT_NAME = Pointa;
+				SDKROOT = iphoneos;
+				SUPPORTS_MACCATALYST = NO;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		BA90C0DC05FAE148F1C5316D /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 1;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				DEVELOPMENT_LANGUAGE = "zh-Hans";
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"DEBUG=1",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MARKETING_VERSION = 0.1.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+		DD86943A4B9F9996589DD216 /* DebugGlobal */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = 3EC46DFE1619A70A0EDDA122 /* Global.xcconfig */;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = "$(POINTA_BUNDLE_IDENTIFIER).tests";
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Pointa.app/Pointa";
+			};
+			name = DebugGlobal;
+		};
+		DDF8B84D16320E80967D4F62 /* Release */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = 4253E9BCC8F78A61AEB88AFA /* Domestic.xcconfig */;
+			buildSettings = {
+				APPLICATION_EXTENSION_API_ONLY = YES;
+				CODE_SIGN_ENTITLEMENTS = PointaBroadcast/PointaBroadcast.entitlements;
+				INFOPLIST_FILE = PointaBroadcast/Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = "$(POINTA_BUNDLE_IDENTIFIER).broadcast";
+				SDKROOT = iphoneos;
+				SKIP_INSTALL = YES;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		E5E6177B3C42A80B1E2F2C97 /* ReleaseGlobal */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 1;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				DEVELOPMENT_LANGUAGE = "zh-Hans";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MARKETING_VERSION = 0.1.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 5.0;
+			};
+			name = ReleaseGlobal;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		0A9F26C4D1AD4C97A462BE43 /* Build configuration list for PBXNativeTarget "Pointa" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				B43A9DEFB6E56553C68B88A8 /* Debug */,
+				3CE1D495640E4EDDBDABEAE9 /* DebugGlobal */,
+				A98294FD1B18F595FF45A144 /* Release */,
+				B013F78A363812FB1686C55D /* ReleaseGlobal */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		3B612E2534E9A6CB6C5E3F7A /* Build configuration list for PBXNativeTarget "PointaBroadcast" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				513C0E4A67CB83CC90C93086 /* Debug */,
+				33B1612693D0FDE00289322F /* DebugGlobal */,
+				DDF8B84D16320E80967D4F62 /* Release */,
+				0773C640EC06DB619D0ABBE8 /* ReleaseGlobal */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		869B2189EA18DCBD530226AF /* Build configuration list for PBXNativeTarget "PointaTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				7608C04DB0977AB26FCF4446 /* Debug */,
+				DD86943A4B9F9996589DD216 /* DebugGlobal */,
+				815319F8619D49D2880FBAF1 /* Release */,
+				5CE186A73BAA3E41E1E4003F /* ReleaseGlobal */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		B3DC9587CA3F0FC53A55FFB6 /* Build configuration list for PBXProject "Pointa" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				BA90C0DC05FAE148F1C5316D /* Debug */,
+				8858B42BB3FBA3D481FE911F /* DebugGlobal */,
+				1851C3B70FC5487A4A77E6A5 /* Release */,
+				E5E6177B3C42A80B1E2F2C97 /* ReleaseGlobal */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+
+/* Begin XCRemoteSwiftPackageReference section */
+		089A091DF6B3960DAB8FFF3E /* XCRemoteSwiftPackageReference "WebRTC" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/stasel/WebRTC.git";
+			requirement = {
+				kind = exactVersion;
+				version = 159.0.0;
+			};
+		};
+/* End XCRemoteSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		DC55C9D5A4BA38C7D849B333 /* WebRTC */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 089A091DF6B3960DAB8FFF3E /* XCRemoteSwiftPackageReference "WebRTC" */;
+			productName = WebRTC;
+		};
+/* End XCSwiftPackageProductDependency section */
+	};
+	rootObject = A12DF3FDD10D40FBF7710E3D /* Project object */;
+}

@@ -1,7 +1,9 @@
 import { common } from '@kit.AbilityKit';
 import { ScreenCaptureProbe } from '../capture/ScreenCaptureProbe';
 import { BUILTIN_SERVER_URL } from '../config/BuiltinServerUrl';
+import { PointerLensPanel } from '../pointer/PointerLensPanel';
 import { ServerMessage } from '../protocol/messages';
+import { WebRTCSessionView } from '../session/WebRTCSessionView';
 import { SignalingClient } from '../signaling/SignalingClient';
 
 @Entry
@@ -14,6 +16,8 @@ struct Index {
   @State private status: string = '未连接';
   @State private role: string = 'idle';
   @State private captureStatus: string = '录屏探针未启动';
+  @State private pointerLensVisible: boolean = false;
+  @State private webRTCSessionVisible: boolean = false;
 
   private signaling: SignalingClient | undefined = undefined;
   private capture: ScreenCaptureProbe = new ScreenCaptureProbe();
@@ -217,6 +221,45 @@ struct Index {
           .fontSize(13)
           .fontColor('#8A857C')
           .width('100%')
+
+        Divider()
+
+        Text('指点镜实验')
+          .fontSize(22)
+          .fontWeight(FontWeight.Medium)
+        Text('在共享画面副本里圈出目标，不覆盖学习者的真实屏幕')
+          .fontSize(14)
+          .fontColor('#6B675F')
+        Button(this.pointerLensVisible ? '收起指点镜' : '打开指点镜')
+          .width('100%')
+          .backgroundColor('#E94F2C')
+          .fontColor(Color.White)
+          .onClick(() => {
+            this.pointerLensVisible = !this.pointerLensVisible;
+          })
+        if (this.pointerLensVisible) {
+          PointerLensPanel()
+        }
+
+        Divider()
+
+        Text('WebRTC 三端互操作')
+          .fontSize(22)
+          .fontWeight(FontWeight.Medium)
+        Text('使用鸿蒙系统 WebRTC 引擎共享屏幕、语音和标点 DataChannel')
+          .fontSize(14)
+          .fontColor('#6B675F')
+        Button(this.webRTCSessionVisible ? '收起 WebRTC 会话' : '打开 WebRTC 会话')
+          .width('100%')
+          .backgroundColor('#17695A')
+          .fontColor(Color.White)
+          .enabled(this.serverUrl.length > 0)
+          .onClick(() => {
+            this.webRTCSessionVisible = !this.webRTCSessionVisible;
+          })
+        if (this.webRTCSessionVisible) {
+          WebRTCSessionView({ serverUrl: this.serverUrl })
+        }
       }
       .width('100%')
       .padding(24)

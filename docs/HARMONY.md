@@ -1,5 +1,8 @@
 # HarmonyOS feasibility plan
 
+See [MEDIA-INTEROP.md](MEDIA-INTEROP.md) for the cross-platform media contract
+and native WebRTC bridge requirements.
+
 This document records the current technical direction and evidence gates. It is
 not proof that the HarmonyOS client works on a physical device.
 

@@ -18,3 +18,9 @@ dist/
 *.apk
 *.aab
 *.hap
+
+# Xcode local state
+DerivedData/
+.derivedData*/
+xcuserdata/
+*.xcuserstate

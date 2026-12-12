@@ -1,5 +1,8 @@
 # iOS product and technical research
 
+See [MEDIA-INTEROP.md](MEDIA-INTEROP.md) for the cross-platform WebRTC,
+ReplayKit, HarmonyOS bridge, codec, and validation design.
+
 ## Summary
 
 iOS should not be treated as a line-by-line port of the Android overlay experience. Android can draw a non-touchable annotation layer above other apps with `TYPE_APPLICATION_OVERLAY`. iOS does not provide the same cross-app overlay capability for a normal App Store app.
