@@ -2,244 +2,258 @@ import SwiftUI
 
 struct HomeView: View {
     @ObservedObject var model: HomeViewModel
+    let navigate: (AppRoute) -> Void
+
+    @State private var pendingMode: HomeViewModel.Mode?
+    @State private var showServerSettings = false
+    @State private var showLearnerBroadcastPrompt = false
 
     private var displayName: String {
         Bundle.main.object(forInfoDictionaryKey: "CFBundleDisplayName") as? String
-            ?? "pointa"
+            ?? "指点一下"
+    }
+
+    private var version: String {
+        let value = Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String
+        return "\(displayName) v\(value ?? "0.1.0")"
     }
 
     var body: some View {
-        ScrollView {
-            VStack(alignment: .leading, spacing: 24) {
-                header
-                statusBanner
-                rolePicker
-                Divider()
+        VStack(spacing: 0) {
+            wordmark
+            Text("看见她的屏幕，直接指给她看")
+                .font(.system(size: 12, weight: .regular))
+                .foregroundStyle(Color.pointaMuted)
+                .padding(.top, 14)
 
-                if let remoteVideoTrack = model.remoteVideoTrack {
-                    RemoteVideoSurface(
-                        track: remoteVideoTrack,
-                        remotePoint: model.remoteAnnotationPoint,
-                        canAnnotate: model.mode == .teacher,
-                        onPoint: model.sendPoint
-                    )
-                        .overlay(alignment: .topLeading) {
-                            Text("家人正在帮你")
-                                .font(.caption.weight(.semibold))
-                                .foregroundStyle(Color.white)
-                                .padding(.horizontal, 10)
-                                .frame(height: 30)
-                                .background(Color.black.opacity(0.55))
-                                .clipShape(Capsule())
-                                .padding(10)
-                        }
-                        .accessibilityLabel("家人的共享屏幕")
-                }
+            Spacer(minLength: 28)
 
-                switch model.mode {
-                case .learner:
-                    learnerSection
-                case .teacher:
-                    teacherSection
-                }
-
-                if model.shouldShowEndSession {
-                    Button(role: .destructive) {
-                        model.endSession()
-                    } label: {
-                        Label("结束当前连接", systemImage: "xmark.circle")
-                            .frame(maxWidth: .infinity)
-                    }
-                    .buttonStyle(.bordered)
-                }
-
-                Divider()
-                Text("只指点，不远程控制。房间数字一次有效。")
-                    .font(.footnote)
-                    .foregroundStyle(Color.pointaMuted)
-
-                #if DEBUG
-                NavigationLink {
-                    PointerLensLabView()
-                } label: {
-                    Label("打开指点镜实验", systemImage: "rectangle.inset.filled.and.person.filled")
-                        .font(.subheadline.weight(.semibold))
-                        .frame(minHeight: 44)
-                }
-                #endif
+            roleCard(
+                title: "我不会",
+                subtitle: "家人会看到屏幕，但不能控制",
+                symbol: "questionmark",
+                foreground: .white,
+                background: Color.pointaGreen,
+                iconBackground: Color.white.opacity(0.15)
+            ) {
+                choose(.learner)
             }
-            .padding(24)
+
+            roleCard(
+                title: "我来教",
+                subtitle: "输入对方的数字",
+                symbol: "pencil",
+                foreground: Color.pointaInk,
+                background: Color.white,
+                iconBackground: Color.pointaCreamDeep
+            ) {
+                choose(.teacher)
+            }
+            .padding(.top, 14)
+
+            Spacer(minLength: 34)
+
+            Button {
+                navigate(.pointerLens)
+            } label: {
+                Text("不录像 · 不控制手机")
+                    .font(.system(size: 11))
+                    .foregroundStyle(Color.pointaMuted)
+            }
+            .buttonStyle(.plain)
+
+            Text(version)
+                .font(.system(size: 11))
+                .foregroundStyle(Color.pointaMuted)
+                .padding(.top, 6)
         }
+        .padding(.horizontal, 24)
+        .padding(.top, 8)
+        .padding(.bottom, 24)
+        .frame(maxWidth: .infinity, maxHeight: .infinity)
         .background(Color.pointaCanvas.ignoresSafeArea())
         .navigationBarHidden(true)
+        .sheet(isPresented: $showServerSettings) {
+            ServerSettingsView(
+                currentValue: model.serverURL,
+                onSave: { value in
+                    model.saveServerURL(value)
+                    showServerSettings = false
+                    let mode = pendingMode
+                    pendingMode = nil
+                    if let mode {
+                        proceed(to: mode)
+                    }
+                },
+                onCancel: {
+                    pendingMode = nil
+                    showServerSettings = false
+                }
+            )
+            .presentationDetents([.height(380)])
+            .presentationDragIndicator(.visible)
+        }
+        .sheet(isPresented: $showLearnerBroadcastPrompt) {
+            learnerBroadcastPrompt
+                .presentationDetents([.height(330)])
+                .presentationDragIndicator(.visible)
+                .interactiveDismissDisabled(false)
+        }
         .onAppear {
             model.startReplayKitReceiver()
         }
-    }
-
-    private var header: some View {
-        VStack(alignment: .leading, spacing: 8) {
-            HStack(spacing: 12) {
-                Image(systemName: "hand.point.up.left.fill")
-                    .font(.system(size: 24, weight: .semibold))
-                    .foregroundStyle(Color.white)
-                    .frame(width: 48, height: 48)
-                    .background(Color.pointaOrange)
-                    .clipShape(RoundedRectangle(cornerRadius: 12, style: .continuous))
-                Text(displayName)
-                    .font(.system(size: 34, weight: .bold, design: .rounded))
-                    .foregroundStyle(Color.pointaInk)
+        .onChange(of: model.isScreenSharing) { _, sharing in
+            guard sharing, showLearnerBroadcastPrompt else {
+                return
             }
-            Text("让家人看清应该点哪里")
-                .font(.title3)
-                .foregroundStyle(Color.pointaMuted)
-        }
-    }
-
-    private var statusBanner: some View {
-        HStack(spacing: 10) {
-            Circle()
-                .fill(statusColor)
-                .frame(width: 9, height: 9)
-            Text(model.phase.title)
-                .font(.subheadline.weight(.medium))
-                .foregroundStyle(Color.pointaInk)
-                .fixedSize(horizontal: false, vertical: true)
-            Spacer(minLength: 0)
-        }
-        .padding(14)
-        .background(Color.white.opacity(0.72))
-        .clipShape(RoundedRectangle(cornerRadius: 10, style: .continuous))
-    }
-
-    private var statusColor: Color {
-        switch model.phase {
-        case .idle:
-            return Color.pointaMuted
-        case .connecting, .waiting:
-            return Color.orange
-        case .paired:
-            return Color.pointaGreen
-        case .failed:
-            return Color.pointaOrange
-        }
-    }
-
-    private var rolePicker: some View {
-        Picker("角色", selection: $model.mode) {
-            ForEach(HomeViewModel.Mode.allCases) { mode in
-                Text(mode.title).tag(mode)
-            }
-        }
-        .pickerStyle(.segmented)
-        .disabled(model.isStarting)
-    }
-
-    private var learnerSection: some View {
-        VStack(alignment: .leading, spacing: 16) {
-            Text("生成一个六位数字，等待家人输入")
-                .font(.headline)
-                .foregroundStyle(Color.pointaInk)
-
-            if let roomCode = model.roomCode {
-                roomCodeView(roomCode.value)
-            }
-
-            serverField
-
-            HStack(spacing: 12) {
-                VStack(alignment: .leading, spacing: 3) {
-                    Text("共享这块屏幕")
-                        .font(.subheadline.weight(.semibold))
-                        .foregroundStyle(Color.pointaInk)
-                    Text("点右侧系统按钮开始广播")
-                        .font(.caption)
-                        .foregroundStyle(Color.pointaMuted)
-                }
-                Spacer()
-                BroadcastPickerView()
-                    .frame(width: 48, height: 48)
-                    .accessibilityLabel("开始系统屏幕广播")
-            }
-            .padding(12)
-            .background(Color.white.opacity(0.72))
-            .clipShape(RoundedRectangle(cornerRadius: 10, style: .continuous))
-
-            Button {
-                model.start()
-            } label: {
-                Label(model.isStarting ? "正在连接" : "生成房间数字", systemImage: "number")
-                    .frame(maxWidth: .infinity)
-            }
-            .buttonStyle(.borderedProminent)
-            .controlSize(.large)
-            .disabled(!model.canStart)
-        }
-    }
-
-    private var teacherSection: some View {
-        VStack(alignment: .leading, spacing: 16) {
-            Text("输入家人的六位数字")
-                .font(.headline)
-                .foregroundStyle(Color.pointaInk)
-
-            TextField("000000", text: $model.joinCode)
-                .keyboardType(.numberPad)
-                .textContentType(.oneTimeCode)
-                .font(.system(size: 30, weight: .semibold, design: .monospaced))
-                .multilineTextAlignment(.center)
-                .padding(16)
-                .background(Color.white.opacity(0.8))
-                .clipShape(RoundedRectangle(cornerRadius: 10, style: .continuous))
-                .onChange(of: model.joinCode) { _, newValue in
-                    model.updateJoinCode(newValue)
-                }
-
-            serverField
-
-            Button {
-                model.start()
-            } label: {
-                Label(model.isStarting ? "正在加入" : "加入房间", systemImage: "arrow.right.circle")
-                    .frame(maxWidth: .infinity)
-            }
-            .buttonStyle(.borderedProminent)
-            .controlSize(.large)
-            .tint(Color.pointaGreen)
-            .disabled(!model.canStart)
-        }
-    }
-
-    @ViewBuilder
-    private var serverField: some View {
-        if model.needsServerURL {
-            VStack(alignment: .leading, spacing: 8) {
-                Text("信令地址")
-                    .font(.caption.weight(.semibold))
-                    .foregroundStyle(Color.pointaMuted)
-                TextField("wss://…", text: $model.serverURL)
-                    .keyboardType(.URL)
-                    .textInputAutocapitalization(.never)
-                    .autocorrectionDisabled()
-                    .padding(12)
-                    .background(Color.white.opacity(0.8))
-                    .clipShape(RoundedRectangle(cornerRadius: 8, style: .continuous))
+            showLearnerBroadcastPrompt = false
+            Task {
+                try? await Task.sleep(for: .milliseconds(350))
+                navigate(.learner)
             }
         }
     }
 
-    private func roomCodeView(_ code: String) -> some View {
+    private var wordmark: some View {
         HStack(spacing: 8) {
-            ForEach(Array(code.enumerated()), id: \.offset) { _, character in
-                Text(String(character))
-                    .font(.system(size: 26, weight: .bold, design: .monospaced))
-                    .foregroundStyle(Color.pointaOrange)
-                    .frame(width: 40, height: 52)
-                    .background(Color.white)
-                    .clipShape(RoundedRectangle(cornerRadius: 8, style: .continuous))
-            }
+            BrandMarkView(size: 22)
+            Text("指点一下")
+                .font(.system(size: 14, weight: .bold))
+                .foregroundStyle(Color.pointaInk)
+                .tracking(0.8)
         }
-        .accessibilityElement(children: .ignore)
-        .accessibilityLabel("房间数字 \(code)")
+        .padding(.top, 12)
+        .contentShape(Rectangle())
+        .onLongPressGesture(minimumDuration: 1.2) {
+            pendingMode = nil
+            showServerSettings = true
+        }
+        .accessibilityElement(children: .combine)
+        .accessibilityLabel("指点一下")
+        .accessibilityHint("长按设置服务器地址")
+    }
+
+    private func roleCard(
+        title: String,
+        subtitle: String,
+        symbol: String,
+        foreground: Color,
+        background: Color,
+        iconBackground: Color,
+        action: @escaping () -> Void
+    ) -> some View {
+        Button(action: action) {
+            HStack(spacing: 16) {
+                Image(systemName: symbol)
+                    .font(.system(size: 22, weight: .bold))
+                    .foregroundStyle(foreground)
+                    .frame(width: 46, height: 46)
+                    .background(iconBackground)
+                    .clipShape(RoundedRectangle(cornerRadius: 15, style: .continuous))
+
+                VStack(alignment: .leading, spacing: 2) {
+                    Text(title)
+                        .font(.system(size: 28, weight: .bold))
+                    Text(subtitle)
+                        .font(.system(size: 12))
+                        .opacity(0.72)
+                }
+                .foregroundStyle(foreground)
+
+                Spacer(minLength: 0)
+            }
+            .padding(20)
+            .frame(maxWidth: .infinity, minHeight: 104, alignment: .leading)
+            .background(background)
+            .clipShape(RoundedRectangle(cornerRadius: 26, style: .continuous))
+            .overlay {
+                if background == Color.white {
+                    RoundedRectangle(cornerRadius: 26, style: .continuous)
+                        .stroke(Color.pointaLine, lineWidth: 1)
+                }
+            }
+            .contentShape(RoundedRectangle(cornerRadius: 26, style: .continuous))
+        }
+        .buttonStyle(RoleCardButtonStyle())
+        .accessibilityLabel("\(title)，\(subtitle)")
+    }
+
+    private func choose(_ mode: HomeViewModel.Mode) {
+        model.mode = mode
+        if model.needsServerURL {
+            pendingMode = mode
+            showServerSettings = true
+        } else {
+            proceed(to: mode)
+        }
+    }
+
+    private func proceed(to mode: HomeViewModel.Mode) {
+        model.mode = mode
+        switch mode {
+        case .learner:
+            if model.isScreenSharing {
+                navigate(.learner)
+            } else {
+                showLearnerBroadcastPrompt = true
+            }
+        case .teacher:
+            navigate(.teacher)
+        }
+    }
+
+    private var learnerBroadcastPrompt: some View {
+        VStack(spacing: 18) {
+            VStack(spacing: 7) {
+                Text("先开始共享屏幕")
+                    .font(.system(size: 22, weight: .bold))
+                    .foregroundStyle(Color.pointaInk)
+                Text("点击下方录制按钮，在系统弹窗里选择“指点一下”，完成后会自动进入房间号页面")
+                    .font(.system(size: 13))
+                    .foregroundStyle(Color.pointaMuted)
+                    .multilineTextAlignment(.center)
+            }
+
+            BroadcastStartButton()
+
+            Button("取消") {
+                showLearnerBroadcastPrompt = false
+                model.mode = .learner
+            }
+            .font(.system(size: 14))
+            .foregroundStyle(Color.pointaMuted)
+            .frame(maxWidth: .infinity, minHeight: 44)
+        }
+        .padding(.horizontal, 24)
+        .padding(.top, 24)
+        .padding(.bottom, 14)
+        .background(Color.pointaCanvas.ignoresSafeArea())
+    }
+}
+
+struct BrandMarkView: View {
+    let size: CGFloat
+
+    var body: some View {
+        ZStack(alignment: .topTrailing) {
+            Circle()
+                .stroke(Color.pointaInk, lineWidth: size * 0.06)
+                .frame(width: size * 0.72, height: size * 0.72)
+                .offset(x: -size * 0.1, y: size * 0.22)
+            Circle()
+                .fill(Color.pointaCoral)
+                .frame(width: size * 0.28, height: size * 0.28)
+        }
+        .frame(width: size, height: size)
+        .accessibilityHidden(true)
+    }
+}
+
+private struct RoleCardButtonStyle: ButtonStyle {
+    func makeBody(configuration: Configuration) -> some View {
+        configuration.label
+            .scaleEffect(configuration.isPressed ? 0.985 : 1)
+            .opacity(configuration.isPressed ? 0.9 : 1)
+            .animation(.easeOut(duration: 0.16), value: configuration.isPressed)
     }
 }

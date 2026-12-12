@@ -7,9 +7,9 @@ final class ReplayKitFrameReceiver {
     private let imageContext = CIContext(options: [.cacheIntermediates: false])
     private var timer: Timer?
     private var lastModificationDate: Date?
-    private var onFrame: ((CVPixelBuffer, Int64) -> Void)?
+    private var onFrame: ((CVPixelBuffer, Int64, CGImage) -> Void)?
 
-    func start(onFrame: @escaping (CVPixelBuffer, Int64) -> Void) {
+    func start(onFrame: @escaping (CVPixelBuffer, Int64, CGImage) -> Void) {
         stop()
         self.onFrame = onFrame
         timer = Timer.scheduledTimer(withTimeInterval: 0.1, repeats: true) { [weak self] _ in
@@ -70,7 +70,11 @@ final class ReplayKitFrameReceiver {
             bounds: image.extent,
             colorSpace: CGColorSpaceCreateDeviceRGB()
         )
-        onFrame?(pixelBuffer, Int64(Date().timeIntervalSince1970 * 1_000_000_000))
+        onFrame?(
+            pixelBuffer,
+            Int64(Date().timeIntervalSince1970 * 1_000_000_000),
+            cgImage
+        )
     }
 
     private var appGroupIdentifier: String {

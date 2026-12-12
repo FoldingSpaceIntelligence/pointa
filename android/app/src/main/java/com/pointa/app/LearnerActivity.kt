@@ -45,7 +45,7 @@ class LearnerActivity : Activity() {
     private var paired = false
     private var ended = false
     private var serviceStarted = false
-    private var runtimeRequestPending = false
+    private var startRequested = false
     private var micDenied = false
     private var dotAnimator: ObjectAnimator? = null
 
@@ -65,12 +65,26 @@ class LearnerActivity : Activity() {
                 ScreenShareService.ACTION_PAIRED -> {
                     showConnectedActions()
                 }
+                ScreenShareService.ACTION_STARTED -> {
+                    startRequested = false
+                    serviceStarted = true
+                    tvWaiting.text = "正在生成房间号…"
+                }
                 ScreenShareService.ACTION_ENDED -> {
-                    showEnded("房间号已失效")
+                    startRequested = false
+                    serviceStarted = false
+                    showEnded("这通连接已经结束")
                 }
                 ScreenShareService.ACTION_ERROR -> {
+                    startRequested = false
                     val code = intent.getStringExtra(ScreenShareService.EXTRA_ERROR_CODE)
-                    showEnded(if (code == "connection_closed") "无法连接服务器" else "房间号生成失败")
+                    val message = when (code) {
+                        "connection_closed" -> "无法连接服务器，请检查网络后重试"
+                        "foreground_start_failed" -> "屏幕共享启动失败，请重新请求帮助"
+                        "rtc_init_failed" -> "视频初始化失败，请重新请求帮助"
+                        else -> "房间号生成失败，请重新请求帮助"
+                    }
+                    showEnded(message)
                 }
             }
         }
@@ -95,6 +109,7 @@ class LearnerActivity : Activity() {
         @Suppress("DEPRECATION")
         projectionResultData = intent.getParcelableExtra(EXTRA_RESULT_DATA)
         serviceStarted = savedInstanceState?.getBoolean(STATE_SERVICE_STARTED) ?: false
+        startRequested = savedInstanceState?.getBoolean(STATE_START_REQUESTED) ?: false
         paired = savedInstanceState?.getBoolean(STATE_PAIRED) ?: false
         ended = savedInstanceState?.getBoolean(STATE_ENDED) ?: false
         if (projectionResultCode != RESULT_OK || projectionResultData == null) {
@@ -102,6 +117,8 @@ class LearnerActivity : Activity() {
             finish()
             return
         }
+        micDenied = checkSelfPermission(Manifest.permission.RECORD_AUDIO) !=
+            PackageManager.PERMISSION_GRANTED
 
         btnCopy.setOnClickListener { copyId() }
         btnHome.setOnClickListener { goToPhoneHome() }
@@ -110,9 +127,9 @@ class LearnerActivity : Activity() {
             if (ended) returnHome() else stopShareAndFinish()
         }
 
-        showOverlayBlocked()
+        prepareRoom()
         if (ended) {
-            showEnded("房间号已失效")
+            showEnded("本次帮助已经结束")
         } else if (Settings.canDrawOverlays(this)) {
             ScreenShareService.currentId?.let(::showId)
         }
@@ -125,6 +142,7 @@ class LearnerActivity : Activity() {
         val filter = IntentFilter().apply {
             addAction(ScreenShareService.ACTION_ID)
             addAction(ScreenShareService.ACTION_PAIRED)
+            addAction(ScreenShareService.ACTION_STARTED)
             addAction(ScreenShareService.ACTION_ENDED)
             addAction(ScreenShareService.ACTION_ERROR)
         }
@@ -138,15 +156,20 @@ class LearnerActivity : Activity() {
             showConnectedActions()
         }
         if (serviceStarted && !ScreenShareService.isRunning) {
-            showEnded("房间号已失效")
+            showEnded("屏幕共享已经停止，请重新请求帮助")
         }
     }
 
     override fun onResume() {
         super.onResume()
-        if (ended || runtimeRequestPending) return
+        if (ended || startRequested) return
+        if (ScreenShareService.isRunning) {
+            serviceStarted = true
+            ScreenShareService.currentId?.let(::showId)
+            return
+        }
         if (serviceStarted && !ScreenShareService.isRunning) {
-            showEnded("房间号已失效")
+            showEnded("屏幕共享已经停止，请重新请求帮助")
             return
         }
 
@@ -154,7 +177,7 @@ class LearnerActivity : Activity() {
             showOverlayGuide()
         } else {
             dismissOverlayGuide()
-            continueStartFlow()
+            startScreenShare()
         }
     }
 
@@ -164,50 +187,8 @@ class LearnerActivity : Activity() {
         super.onStop()
     }
 
-    override fun onRequestPermissionsResult(
-        requestCode: Int,
-        permissions: Array<out String>,
-        grantResults: IntArray
-    ) {
-        super.onRequestPermissionsResult(requestCode, permissions, grantResults)
-        if (requestCode != REQ_RUNTIME_PERMISSIONS) return
-        runtimeRequestPending = false
-        micDenied = checkSelfPermission(Manifest.permission.RECORD_AUDIO) !=
-            PackageManager.PERMISSION_GRANTED
-        startScreenShare()
-    }
-
-    private fun continueStartFlow() {
-        if (ended || serviceStarted || runtimeRequestPending) return
-
-        if (!Settings.canDrawOverlays(this)) {
-            showOverlayBlocked()
-            showOverlayGuide()
-            return
-        }
-
-        val missing = mutableListOf<String>()
-        if (checkSelfPermission(Manifest.permission.RECORD_AUDIO) != PackageManager.PERMISSION_GRANTED) {
-            missing.add(Manifest.permission.RECORD_AUDIO)
-        }
-        if (Build.VERSION.SDK_INT >= 33 &&
-            checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED
-        ) {
-            missing.add(Manifest.permission.POST_NOTIFICATIONS)
-        }
-
-        if (missing.isNotEmpty()) {
-            runtimeRequestPending = true
-            prepareRoom()
-            requestPermissions(missing.toTypedArray(), REQ_RUNTIME_PERMISSIONS)
-        } else {
-            micDenied = false
-            startScreenShare()
-        }
-    }
-
     private fun startScreenShare() {
-        if (ended || serviceStarted) return
+        if (ended || serviceStarted || startRequested) return
         val resultData = projectionResultData ?: run {
             showEnded("屏幕共享授权已失效")
             return
@@ -215,15 +196,19 @@ class LearnerActivity : Activity() {
 
         prepareRoom()
         tvWaiting.text = "正在生成房间号…"
-        startForegroundService(
-            Intent(this, ScreenShareService::class.java).apply {
-                action = ScreenShareService.ACTION_START
-                putExtra(ScreenShareService.EXTRA_RESULT_CODE, projectionResultCode)
-                putExtra(ScreenShareService.EXTRA_RESULT_DATA, resultData)
-            }
-        )
-        serviceStarted = true
-        tvWaiting.postDelayed({ if (!ended) setRoomVisible(true) }, 350)
+        startRequested = true
+        try {
+            startForegroundService(
+                Intent(this, ScreenShareService::class.java).apply {
+                    action = ScreenShareService.ACTION_START
+                    putExtra(ScreenShareService.EXTRA_RESULT_CODE, projectionResultCode)
+                    putExtra(ScreenShareService.EXTRA_RESULT_DATA, resultData)
+                }
+            )
+        } catch (_: Exception) {
+            startRequested = false
+            showEnded("屏幕共享启动失败，请重新请求帮助")
+        }
     }
 
     private fun prepareRoom() {
@@ -489,6 +474,7 @@ class LearnerActivity : Activity() {
 
     override fun onSaveInstanceState(outState: Bundle) {
         outState.putBoolean(STATE_SERVICE_STARTED, serviceStarted)
+        outState.putBoolean(STATE_START_REQUESTED, startRequested)
         outState.putBoolean(STATE_PAIRED, paired)
         outState.putBoolean(STATE_ENDED, ended)
         super.onSaveInstanceState(outState)
@@ -497,8 +483,8 @@ class LearnerActivity : Activity() {
     companion object {
         const val EXTRA_RESULT_CODE = "projection_result_code"
         const val EXTRA_RESULT_DATA = "projection_result_data"
-        private const val REQ_RUNTIME_PERMISSIONS = 301
         private const val STATE_SERVICE_STARTED = "service_started"
+        private const val STATE_START_REQUESTED = "start_requested"
         private const val STATE_PAIRED = "paired"
         private const val STATE_ENDED = "ended"
     }

@@ -106,7 +106,7 @@ class CallActivity : Activity(), SignalClient.Listener {
             remoteVideo.init(ctx.eglBase.eglBaseContext, null)
             remoteVideo.setEnableHardwareScaler(true)
             remoteVideo.setMirror(false)
-            remoteVideo.setScalingType(RendererCommon.ScalingType.SCALE_ASPECT_FILL)
+            remoteVideo.setScalingType(RendererCommon.ScalingType.SCALE_ASPECT_FIT)
         } catch (e: Exception) {
             Log.e(TAG, "rtc init failed", e)
             Toast.makeText(this, "通话初始化失败", Toast.LENGTH_LONG).show()

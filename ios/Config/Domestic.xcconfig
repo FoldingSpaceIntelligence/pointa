@@ -2,3 +2,4 @@ POINTA_BUNDLE_IDENTIFIER = com.pointa.app.cn
 POINTA_DISPLAY_NAME = 指点一下
 POINTA_APP_GROUP_ID = group.com.pointa.app.cn
 POINTA_SERVER_URL_OBFUSCATED =
+#include? "ServerSecrets.xcconfig"

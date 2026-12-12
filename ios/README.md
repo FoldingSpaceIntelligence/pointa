@@ -1,8 +1,9 @@
 # pointa iOS
 
-Status: **native signaling scaffold in progress**. The room flow and protocol
-layer compile and have deterministic tests. ReplayKit capture and WebRTC
-transport are not implemented yet.
+Status: **native end-to-end prototype**. Android and iOS now share signaling,
+the WebRTC media path, pointer annotations, and the same home/call interaction
+model. The remaining physical-device gate is validating ReplayKit screen
+frames from a signed iPhone into the Android client.
 
 This directory uses one Swift source tree to produce two App Store products:
 
@@ -23,9 +24,13 @@ ios/
 ├── Config/                  domestic and global build settings
 ├── Pointa/
 │   ├── App/                 SwiftUI entry and visual system
-│   ├── Features/Home/       role selection and room flow
-│   ├── Networking/          WebSocket client and endpoint decoding
+│   ├── Features/Home/       role selection, room flow, server configuration
+│   ├── Features/Learner/    six-digit room and screen-broadcast entry
+│   ├── Features/Teacher/    room-code keypad
+│   ├── Features/Session/    call UI, remote video, and ReplayKit frame bridge
+│   ├── Networking/          WebSocket, ICE, and WebRTC transport
 │   └── Protocol/            validated signaling and annotation messages
+├── PointaBroadcast/         ReplayKit Broadcast Upload Extension
 └── PointaTests/             protocol and configuration tests
 ```
 
@@ -42,21 +47,28 @@ Implemented:
   the latest remote annotation;
 - WebRTC M159 Swift Package integration with audio, screen video source,
   annotations DataChannel, SDP/ICE signaling, and remote video rendering;
+- Android-to-iOS screen video, iOS-to-Android annotations, and return-to-home
+  behavior verified in a local cross-platform run;
 - pointer exchange over the DataChannel with aspect-fit video coordinate
   mapping and a three-second visual lifetime;
 - a ReplayKit Broadcast Upload Extension prototype that writes compressed
   screen frames into the App Group for the containing app to feed into WebRTC;
+- a system Picture in Picture pointer lens on the learner device that follows
+  Android annotations, magnifies the target, and remains visible after returning
+  to the Home Screen;
+- a single-page learner flow: start the system broadcast first, then generate
+  and share the room code;
 - separate domestic and global build configurations;
+- registered App Group capability shared by the app and broadcast extension;
 - obfuscated endpoint configuration without a plaintext domain in source.
 
 Not implemented:
 
-- production App Group registration and signed-device validation;
 - production ReplayKit frame transport (the current JPEG handoff is a
   feasibility implementation);
-- custom Picture in Picture rendering for the pointer lens;
+- final signed-iPhone coverage of PiP placement, annotation latency, and battery
+  behavior across iOS versions;
 - App Store signing and TestFlight upload;
-- a physical-device evidence run.
 
 ## Generate and build
 
@@ -81,6 +93,23 @@ xcodebuild \
   build
 ```
 
+Build and install a signed phone build with the company development team:
+
+```bash
+xcodebuild \
+  -project Pointa.xcodeproj \
+  -scheme PointaDomestic \
+  -configuration Release \
+  -destination 'generic/platform=iOS' \
+  -derivedDataPath .derivedDataDevice \
+  -allowProvisioningUpdates \
+  build
+```
+
+The domestic app and extension use the shared App Group
+`group.com.pointa.app.cn`. Both App IDs must keep the App Groups capability
+enabled when signing changes.
+
 Run protocol tests on an installed simulator:
 
 ```bash
@@ -99,16 +128,26 @@ Release builds decode `PointaServerURLObfuscated`, which is supplied through the
 `POINTA_SERVER_URL_OBFUSCATED` build setting. Never commit the official endpoint
 or TURN credentials in an xcconfig file.
 
+For an official local device build, generate the ignored encoded config from
+the deployment secret:
+
+```bash
+POINTAT_SERVER_URL='wss://<official-endpoint>' \
+  node scripts/generate-server-secret.mjs
+```
+
+`Config/ServerSecrets.xcconfig` is ignored by Git. The checked-in configs only
+provide an empty fallback.
+
 ## Next device gate
 
-The first physical-device milestone remains a time-boxed ReplayKit spike:
+The remaining physical-device milestone is:
 
-1. Create a Broadcast Upload Extension on a physical device.
-2. Send low-frame-rate screen frames through App Group IPC.
-3. Connect the containing app to WebRTC and the existing signaling protocol.
-4. Verify two-way voice and helper-side guidance.
-5. Record latency, battery, thermal behavior, and foreground constraints.
-6. Document what the learner sees while remaining in another app.
+1. Start the signed Broadcast Upload Extension on a physical iPhone.
+2. Verify App Group frames reach the containing app and Android renders them.
+3. Verify Android annotations return to the iPhone session.
+4. Record latency, battery, thermal behavior, and foreground constraints.
+5. Document what the learner sees while remaining in another app.
 
 Do not promise feature parity with Android. A normal iOS app cannot reproduce
 Android's system-wide, non-touchable overlay model.

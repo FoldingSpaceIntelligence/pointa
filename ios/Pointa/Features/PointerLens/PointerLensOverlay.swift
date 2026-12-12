@@ -4,6 +4,7 @@ struct PointerLensOverlay<Content: View>: View {
     @Binding var frame: CGRect
     @Binding var isVisible: Bool
     let target: CGPoint?
+    var strokes: [StrokeAnnotation] = []
     let zoom: CGFloat
     let sourceAspect: CGFloat
     let content: (CGSize) -> Content
@@ -97,6 +98,44 @@ struct PointerLensOverlay<Content: View>: View {
                         )
                         .shadow(color: Color.pointaOrange.opacity(0.25), radius: 5)
                         .accessibilityHidden(true)
+                }
+
+                Canvas { context, _ in
+                    for stroke in strokes {
+                        let points = stroke.points.map {
+                            PointerLensGeometry.lensPoint(
+                                for: CGPoint(x: $0.x, y: $0.y),
+                                region: region
+                            )
+                        }
+                        guard let first = points.first else {
+                            continue
+                        }
+                        var path = Path()
+                        path.move(
+                            to: CGPoint(
+                                x: first.x * innerSize.width,
+                                y: first.y * innerSize.height
+                            )
+                        )
+                        for point in points.dropFirst() {
+                            path.addLine(
+                                to: CGPoint(
+                                    x: point.x * innerSize.width,
+                                    y: point.y * innerSize.height
+                                )
+                            )
+                        }
+                        context.stroke(
+                            path,
+                            with: .color(Color.pointaOrange),
+                            style: StrokeStyle(
+                                lineWidth: max(2, stroke.width * 0.3),
+                                lineCap: .round,
+                                lineJoin: .round
+                            )
+                        )
+                    }
                 }
             }
             .frame(width: innerSize.width, height: innerSize.height, alignment: .topLeading)

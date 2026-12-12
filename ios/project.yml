@@ -18,6 +18,8 @@ settings:
     CURRENT_PROJECT_VERSION: 1
     MARKETING_VERSION: 0.1.0
     DEVELOPMENT_LANGUAGE: zh-Hans
+    DEVELOPMENT_TEAM: 4WCS2X5USL
+    CODE_SIGN_STYLE: Automatic
     ENABLE_USER_SCRIPT_SANDBOXING: YES
 
 packages:
@@ -53,6 +55,10 @@ targets:
         ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
         TARGETED_DEVICE_FAMILY: "1,2"
         SUPPORTS_MACCATALYST: NO
+    attributes:
+      SystemCapabilities:
+        com.apple.ApplicationGroups.iOS:
+          enabled: 1
 
   PointaBroadcast:
     type: app-extension
@@ -72,6 +78,10 @@ targets:
         CODE_SIGN_ENTITLEMENTS: PointaBroadcast/PointaBroadcast.entitlements
         APPLICATION_EXTENSION_API_ONLY: YES
         SKIP_INSTALL: YES
+    attributes:
+      SystemCapabilities:
+        com.apple.ApplicationGroups.iOS:
+          enabled: 1
 
   PointaTests:
     type: bundle.unit-test

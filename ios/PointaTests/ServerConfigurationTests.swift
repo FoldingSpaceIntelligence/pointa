@@ -20,6 +20,22 @@ final class ServerConfigurationTests: XCTestCase {
         XCTAssertNil(ServerConfiguration.decode(try encode("https://signal.example.test")))
     }
 
+    func testHexEncodedWSSURLIsDecoded() {
+        let encoded = Data(
+            "wss://signal.example.test".utf8
+        ).enumerated().map { index, byte in
+            String(
+                format: "%02x",
+                byte ^ key[index % key.count] ^ UInt8((index * 29) & 0xff)
+            )
+        }.joined()
+
+        XCTAssertEqual(
+            ServerConfiguration.decode(encoded)?.absoluteString,
+            "wss://signal.example.test"
+        )
+    }
+
     private func encode(_ value: String) throws -> String {
         let bytes = Data(value.utf8).enumerated().map { index, byte in
             byte ^ key[index % key.count] ^ UInt8((index * 29) & 0xff)

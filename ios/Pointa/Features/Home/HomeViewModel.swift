@@ -1,4 +1,6 @@
 import Foundation
+import AVFoundation
+import UIKit
 import WebRTC
 
 @MainActor
@@ -49,13 +51,24 @@ final class HomeViewModel: ObservableObject {
     @Published private(set) var roomCode: RoomCode?
     @Published private(set) var isStarting = false
     @Published private(set) var remoteVideoTrack: RTCVideoTrack?
+    @Published private(set) var remoteVideoSize: CGSize?
     @Published private(set) var remoteAnnotationPoint: PointAnnotation?
+    @Published private(set) var activeStrokes: [StrokeAnnotation] = []
+    @Published private(set) var isMicrophoneMuted = false
+    @Published private(set) var isScreenSharing = false
+    @Published private(set) var localScreenImage: UIImage?
+    @Published private(set) var isPointerLensActive = false
+    @Published private(set) var pointerLensError: String?
 
     private var signaling: SignalingClient?
     private var webRTC: WebRTCSession?
     private let replayKitReceiver = ReplayKitFrameReceiver()
     private var pendingMediaSignals: [SignalData] = []
     private var annotationExpiryTask: Task<Void, Never>?
+    private var strokeExpiryTasks: [String: Task<Void, Never>] = [:]
+    private var screenSharingExpiryTask: Task<Void, Never>?
+    private let pointerLens = PointerLensPiPController()
+    private static let customServerKey = "pointa.ios.customServerURL"
 
     var needsServerURL: Bool {
         serverURL.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
@@ -78,7 +91,25 @@ final class HomeViewModel: ObservableObject {
     init(environment: [String: String] = ProcessInfo.processInfo.environment) {
         serverURL = ServerConfiguration.bundledURL?.absoluteString
             ?? environment["POINTAT_SERVER_URL"]
+            ?? UserDefaults.standard.string(forKey: Self.customServerKey)
             ?? ""
+
+        pointerLens.onActiveChanged = { [weak self] active in
+            self?.isPointerLensActive = active
+        }
+        pointerLens.onError = { [weak self] message in
+            self?.pointerLensError = message
+        }
+    }
+
+    var pointerLensDisplayLayer: AVSampleBufferDisplayLayer {
+        pointerLens.displayLayer
+    }
+
+    func saveServerURL(_ value: String) {
+        let normalized = value.trimmingCharacters(in: .whitespacesAndNewlines)
+        serverURL = normalized
+        UserDefaults.standard.set(normalized, forKey: Self.customServerKey)
     }
 
     func start() {
@@ -89,6 +120,7 @@ final class HomeViewModel: ObservableObject {
         isStarting = true
         roomCode = nil
         phase = .connecting
+        isScreenSharing = false
 
         let client = makeClient()
         signaling?.disconnect()
@@ -116,8 +148,19 @@ final class HomeViewModel: ObservableObject {
         webRTC = nil
         replayKitReceiver.stop()
         remoteVideoTrack = nil
+        remoteVideoSize = nil
         remoteAnnotationPoint = nil
+        activeStrokes.removeAll()
+        isMicrophoneMuted = false
+        isScreenSharing = false
+        localScreenImage = nil
+        isPointerLensActive = false
+        pointerLensError = nil
+        pointerLens.stop()
         annotationExpiryTask?.cancel()
+        strokeExpiryTasks.values.forEach { $0.cancel() }
+        strokeExpiryTasks.removeAll()
+        screenSharingExpiryTask?.cancel()
         pendingMediaSignals.removeAll()
         roomCode = nil
         phase = .idle
@@ -143,12 +186,80 @@ final class HomeViewModel: ObservableObject {
         present(annotation)
     }
 
+    func sendStroke(points: [CGPoint], width: Double = 7) {
+        let annotationPoints = points.compactMap {
+            AnnotationPoint(x: $0.x, y: $0.y)
+        }
+        guard !annotationPoints.isEmpty else {
+            return
+        }
+        let annotation = StrokeAnnotation(
+            id: "s-\(Int(Date().timeIntervalSince1970 * 1000))",
+            points: annotationPoints,
+            width: min(max(width, 1), 64),
+            ttl: 3000
+        )
+        webRTC?.send(.stroke(annotation))
+        present(annotation)
+    }
+
+    func toggleMicrophone() {
+        isMicrophoneMuted.toggle()
+        webRTC?.setMicrophoneEnabled(!isMicrophoneMuted)
+    }
+
+    func updateRemoteVideoSize(_ size: CGSize) {
+        guard size.width > 0, size.height > 0 else {
+            return
+        }
+        remoteVideoSize = size
+    }
+
     func startReplayKitReceiver() {
-        replayKitReceiver.start { [weak self] pixelBuffer, timestamp in
+        replayKitReceiver.start { [weak self] pixelBuffer, timestamp, cgImage in
+            self?.markScreenSharingFrame()
+            self?.localScreenImage = UIImage(cgImage: cgImage)
+            self?.pointerLens.update(
+                image: cgImage,
+                target: self?.pointerLensTarget,
+                strokes: self?.activeStrokes ?? []
+            )
             self?.webRTC?.capture(
                 pixelBuffer: pixelBuffer,
                 timestampNs: timestamp
             )
+        }
+    }
+
+    func startPointerLens() {
+        pointerLensError = nil
+        if !pointerLens.start(), pointerLensError == nil {
+            pointerLensError = "系统暂时无法启动指点镜"
+        }
+    }
+
+    private var pointerLensTarget: CGPoint? {
+        remoteAnnotationPoint.map {
+            CGPoint(x: $0.point.x, y: $0.point.y)
+        }
+    }
+
+    private func refreshPointerLensAnnotations() {
+        pointerLens.updateAnnotations(
+            target: pointerLensTarget,
+            strokes: activeStrokes
+        )
+    }
+
+    private func markScreenSharingFrame() {
+        isScreenSharing = true
+        screenSharingExpiryTask?.cancel()
+        screenSharingExpiryTask = Task { [weak self] in
+            try? await Task.sleep(for: .seconds(2))
+            guard !Task.isCancelled else {
+                return
+            }
+            self?.isScreenSharing = false
         }
     }
 
@@ -222,6 +333,7 @@ final class HomeViewModel: ObservableObject {
         webRTC?.close()
         webRTC = nil
         remoteVideoTrack = nil
+        remoteVideoSize = nil
         pendingMediaSignals.removeAll()
         let serverURL = serverURL
 
@@ -313,9 +425,13 @@ final class HomeViewModel: ObservableObject {
             present(point)
         case .clear:
             remoteAnnotationPoint = nil
+            activeStrokes.removeAll()
+            strokeExpiryTasks.values.forEach { $0.cancel() }
+            strokeExpiryTasks.removeAll()
             annotationExpiryTask?.cancel()
-        case .stroke:
-            break
+            refreshPointerLensAnnotations()
+        case .stroke(let stroke):
+            present(stroke)
         }
     }
 
@@ -329,6 +445,24 @@ final class HomeViewModel: ObservableObject {
                 return
             }
             self?.remoteAnnotationPoint = nil
+            self?.refreshPointerLensAnnotations()
+        }
+    }
+
+    private func present(_ stroke: StrokeAnnotation) {
+        strokeExpiryTasks[stroke.id]?.cancel()
+        activeStrokes.removeAll { $0.id == stroke.id }
+        activeStrokes.append(stroke)
+        refreshPointerLensAnnotations()
+
+        strokeExpiryTasks[stroke.id] = Task { [weak self] in
+            try? await Task.sleep(for: .milliseconds(stroke.ttl))
+            guard !Task.isCancelled else {
+                return
+            }
+            self?.activeStrokes.removeAll { $0.id == stroke.id }
+            self?.strokeExpiryTasks[stroke.id] = nil
+            self?.refreshPointerLensAnnotations()
         }
     }
 

@@ -4,10 +4,15 @@ import WebRTC
 struct RemoteVideoSurface: View {
     let track: RTCVideoTrack
     let remotePoint: PointAnnotation?
+    let strokes: [StrokeAnnotation]
     let canAnnotate: Bool
+    var cornerRadius: CGFloat = 12
+    let onVideoSize: (CGSize) -> Void
     let onPoint: (Double, Double) -> Void
+    let onStroke: ([CGPoint]) -> Void
 
     @State private var videoSize = CGSize(width: 9, height: 16)
+    @State private var previewPoints: [CGPoint] = []
 
     var body: some View {
         GeometryReader { proxy in
@@ -20,9 +25,14 @@ struct RemoteVideoSurface: View {
                 RemoteVideoView(track: track) { size in
                     if size.width > 0, size.height > 0 {
                         videoSize = size
+                        onVideoSize(size)
                     }
                 }
-                .frame(width: proxy.size.width, height: proxy.size.height)
+                .frame(
+                    width: max(1, contentRect.width),
+                    height: max(1, contentRect.height)
+                )
+                .position(x: contentRect.midX, y: contentRect.midY)
 
                 if let remotePoint {
                     Circle()
@@ -37,19 +47,33 @@ struct RemoteVideoSurface: View {
                         .accessibilityHidden(true)
                 }
 
+                annotationCanvas(contentRect: contentRect)
+                    .allowsHitTesting(false)
+
                 if canAnnotate {
                     Color.clear
                         .contentShape(Rectangle())
                         .gesture(
                             DragGesture(minimumDistance: 0)
-                                .onEnded { value in
+                                .onChanged { value in
                                     guard contentRect.contains(value.location) else {
                                         return
                                     }
-                                    onPoint(
-                                        (value.location.x - contentRect.minX) / contentRect.width,
-                                        (value.location.y - contentRect.minY) / contentRect.height
-                                    )
+                                    previewPoints.append(normalized(value.location, in: contentRect))
+                                }
+                                .onEnded { value in
+                                    guard contentRect.contains(value.location) else {
+                                        previewPoints.removeAll()
+                                        return
+                                    }
+                                    let points = previewPoints
+                                    previewPoints.removeAll()
+                                    if points.count > 1, pathLength(points) > 0.015 {
+                                        onStroke(points)
+                                    } else {
+                                        let point = normalized(value.location, in: contentRect)
+                                        onPoint(point.x, point.y)
+                                    }
                                 }
                         )
                         .accessibilityLabel("共享画面")
@@ -57,8 +81,81 @@ struct RemoteVideoSurface: View {
                 }
             }
         }
-        .aspectRatio(9 / 16, contentMode: .fit)
+        .frame(maxWidth: .infinity, maxHeight: .infinity)
         .background(Color.black)
-        .clipShape(RoundedRectangle(cornerRadius: 12, style: .continuous))
+        .clipShape(RoundedRectangle(cornerRadius: cornerRadius, style: .continuous))
+    }
+
+    private func annotationCanvas(contentRect: CGRect) -> some View {
+        Canvas { context, _ in
+            for stroke in strokes {
+                draw(stroke.points, in: contentRect, context: &context)
+            }
+            if previewPoints.count > 1 {
+                draw(previewPoints, in: contentRect, context: &context)
+            }
+        }
+    }
+
+    private func draw(
+        _ points: [AnnotationPoint],
+        in contentRect: CGRect,
+        context: inout GraphicsContext
+    ) {
+        draw(
+            points.map { CGPoint(x: $0.x, y: $0.y) },
+            in: contentRect,
+            context: &context
+        )
+    }
+
+    private func draw(
+        _ points: [CGPoint],
+        in contentRect: CGRect,
+        context: inout GraphicsContext
+    ) {
+        guard let first = points.first else {
+            return
+        }
+        var path = Path()
+        path.move(to: viewPoint(first, in: contentRect))
+        for point in points.dropFirst() {
+            path.addLine(to: viewPoint(point, in: contentRect))
+        }
+        context.stroke(
+            path,
+            with: .color(Color.pointaOrange),
+            style: StrokeStyle(
+                lineWidth: 7,
+                lineCap: .round,
+                lineJoin: .round
+            )
+        )
+    }
+
+    private func normalized(_ point: CGPoint, in contentRect: CGRect) -> CGPoint {
+        CGPoint(
+            x: min(max((point.x - contentRect.minX) / contentRect.width, 0), 1),
+            y: min(max((point.y - contentRect.minY) / contentRect.height, 0), 1)
+        )
+    }
+
+    private func viewPoint(_ point: CGPoint, in contentRect: CGRect) -> CGPoint {
+        CGPoint(
+            x: contentRect.minX + point.x * contentRect.width,
+            y: contentRect.minY + point.y * contentRect.height
+        )
+    }
+
+    private func pathLength(_ points: [CGPoint]) -> CGFloat {
+        guard points.count > 1 else {
+            return 0
+        }
+        return zip(points, points.dropFirst()).reduce(0) { partial, pair in
+            partial + hypot(
+                pair.1.x - pair.0.x,
+                pair.1.y - pair.0.y
+            )
+        }
     }
 }

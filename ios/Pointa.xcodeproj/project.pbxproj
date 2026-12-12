@@ -7,6 +7,7 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		01934C1AC55D3702565DDC22 /* PointerLensPiPController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8C1847198E23E48B1E939410 /* PointerLensPiPController.swift */; };
 		03EE2852AC9CDED918083283 /* ReplayKitFrameReceiver.swift in Sources */ = {isa = PBXBuildFile; fileRef = F44FC5E8FE88550CFD12F312 /* ReplayKitFrameReceiver.swift */; };
 		07BF70FED201692BFEB800C8 /* SignalingClient.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6BB5A491FE092EEDAA550DC2 /* SignalingClient.swift */; };
 		0CF0A445E4BF034758D836F9 /* RemoteVideoView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BECD439BA4C3A1C915630E7E /* RemoteVideoView.swift */; };
@@ -15,18 +16,22 @@
 		206541D2DC361C9C204D9490 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 6CA968B1EED0B8BEF0BD4DB2 /* Assets.xcassets */; };
 		212B39C6742D47627506ABB8 /* WebRTCSession.swift in Sources */ = {isa = PBXBuildFile; fileRef = 663CEA12395AFAB05AF8A48B /* WebRTCSession.swift */; };
 		32FDE97DFE16A3AD5BFAA25D /* BroadcastPickerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = CC7ADB952F38DEB4ACBEBEEA /* BroadcastPickerView.swift */; };
+		351930DAB4D13AEA7A6B3AFB /* SessionCallView.swift in Sources */ = {isa = PBXBuildFile; fileRef = D5618FC7C4088EEA86E88DFE /* SessionCallView.swift */; };
 		3E0655A77AAAC7ABE1A4B7B3 /* PointerLensOverlay.swift in Sources */ = {isa = PBXBuildFile; fileRef = 72A7B44965C03C7DA9151160 /* PointerLensOverlay.swift */; };
 		4DC05792F3F7936BD4A62958 /* SampleHandler.swift in Sources */ = {isa = PBXBuildFile; fileRef = 647C875E20EB74AE534145E5 /* SampleHandler.swift */; };
+		6AF2F7C1F6BAA08C43F08038 /* LearnerRoomView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9B0FA337018BCDC3BAB3F5BC /* LearnerRoomView.swift */; };
 		6DA93B61A06C3316592F10F3 /* HomeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 86C125432E47F988B7282D57 /* HomeView.swift */; };
 		76D3319AD410E42BD08E48EE /* WebRTCSignalMapper.swift in Sources */ = {isa = PBXBuildFile; fileRef = A237BBC5E26D5243D9BBBA44 /* WebRTCSignalMapper.swift */; };
 		7F6FB161C2B5AC9057668B97 /* RootView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F8E2B99514BE0B7E21EB3D72 /* RootView.swift */; };
 		8BFF7ACF1440E5A758160563 /* IceConfigurationLoader.swift in Sources */ = {isa = PBXBuildFile; fileRef = 655DA5EC229EDD9B5ADE61FF /* IceConfigurationLoader.swift */; };
 		8C0EB5775A5B5F42D8B4423B /* RemoteVideoSurface.swift in Sources */ = {isa = PBXBuildFile; fileRef = 471C8BBA0DCF195708F0DF4A /* RemoteVideoSurface.swift */; };
 		8D0B623A78D4C8667AD0BA10 /* PointerLensGeometry.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2BB4F74CBBDA584AEBF8EED2 /* PointerLensGeometry.swift */; };
+		8DCB582595E4C04421DBE1C4 /* TeacherKeypadView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 60C890689E79611629856D68 /* TeacherKeypadView.swift */; };
 		94A030A6B5955F87B623E156 /* PointaApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 10EE60D93F8BCFCEC776D2DC /* PointaApp.swift */; };
 		9BAD0F63C9305B685266BB72 /* ServerConfigurationTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = D0AFC3656782D1D4BD083F73 /* ServerConfigurationTests.swift */; };
 		A230D44BF0045D1DCA13209D /* ProtocolMessagesTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5A393CA7B5DB15BE3E9A1853 /* ProtocolMessagesTests.swift */; };
 		B054AD20E1106FBFB3F03905 /* HomeViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 75DC3870EFA2D6ED6646DA66 /* HomeViewModel.swift */; };
+		BC9900341967905B9ED6171C /* ServerSettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 26E676D30FFB6742529EACC4 /* ServerSettingsView.swift */; };
 		C93820FB6B2F82FB93F51EE5 /* PointerLensLabView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6D1EED10E1153ACD548FDD7D /* PointerLensLabView.swift */; };
 		D3F6CF4A1B53F214BF30320F /* PointerLensGeometryTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = AEF777A5A40B2E6F1162499E /* PointerLensGeometryTests.swift */; };
 		DBE316164E58FFB95616CFB8 /* WebRTCSignalMapperTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = F9781B9E2EBE531053E0A4B3 /* WebRTCSignalMapperTests.swift */; };
@@ -68,6 +73,7 @@
 
 /* Begin PBXFileReference section */
 		10EE60D93F8BCFCEC776D2DC /* PointaApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PointaApp.swift; sourceTree = "<group>"; };
+		26E676D30FFB6742529EACC4 /* ServerSettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ServerSettingsView.swift; sourceTree = "<group>"; };
 		2A066500159CA328A2F8F1FB /* ProtocolMessages.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProtocolMessages.swift; sourceTree = "<group>"; };
 		2BB4F74CBBDA584AEBF8EED2 /* PointerLensGeometry.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PointerLensGeometry.swift; sourceTree = "<group>"; };
 		30739A14B5933A6E3E2A539A /* PointaTests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = PointaTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
@@ -77,6 +83,7 @@
 		43CB42EDFA1D6B8243C606B8 /* PointaBroadcast.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = PointaBroadcast.entitlements; sourceTree = "<group>"; };
 		471C8BBA0DCF195708F0DF4A /* RemoteVideoSurface.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RemoteVideoSurface.swift; sourceTree = "<group>"; };
 		5A393CA7B5DB15BE3E9A1853 /* ProtocolMessagesTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProtocolMessagesTests.swift; sourceTree = "<group>"; };
+		60C890689E79611629856D68 /* TeacherKeypadView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TeacherKeypadView.swift; sourceTree = "<group>"; };
 		647C875E20EB74AE534145E5 /* SampleHandler.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SampleHandler.swift; sourceTree = "<group>"; };
 		655DA5EC229EDD9B5ADE61FF /* IceConfigurationLoader.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = IceConfigurationLoader.swift; sourceTree = "<group>"; };
 		663CEA12395AFAB05AF8A48B /* WebRTCSession.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WebRTCSession.swift; sourceTree = "<group>"; };
@@ -87,7 +94,9 @@
 		72A7B44965C03C7DA9151160 /* PointerLensOverlay.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PointerLensOverlay.swift; sourceTree = "<group>"; };
 		75DC3870EFA2D6ED6646DA66 /* HomeViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomeViewModel.swift; sourceTree = "<group>"; };
 		86C125432E47F988B7282D57 /* HomeView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomeView.swift; sourceTree = "<group>"; };
+		8C1847198E23E48B1E939410 /* PointerLensPiPController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PointerLensPiPController.swift; sourceTree = "<group>"; };
 		90CD6B55AB1C1509EC7A4906 /* ServerConfiguration.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ServerConfiguration.swift; sourceTree = "<group>"; };
+		9B0FA337018BCDC3BAB3F5BC /* LearnerRoomView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LearnerRoomView.swift; sourceTree = "<group>"; };
 		A061260E0737770E3A6FFB08 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
 		A237BBC5E26D5243D9BBBA44 /* WebRTCSignalMapper.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WebRTCSignalMapper.swift; sourceTree = "<group>"; };
 		AEF777A5A40B2E6F1162499E /* PointerLensGeometryTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PointerLensGeometryTests.swift; sourceTree = "<group>"; };
@@ -95,6 +104,7 @@
 		BECD439BA4C3A1C915630E7E /* RemoteVideoView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RemoteVideoView.swift; sourceTree = "<group>"; };
 		CC7ADB952F38DEB4ACBEBEEA /* BroadcastPickerView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BroadcastPickerView.swift; sourceTree = "<group>"; };
 		D0AFC3656782D1D4BD083F73 /* ServerConfigurationTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ServerConfigurationTests.swift; sourceTree = "<group>"; };
+		D5618FC7C4088EEA86E88DFE /* SessionCallView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SessionCallView.swift; sourceTree = "<group>"; };
 		DE45FDF88218644C2C3B6393 /* PointaBroadcast.appex */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = "wrapper.app-extension"; path = PointaBroadcast.appex; sourceTree = BUILT_PRODUCTS_DIR; };
 		F44FC5E8FE88550CFD12F312 /* ReplayKitFrameReceiver.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ReplayKitFrameReceiver.swift; sourceTree = "<group>"; };
 		F8E2B99514BE0B7E21EB3D72 /* RootView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RootView.swift; sourceTree = "<group>"; };
@@ -147,11 +157,21 @@
 			isa = PBXGroup;
 			children = (
 				CC7ADB952F38DEB4ACBEBEEA /* BroadcastPickerView.swift */,
+				8C1847198E23E48B1E939410 /* PointerLensPiPController.swift */,
 				471C8BBA0DCF195708F0DF4A /* RemoteVideoSurface.swift */,
 				BECD439BA4C3A1C915630E7E /* RemoteVideoView.swift */,
 				F44FC5E8FE88550CFD12F312 /* ReplayKitFrameReceiver.swift */,
+				D5618FC7C4088EEA86E88DFE /* SessionCallView.swift */,
 			);
 			path = Session;
+			sourceTree = "<group>";
+		};
+		544A8422C91F3CACB952E9AB /* Learner */ = {
+			isa = PBXGroup;
+			children = (
+				9B0FA337018BCDC3BAB3F5BC /* LearnerRoomView.swift */,
+			);
+			path = Learner;
 			sourceTree = "<group>";
 		};
 		6EA4E5675FDEE1258594C8F6 /* Config */ = {
@@ -180,6 +200,7 @@
 			children = (
 				86C125432E47F988B7282D57 /* HomeView.swift */,
 				75DC3870EFA2D6ED6646DA66 /* HomeViewModel.swift */,
+				26E676D30FFB6742529EACC4 /* ServerSettingsView.swift */,
 			);
 			path = Home;
 			sourceTree = "<group>";
@@ -216,12 +237,22 @@
 			path = Pointa;
 			sourceTree = "<group>";
 		};
+		CA4C481EEC15DA9A3C6D88B9 /* Teacher */ = {
+			isa = PBXGroup;
+			children = (
+				60C890689E79611629856D68 /* TeacherKeypadView.swift */,
+			);
+			path = Teacher;
+			sourceTree = "<group>";
+		};
 		DB840700D0F9BD0C2E2E1CFB /* Features */ = {
 			isa = PBXGroup;
 			children = (
 				B0122411DCCBE5D7FDD71D3C /* Home */,
+				544A8422C91F3CACB952E9AB /* Learner */,
 				B0F7BA71AC3ADB1C295D8446 /* PointerLens */,
 				3BF9CC40C2AFF4D72096F307 /* Session */,
+				CA4C481EEC15DA9A3C6D88B9 /* Teacher */,
 			);
 			path = Features;
 			sourceTree = "<group>";
@@ -324,6 +355,28 @@
 				BuildIndependentTargetsInParallel = YES;
 				LastUpgradeCheck = 2600;
 				TargetAttributes = {
+					2DAA123A72FF04F09B08A41C = {
+						DevelopmentTeam = 4WCS2X5USL;
+						ProvisioningStyle = Automatic;
+					};
+					3DA38041CDA1E9AADAC2C1D2 = {
+						DevelopmentTeam = 4WCS2X5USL;
+						ProvisioningStyle = Automatic;
+						SystemCapabilities = {
+							com.apple.ApplicationGroups.iOS = {
+								enabled = 1;
+							};
+						};
+					};
+					9606AD74D35D9711321E54FB = {
+						DevelopmentTeam = 4WCS2X5USL;
+						ProvisioningStyle = Automatic;
+						SystemCapabilities = {
+							com.apple.ApplicationGroups.iOS = {
+								enabled = 1;
+							};
+						};
+					};
 				};
 			};
 			buildConfigurationList = B3DC9587CA3F0FC53A55FFB6 /* Build configuration list for PBXProject "Pointa" */;
@@ -390,17 +443,22 @@
 				6DA93B61A06C3316592F10F3 /* HomeView.swift in Sources */,
 				B054AD20E1106FBFB3F03905 /* HomeViewModel.swift in Sources */,
 				8BFF7ACF1440E5A758160563 /* IceConfigurationLoader.swift in Sources */,
+				6AF2F7C1F6BAA08C43F08038 /* LearnerRoomView.swift in Sources */,
 				94A030A6B5955F87B623E156 /* PointaApp.swift in Sources */,
 				8D0B623A78D4C8667AD0BA10 /* PointerLensGeometry.swift in Sources */,
 				C93820FB6B2F82FB93F51EE5 /* PointerLensLabView.swift in Sources */,
 				3E0655A77AAAC7ABE1A4B7B3 /* PointerLensOverlay.swift in Sources */,
+				01934C1AC55D3702565DDC22 /* PointerLensPiPController.swift in Sources */,
 				DFE99EE8F24712B5D685F84C /* ProtocolMessages.swift in Sources */,
 				8C0EB5775A5B5F42D8B4423B /* RemoteVideoSurface.swift in Sources */,
 				0CF0A445E4BF034758D836F9 /* RemoteVideoView.swift in Sources */,
 				03EE2852AC9CDED918083283 /* ReplayKitFrameReceiver.swift in Sources */,
 				7F6FB161C2B5AC9057668B97 /* RootView.swift in Sources */,
 				197A932CCCC253364EB99D06 /* ServerConfiguration.swift in Sources */,
+				BC9900341967905B9ED6171C /* ServerSettingsView.swift in Sources */,
+				351930DAB4D13AEA7A6B3AFB /* SessionCallView.swift in Sources */,
 				07BF70FED201692BFEB800C8 /* SignalingClient.swift in Sources */,
+				8DCB582595E4C04421DBE1C4 /* TeacherKeypadView.swift in Sources */,
 				212B39C6742D47627506ABB8 /* WebRTCSession.swift in Sources */,
 				76D3319AD410E42BD08E48EE /* WebRTCSignalMapper.swift in Sources */,
 			);
@@ -475,10 +533,12 @@
 				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
 				CLANG_WARN_UNREACHABLE_CODE = YES;
 				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGN_STYLE = Automatic;
 				COPY_PHASE_STRIP = NO;
 				CURRENT_PROJECT_VERSION = 1;
 				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
 				DEVELOPMENT_LANGUAGE = "zh-Hans";
+				DEVELOPMENT_TEAM = 4WCS2X5USL;
 				ENABLE_NS_ASSERTIONS = NO;
 				ENABLE_STRICT_OBJC_MSGSEND = YES;
 				ENABLE_USER_SCRIPT_SANDBOXING = YES;
@@ -654,10 +714,12 @@
 				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
 				CLANG_WARN_UNREACHABLE_CODE = YES;
 				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGN_STYLE = Automatic;
 				COPY_PHASE_STRIP = NO;
 				CURRENT_PROJECT_VERSION = 1;
 				DEBUG_INFORMATION_FORMAT = dwarf;
 				DEVELOPMENT_LANGUAGE = "zh-Hans";
+				DEVELOPMENT_TEAM = 4WCS2X5USL;
 				ENABLE_STRICT_OBJC_MSGSEND = YES;
 				ENABLE_TESTABILITY = YES;
 				ENABLE_USER_SCRIPT_SANDBOXING = YES;
@@ -787,10 +849,12 @@
 				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
 				CLANG_WARN_UNREACHABLE_CODE = YES;
 				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGN_STYLE = Automatic;
 				COPY_PHASE_STRIP = NO;
 				CURRENT_PROJECT_VERSION = 1;
 				DEBUG_INFORMATION_FORMAT = dwarf;
 				DEVELOPMENT_LANGUAGE = "zh-Hans";
+				DEVELOPMENT_TEAM = 4WCS2X5USL;
 				ENABLE_STRICT_OBJC_MSGSEND = YES;
 				ENABLE_TESTABILITY = YES;
 				ENABLE_USER_SCRIPT_SANDBOXING = YES;
@@ -893,10 +957,12 @@
 				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
 				CLANG_WARN_UNREACHABLE_CODE = YES;
 				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGN_STYLE = Automatic;
 				COPY_PHASE_STRIP = NO;
 				CURRENT_PROJECT_VERSION = 1;
 				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
 				DEVELOPMENT_LANGUAGE = "zh-Hans";
+				DEVELOPMENT_TEAM = 4WCS2X5USL;
 				ENABLE_NS_ASSERTIONS = NO;
 				ENABLE_STRICT_OBJC_MSGSEND = YES;
 				ENABLE_USER_SCRIPT_SANDBOXING = YES;

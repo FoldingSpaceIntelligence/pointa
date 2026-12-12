@@ -17,8 +17,15 @@ enum ServerConfiguration {
 
     static func decode(_ encoded: String) -> URL? {
         let normalized = encoded.trimmingCharacters(in: .whitespacesAndNewlines)
-        guard !normalized.isEmpty,
-              let bytes = Data(base64Encoded: normalized) else {
+        guard !normalized.isEmpty else {
+            return nil
+        }
+        let bytes: Data
+        if let hex = decodeHex(normalized) {
+            bytes = hex
+        } else if let base64 = Data(base64Encoded: normalized) {
+            bytes = base64
+        } else {
             return nil
         }
         let decoded = Data(bytes.enumerated().map { index, value in
@@ -30,5 +37,28 @@ enum ServerConfiguration {
             return nil
         }
         return url
+    }
+
+    private static func decodeHex(_ value: String) -> Data? {
+        guard value.count.isMultiple(of: 2),
+              value.utf8.allSatisfy({
+                  ($0 >= 48 && $0 <= 57) ||
+                  ($0 >= 65 && $0 <= 70) ||
+                  ($0 >= 97 && $0 <= 102)
+              }) else {
+            return nil
+        }
+        var bytes: [UInt8] = []
+        bytes.reserveCapacity(value.count / 2)
+        var index = value.startIndex
+        while index < value.endIndex {
+            let next = value.index(index, offsetBy: 2)
+            guard let byte = UInt8(value[index..<next], radix: 16) else {
+                return nil
+            }
+            bytes.append(byte)
+            index = next
+        }
+        return Data(bytes)
     }
 }

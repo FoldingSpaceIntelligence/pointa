@@ -65,6 +65,7 @@ class ScreenShareService : Service() {
 
     private var sessionStarted = false
     private var destroyed = false
+    private var startInProgress = false
     private var learnerMuted = false
     @Volatile private var remoteSet = false
     private val pendingCandidates = mutableListOf<JSONObject>()
@@ -90,6 +91,7 @@ class ScreenShareService : Service() {
                 return START_NOT_STICKY
             }
             ACTION_START -> {
+                if (isRunning || startInProgress) return START_NOT_STICKY
                 startSharing(intent)
                 return START_NOT_STICKY
             }
@@ -98,14 +100,23 @@ class ScreenShareService : Service() {
     }
 
     private fun startSharing(intent: Intent) {
-        startForegroundWithType("正在等待家人…")
-        if (isRunning) return
+        startInProgress = true
+        try {
+            startForegroundWithType("正在等待家人…")
+        } catch (e: Exception) {
+            Log.e(TAG, "foreground start failed", e)
+            broadcastError("foreground_start_failed")
+            startInProgress = false
+            stopSelf()
+            return
+        }
 
         @Suppress("DEPRECATION")
         val data = intent.getParcelableExtra<Intent>(EXTRA_RESULT_DATA)
         if (data == null) {
             Log.e(TAG, "missing projection data")
             broadcastError("missing_projection_data")
+            startInProgress = false
             stopSelf()
             return
         }
@@ -127,6 +138,8 @@ class ScreenShareService : Service() {
         isPaired = false
         isConnected = false
         currentId = null
+        startInProgress = false
+        sendBroadcast(Intent(ACTION_STARTED).setPackage(packageName))
         IceConfig.prefetch(this)
         startSignaling()
     }
@@ -549,6 +562,7 @@ class ScreenShareService : Service() {
     override fun onDestroy() {
         destroyed = true
         isRunning = false
+        startInProgress = false
         currentId = null
         try { signal?.bye() } catch (_: Exception) { }
         try { signal?.close() } catch (_: Exception) { }
@@ -571,6 +585,7 @@ class ScreenShareService : Service() {
         const val ACTION_STOP = "com.pointa.app.action.STOP_SHARE"
         const val ACTION_DEMO = "com.pointa.app.action.DEMO_ANNOTATION"
         const val ACTION_SET_ROOM_VISIBLE = "com.pointa.app.action.SET_ROOM_VISIBLE"
+        const val ACTION_STARTED = "com.pointa.app.action.STARTED"
         const val ACTION_ID = "com.pointa.app.action.ID"
         const val ACTION_PAIRED = "com.pointa.app.action.PAIRED"
         const val ACTION_ENDED = "com.pointa.app.action.ENDED"

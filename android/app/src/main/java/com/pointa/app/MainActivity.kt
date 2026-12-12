@@ -2,13 +2,16 @@ package com.pointa.app
 
 import android.app.Activity
 import android.app.Dialog
+import android.content.pm.PackageManager
 import android.content.Intent
+import android.net.Uri
+import android.provider.Settings
 import android.media.projection.MediaProjectionConfig
 import android.media.projection.MediaProjectionManager
 import android.os.Build
 import android.os.Bundle
-import android.view.View
 import android.view.WindowManager
+import android.view.View
 import android.widget.Button
 import android.widget.EditText
 import android.widget.TextView
@@ -18,6 +21,10 @@ class MainActivity : Activity() {
     private enum class PendingAction { NONE, LEARNER, TEACHER }
 
     private var serverDialog: Dialog? = null
+    private var overlayDialog: Dialog? = null
+    private var learnerFlowPending = false
+    private var runtimePermissionsRequested = false
+    private var runtimeRequestPending = false
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -31,7 +38,7 @@ class MainActivity : Activity() {
                 showServerConfig(PendingAction.LEARNER)
                 return@setOnClickListener
             }
-            requestCapture()
+            beginLearnerFlow()
         }
         findViewById<View>(R.id.btnTeacher).setOnClickListener {
             if (!ServerConfig.isConfigured(this)) {
@@ -50,6 +57,13 @@ class MainActivity : Activity() {
         handleEntryIntent(intent)
     }
 
+    override fun onResume() {
+        super.onResume()
+        if (learnerFlowPending && !runtimeRequestPending) {
+            continueLearnerFlow()
+        }
+    }
+
     override fun onNewIntent(intent: Intent) {
         super.onNewIntent(intent)
         setIntent(intent)
@@ -61,13 +75,115 @@ class MainActivity : Activity() {
         if (requestCode != REQ_CAPTURE) return
 
         if (resultCode == RESULT_OK && data != null) {
+            learnerFlowPending = false
             startActivity(
                 Intent(this, LearnerActivity::class.java)
                     .putExtra(LearnerActivity.EXTRA_RESULT_CODE, resultCode)
                     .putExtra(LearnerActivity.EXTRA_RESULT_DATA, data)
             )
         } else {
+            learnerFlowPending = false
             Toast.makeText(this, "已取消共享", Toast.LENGTH_SHORT).show()
+        }
+    }
+
+    override fun onRequestPermissionsResult(
+        requestCode: Int,
+        permissions: Array<out String>,
+        grantResults: IntArray
+    ) {
+        super.onRequestPermissionsResult(requestCode, permissions, grantResults)
+        if (requestCode != REQ_RUNTIME_PERMISSIONS) return
+        runtimeRequestPending = false
+        runtimePermissionsRequested = true
+        continueLearnerFlow()
+    }
+
+    private fun beginLearnerFlow() {
+        learnerFlowPending = true
+        runtimePermissionsRequested = false
+        continueLearnerFlow()
+    }
+
+    private fun continueLearnerFlow() {
+        if (!learnerFlowPending || runtimeRequestPending) return
+
+        val missing = mutableListOf<String>()
+        if (checkSelfPermission(android.Manifest.permission.RECORD_AUDIO) !=
+            PackageManager.PERMISSION_GRANTED
+        ) {
+            missing.add(android.Manifest.permission.RECORD_AUDIO)
+        }
+        if (Build.VERSION.SDK_INT >= 33 &&
+            checkSelfPermission(android.Manifest.permission.POST_NOTIFICATIONS) !=
+            PackageManager.PERMISSION_GRANTED
+        ) {
+            missing.add(android.Manifest.permission.POST_NOTIFICATIONS)
+        }
+
+        val step = LearnerStartPolicy.next(
+            LearnerPrerequisiteState(
+                overlayGranted = Settings.canDrawOverlays(this),
+                runtimePermissionsRequested = runtimePermissionsRequested,
+                missingRuntimePermissions = missing.isNotEmpty(),
+            ),
+        )
+
+        when (step) {
+            LearnerStartStep.RequestOverlayPermission -> showOverlayGuide()
+            LearnerStartStep.RequestRuntimePermissions -> {
+                runtimeRequestPending = true
+                requestPermissions(missing.toTypedArray(), REQ_RUNTIME_PERMISSIONS)
+            }
+            LearnerStartStep.RequestScreenCapture -> {
+                dismissOverlayGuide()
+                learnerFlowPending = false
+                requestCapture()
+            }
+        }
+    }
+
+    private fun showOverlayGuide() {
+        if (overlayDialog?.isShowing == true) return
+
+        val dialog = Dialog(this)
+        dialog.setContentView(R.layout.dialog_overlay_guide)
+        dialog.setCancelable(false)
+        Ui.styleBottomSheet(dialog, dialog.findViewById(R.id.overlayGuideSheet), 0.55f)
+        dialog.findViewById<Button>(R.id.btnOpenOverlay).setOnClickListener {
+            dialog.dismiss()
+            openOverlaySettings()
+        }
+        dialog.findViewById<Button>(R.id.btnStopWithoutOverlay).setOnClickListener {
+            learnerFlowPending = false
+            dialog.dismiss()
+        }
+        dialog.setOnDismissListener {
+            if (overlayDialog === dialog) overlayDialog = null
+        }
+        overlayDialog = dialog
+        dialog.show()
+        dialog.window?.setLayout(
+            WindowManager.LayoutParams.MATCH_PARENT,
+            WindowManager.LayoutParams.WRAP_CONTENT
+        )
+        dialog.findViewById<View>(R.id.overlayGuideSheet).requestApplyInsets()
+    }
+
+    private fun dismissOverlayGuide() {
+        overlayDialog?.dismiss()
+        overlayDialog = null
+    }
+
+    private fun openOverlaySettings() {
+        val intent = Intent(
+            Settings.ACTION_MANAGE_OVERLAY_PERMISSION,
+            Uri.parse("package:$packageName")
+        )
+        try {
+            startActivity(intent)
+        } catch (_: Exception) {
+            startActivity(Intent(Settings.ACTION_MANAGE_OVERLAY_PERMISSION))
         }
     }
 
@@ -91,7 +207,7 @@ class MainActivity : Activity() {
                     if (requestCapture) PendingAction.LEARNER else PendingAction.NONE,
                     firstRun = true
                 )
-            requestCapture -> findViewById<View>(R.id.btnLearner).post { requestCapture() }
+            requestCapture -> findViewById<View>(R.id.btnLearner).post { beginLearnerFlow() }
         }
     }
 
@@ -174,7 +290,7 @@ class MainActivity : Activity() {
             serverDialog = null
             Toast.makeText(this, "服务器地址已保存", Toast.LENGTH_SHORT).show()
             when (pendingAction) {
-                PendingAction.LEARNER -> requestCapture()
+                PendingAction.LEARNER -> beginLearnerFlow()
                 PendingAction.TEACHER ->
                     startActivity(Intent(this, KeypadActivity::class.java))
                 PendingAction.NONE -> Unit
@@ -198,8 +314,26 @@ class MainActivity : Activity() {
         dialog.findViewById<View>(R.id.serverSheet).requestApplyInsets()
     }
 
+    override fun onSaveInstanceState(outState: Bundle) {
+        outState.putBoolean(STATE_LEARNER_FLOW_PENDING, learnerFlowPending)
+        outState.putBoolean(STATE_RUNTIME_REQUESTED, runtimePermissionsRequested)
+        outState.putBoolean(STATE_RUNTIME_REQUEST_PENDING, runtimeRequestPending)
+        super.onSaveInstanceState(outState)
+    }
+
+    override fun onRestoreInstanceState(savedInstanceState: Bundle) {
+        super.onRestoreInstanceState(savedInstanceState)
+        learnerFlowPending = savedInstanceState.getBoolean(STATE_LEARNER_FLOW_PENDING)
+        runtimePermissionsRequested = savedInstanceState.getBoolean(STATE_RUNTIME_REQUESTED)
+        runtimeRequestPending = savedInstanceState.getBoolean(STATE_RUNTIME_REQUEST_PENDING)
+    }
+
     companion object {
         const val EXTRA_REQUEST_CAPTURE = "request_learner_capture"
         private const val REQ_CAPTURE = 200
+        private const val REQ_RUNTIME_PERMISSIONS = 201
+        private const val STATE_LEARNER_FLOW_PENDING = "learner_flow_pending"
+        private const val STATE_RUNTIME_REQUESTED = "runtime_permissions_requested"
+        private const val STATE_RUNTIME_REQUEST_PENDING = "runtime_permissions_pending"
     }
 }

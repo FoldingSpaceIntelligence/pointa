@@ -208,6 +208,12 @@ final class WebRTCSession: NSObject {
         }
     }
 
+    func setMicrophoneEnabled(_ enabled: Bool) {
+        peerConnection.senders
+            .compactMap { $0.track as? RTCAudioTrack }
+            .forEach { $0.isEnabled = enabled }
+    }
+
     func close() {
         dataChannel?.close()
         dataChannel = nil
