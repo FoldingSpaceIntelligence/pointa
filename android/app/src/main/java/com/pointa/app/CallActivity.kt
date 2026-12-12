@@ -58,6 +58,8 @@ class CallActivity : Activity(), SignalClient.Listener {
     private var remoteVideoTrack: VideoTrack? = null
     private var lastContentW = 0
     private var lastContentH = 0
+    private var lastVideoW = 0
+    private var lastVideoH = 0
 
     /** 只读远端帧尺寸，用来把视频画面按比例放进屏幕（真实内容区）。 */
     private val videoSizeSink = object : VideoSink {
@@ -107,6 +109,11 @@ class CallActivity : Activity(), SignalClient.Listener {
             remoteVideo.setEnableHardwareScaler(true)
             remoteVideo.setMirror(false)
             remoteVideo.setScalingType(RendererCommon.ScalingType.SCALE_ASPECT_FIT)
+            remoteVideo.addOnLayoutChangeListener { _, _, _, _, _, _, _, _, _ ->
+                if (lastVideoW > 0 && lastVideoH > 0) {
+                    applyVideoAspect(lastVideoW, lastVideoH)
+                }
+            }
         } catch (e: Exception) {
             Log.e(TAG, "rtc init failed", e)
             Toast.makeText(this, "通话初始化失败", Toast.LENGTH_LONG).show()
@@ -125,18 +132,24 @@ class CallActivity : Activity(), SignalClient.Listener {
                 }
                 sendAnnotation(
                     JSONObject()
+                        .put("v", 1)
                         .put("type", "stroke")
+                        .put("id", "s-${System.currentTimeMillis()}")
                         .put("points", array)
                         .put("width", widthDp.toDouble())
+                        .put("ttl", 3000)
                 )
             }
 
             override fun onPoint(x: Float, y: Float) {
                 sendAnnotation(
                     JSONObject()
+                        .put("v", 1)
                         .put("type", "point")
+                        .put("id", "p-${System.currentTimeMillis()}")
                         .put("x", x.toDouble())
                         .put("y", y.toDouble())
+                        .put("ttl", 3000)
                 )
             }
         }
@@ -328,21 +341,21 @@ class CallActivity : Activity(), SignalClient.Listener {
      */
     private fun applyVideoAspect(videoW: Int, videoH: Int) {
         if (videoW <= 0 || videoH <= 0) return
-        val screenW = resources.displayMetrics.widthPixels
-        val screenH = resources.displayMetrics.heightPixels
-        if (screenW <= 0 || screenH <= 0) return
-
-        val videoAspect = videoW.toFloat() / videoH
-        val screenAspect = screenW.toFloat() / screenH
-        val contentW: Int
-        val contentH: Int
-        if (videoAspect > screenAspect) {
-            contentW = screenW
-            contentH = (screenW / videoAspect).toInt()
-        } else {
-            contentW = (screenH * videoAspect).toInt()
-            contentH = screenH
-        }
+        lastVideoW = videoW
+        lastVideoH = videoH
+        val parent = remoteVideo.parent as? View
+        val containerW = parent?.width?.takeIf { it > 0 }
+            ?: resources.displayMetrics.widthPixels
+        val containerH = parent?.height?.takeIf { it > 0 }
+            ?: resources.displayMetrics.heightPixels
+        val content = VideoContentBoundsCalculator.fit(
+            videoW,
+            videoH,
+            containerW,
+            containerH
+        ) ?: return
+        val contentW = content.width
+        val contentH = content.height
         if (contentW == lastContentW && contentH == lastContentH) return
         lastContentW = contentW
         lastContentH = contentH
@@ -403,7 +416,7 @@ class CallActivity : Activity(), SignalClient.Listener {
 
     private fun scheduleTeacherControlsHide() {
         main.removeCallbacks(hideControls)
-        main.postDelayed(hideControls, 3500)
+        main.postDelayed(hideControls, 2500)
     }
 
     private fun hideTeacherControls() {

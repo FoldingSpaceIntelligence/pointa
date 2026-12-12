@@ -20,6 +20,7 @@ class CallControlsLayoutTest {
         val controls = layout.byId("teacherControls")
         val mic = layout.byId("btnMic")
         val hangup = layout.byId("btnHangup")
+        val collapsed = layout.byId("btnShowControls")
 
         assertEquals("30dp", controls.androidAttribute("layout_marginBottom"))
         assertFalse(controls.hasAttributeNS(androidNamespace, "background"))
@@ -33,6 +34,7 @@ class CallControlsLayoutTest {
         assertEquals("60dp", hangup.androidAttribute("layout_height"))
         assertEquals("26dp", hangup.androidAttribute("layout_marginStart"))
         assertEquals("16dp", hangup.androidAttribute("padding"))
+        assertEquals("84dp", collapsed.androidAttribute("layout_marginBottom"))
     }
 
     private fun Element.androidAttribute(name: String): String =
