@@ -34,6 +34,7 @@ class LearnerActivity : Activity() {
     private lateinit var tvId: TextView
     private lateinit var tvWaiting: TextView
     private lateinit var btnCopy: Button
+    private lateinit var btnShare: Button
     private lateinit var btnHome: Button
     private lateinit var btnRequestAgain: Button
     private lateinit var btnBack: Button
@@ -105,6 +106,7 @@ class LearnerActivity : Activity() {
         tvId = findViewById(R.id.tvId)
         tvWaiting = findViewById(R.id.tvWaiting)
         btnCopy = findViewById(R.id.btnCopy)
+        btnShare = findViewById(R.id.btnShare)
         btnHome = findViewById(R.id.btnHome)
         btnRequestAgain = findViewById(R.id.btnRequestAgain)
         btnBack = findViewById(R.id.btnIdCancel)
@@ -126,6 +128,7 @@ class LearnerActivity : Activity() {
             PackageManager.PERMISSION_GRANTED
 
         btnCopy.setOnClickListener { copyId() }
+        btnShare.setOnClickListener { shareId() }
         btnHome.setOnClickListener { goToPhoneHome() }
         btnRequestAgain.setOnClickListener { requestHelpAgain() }
         btnBack.setOnClickListener {
@@ -346,6 +349,7 @@ class LearnerActivity : Activity() {
         tvId.text = id.chunked(3).joinToString(" ")
         tvId.textSize = 48f
         btnCopy.visibility = View.VISIBLE
+        btnShare.visibility = View.VISIBLE
         btnRequestAgain.visibility = View.GONE
         btnHome.visibility = if (paired || ScreenShareService.isConnected) View.VISIBLE else View.GONE
         if (!paired) {
@@ -370,6 +374,7 @@ class LearnerActivity : Activity() {
         tvWaiting.text = "家人已连上，可以切回要操作的 App"
         tvWaiting.setTextColor(getColor(R.color.green))
         btnCopy.visibility = View.GONE
+        btnShare.visibility = View.GONE
         btnHome.visibility = View.VISIBLE
         btnRequestAgain.visibility = View.GONE
     }
@@ -457,6 +462,19 @@ class LearnerActivity : Activity() {
             btnCopy.text = "复制房间号"
             btnCopy.setTextColor(getColor(R.color.ink))
         }, 1600)
+    }
+
+    private fun shareId() {
+        val id = currentId ?: run {
+            Toast.makeText(this, "房间号还在生成，稍等一下", Toast.LENGTH_SHORT).show()
+            return
+        }
+        val share = Intent(Intent.ACTION_SEND).apply {
+            type = "text/plain"
+            putExtra(Intent.EXTRA_SUBJECT, "指点一下：房间号 $id")
+            putExtra(Intent.EXTRA_TEXT, RoomInvite.message(id))
+        }
+        startActivity(Intent.createChooser(share, "分享房间号"))
     }
 
     private fun stopShareAndFinish() {

@@ -54,6 +54,7 @@ class CallActivity : Activity(), SignalClient.Listener {
     private var audioSource: AudioSource? = null
     private var audioTrack: AudioTrack? = null
     private var dataChannel: DataChannel? = null
+    private val pendingAnnotations = PendingAnnotationQueue()
     private var videoSinkAdded = false
     private var remoteVideoTrack: VideoTrack? = null
     private var lastContentW = 0
@@ -80,6 +81,15 @@ class CallActivity : Activity(), SignalClient.Listener {
     private val pendingCandidates = mutableListOf<JSONObject>()
     private val main = Handler(Looper.getMainLooper())
     private val hideControls = Runnable { hideTeacherControls() }
+    private val annotationChannelObserver = object : DataChannel.Observer {
+        override fun onBufferedAmountChange(previousAmount: Long) {}
+
+        override fun onStateChange() {
+            main.post { flushPendingAnnotations() }
+        }
+
+        override fun onMessage(buffer: DataChannel.Buffer) {}
+    }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -309,7 +319,11 @@ class CallActivity : Activity(), SignalClient.Listener {
         }
         override fun onRemoveStream(stream: MediaStream?) {}
         override fun onDataChannel(dataChannel: DataChannel?) {
-            main.post { this@CallActivity.dataChannel = dataChannel }
+            main.post {
+                this@CallActivity.dataChannel = dataChannel
+                dataChannel?.registerObserver(annotationChannelObserver)
+                flushPendingAnnotations()
+            }
         }
         override fun onRenegotiationNeeded() {}
         override fun onAddTrack(receiver: RtpReceiver?, streams: Array<MediaStream>?) {
@@ -372,10 +386,29 @@ class CallActivity : Activity(), SignalClient.Listener {
     }
 
     private fun sendAnnotation(json: JSONObject) {
+        val payload = json.toString()
+        val channel = dataChannel
+        if (channel?.state() == DataChannel.State.OPEN &&
+            channel.send(DataChannel.Buffer(ByteBuffer.wrap(payload.toByteArray()), false))
+        ) {
+            return
+        }
+        pendingAnnotations.add(payload)
+    }
+
+    private fun flushPendingAnnotations() {
         val channel = dataChannel ?: return
         if (channel.state() != DataChannel.State.OPEN) return
-        val bytes = json.toString().toByteArray(Charsets.UTF_8)
-        channel.send(DataChannel.Buffer(ByteBuffer.wrap(bytes), false))
+        val pending = pendingAnnotations.drain()
+        pending.forEachIndexed { index, payload ->
+            val sent = channel.send(
+                DataChannel.Buffer(ByteBuffer.wrap(payload.toByteArray()), false)
+            )
+            if (!sent) {
+                pendingAnnotations.addAll(pending.drop(index))
+                return
+            }
+        }
     }
 
     override fun onPeerLeft(reason: String) {

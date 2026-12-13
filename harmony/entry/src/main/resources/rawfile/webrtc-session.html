@@ -146,6 +146,14 @@
       letter-spacing: .16em;
     }
     .roomCode.show { display: block; }
+    .roomActions {
+      display: flex;
+      justify-content: center;
+      gap: 9px;
+      margin: 4px 0;
+    }
+    .roomActions[hidden] { display: none; }
+    .roomActions button { flex: 1; }
     .hint { color: var(--muted); font-size: 12px; line-height: 1.55; }
     .lens {
       position: absolute;
@@ -208,6 +216,10 @@
       </div>
       <input id="roomInput" inputmode="numeric" maxlength="6" placeholder="输入家人的六位数字" hidden>
       <div id="roomCode" class="roomCode"></div>
+      <div id="roomActions" class="roomActions" hidden>
+        <button id="copyRoomButton" class="secondary" type="button">复制房间号</button>
+        <button id="shareRoomButton" class="secondary share" type="button">分享房间号</button>
+      </div>
       <button id="startButton" class="primary" type="button" disabled>建立连接</button>
       <button id="shareButton" class="secondary share" type="button" disabled>开始共享屏幕</button>
       <button id="endButton" class="secondary" type="button" disabled>结束连接</button>
@@ -232,6 +244,9 @@
       const teacherButton = document.querySelector('#teacherButton');
       const roomInput = document.querySelector('#roomInput');
       const roomCodeEl = document.querySelector('#roomCode');
+      const roomActions = document.querySelector('#roomActions');
+      const copyRoomButton = document.querySelector('#copyRoomButton');
+      const shareRoomButton = document.querySelector('#shareRoomButton');
       const startButton = document.querySelector('#startButton');
       const shareButton = document.querySelector('#shareButton');
       const endButton = document.querySelector('#endButton');
@@ -265,6 +280,7 @@
         teacherButton.classList.toggle('active', role === 'teacher');
         roomInput.hidden = role === 'learner';
         roomCodeEl.classList.toggle('show', role === 'learner' && roomCodeEl.textContent.length === 6);
+        updateRoomActions();
         if (role !== 'teacher') {
           clearTimeout(controlsHideTimer);
           controls.classList.remove('call-collapsed');
@@ -277,6 +293,49 @@
         startButton.disabled = !config.serverUrl || (role === 'teacher' && !/^\d{6}$/.test(roomInput.value));
         shareButton.disabled = role !== 'learner' || !paired;
         endButton.disabled = !socket && !peer;
+      }
+
+      function updateRoomActions() {
+        roomActions.hidden = role !== 'learner' || roomCodeEl.textContent.length !== 6;
+      }
+
+      function inviteMessage() {
+        const roomCode = roomCodeEl.textContent.trim();
+        return `指点一下：房间号 ${roomCode}\nhttps://pointa.foldingspace.tech/?room=${roomCode}`;
+      }
+
+      async function copyRoomCode() {
+        const roomCode = roomCodeEl.textContent.trim();
+        if (roomCode.length !== 6) return;
+        try {
+          await navigator.clipboard.writeText(roomCode);
+          copyRoomButton.textContent = '已复制';
+          setTimeout(() => { copyRoomButton.textContent = '复制房间号'; }, 1500);
+        } catch {
+          setStatus(`房间号 ${roomCode}`, true);
+        }
+      }
+
+      async function shareRoomCode() {
+        const roomCode = roomCodeEl.textContent.trim();
+        if (roomCode.length !== 6) return;
+        if (window.pointaNative?.shareRoom) {
+          window.pointaNative.shareRoom(roomCode);
+          return;
+        }
+        if (navigator.share) {
+          try {
+            await navigator.share({
+              title: `指点一下：房间号 ${roomCode}`,
+              text: inviteMessage()
+            });
+            return;
+          } catch {
+            return;
+          }
+        }
+        await copyRoomCode();
+        setStatus('房间号已复制，可粘贴分享', true);
       }
 
       function websocketUrl() {
@@ -338,6 +397,7 @@
           case 'registered':
             roomCodeEl.textContent = message.id;
             roomCodeEl.classList.add('show');
+            updateRoomActions();
             setStatus(`房间数字 ${message.id}，等待家人输入`, true);
             break;
           case 'paired':
@@ -354,6 +414,7 @@
           case 'expired':
             roomCodeEl.textContent = '';
             roomCodeEl.classList.remove('show');
+            updateRoomActions();
             setStatus('数字已经过期，请重新生成');
             break;
           case 'error':
@@ -630,6 +691,8 @@
         setStatus('连接已结束');
       };
       controlsToggle.onclick = () => showTeacherControls(true);
+      copyRoomButton.onclick = () => copyRoomCode();
+      shareRoomButton.onclick = () => shareRoomCode();
       annotationCanvas.addEventListener('pointerdown', beginDraw);
       annotationCanvas.addEventListener('pointermove', moveDraw);
       annotationCanvas.addEventListener('pointerup', endDraw);

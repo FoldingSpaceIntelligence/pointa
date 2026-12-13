@@ -1,4 +1,5 @@
 import AVFoundation
+import UIKit
 import XCTest
 @testable import Pointa
 
@@ -23,10 +24,11 @@ final class HomeViewModelTests: XCTestCase {
 
 @MainActor
 private final class RecordingPointerLens: PointerLensControlling {
-    let displayLayer = AVSampleBufferDisplayLayer()
     var onActiveChanged: ((Bool) -> Void)?
     var onError: ((String) -> Void)?
     var annotationUpdates: [(target: CGPoint?, strokes: [StrokeAnnotation])] = []
+
+    func attach(sourceView: UIView) {}
 
     func start() -> Bool {
         true

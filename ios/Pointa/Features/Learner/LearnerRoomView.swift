@@ -7,14 +7,11 @@ struct LearnerRoomView: View {
 
     @State private var copied = false
     @State private var hadSession = false
+    @State private var showHomeHint = false
+    @State private var hideHomeHintTask: Task<Void, Never>?
 
     var body: some View {
         ZStack {
-            PointerLensPiPHost(displayLayer: model.pointerLensDisplayLayer)
-                .frame(maxWidth: .infinity, maxHeight: .infinity)
-                .ignoresSafeArea()
-                .accessibilityHidden(true)
-
             Color.pointaCanvas.ignoresSafeArea()
 
             VStack(spacing: 0) {
@@ -41,6 +38,26 @@ struct LearnerRoomView: View {
             .padding(.horizontal, 24)
             .padding(.top, 28)
             .padding(.bottom, 24)
+
+            PointerLensPiPHost(onAttach: model.attachPointerLensSourceView)
+                .frame(maxWidth: .infinity, maxHeight: .infinity)
+                .allowsHitTesting(false)
+                .accessibilityHidden(true)
+
+            if showHomeHint {
+                VStack {
+                    Spacer()
+                    Text("指点镜已启动，请从屏幕底部上滑回到桌面")
+                        .font(.system(size: 13, weight: .semibold))
+                        .foregroundStyle(Color.white)
+                        .padding(.horizontal, 16)
+                        .padding(.vertical, 11)
+                        .background(Color.pointaInk.opacity(0.88))
+                        .clipShape(Capsule())
+                        .padding(.bottom, 22)
+                }
+                .transition(.opacity)
+            }
         }
         .navigationBarBackButtonHidden(true)
         .onAppear {
@@ -54,6 +71,9 @@ struct LearnerRoomView: View {
             } else if phase == .idle, hadSession {
                 dismiss()
             }
+        }
+        .onDisappear {
+            hideHomeHintTask?.cancel()
         }
     }
 
@@ -83,23 +103,39 @@ struct LearnerRoomView: View {
                 .accessibilityLabel(model.roomCode.map { "房间号 \($0.value)" } ?? "正在生成房间号")
 
             if let roomCode = model.roomCode {
-                Button {
-                    UIPasteboard.general.string = roomCode.value
-                    copied = true
-                    Task {
-                        try? await Task.sleep(for: .seconds(1.5))
-                        copied = false
+                HStack(spacing: 10) {
+                    Button {
+                        UIPasteboard.general.string = roomCode.value
+                        copied = true
+                        Task {
+                            try? await Task.sleep(for: .seconds(1.5))
+                            copied = false
+                        }
+                    } label: {
+                        Text(copied ? "已复制" : "复制房间号")
+                            .font(.system(size: 14, weight: .semibold))
+                            .foregroundStyle(copied ? Color.pointaGreen : Color.pointaInk)
+                            .padding(.horizontal, 16)
+                            .frame(minHeight: 46)
+                            .background(Color.pointaCanvas)
+                            .clipShape(Capsule())
                     }
-                } label: {
-                    Text(copied ? "已复制" : "复制房间号")
-                        .font(.system(size: 14, weight: .semibold))
-                        .foregroundStyle(copied ? Color.pointaGreen : Color.pointaInk)
-                        .padding(.horizontal, 18)
+                    .buttonStyle(.plain)
+
+                    ShareLink(
+                        item: RoomInvite.message(roomCode: roomCode.value),
+                        subject: Text("指点一下：房间号 \(roomCode.value)"),
+                        message: Text("打开指点一下，输入房间号 \(roomCode.value)")
+                    ) {
+                        Label("分享", systemImage: "square.and.arrow.up")
+                            .font(.system(size: 14, weight: .semibold))
+                            .foregroundStyle(Color.white)
+                            .padding(.horizontal, 16)
                         .frame(minHeight: 46)
-                        .background(Color.pointaCanvas)
+                        .background(Color.pointaGreen)
                         .clipShape(Capsule())
+                    }
                 }
-                .buttonStyle(.plain)
             }
         }
         .frame(maxWidth: .infinity)
@@ -157,16 +193,28 @@ struct LearnerRoomView: View {
                         Text("指点镜已经显示")
                             .font(.system(size: 15, weight: .bold))
                             .foregroundStyle(Color.pointaGreen)
-                        Text("现在从屏幕底部上滑回到桌面，Android 的圈画会显示在系统指点镜里")
+                        Text("现在从屏幕底部上滑回到桌面，家人的圈画会显示在系统指点镜里")
                             .font(.system(size: 12))
                             .foregroundStyle(Color.pointaMuted)
                             .multilineTextAlignment(.center)
                     } else {
                         Button {
-                            model.startPointerLens()
+                            if model.startPointerLens() {
+                                showHomeHint = true
+                                hideHomeHintTask?.cancel()
+                                hideHomeHintTask = Task {
+                                    try? await Task.sleep(for: .seconds(5))
+                                    guard !Task.isCancelled else {
+                                        return
+                                    }
+                                    withAnimation(.easeOut(duration: 0.2)) {
+                                        showHomeHint = false
+                                    }
+                                }
+                            }
                         } label: {
                             Label(
-                                "回到桌面并显示指点镜",
+                                "启动指点镜",
                                 systemImage: "pip.enter"
                             )
                             .font(.system(size: 16, weight: .bold))

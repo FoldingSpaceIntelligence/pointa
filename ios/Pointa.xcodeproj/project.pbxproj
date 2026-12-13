@@ -29,9 +29,11 @@
 		8C0EB5775A5B5F42D8B4423B /* RemoteVideoSurface.swift in Sources */ = {isa = PBXBuildFile; fileRef = 471C8BBA0DCF195708F0DF4A /* RemoteVideoSurface.swift */; };
 		8D0B623A78D4C8667AD0BA10 /* PointerLensGeometry.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2BB4F74CBBDA584AEBF8EED2 /* PointerLensGeometry.swift */; };
 		8DCB582595E4C04421DBE1C4 /* TeacherKeypadView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 60C890689E79611629856D68 /* TeacherKeypadView.swift */; };
+		8EFC8AC664677F7AB2794975 /* PointerLensRenderingTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = C5103887376EAA311B5C1F26 /* PointerLensRenderingTests.swift */; };
 		94A030A6B5955F87B623E156 /* PointaApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 10EE60D93F8BCFCEC776D2DC /* PointaApp.swift */; };
 		9BAD0F63C9305B685266BB72 /* ServerConfigurationTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = D0AFC3656782D1D4BD083F73 /* ServerConfigurationTests.swift */; };
 		A230D44BF0045D1DCA13209D /* ProtocolMessagesTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5A393CA7B5DB15BE3E9A1853 /* ProtocolMessagesTests.swift */; };
+		B0322B733647E61A97014499 /* RoomInviteTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = EEAD7A79092ADC88F7A56032 /* RoomInviteTests.swift */; };
 		B054AD20E1106FBFB3F03905 /* HomeViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 75DC3870EFA2D6ED6646DA66 /* HomeViewModel.swift */; };
 		BC9900341967905B9ED6171C /* ServerSettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 26E676D30FFB6742529EACC4 /* ServerSettingsView.swift */; };
 		C93820FB6B2F82FB93F51EE5 /* PointerLensLabView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6D1EED10E1153ACD548FDD7D /* PointerLensLabView.swift */; };
@@ -40,6 +42,7 @@
 		DBE316164E58FFB95616CFB8 /* WebRTCSignalMapperTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = F9781B9E2EBE531053E0A4B3 /* WebRTCSignalMapperTests.swift */; };
 		DFE99EE8F24712B5D685F84C /* ProtocolMessages.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2A066500159CA328A2F8F1FB /* ProtocolMessages.swift */; };
 		F7CC9285B8F4A8DB4130EA4D /* PointaBroadcast.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = DE45FDF88218644C2C3B6393 /* PointaBroadcast.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		F8234E420EE9ED729690A0BE /* RoomInvite.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5D86F02924CDD3839582210F /* RoomInvite.swift */; };
 		FE5F1CA76D7E685D3FC3D3BD /* BroadcastPickerTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 62BABBC0B087C6804B324EA9 /* BroadcastPickerTests.swift */; };
 		FE6818ACF52B98EB969820FB /* IceConfigurationLoaderTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6D224EFECC800BC829069902 /* IceConfigurationLoaderTests.swift */; };
 /* End PBXBuildFile section */
@@ -89,6 +92,7 @@
 		43CB42EDFA1D6B8243C606B8 /* PointaBroadcast.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = PointaBroadcast.entitlements; sourceTree = "<group>"; };
 		471C8BBA0DCF195708F0DF4A /* RemoteVideoSurface.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RemoteVideoSurface.swift; sourceTree = "<group>"; };
 		5A393CA7B5DB15BE3E9A1853 /* ProtocolMessagesTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProtocolMessagesTests.swift; sourceTree = "<group>"; };
+		5D86F02924CDD3839582210F /* RoomInvite.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RoomInvite.swift; sourceTree = "<group>"; };
 		60C890689E79611629856D68 /* TeacherKeypadView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TeacherKeypadView.swift; sourceTree = "<group>"; };
 		62BABBC0B087C6804B324EA9 /* BroadcastPickerTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BroadcastPickerTests.swift; sourceTree = "<group>"; };
 		647C875E20EB74AE534145E5 /* SampleHandler.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SampleHandler.swift; sourceTree = "<group>"; };
@@ -109,11 +113,13 @@
 		AEF777A5A40B2E6F1162499E /* PointerLensGeometryTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PointerLensGeometryTests.swift; sourceTree = "<group>"; };
 		B8B04F25674642DC4B0D4747 /* Pointa.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = Pointa.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		BECD439BA4C3A1C915630E7E /* RemoteVideoView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RemoteVideoView.swift; sourceTree = "<group>"; };
+		C5103887376EAA311B5C1F26 /* PointerLensRenderingTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PointerLensRenderingTests.swift; sourceTree = "<group>"; };
 		CC7ADB952F38DEB4ACBEBEEA /* BroadcastPickerView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BroadcastPickerView.swift; sourceTree = "<group>"; };
 		D0AFC3656782D1D4BD083F73 /* ServerConfigurationTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ServerConfigurationTests.swift; sourceTree = "<group>"; };
 		D5618FC7C4088EEA86E88DFE /* SessionCallView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SessionCallView.swift; sourceTree = "<group>"; };
 		DE45FDF88218644C2C3B6393 /* PointaBroadcast.appex */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = "wrapper.app-extension"; path = PointaBroadcast.appex; sourceTree = BUILT_PRODUCTS_DIR; };
 		E344D2C1D08A32E84EB62AC0 /* ScreenCaptureEncoderProfile.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScreenCaptureEncoderProfile.swift; sourceTree = "<group>"; };
+		EEAD7A79092ADC88F7A56032 /* RoomInviteTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RoomInviteTests.swift; sourceTree = "<group>"; };
 		F44FC5E8FE88550CFD12F312 /* ReplayKitFrameReceiver.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ReplayKitFrameReceiver.swift; sourceTree = "<group>"; };
 		F8E2B99514BE0B7E21EB3D72 /* RootView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RootView.swift; sourceTree = "<group>"; };
 		F9781B9E2EBE531053E0A4B3 /* WebRTCSignalMapperTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WebRTCSignalMapperTests.swift; sourceTree = "<group>"; };
@@ -178,6 +184,7 @@
 			isa = PBXGroup;
 			children = (
 				9B0FA337018BCDC3BAB3F5BC /* LearnerRoomView.swift */,
+				5D86F02924CDD3839582210F /* RoomInvite.swift */,
 			);
 			path = Learner;
 			sourceTree = "<group>";
@@ -198,7 +205,9 @@
 				29147CDEFF46CA85E6429C4F /* HomeViewModelTests.swift */,
 				6D224EFECC800BC829069902 /* IceConfigurationLoaderTests.swift */,
 				AEF777A5A40B2E6F1162499E /* PointerLensGeometryTests.swift */,
+				C5103887376EAA311B5C1F26 /* PointerLensRenderingTests.swift */,
 				5A393CA7B5DB15BE3E9A1853 /* ProtocolMessagesTests.swift */,
+				EEAD7A79092ADC88F7A56032 /* RoomInviteTests.swift */,
 				1A71D7C81A44A0121FAE8BE9 /* ScreenCaptureEncoderProfileTests.swift */,
 				D0AFC3656782D1D4BD083F73 /* ServerConfigurationTests.swift */,
 				F9781B9E2EBE531053E0A4B3 /* WebRTCSignalMapperTests.swift */,
@@ -435,7 +444,9 @@
 				69327AAF713277795FB18DFF /* HomeViewModelTests.swift in Sources */,
 				FE6818ACF52B98EB969820FB /* IceConfigurationLoaderTests.swift in Sources */,
 				D3F6CF4A1B53F214BF30320F /* PointerLensGeometryTests.swift in Sources */,
+				8EFC8AC664677F7AB2794975 /* PointerLensRenderingTests.swift in Sources */,
 				A230D44BF0045D1DCA13209D /* ProtocolMessagesTests.swift in Sources */,
+				B0322B733647E61A97014499 /* RoomInviteTests.swift in Sources */,
 				21E4AD943B3722FD148581A0 /* ScreenCaptureEncoderProfileTests.swift in Sources */,
 				9BAD0F63C9305B685266BB72 /* ServerConfigurationTests.swift in Sources */,
 				DBE316164E58FFB95616CFB8 /* WebRTCSignalMapperTests.swift in Sources */,
@@ -468,6 +479,7 @@
 				8C0EB5775A5B5F42D8B4423B /* RemoteVideoSurface.swift in Sources */,
 				0CF0A445E4BF034758D836F9 /* RemoteVideoView.swift in Sources */,
 				03EE2852AC9CDED918083283 /* ReplayKitFrameReceiver.swift in Sources */,
+				F8234E420EE9ED729690A0BE /* RoomInvite.swift in Sources */,
 				7F6FB161C2B5AC9057668B97 /* RootView.swift in Sources */,
 				D1DE737932939C39640C2043 /* ScreenCaptureEncoderProfile.swift in Sources */,
 				197A932CCCC253364EB99D06 /* ServerConfiguration.swift in Sources */,
@@ -551,7 +563,7 @@
 				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
 				CODE_SIGN_STYLE = Automatic;
 				COPY_PHASE_STRIP = NO;
-				CURRENT_PROJECT_VERSION = 1;
+				CURRENT_PROJECT_VERSION = 2;
 				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
 				DEVELOPMENT_LANGUAGE = "zh-Hans";
 				DEVELOPMENT_TEAM = 4WCS2X5USL;
@@ -567,7 +579,7 @@
 				GCC_WARN_UNUSED_FUNCTION = YES;
 				GCC_WARN_UNUSED_VARIABLE = YES;
 				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
-				MARKETING_VERSION = 0.1.0;
+				MARKETING_VERSION = 0.1.1;
 				MTL_ENABLE_DEBUG_INFO = NO;
 				MTL_FAST_MATH = YES;
 				PRODUCT_NAME = "$(TARGET_NAME)";
@@ -732,7 +744,7 @@
 				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
 				CODE_SIGN_STYLE = Automatic;
 				COPY_PHASE_STRIP = NO;
-				CURRENT_PROJECT_VERSION = 1;
+				CURRENT_PROJECT_VERSION = 2;
 				DEBUG_INFORMATION_FORMAT = dwarf;
 				DEVELOPMENT_LANGUAGE = "zh-Hans";
 				DEVELOPMENT_TEAM = 4WCS2X5USL;
@@ -754,7 +766,7 @@
 				GCC_WARN_UNUSED_FUNCTION = YES;
 				GCC_WARN_UNUSED_VARIABLE = YES;
 				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
-				MARKETING_VERSION = 0.1.0;
+				MARKETING_VERSION = 0.1.1;
 				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
 				MTL_FAST_MATH = YES;
 				ONLY_ACTIVE_ARCH = YES;
@@ -867,7 +879,7 @@
 				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
 				CODE_SIGN_STYLE = Automatic;
 				COPY_PHASE_STRIP = NO;
-				CURRENT_PROJECT_VERSION = 1;
+				CURRENT_PROJECT_VERSION = 2;
 				DEBUG_INFORMATION_FORMAT = dwarf;
 				DEVELOPMENT_LANGUAGE = "zh-Hans";
 				DEVELOPMENT_TEAM = 4WCS2X5USL;
@@ -889,7 +901,7 @@
 				GCC_WARN_UNUSED_FUNCTION = YES;
 				GCC_WARN_UNUSED_VARIABLE = YES;
 				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
-				MARKETING_VERSION = 0.1.0;
+				MARKETING_VERSION = 0.1.1;
 				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
 				MTL_FAST_MATH = YES;
 				ONLY_ACTIVE_ARCH = YES;
@@ -975,7 +987,7 @@
 				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
 				CODE_SIGN_STYLE = Automatic;
 				COPY_PHASE_STRIP = NO;
-				CURRENT_PROJECT_VERSION = 1;
+				CURRENT_PROJECT_VERSION = 2;
 				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
 				DEVELOPMENT_LANGUAGE = "zh-Hans";
 				DEVELOPMENT_TEAM = 4WCS2X5USL;
@@ -991,7 +1003,7 @@
 				GCC_WARN_UNUSED_FUNCTION = YES;
 				GCC_WARN_UNUSED_VARIABLE = YES;
 				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
-				MARKETING_VERSION = 0.1.0;
+				MARKETING_VERSION = 0.1.1;
 				MTL_ENABLE_DEBUG_INFO = NO;
 				MTL_FAST_MATH = YES;
 				PRODUCT_NAME = "$(TARGET_NAME)";

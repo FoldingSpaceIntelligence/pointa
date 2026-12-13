@@ -5,10 +5,10 @@ import UIKit
 
 @MainActor
 protocol PointerLensControlling: AnyObject {
-    var displayLayer: AVSampleBufferDisplayLayer { get }
     var onActiveChanged: ((Bool) -> Void)? { get set }
     var onError: ((String) -> Void)? { get set }
 
+    func attach(sourceView: UIView)
     func start() -> Bool
     func stop()
     func update(
@@ -24,46 +24,34 @@ protocol PointerLensControlling: AnyObject {
 
 @MainActor
 final class PointerLensPiPController: NSObject, PointerLensControlling {
-    let displayLayer = AVSampleBufferDisplayLayer()
-
     var onActiveChanged: ((Bool) -> Void)?
     var onError: ((String) -> Void)?
 
-    private let imageContext = CIContext(options: [.cacheIntermediates: false])
+    private weak var sourceView: UIView?
     private var controller: AVPictureInPictureController?
+    private let videoCallViewController = AVPictureInPictureVideoCallViewController()
+    private let imageView = UIImageView()
     private var image: CGImage?
     private var target: CGPoint?
     private var strokes: [StrokeAnnotation] = []
     private var lastRenderTime: CFTimeInterval = 0
-    private var timebase: CMTimebase?
+    private(set) var renderedImage: CGImage?
 
     override init() {
         super.init()
-        displayLayer.videoGravity = .resizeAspect
-        displayLayer.preventsCapture = true
-        var timebase: CMTimebase?
-        if CMTimebaseCreateWithSourceClock(
-            allocator: kCFAllocatorDefault,
-            sourceClock: CMClockGetHostTimeClock(),
-            timebaseOut: &timebase
-        ) == noErr, let timebase {
-            displayLayer.controlTimebase = timebase
-            CMTimebaseSetRate(timebase, rate: 1)
-            self.timebase = timebase
-        }
-
-        let source = AVPictureInPictureController.ContentSource(
-            sampleBufferDisplayLayer: displayLayer,
-            playbackDelegate: self
-        )
-        let controller = AVPictureInPictureController(contentSource: source)
-        controller.delegate = self
-        controller.canStartPictureInPictureAutomaticallyFromInline = true
-        self.controller = controller
+        configureContentView()
     }
 
     var isActive: Bool {
         controller?.isPictureInPictureActive == true
+    }
+
+    func attach(sourceView: UIView) {
+        guard self.sourceView !== sourceView else {
+            return
+        }
+        self.sourceView = sourceView
+        rebuildController()
     }
 
     func start() -> Bool {
@@ -71,8 +59,8 @@ final class PointerLensPiPController: NSObject, PointerLensControlling {
             onError?("这台设备不支持系统指点镜")
             return false
         }
-        guard let controller else {
-            onError?("指点镜初始化失败")
+        guard sourceView?.window != nil else {
+            onError?("指点镜还没有准备好")
             return false
         }
         guard image != nil else {
@@ -81,6 +69,14 @@ final class PointerLensPiPController: NSObject, PointerLensControlling {
         }
 
         render(force: true)
+        guard let controller else {
+            rebuildController()
+            guard self.controller != nil else {
+                onError?("指点镜初始化失败")
+                return false
+            }
+            return start()
+        }
         guard controller.isPictureInPicturePossible else {
             onError?("系统暂时无法启动指点镜，请稍后重试")
             return false
@@ -94,7 +90,8 @@ final class PointerLensPiPController: NSObject, PointerLensControlling {
         image = nil
         target = nil
         strokes.removeAll()
-        displayLayer.flush()
+        renderedImage = nil
+        imageView.image = nil
         onActiveChanged?(false)
     }
 
@@ -126,36 +123,25 @@ final class PointerLensPiPController: NSObject, PointerLensControlling {
         lastRenderTime = now
 
         let size = CGSize(width: image.width, height: image.height)
-        let region = target.map {
-            PointerLensGeometry.focusedRegion(
-                target: $0,
-                zoom: 2.2,
-                sourceAspect: size.width / size.height,
-                viewportAspect: size.width / size.height
-            )
-        } ?? CGRect(x: 0, y: 0, width: 1, height: 1)
         let renderer = UIGraphicsImageRenderer(size: size)
         let output = renderer.image { context in
-            let sourceRect = CGRect(
-                x: region.minX * size.width,
-                y: region.minY * size.height,
-                width: max(1, region.width * size.width),
-                height: max(1, region.height * size.height)
-            ).integral
-            let cropped = image.cropping(to: sourceRect) ?? image
-            UIImage(cgImage: cropped).draw(in: CGRect(origin: .zero, size: size))
-            drawAnnotations(in: context.cgContext, size: size, region: region)
+            UIImage(cgImage: image).draw(in: CGRect(origin: .zero, size: size))
+            drawAnnotations(in: context.cgContext, size: size)
         }
         guard let outputImage = output.cgImage else {
             return
         }
-        enqueue(outputImage)
+        renderedImage = outputImage
+        imageView.image = UIImage(cgImage: outputImage)
+        let aspect = size.width / max(1, size.height)
+        videoCallViewController.preferredContentSize = aspect >= 1
+            ? CGSize(width: 640, height: 360)
+            : CGSize(width: 360, height: 640)
     }
 
     private func drawAnnotations(
         in context: CGContext,
-        size: CGSize,
-        region: CGRect
+        size: CGSize
     ) {
         let scale = max(size.width, size.height) / 390
         context.setLineCap(.round)
@@ -166,9 +152,9 @@ final class PointerLensPiPController: NSObject, PointerLensControlling {
                 continue
             }
             let path = CGMutablePath()
-            path.move(to: point(first, in: size, region: region))
+            path.move(to: point(first, in: size))
             for value in stroke.points.dropFirst() {
-                path.addLine(to: point(value, in: size, region: region))
+                path.addLine(to: point(value, in: size))
             }
 
             context.addPath(path)
@@ -183,10 +169,9 @@ final class PointerLensPiPController: NSObject, PointerLensControlling {
         }
 
         if let target {
-            let lensTarget = PointerLensGeometry.lensPoint(for: target, region: region)
             let center = CGPoint(
-                x: lensTarget.x * size.width,
-                y: lensTarget.y * size.height
+                x: target.x * size.width,
+                y: target.y * size.height
             )
             let radius = 20 * scale
             let rect = CGRect(
@@ -215,77 +200,41 @@ final class PointerLensPiPController: NSObject, PointerLensControlling {
 
     private func point(
         _ value: AnnotationPoint,
-        in size: CGSize,
-        region: CGRect
+        in size: CGSize
     ) -> CGPoint {
-        let point = PointerLensGeometry.lensPoint(
-            for: CGPoint(x: value.x, y: value.y),
-            region: region
-        )
-        return CGPoint(x: point.x * size.width, y: point.y * size.height)
+        CGPoint(x: value.x * size.width, y: value.y * size.height)
     }
 
-    private func enqueue(_ image: CGImage) {
-        let width = image.width
-        let height = image.height
-        var pixelBuffer: CVPixelBuffer?
-        let attributes: [CFString: Any] = [
-            kCVPixelBufferIOSurfacePropertiesKey: [:]
-        ]
-        guard CVPixelBufferCreate(
-            kCFAllocatorDefault,
-            width,
-            height,
-            kCVPixelFormatType_32BGRA,
-            attributes as CFDictionary,
-            &pixelBuffer
-        ) == kCVReturnSuccess, let pixelBuffer else {
+    private func configureContentView() {
+        videoCallViewController.loadViewIfNeeded()
+        let view = videoCallViewController.view!
+        view.backgroundColor = .black
+        imageView.contentMode = .scaleAspectFit
+        imageView.clipsToBounds = true
+        imageView.translatesAutoresizingMaskIntoConstraints = false
+        view.addSubview(imageView)
+        NSLayoutConstraint.activate([
+            imageView.leadingAnchor.constraint(equalTo: view.leadingAnchor),
+            imageView.trailingAnchor.constraint(equalTo: view.trailingAnchor),
+            imageView.topAnchor.constraint(equalTo: view.topAnchor),
+            imageView.bottomAnchor.constraint(equalTo: view.bottomAnchor)
+        ])
+    }
+
+    private func rebuildController() {
+        controller?.delegate = nil
+        controller = nil
+        guard let sourceView, sourceView.window != nil else {
             return
         }
-
-        imageContext.render(
-            CIImage(cgImage: image),
-            to: pixelBuffer,
-            bounds: CGRect(x: 0, y: 0, width: width, height: height),
-            colorSpace: CGColorSpaceCreateDeviceRGB()
+        let contentSource = AVPictureInPictureController.ContentSource(
+            activeVideoCallSourceView: sourceView,
+            contentViewController: videoCallViewController
         )
-
-        var format: CMVideoFormatDescription?
-        guard CMVideoFormatDescriptionCreateForImageBuffer(
-            allocator: kCFAllocatorDefault,
-            imageBuffer: pixelBuffer,
-            formatDescriptionOut: &format
-        ) == noErr, let format else {
-            return
-        }
-
-        var timing = CMSampleTimingInfo(
-            duration: .invalid,
-            presentationTimeStamp: CMClockGetTime(CMClockGetHostTimeClock()),
-            decodeTimeStamp: .invalid
-        )
-        var sampleBuffer: CMSampleBuffer?
-        guard CMSampleBufferCreateReadyWithImageBuffer(
-            allocator: kCFAllocatorDefault,
-            imageBuffer: pixelBuffer,
-            formatDescription: format,
-            sampleTiming: &timing,
-            sampleBufferOut: &sampleBuffer
-        ) == noErr, let sampleBuffer else {
-            return
-        }
-
-        if displayLayer.status == .failed {
-            displayLayer.flush()
-        }
-        CMSetAttachments(
-            sampleBuffer,
-            attachments: [
-                kCMSampleAttachmentKey_DisplayImmediately: true
-            ] as CFDictionary,
-            attachmentMode: kCMAttachmentMode_ShouldPropagate
-        )
-        displayLayer.enqueue(sampleBuffer)
+        let controller = AVPictureInPictureController(contentSource: contentSource)
+        controller.delegate = self
+        controller.canStartPictureInPictureAutomaticallyFromInline = true
+        self.controller = controller
     }
 }
 
@@ -316,64 +265,29 @@ extension PointerLensPiPController: AVPictureInPictureControllerDelegate {
     }
 }
 
-extension PointerLensPiPController: @preconcurrency AVPictureInPictureSampleBufferPlaybackDelegate {
-    func pictureInPictureControllerTimeRangeForPlayback(
-        _ pictureInPictureController: AVPictureInPictureController
-    ) -> CMTimeRange {
-        CMTimeRange(start: .zero, duration: .positiveInfinity)
-    }
-
-    func pictureInPictureControllerIsPlaybackPaused(
-        _ pictureInPictureController: AVPictureInPictureController
-    ) -> Bool {
-        false
-    }
-
-    func pictureInPictureController(
-        _ pictureInPictureController: AVPictureInPictureController,
-        setPlaying playing: Bool
-    ) {}
-
-    func pictureInPictureController(
-        _ pictureInPictureController: AVPictureInPictureController,
-        didTransitionToRenderSize newRenderSize: CMVideoDimensions
-    ) {}
-
-    func pictureInPictureController(
-        _ pictureInPictureController: AVPictureInPictureController,
-        skipByInterval skipInterval: CMTime,
-        completion completionHandler: @escaping () -> Void
-    ) {
-        completionHandler()
-    }
-}
-
 final class PointerLensPiPHostView: UIView {
-    private let displayLayer: AVSampleBufferDisplayLayer
-
-    init(displayLayer: AVSampleBufferDisplayLayer) {
-        self.displayLayer = displayLayer
-        super.init(frame: .zero)
+    override init(frame: CGRect) {
+        super.init(frame: frame)
         isUserInteractionEnabled = false
-        layer.addSublayer(displayLayer)
+        backgroundColor = .clear
     }
 
     required init?(coder: NSCoder) {
         fatalError("init(coder:) has not been implemented")
     }
 
-    override func layoutSubviews() {
-        super.layoutSubviews()
-        displayLayer.frame = bounds
-    }
 }
 
 struct PointerLensPiPHost: UIViewRepresentable {
-    let displayLayer: AVSampleBufferDisplayLayer
+    let onAttach: (UIView) -> Void
 
     func makeUIView(context: Context) -> PointerLensPiPHostView {
-        PointerLensPiPHostView(displayLayer: displayLayer)
+        let view = PointerLensPiPHostView()
+        onAttach(view)
+        return view
     }
 
-    func updateUIView(_ uiView: PointerLensPiPHostView, context: Context) {}
+    func updateUIView(_ uiView: PointerLensPiPHostView, context: Context) {
+        onAttach(uiView)
+    }
 }

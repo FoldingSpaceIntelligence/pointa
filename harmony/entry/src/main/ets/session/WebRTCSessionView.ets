@@ -1,3 +1,5 @@
+import { common } from '@kit.AbilityKit';
+import { systemShare } from '@kit.ShareKit';
 import { webview } from '@kit.ArkWeb';
 
 @Component
@@ -16,10 +18,37 @@ export struct WebRTCSessionView {
     });
   }
 
+  shareRoom(roomCode: string): void {
+    const normalized = roomCode.replace(/\D/g, '').slice(0, 6);
+    if (normalized.length !== 6) {
+      return;
+    }
+    const context = this.getUIContext().getHostContext() as common.UIAbilityContext;
+    const content = `指点一下：房间号 ${normalized}\nhttps://pointa.foldingspace.tech/?room=${normalized}`;
+    const data = new systemShare.SharedData({
+      utd: 'general.plain-text',
+      content,
+      title: `指点一下：房间号 ${normalized}`,
+      label: 'TEXT'
+    });
+    const controller = new systemShare.ShareController(data);
+    controller.show(context, {
+      previewMode: systemShare.SharePreviewMode.DEFAULT
+    }).catch((error: Error) => {
+      console.error(`[pointa-share] ${error.message}`);
+    });
+  }
+
   build() {
     Web({ src: $rawfile('webrtc-session.html'), controller: this.controller })
       .javaScriptAccess(true)
       .domStorageAccess(true)
+      .javaScriptProxy({
+        object: this,
+        name: 'pointaNative',
+        methodList: ['shareRoom'],
+        controller: this.controller
+      })
       .width('100%')
       .height(720)
       .backgroundColor('#F7F3EA')

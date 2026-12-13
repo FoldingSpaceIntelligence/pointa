@@ -106,8 +106,8 @@ final class HomeViewModel: ObservableObject {
         }
     }
 
-    var pointerLensDisplayLayer: AVSampleBufferDisplayLayer {
-        pointerLens.displayLayer
+    func attachPointerLensSourceView(_ view: UIView) {
+        pointerLens.attach(sourceView: view)
     }
 
     func saveServerURL(_ value: String) {
@@ -235,11 +235,14 @@ final class HomeViewModel: ObservableObject {
         }
     }
 
-    func startPointerLens() {
+    @discardableResult
+    func startPointerLens() -> Bool {
         pointerLensError = nil
         if !pointerLens.start(), pointerLensError == nil {
             pointerLensError = "系统暂时无法启动指点镜"
+            return false
         }
+        return pointerLensError == nil
     }
 
     private var pointerLensTarget: CGPoint? {
@@ -259,7 +262,7 @@ final class HomeViewModel: ObservableObject {
         isScreenSharing = true
         screenSharingExpiryTask?.cancel()
         screenSharingExpiryTask = Task { [weak self] in
-            try? await Task.sleep(for: .seconds(2))
+            try? await Task.sleep(for: .seconds(8))
             guard !Task.isCancelled else {
                 return
             }
@@ -289,6 +292,9 @@ final class HomeViewModel: ObservableObject {
             },
             onClosed: { [weak self] in
                 guard let self, self.phase != .idle else {
+                    return
+                }
+                if self.webRTC != nil {
                     return
                 }
                 self.phase = .idle

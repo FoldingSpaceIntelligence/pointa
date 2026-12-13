@@ -19,50 +19,29 @@ struct BroadcastPickerView: UIViewRepresentable {
 }
 
 struct BroadcastPickerTriggerView: UIViewRepresentable {
-    func makeUIView(context: Context) -> BroadcastPickerTriggerControl {
-        BroadcastPickerTriggerControl()
-    }
-
-    func updateUIView(_ uiView: BroadcastPickerTriggerControl, context: Context) {}
-}
-
-final class BroadcastPickerTriggerControl: UIView {
-    private let picker: RPSystemBroadcastPickerView
-    private let triggerButton = UIButton(type: .custom)
-
-    override init(frame: CGRect) {
-        let extensionIdentifier = "\(Bundle.main.bundleIdentifier ?? "com.pointa.app.cn").broadcast"
-        picker = RPSystemBroadcastPickerView(frame: .zero)
-        picker.preferredExtension = extensionIdentifier
+    func makeUIView(context: Context) -> FullSurfaceBroadcastPickerView {
+        let picker = FullSurfaceBroadcastPickerView(frame: .zero)
+        picker.preferredExtension = "\(Bundle.main.bundleIdentifier ?? "com.pointa.app.cn").broadcast"
         picker.showsMicrophoneButton = true
         picker.backgroundColor = .clear
         picker.alpha = 0.02
-        picker.isUserInteractionEnabled = false
-        super.init(frame: frame)
-
-        backgroundColor = .clear
-        isAccessibilityElement = false
-
-        addSubview(picker)
-        triggerButton.backgroundColor = .clear
-        triggerButton.accessibilityLabel = "开始共享屏幕"
-        triggerButton.accessibilityHint = "打开系统广播选择器"
-        triggerButton.addTarget(self, action: #selector(openPicker), for: .touchUpInside)
-        addSubview(triggerButton)
+        picker.accessibilityLabel = "开始共享屏幕"
+        picker.accessibilityHint = "打开系统广播选择器"
+        return picker
     }
 
-    required init?(coder: NSCoder) {
-        fatalError("init(coder:) has not been implemented")
-    }
+    func updateUIView(_ uiView: FullSurfaceBroadcastPickerView, context: Context) {}
+}
 
-    override func layoutSubviews() {
-        super.layoutSubviews()
-        picker.frame = bounds
-        triggerButton.frame = bounds
-    }
-
-    @objc private func openPicker() {
-        BroadcastPickerButtonLocator.trigger(in: picker)
+final class FullSurfaceBroadcastPickerView: RPSystemBroadcastPickerView {
+    override func hitTest(_ point: CGPoint, with event: UIEvent?) -> UIView? {
+        guard self.point(inside: point, with: event) else {
+            return nil
+        }
+        if let button = BroadcastPickerButtonLocator.firstButton(in: self) {
+            return button
+        }
+        return super.hitTest(point, with: event)
     }
 }
 
