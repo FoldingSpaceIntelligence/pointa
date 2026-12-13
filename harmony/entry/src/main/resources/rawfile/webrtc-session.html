@@ -301,7 +301,7 @@
 
       function inviteMessage() {
         const roomCode = roomCodeEl.textContent.trim();
-        return `指点一下：房间号 ${roomCode}\nhttps://pointa.foldingspace.tech/?room=${roomCode}`;
+        return `指点一下，房间号 ${roomCode}`;
       }
 
       async function copyRoomCode() {
@@ -326,7 +326,7 @@
         if (navigator.share) {
           try {
             await navigator.share({
-              title: `指点一下：房间号 ${roomCode}`,
+              title: `指点一下，房间号 ${roomCode}`,
               text: inviteMessage()
             });
             return;

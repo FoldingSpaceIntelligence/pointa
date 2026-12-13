@@ -122,11 +122,7 @@ struct LearnerRoomView: View {
                     }
                     .buttonStyle(.plain)
 
-                    ShareLink(
-                        item: RoomInvite.message(roomCode: roomCode.value),
-                        subject: Text("指点一下：房间号 \(roomCode.value)"),
-                        message: Text("打开指点一下，输入房间号 \(roomCode.value)")
-                    ) {
+                    ShareLink(item: RoomInvite.message(roomCode: roomCode.value)) {
                         Label("分享", systemImage: "square.and.arrow.up")
                             .font(.system(size: 14, weight: .semibold))
                             .foregroundStyle(Color.white)

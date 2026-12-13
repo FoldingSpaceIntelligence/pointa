@@ -24,11 +24,11 @@ export struct WebRTCSessionView {
       return;
     }
     const context = this.getUIContext().getHostContext() as common.UIAbilityContext;
-    const content = `指点一下：房间号 ${normalized}\nhttps://pointa.foldingspace.tech/?room=${normalized}`;
+    const content = `指点一下，房间号 ${normalized}`;
     const data = new systemShare.SharedData({
       utd: 'general.plain-text',
       content,
-      title: `指点一下：房间号 ${normalized}`,
+      title: `指点一下，房间号 ${normalized}`,
       label: 'TEXT'
     });
     const controller = new systemShare.ShareController(data);
