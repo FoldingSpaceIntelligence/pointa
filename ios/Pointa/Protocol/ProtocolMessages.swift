@@ -28,6 +28,10 @@ struct RoomCode: Equatable, Hashable, Sendable {
         }
         value = normalized
     }
+
+    var grouped: String {
+        "\(value.prefix(3)) \(value.suffix(3))"
+    }
 }
 
 enum PairRole: String, Codable, Sendable {

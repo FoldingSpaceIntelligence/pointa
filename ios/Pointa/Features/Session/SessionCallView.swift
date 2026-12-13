@@ -14,6 +14,7 @@ struct SessionCallView: View {
     @State private var waitExpired = false
     @State private var returnedHome = false
     @State private var controlsVisible = true
+    @State private var hintVisible = true
     @State private var hideControlsTask: Task<Void, Never>?
 
     var body: some View {
@@ -88,14 +89,17 @@ struct SessionCallView: View {
 
                 Spacer()
 
-                Text("拖动 = 画　·　轻点 = 点")
-                    .font(.system(size: 11))
-                    .foregroundStyle(Color.white.opacity(0.75))
-                    .padding(.horizontal, 12)
-                    .padding(.vertical, 7)
-                    .background(Color.black.opacity(0.48))
-                    .clipShape(Capsule())
-                    .padding(.bottom, 112)
+                if hintVisible {
+                    Text("拖动 = 画　·　轻点 = 点")
+                        .font(.system(size: 11))
+                        .foregroundStyle(Color.white.opacity(0.75))
+                        .padding(.horizontal, 12)
+                        .padding(.vertical, 7)
+                        .background(Color.black.opacity(0.48))
+                        .clipShape(Capsule())
+                        .padding(.bottom, 112)
+                        .transition(.opacity)
+                }
 
                 Group {
                     if controlsVisible {
@@ -161,6 +165,12 @@ struct SessionCallView: View {
             try? await Task.sleep(for: .seconds(8))
             if model.remoteVideoSize == nil {
                 waitExpired = true
+            }
+        }
+        .task {
+            try? await Task.sleep(for: .seconds(TeacherCallHint.visibleSeconds))
+            withAnimation(.easeOut(duration: 0.6)) {
+                hintVisible = false
             }
         }
         .onAppear {

@@ -119,7 +119,7 @@ struct LearnerRoomView: View {
 
     private var roomCard: some View {
         VStack(spacing: 20) {
-            Text(model.roomCode?.value ?? "正在生成…")
+            Text(model.roomCode?.grouped ?? "正在生成…")
                 .font(.system(size: 48, weight: .light, design: .rounded))
                 .foregroundStyle(Color.pointaInk)
                 .tracking(3)

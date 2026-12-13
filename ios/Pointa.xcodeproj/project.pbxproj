@@ -17,6 +17,8 @@
 		5D0E0A11B2D94F6A91C05013 /* SignalingDropPolicyTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5D0E0A11B2D94F6A91C05012 /* SignalingDropPolicyTests.swift */; };
 		6E11C0DEB2D94F6A91C06011 /* LearnerMicrophone.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6E11C0DEB2D94F6A91C06010 /* LearnerMicrophone.swift */; };
 		6E11C0DEB2D94F6A91C06013 /* LearnerMicrophoneTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6E11C0DEB2D94F6A91C06012 /* LearnerMicrophoneTests.swift */; };
+		7A22D1EFB2D94F6A91C07011 /* TeacherMarkGesture.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7A22D1EFB2D94F6A91C07010 /* TeacherMarkGesture.swift */; };
+		7A22D1EFB2D94F6A91C07013 /* TeacherMarkGestureTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7A22D1EFB2D94F6A91C07012 /* TeacherMarkGestureTests.swift */; };
 		07BF70FED201692BFEB800C8 /* SignalingClient.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6BB5A491FE092EEDAA550DC2 /* SignalingClient.swift */; };
 		0CF0A445E4BF034758D836F9 /* RemoteVideoView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BECD439BA4C3A1C915630E7E /* RemoteVideoView.swift */; };
 		152F217CD909FD8F37F2D1FD /* WebRTC in Frameworks */ = {isa = PBXBuildFile; productRef = DC55C9D5A4BA38C7D849B333 /* WebRTC */; };
@@ -101,6 +103,8 @@
 		5D0E0A11B2D94F6A91C05012 /* SignalingDropPolicyTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SignalingDropPolicyTests.swift; sourceTree = "<group>"; };
 		6E11C0DEB2D94F6A91C06010 /* LearnerMicrophone.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LearnerMicrophone.swift; sourceTree = "<group>"; };
 		6E11C0DEB2D94F6A91C06012 /* LearnerMicrophoneTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LearnerMicrophoneTests.swift; sourceTree = "<group>"; };
+		7A22D1EFB2D94F6A91C07010 /* TeacherMarkGesture.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TeacherMarkGesture.swift; sourceTree = "<group>"; };
+		7A22D1EFB2D94F6A91C07012 /* TeacherMarkGestureTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TeacherMarkGestureTests.swift; sourceTree = "<group>"; };
 		10EE60D93F8BCFCEC776D2DC /* PointaApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PointaApp.swift; sourceTree = "<group>"; };
 		1A71D7C81A44A0121FAE8BE9 /* ScreenCaptureEncoderProfileTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScreenCaptureEncoderProfileTests.swift; sourceTree = "<group>"; };
 		26E676D30FFB6742529EACC4 /* ServerSettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ServerSettingsView.swift; sourceTree = "<group>"; };
@@ -205,6 +209,7 @@
 				BECD439BA4C3A1C915630E7E /* RemoteVideoView.swift */,
 				F44FC5E8FE88550CFD12F312 /* ReplayKitFrameReceiver.swift */,
 				D5618FC7C4088EEA86E88DFE /* SessionCallView.swift */,
+				7A22D1EFB2D94F6A91C07010 /* TeacherMarkGesture.swift */,
 			);
 			path = Session;
 			sourceTree = "<group>";
@@ -232,6 +237,7 @@
 			isa = PBXGroup;
 			children = (
 				1C4FADE8B2D94F6A91C04012 /* AnnotationFadeTests.swift */,
+				7A22D1EFB2D94F6A91C07012 /* TeacherMarkGestureTests.swift */,
 				6E11C0DEB2D94F6A91C06012 /* LearnerMicrophoneTests.swift */,
 				5D0E0A11B2D94F6A91C05012 /* SignalingDropPolicyTests.swift */,
 				0A17C4E8B2D94F6A91C03E12 /* AnnotationOutboxTests.swift */,
@@ -489,6 +495,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				1C4FADE8B2D94F6A91C04013 /* AnnotationFadeTests.swift in Sources */,
+				7A22D1EFB2D94F6A91C07013 /* TeacherMarkGestureTests.swift in Sources */,
 				6E11C0DEB2D94F6A91C06013 /* LearnerMicrophoneTests.swift in Sources */,
 				5D0E0A11B2D94F6A91C05013 /* SignalingDropPolicyTests.swift in Sources */,
 				0A17C4E8B2D94F6A91C03E13 /* AnnotationOutboxTests.swift in Sources */,
@@ -548,6 +555,7 @@
 				BC9900341967905B9ED6171C /* ServerSettingsView.swift in Sources */,
 				351930DAB4D13AEA7A6B3AFB /* SessionCallView.swift in Sources */,
 				07BF70FED201692BFEB800C8 /* SignalingClient.swift in Sources */,
+				7A22D1EFB2D94F6A91C07011 /* TeacherMarkGesture.swift in Sources */,
 				8DCB582595E4C04421DBE1C4 /* TeacherKeypadView.swift in Sources */,
 				212B39C6742D47627506ABB8 /* WebRTCSession.swift in Sources */,
 				76D3319AD410E42BD08E48EE /* WebRTCSignalMapper.swift in Sources */,

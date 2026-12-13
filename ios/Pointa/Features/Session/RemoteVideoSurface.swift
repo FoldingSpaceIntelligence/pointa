@@ -15,6 +15,9 @@ struct RemoteVideoSurface: View {
 
     @State private var videoSize = CGSize(width: 9, height: 16)
     @State private var previewPoints: [CGPoint] = []
+    @State private var gestureStartedAt: Date?
+    @State private var gestureOrigin: CGPoint?
+    @State private var gestureDistance: CGFloat = 0
 
     var body: some View {
         GeometryReader { proxy in
@@ -62,20 +65,48 @@ struct RemoteVideoSurface: View {
                                     guard contentRect.contains(value.location) else {
                                         return
                                     }
-                                    previewPoints.append(normalized(value.location, in: contentRect))
-                                }
-                                .onEnded { value in
-                                    guard contentRect.contains(value.location) else {
-                                        previewPoints.removeAll()
+                                    if gestureStartedAt == nil {
+                                        gestureStartedAt = Date()
+                                        gestureOrigin = value.startLocation
+                                        gestureDistance = 0
+                                    }
+                                    let origin = gestureOrigin ?? value.startLocation
+                                    let distance = hypot(
+                                        value.location.x - origin.x,
+                                        value.location.y - origin.y
+                                    )
+                                    gestureDistance = max(gestureDistance, distance)
+                                    guard gestureDistance > TeacherMarkGesture.touchSlop else {
                                         return
                                     }
+                                    if previewPoints.isEmpty {
+                                        previewPoints.append(normalized(origin, in: contentRect))
+                                    }
+                                    previewPoints.append(normalized(value.location, in: contentRect))
+                                }
+                                .onEnded { _ in
+                                    let duration = Date().timeIntervalSince(gestureStartedAt ?? Date())
+                                    let kind = TeacherMarkGesture.classify(
+                                        distance: gestureDistance,
+                                        duration: duration
+                                    )
+                                    let origin = gestureOrigin
                                     let points = previewPoints
+                                    gestureStartedAt = nil
+                                    gestureOrigin = nil
+                                    gestureDistance = 0
                                     previewPoints.removeAll()
-                                    if points.count > 1, pathLength(points) > 0.015 {
+                                    switch kind {
+                                    case .stroke where points.count > 1:
                                         onStroke(points)
-                                    } else {
-                                        let point = normalized(value.location, in: contentRect)
+                                    case .point:
+                                        guard let origin, contentRect.contains(origin) else {
+                                            return
+                                        }
+                                        let point = normalized(origin, in: contentRect)
                                         onPoint(point.x, point.y)
+                                    default:
+                                        break
                                     }
                                 }
                         )
@@ -158,15 +189,4 @@ struct RemoteVideoSurface: View {
         )
     }
 
-    private func pathLength(_ points: [CGPoint]) -> CGFloat {
-        guard points.count > 1 else {
-            return 0
-        }
-        return zip(points, points.dropFirst()).reduce(0) { partial, pair in
-            partial + hypot(
-                pair.1.x - pair.0.x,
-                pair.1.y - pair.0.y
-            )
-        }
-    }
 }
