@@ -50,7 +50,7 @@ final class SignalingClient {
         let initialMessage: ClientMessage
         switch role {
         case .learner:
-            initialMessage = .register
+            initialMessage = roomCode.map(ClientMessage.resume) ?? .register
         case .teacher:
             guard let roomCode else {
                 throw SignalingError.missingRoomCode

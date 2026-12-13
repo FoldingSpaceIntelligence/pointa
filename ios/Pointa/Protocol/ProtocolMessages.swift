@@ -123,6 +123,7 @@ struct SignalData: Codable, Equatable, Sendable {
 
 enum ClientMessage: Equatable, Sendable {
     case register
+    case resume(RoomCode)
     case join(RoomCode)
     case signal(SignalData)
     case bye
@@ -132,6 +133,8 @@ enum ClientMessage: Equatable, Sendable {
         switch self {
         case .register:
             object = ["type": "register"]
+        case .resume(let roomCode):
+            object = ["type": "register", "id": roomCode.value]
         case .join(let roomCode):
             object = ["type": "join", "id": roomCode.value]
         case .signal(let data):

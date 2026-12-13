@@ -130,3 +130,45 @@ test("ice advertises TURN when TURN_* env is set", async () => {
     await app.close();
   }
 });
+
+test("a waiting room survives a brief learner disconnect and resumes the same id", async () => {
+  const app = createSignalServer({ port: 0, host: "127.0.0.1", log: () => {} });
+  await app.listen();
+  const port = app.httpServer.address().port;
+  const base = `ws://127.0.0.1:${port}`;
+
+  let learner = await openClient(base);
+  let teacher;
+  let resumedLearner;
+
+  try {
+    assert.equal((await learner.next()).type, "hello");
+    learner.send({ type: "register" });
+    const registered = await learner.next();
+    const roomId = registered.id;
+    assert.match(roomId, /^\d{6}$/);
+
+    learner.close();
+    learner = null;
+
+    teacher = await openClient(base);
+    assert.equal((await teacher.next()).type, "hello");
+    teacher.send({ type: "join", id: roomId });
+
+    resumedLearner = await openClient(base);
+    assert.equal((await resumedLearner.next()).type, "hello");
+    resumedLearner.send({ type: "register", id: roomId });
+
+    assert.equal((await resumedLearner.next()).type, "registered");
+    const learnerPaired = await resumedLearner.next();
+    const teacherPaired = await teacher.next();
+
+    assert.deepEqual(learnerPaired, { type: "paired", role: "learner", id: roomId });
+    assert.deepEqual(teacherPaired, { type: "paired", role: "teacher", id: roomId });
+  } finally {
+    learner?.close();
+    teacher?.close();
+    resumedLearner?.close();
+    await app.close();
+  }
+});

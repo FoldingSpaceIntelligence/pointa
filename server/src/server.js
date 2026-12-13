@@ -55,7 +55,7 @@ export function createSignalServer({
 } = {}) {
   const startedAt = Date.now();
 
-  /** @type {Map<string, {ws: WebSocket, createdAt: number, timer: NodeJS.Timeout}>} */
+  /** @type {Map<string, {ws: WebSocket|null, pendingTeacher: WebSocket|null, createdAt: number, timer: NodeJS.Timeout}>} */
   const learners = new Map();
   /** @type {Map<WebSocket, {peer: WebSocket, id: string, role: "learner"|"teacher"}>} */
   const sessions = new Map();
@@ -92,6 +92,20 @@ export function createSignalServer({
     learners.delete(id);
   }
 
+  function pair(id, learnerWs, teacherWs) {
+    const entry = learners.get(id);
+    if (!entry) return;
+    clearTimeout(entry.timer);
+    learners.delete(id);
+
+    sessions.set(learnerWs, { peer: teacherWs, id, role: "learner" });
+    sessions.set(teacherWs, { peer: learnerWs, id, role: "teacher" });
+
+    send(learnerWs, { type: "paired", role: "learner", id });
+    send(teacherWs, { type: "paired", role: "teacher", id });
+    log(`[signal] paired ${id}`);
+  }
+
   function endSession(ws, reason = "bye") {
     const entry = sessions.get(ws);
     if (!entry) return;
@@ -111,9 +125,32 @@ export function createSignalServer({
     return id;
   }
 
-  function register(ws) {
+  function register(ws, msg = {}) {
     if (sessions.has(ws)) {
       send(ws, { type: "error", code: "already_paired" });
+      return;
+    }
+
+    const resumeId = String(msg.id || "").trim();
+    if (resumeId) {
+      const entry = learners.get(resumeId);
+      if (!entry) {
+        send(ws, { type: "error", code: "not_found" });
+        return;
+      }
+      if (entry.ws && entry.ws !== ws) {
+        entry.ws.close(1000, "resumed");
+      }
+      entry.ws = ws;
+      send(ws, {
+        type: "registered",
+        id: resumeId,
+        expiresIn: Math.max(0, idTtlMs - (Date.now() - entry.createdAt)),
+        protocol: 1,
+      });
+      if (entry.pendingTeacher?.readyState === WebSocket.OPEN) {
+        pair(resumeId, ws, entry.pendingTeacher);
+      }
       return;
     }
 
@@ -128,11 +165,14 @@ export function createSignalServer({
       if (!entry) return;
       learners.delete(id);
       send(ws, { type: "expired", id });
+      if (entry.pendingTeacher?.readyState === WebSocket.OPEN) {
+        send(entry.pendingTeacher, { type: "error", code: "not_found" });
+      }
       log(`[signal] id expired ${id}`);
     }, idTtlMs);
     timer.unref?.();
 
-    learners.set(id, { ws, createdAt: Date.now(), timer });
+    learners.set(id, { ws, pendingTeacher: null, createdAt: Date.now(), timer });
     send(ws, { type: "registered", id, expiresIn: idTtlMs, protocol: 1 });
     log(`[signal] registered ${id} (waiting=${learners.size})`);
   }
@@ -159,21 +199,21 @@ export function createSignalServer({
     }
 
     const entry = learners.get(id);
-    if (!entry || entry.ws.readyState !== WebSocket.OPEN) {
-      if (entry) clearLearner(id);
+    if (!entry) {
       send(ws, { type: "error", code: "not_found" });
       return;
     }
 
-    clearTimeout(entry.timer);
-    learners.delete(id);
+    if (!entry.ws || entry.ws.readyState !== WebSocket.OPEN) {
+      if (entry.pendingTeacher && entry.pendingTeacher !== ws) {
+        send(ws, { type: "error", code: "not_found" });
+        return;
+      }
+      entry.pendingTeacher = ws;
+      return;
+    }
 
-    sessions.set(entry.ws, { peer: ws, id, role: "learner" });
-    sessions.set(ws, { peer: entry.ws, id, role: "teacher" });
-
-    send(entry.ws, { type: "paired", role: "learner", id });
-    send(ws, { type: "paired", role: "teacher", id });
-    log(`[signal] paired ${id}`);
+    pair(id, entry.ws, ws);
   }
 
   wss.on("connection", (ws, req) => {
@@ -203,7 +243,7 @@ export function createSignalServer({
           send(ws, { type: "pong", t: msg.t ?? null });
           break;
         case "register":
-          register(ws);
+          register(ws, msg);
           break;
         case "join":
           join(ws, msg, ip);
@@ -232,7 +272,8 @@ export function createSignalServer({
 
     ws.on("close", () => {
       for (const [id, entry] of learners) {
-        if (entry.ws === ws) clearLearner(id);
+        if (entry.ws === ws) entry.ws = null;
+        if (entry.pendingTeacher === ws) entry.pendingTeacher = null;
       }
       endSession(ws, "disconnected");
       log(`[signal] disconnect ${ip} (clients=${wss.clients.size})`);

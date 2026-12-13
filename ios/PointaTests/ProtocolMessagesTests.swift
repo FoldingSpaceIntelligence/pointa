@@ -14,6 +14,11 @@ final class ProtocolMessagesTests: XCTestCase {
         XCTAssertEqual(try jsonObject(register)["type"] as? String, "register")
 
         let room = try XCTUnwrap(RoomCode("482913"))
+        let resume = try ClientMessage.resume(room).encodedString()
+        let resumeObject = try jsonObject(resume)
+        XCTAssertEqual(resumeObject["type"] as? String, "register")
+        XCTAssertEqual(resumeObject["id"] as? String, "482913")
+
         let join = try ClientMessage.join(room).encodedString()
         let joinObject = try jsonObject(join)
         XCTAssertEqual(joinObject["type"] as? String, "join")
