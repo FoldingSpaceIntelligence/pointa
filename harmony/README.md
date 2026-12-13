@@ -106,6 +106,23 @@ the keystore, profile, password, and signed HAP outside Git.
 Do not commit `.p12`, `.cer`, `.p7b`, passwords, HAP files, or store
 credentials.
 
+## Release artifact
+
+Build the current unsigned developer HAP:
+
+```bash
+./scripts/package-release.sh
+```
+
+The output is `dist/pointa-harmony-<version>-unsigned.hap`. It is suitable for
+CI and GitHub Release inspection, but it is not directly installable on a
+retail HarmonyOS phone. A developer must sign it with their Huawei developer
+certificate and a provisioning profile for the target device before running:
+
+```bash
+hdc install pointa-harmony-<version>-signed.hap
+```
+
 ## First device gate
 
 The first device run is successful only if:
