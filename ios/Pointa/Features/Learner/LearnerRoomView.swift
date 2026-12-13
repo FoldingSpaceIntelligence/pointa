@@ -295,6 +295,9 @@ struct LearnerRoomView: View {
     }
 
     private var waitingText: String {
+        if let note = model.signalingNote {
+            return note
+        }
         switch model.phase {
         case .failed(let message):
             return message

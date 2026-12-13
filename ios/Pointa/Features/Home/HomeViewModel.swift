@@ -78,6 +78,7 @@ final class HomeViewModel: ObservableObject {
     @Published private(set) var isScreenSharing = false
     @Published private(set) var localScreenImage: UIImage?
     @Published private(set) var isPointerLensActive = false
+    @Published private(set) var signalingNote: String?
     @Published private(set) var pointerLensError: String?
 
     private var signaling: SignalingClient?
@@ -216,6 +217,7 @@ final class HomeViewModel: ObservableObject {
         localScreenImage = nil
         isPointerLensActive = false
         pointerLensError = nil
+        signalingNote = nil
         pointerLens.stop()
         screenSharingExpiryTask?.cancel()
         pendingMediaSignals.removeAll()
@@ -377,14 +379,17 @@ final class HomeViewModel: ObservableObject {
             phase = .connecting
             startMedia(role: messageRole(message))
         case .peerLeft:
+            signalingNote = nil
             roomCode = nil
             phase = .idle
             signaling?.disconnect()
             signaling = nil
         case .expired:
+            signalingNote = nil
             roomCode = nil
             phase = .idle
         case .error(let code):
+            signalingNote = nil
             roomCode = nil
             phase = .failed(Self.message(for: code))
         case .signal(let data):
@@ -624,15 +629,34 @@ final class HomeViewModel: ObservableObject {
     }
 
     private func handleSignalingFailure(_ message: String) {
-        signaling = nil
-        isStarting = false
-        if mode == .learner, roomCode != nil, webRTC == nil {
+        switch SignalingDropPolicy.outcome(
+            sessionEnded: phase == .idle,
+            hasMedia: webRTC != nil,
+            isLearner: mode == .learner,
+            hasRoomCode: roomCode != nil
+        ) {
+        case .ignore:
+            return
+        case .keepEstablishedMedia:
+            signaling = nil
+            isStarting = false
+            signalingNote = SignalingDropPolicy.weakMediaStatus
+            if phase != .paired {
+                phase = .paired
+            }
+        case .resumeLearnerRoom:
+            signaling = nil
+            isStarting = false
+            signalingNote = nil
             phase = .connecting
             scheduleLearnerResume(lastError: message)
-            return
+        case .fail:
+            signaling = nil
+            isStarting = false
+            roomCode = nil
+            signalingNote = nil
+            phase = .failed(message)
         }
-        roomCode = nil
-        phase = .failed(message)
     }
 
     private func scheduleLearnerResume(lastError: String) {

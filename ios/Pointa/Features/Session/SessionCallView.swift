@@ -212,13 +212,6 @@ struct SessionCallView: View {
     }
 
     private var statusText: String {
-        switch model.phase {
-        case .paired:
-            return "已连接"
-        case .failed(let message):
-            return message
-        default:
-            return "连接中…"
-        }
+        CallConnectionStatus.text(phase: model.phase, signalingNote: model.signalingNote)
     }
 }
