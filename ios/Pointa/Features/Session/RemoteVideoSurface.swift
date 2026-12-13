@@ -4,7 +4,9 @@ import WebRTC
 struct RemoteVideoSurface: View {
     let track: RTCVideoTrack
     let remotePoint: PointAnnotation?
+    var remotePointOpacity: Double = 1
     let strokes: [StrokeAnnotation]
+    var strokeOpacities: [String: Double] = [:]
     let canAnnotate: Bool
     var cornerRadius: CGFloat = 12
     let onVideoSize: (CGSize) -> Void
@@ -39,6 +41,7 @@ struct RemoteVideoSurface: View {
                         .stroke(Color.pointaOrange, lineWidth: 3)
                         .background(Circle().stroke(Color.white.opacity(0.9), lineWidth: 1))
                         .frame(width: 42, height: 42)
+                        .opacity(remotePointOpacity)
                         .position(
                             x: contentRect.minX + remotePoint.point.x * contentRect.width,
                             y: contentRect.minY + remotePoint.point.y * contentRect.height
@@ -89,21 +92,28 @@ struct RemoteVideoSurface: View {
     private func annotationCanvas(contentRect: CGRect) -> some View {
         Canvas { context, _ in
             for stroke in strokes {
-                draw(stroke.points, in: contentRect, context: &context)
+                draw(
+                    stroke.points,
+                    opacity: strokeOpacities[stroke.id] ?? 1,
+                    in: contentRect,
+                    context: &context
+                )
             }
             if previewPoints.count > 1 {
-                draw(previewPoints, in: contentRect, context: &context)
+                draw(previewPoints, opacity: 1, in: contentRect, context: &context)
             }
         }
     }
 
     private func draw(
         _ points: [AnnotationPoint],
+        opacity: Double,
         in contentRect: CGRect,
         context: inout GraphicsContext
     ) {
         draw(
             points.map { CGPoint(x: $0.x, y: $0.y) },
+            opacity: opacity,
             in: contentRect,
             context: &context
         )
@@ -111,6 +121,7 @@ struct RemoteVideoSurface: View {
 
     private func draw(
         _ points: [CGPoint],
+        opacity: Double,
         in contentRect: CGRect,
         context: inout GraphicsContext
     ) {
@@ -124,7 +135,7 @@ struct RemoteVideoSurface: View {
         }
         context.stroke(
             path,
-            with: .color(Color.pointaOrange),
+            with: .color(Color.pointaOrange.opacity(opacity)),
             style: StrokeStyle(
                 lineWidth: 7,
                 lineCap: .round,

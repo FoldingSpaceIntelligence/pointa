@@ -71,7 +71,9 @@ final class HomeViewModel: ObservableObject {
     @Published private(set) var remoteVideoTrack: RTCVideoTrack?
     @Published private(set) var remoteVideoSize: CGSize?
     @Published private(set) var remoteAnnotationPoint: PointAnnotation?
+    @Published private(set) var remotePointOpacity = 1.0
     @Published private(set) var activeStrokes: [StrokeAnnotation] = []
+    @Published private(set) var strokeOpacities: [String: Double] = [:]
     @Published private(set) var isMicrophoneMuted = false
     @Published private(set) var isScreenSharing = false
     @Published private(set) var localScreenImage: UIImage?
@@ -82,8 +84,9 @@ final class HomeViewModel: ObservableObject {
     private var webRTC: WebRTCSession?
     private let replayKitReceiver = ReplayKitFrameReceiver()
     private var pendingMediaSignals: [SignalData] = []
-    private var annotationExpiryTask: Task<Void, Never>?
-    private var strokeExpiryTasks: [String: Task<Void, Never>] = [:]
+    private var pointShownAt: Date?
+    private var strokeShownAt: [String: Date] = [:]
+    private var annotationClock: Task<Void, Never>?
     private var screenSharingExpiryTask: Task<Void, Never>?
     private var reconnectTask: Task<Void, Never>?
     private var reconnectAttempts = 0
@@ -207,17 +210,13 @@ final class HomeViewModel: ObservableObject {
         replayKitReceiver.stop()
         remoteVideoTrack = nil
         remoteVideoSize = nil
-        remoteAnnotationPoint = nil
-        activeStrokes.removeAll()
+        clearAnnotations()
         isMicrophoneMuted = false
         isScreenSharing = false
         localScreenImage = nil
         isPointerLensActive = false
         pointerLensError = nil
         pointerLens.stop()
-        annotationExpiryTask?.cancel()
-        strokeExpiryTasks.values.forEach { $0.cancel() }
-        strokeExpiryTasks.removeAll()
         screenSharingExpiryTask?.cancel()
         pendingMediaSignals.removeAll()
         roomCode = nil
@@ -288,7 +287,9 @@ final class HomeViewModel: ObservableObject {
             self?.pointerLens.update(
                 image: cgImage,
                 target: self?.pointerLensTarget,
-                strokes: self?.activeStrokes ?? []
+                targetOpacity: self?.remotePointOpacity ?? 1,
+                strokes: self?.activeStrokes ?? [],
+                strokeOpacities: self?.strokeOpacities ?? [:]
             )
             self?.webRTC?.capture(
                 pixelBuffer: pixelBuffer,
@@ -316,7 +317,9 @@ final class HomeViewModel: ObservableObject {
     private func refreshPointerLensAnnotations() {
         pointerLens.updateAnnotations(
             target: pointerLensTarget,
-            strokes: activeStrokes
+            targetOpacity: remotePointOpacity,
+            strokes: activeStrokes,
+            strokeOpacities: strokeOpacities
         )
     }
 
@@ -496,47 +499,128 @@ final class HomeViewModel: ObservableObject {
         case .point(let point):
             present(point)
         case .clear:
-            remoteAnnotationPoint = nil
-            activeStrokes.removeAll()
-            strokeExpiryTasks.values.forEach { $0.cancel() }
-            strokeExpiryTasks.removeAll()
-            annotationExpiryTask?.cancel()
-            refreshPointerLensAnnotations()
+            clearAnnotations()
         case .stroke(let stroke):
             present(stroke)
         }
     }
 
-    private func present(_ annotation: PointAnnotation) {
-        annotationExpiryTask?.cancel()
-        remoteAnnotationPoint = annotation
-        refreshPointerLensAnnotations()
-        let ttl = annotation.ttl
-        annotationExpiryTask = Task { [weak self] in
-            try? await Task.sleep(for: .milliseconds(ttl))
-            guard !Task.isCancelled else {
-                return
+    func applyAnnotationFade(at now: Date) {
+        if let point = remoteAnnotationPoint, let shownAt = pointShownAt {
+            let opacity = AnnotationFade.opacity(
+                ageMs: ageMs(from: shownAt, to: now),
+                ttlMs: point.ttl
+            )
+            if opacity <= 0 {
+                remoteAnnotationPoint = nil
+                pointShownAt = nil
+                remotePointOpacity = 1
+            } else {
+                remotePointOpacity = opacity
             }
-            self?.remoteAnnotationPoint = nil
-            self?.refreshPointerLensAnnotations()
+        } else {
+            remotePointOpacity = 1
         }
+
+        var kept: [StrokeAnnotation] = []
+        var opacities: [String: Double] = [:]
+        for stroke in activeStrokes {
+            guard let shownAt = strokeShownAt[stroke.id] else {
+                continue
+            }
+            let opacity = AnnotationFade.opacity(
+                ageMs: ageMs(from: shownAt, to: now),
+                ttlMs: stroke.ttl
+            )
+            if opacity <= 0 {
+                strokeShownAt[stroke.id] = nil
+                continue
+            }
+            kept.append(stroke)
+            opacities[stroke.id] = opacity
+        }
+        activeStrokes = kept
+        strokeOpacities = opacities
+        refreshPointerLensAnnotations()
+    }
+
+    private func present(_ annotation: PointAnnotation) {
+        remoteAnnotationPoint = annotation
+        pointShownAt = Date()
+        remotePointOpacity = 1
+        refreshPointerLensAnnotations()
+        armAnnotationClock()
     }
 
     private func present(_ stroke: StrokeAnnotation) {
-        strokeExpiryTasks[stroke.id]?.cancel()
         activeStrokes.removeAll { $0.id == stroke.id }
         activeStrokes.append(stroke)
+        strokeShownAt[stroke.id] = Date()
+        strokeOpacities[stroke.id] = 1
         refreshPointerLensAnnotations()
+        armAnnotationClock()
+    }
 
-        strokeExpiryTasks[stroke.id] = Task { [weak self] in
-            try? await Task.sleep(for: .milliseconds(stroke.ttl))
-            guard !Task.isCancelled else {
-                return
+    private func clearAnnotations() {
+        annotationClock?.cancel()
+        annotationClock = nil
+        remoteAnnotationPoint = nil
+        pointShownAt = nil
+        remotePointOpacity = 1
+        activeStrokes.removeAll()
+        strokeShownAt.removeAll()
+        strokeOpacities.removeAll()
+        refreshPointerLensAnnotations()
+    }
+
+    private func armAnnotationClock() {
+        annotationClock?.cancel()
+        annotationClock = Task { [weak self] in
+            while !Task.isCancelled {
+                guard let self else {
+                    return
+                }
+                guard let wait = self.millisecondsUntilFadeUpdate() else {
+                    return
+                }
+                try? await Task.sleep(for: .milliseconds(wait))
+                guard !Task.isCancelled else {
+                    return
+                }
+                self.applyAnnotationFade(at: Date())
             }
-            self?.activeStrokes.removeAll { $0.id == stroke.id }
-            self?.strokeExpiryTasks[stroke.id] = nil
-            self?.refreshPointerLensAnnotations()
         }
+    }
+
+    private func millisecondsUntilFadeUpdate() -> Int? {
+        let now = Date()
+        var waits: [Int] = []
+        func consider(shownAt: Date, ttlMs: Int) {
+            let age = ageMs(from: shownAt, to: now)
+            let ttl = max(ttlMs, 1)
+            let fade = min(AnnotationFade.durationMs, ttl)
+            let solidUntil = ttl - fade
+            if age >= ttl {
+                waits.append(0)
+            } else if age >= solidUntil {
+                waits.append(50)
+            } else {
+                waits.append(max(1, solidUntil - age))
+            }
+        }
+        if let point = remoteAnnotationPoint, let shownAt = pointShownAt {
+            consider(shownAt: shownAt, ttlMs: point.ttl)
+        }
+        for stroke in activeStrokes {
+            if let shownAt = strokeShownAt[stroke.id] {
+                consider(shownAt: shownAt, ttlMs: stroke.ttl)
+            }
+        }
+        return waits.min()
+    }
+
+    private func ageMs(from shownAt: Date, to now: Date) -> Int {
+        max(0, Int((now.timeIntervalSince(shownAt) * 1000).rounded()))
     }
 
     private func handleSignalingFailure(_ message: String) {

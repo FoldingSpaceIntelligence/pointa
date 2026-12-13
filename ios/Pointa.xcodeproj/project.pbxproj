@@ -11,6 +11,8 @@
 		03EE2852AC9CDED918083283 /* ReplayKitFrameReceiver.swift in Sources */ = {isa = PBXBuildFile; fileRef = F44FC5E8FE88550CFD12F312 /* ReplayKitFrameReceiver.swift */; };
 		0A17C4E8B2D94F6A91C03E11 /* AnnotationOutbox.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0A17C4E8B2D94F6A91C03E10 /* AnnotationOutbox.swift */; };
 		0A17C4E8B2D94F6A91C03E13 /* AnnotationOutboxTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0A17C4E8B2D94F6A91C03E12 /* AnnotationOutboxTests.swift */; };
+		1C4FADE8B2D94F6A91C04011 /* AnnotationFade.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1C4FADE8B2D94F6A91C04010 /* AnnotationFade.swift */; };
+		1C4FADE8B2D94F6A91C04013 /* AnnotationFadeTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1C4FADE8B2D94F6A91C04012 /* AnnotationFadeTests.swift */; };
 		07BF70FED201692BFEB800C8 /* SignalingClient.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6BB5A491FE092EEDAA550DC2 /* SignalingClient.swift */; };
 		0CF0A445E4BF034758D836F9 /* RemoteVideoView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BECD439BA4C3A1C915630E7E /* RemoteVideoView.swift */; };
 		152F217CD909FD8F37F2D1FD /* WebRTC in Frameworks */ = {isa = PBXBuildFile; productRef = DC55C9D5A4BA38C7D849B333 /* WebRTC */; };
@@ -89,6 +91,8 @@
 /* Begin PBXFileReference section */
 		0A17C4E8B2D94F6A91C03E10 /* AnnotationOutbox.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AnnotationOutbox.swift; sourceTree = "<group>"; };
 		0A17C4E8B2D94F6A91C03E12 /* AnnotationOutboxTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AnnotationOutboxTests.swift; sourceTree = "<group>"; };
+		1C4FADE8B2D94F6A91C04010 /* AnnotationFade.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AnnotationFade.swift; sourceTree = "<group>"; };
+		1C4FADE8B2D94F6A91C04012 /* AnnotationFadeTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AnnotationFadeTests.swift; sourceTree = "<group>"; };
 		10EE60D93F8BCFCEC776D2DC /* PointaApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PointaApp.swift; sourceTree = "<group>"; };
 		1A71D7C81A44A0121FAE8BE9 /* ScreenCaptureEncoderProfileTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScreenCaptureEncoderProfileTests.swift; sourceTree = "<group>"; };
 		26E676D30FFB6742529EACC4 /* ServerSettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ServerSettingsView.swift; sourceTree = "<group>"; };
@@ -185,6 +189,7 @@
 		3BF9CC40C2AFF4D72096F307 /* Session */ = {
 			isa = PBXGroup;
 			children = (
+				1C4FADE8B2D94F6A91C04010 /* AnnotationFade.swift */,
 				CC7ADB952F38DEB4ACBEBEEA /* BroadcastPickerView.swift */,
 				F8C9BDA041E17B4395BF46FA /* BroadcastStopSignal.swift */,
 				8C1847198E23E48B1E939410 /* PointerLensPiPController.swift */,
@@ -217,6 +222,7 @@
 		8DECCD9471ECE8DF2F3538BE /* PointaTests */ = {
 			isa = PBXGroup;
 			children = (
+				1C4FADE8B2D94F6A91C04012 /* AnnotationFadeTests.swift */,
 				0A17C4E8B2D94F6A91C03E12 /* AnnotationOutboxTests.swift */,
 				62BABBC0B087C6804B324EA9 /* BroadcastPickerTests.swift */,
 				EFFA19BA8193DE262F34DD10 /* BroadcastStopSignalTests.swift */,
@@ -470,6 +476,7 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				1C4FADE8B2D94F6A91C04013 /* AnnotationFadeTests.swift in Sources */,
 				0A17C4E8B2D94F6A91C03E13 /* AnnotationOutboxTests.swift in Sources */,
 				FE5F1CA76D7E685D3FC3D3BD /* BroadcastPickerTests.swift in Sources */,
 				340DF5B8136E9E3A8B252F27 /* BroadcastStopSignalTests.swift in Sources */,
@@ -500,6 +507,7 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				1C4FADE8B2D94F6A91C04011 /* AnnotationFade.swift in Sources */,
 				0A17C4E8B2D94F6A91C03E11 /* AnnotationOutbox.swift in Sources */,
 				32FDE97DFE16A3AD5BFAA25D /* BroadcastPickerView.swift in Sources */,
 				37111077F301C9FBDD746733 /* BroadcastStopSignal.swift in Sources */,

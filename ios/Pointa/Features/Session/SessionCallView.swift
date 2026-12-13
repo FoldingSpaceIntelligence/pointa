@@ -24,7 +24,9 @@ struct SessionCallView: View {
                 RemoteVideoSurface(
                     track: track,
                     remotePoint: model.remoteAnnotationPoint,
+                    remotePointOpacity: model.remotePointOpacity,
                     strokes: model.activeStrokes,
+                    strokeOpacities: model.strokeOpacities,
                     canAnnotate: model.mode == .teacher,
                     cornerRadius: CallVideoLayout.cornerRadius,
                     onVideoSize: model.updateRemoteVideoSize,
