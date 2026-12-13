@@ -44,6 +44,7 @@ final class HomeViewModel: ObservableObject {
         case connecting
         case waiting
         case paired
+        case ended(String)
         case failed(String)
 
         var title: String {
@@ -56,7 +57,7 @@ final class HomeViewModel: ObservableObject {
                 return "等待家人加入"
             case .paired:
                 return "已经连上家人"
-            case .failed(let message):
+            case .ended(let message), .failed(let message):
                 return message
             }
         }
@@ -198,34 +199,14 @@ final class HomeViewModel: ObservableObject {
     }
 
     func endSession() {
-        if mode == .learner {
-            broadcastStopSignal.requestStop()
+        releaseCall(stopBroadcast: mode == .learner, next: .idle)
+    }
+
+    func requestHelpAgain() {
+        guard mode == .learner, case .ended = phase else {
+            return
         }
-        let client = signaling
-        signaling = nil
-        reconnectTask?.cancel()
-        reconnectTask = nil
-        reconnectAttempts = 0
-        webRTC?.close()
-        webRTC = nil
-        replayKitReceiver.stop()
-        remoteVideoTrack = nil
-        remoteVideoSize = nil
-        clearAnnotations()
-        isMicrophoneMuted = false
-        isScreenSharing = false
-        localScreenImage = nil
-        isPointerLensActive = false
-        pointerLensError = nil
-        signalingNote = nil
-        pointerLens.stop()
-        screenSharingExpiryTask?.cancel()
-        pendingMediaSignals.removeAll()
-        roomCode = nil
-        phase = .idle
-        Task {
-            await client?.end()
-        }
+        start()
     }
 
     func updateJoinCode(_ rawValue: String) {
@@ -367,7 +348,7 @@ final class HomeViewModel: ObservableObject {
         )
     }
 
-    private func handle(_ message: ServerMessage) {
+    func handle(_ message: ServerMessage) {
         switch message {
         case .registered(let id, _, _):
             roomCode = id
@@ -379,19 +360,24 @@ final class HomeViewModel: ObservableObject {
             phase = .connecting
             startMedia(role: messageRole(message))
         case .peerLeft:
-            signalingNote = nil
-            roomCode = nil
-            phase = .idle
-            signaling?.disconnect()
-            signaling = nil
+            releaseCall(
+                stopBroadcast: mode == .learner,
+                next: mode == .learner ? .ended("家人已结束这次帮助") : .idle
+            )
         case .expired:
-            signalingNote = nil
-            roomCode = nil
-            phase = .idle
+            releaseCall(
+                stopBroadcast: mode == .learner,
+                next: mode == .learner ? .ended("旧房间号已经失效") : .idle
+            )
         case .error(let code):
-            signalingNote = nil
-            roomCode = nil
-            phase = .failed(Self.message(for: code))
+            let message = Self.message(for: code)
+            if mode == .learner {
+                releaseCall(stopBroadcast: true, next: .ended(message))
+            } else {
+                signalingNote = nil
+                roomCode = nil
+                phase = .failed(message)
+            }
         case .signal(let data):
             pendingMediaSignals.append(data)
             Task {
@@ -438,18 +424,28 @@ final class HomeViewModel: ObservableObject {
                 self?.handleAnnotationData(data)
             }
             session.onDataChannelOpen = { [weak self] in
-                self?.phase = .paired
+                guard let self, !self.callHasFinished else {
+                    return
+                }
+                self.phase = .paired
             }
             session.onConnectionState = { [weak self] state in
+                guard let self, !self.callHasFinished else {
+                    return
+                }
                 switch state {
                 case .connected:
-                    self?.phase = .paired
+                    self.phase = .paired
                 case .disconnected:
-                    self?.phase = .connecting
+                    self.phase = .connecting
                 case .failed(let message):
-                    self?.phase = .failed(message)
+                    if self.mode == .learner {
+                        self.releaseCall(stopBroadcast: true, next: .ended(message))
+                    } else {
+                        self.phase = .failed(message)
+                    }
                 case .connecting:
-                    self?.phase = .connecting
+                    self.phase = .connecting
                 }
             }
             webRTC = session
@@ -630,7 +626,7 @@ final class HomeViewModel: ObservableObject {
 
     private func handleSignalingFailure(_ message: String) {
         switch SignalingDropPolicy.outcome(
-            sessionEnded: phase == .idle,
+            sessionEnded: callHasFinished,
             hasMedia: webRTC != nil,
             isLearner: mode == .learner,
             hasRoomCode: roomCode != nil
@@ -651,11 +647,56 @@ final class HomeViewModel: ObservableObject {
             phase = .connecting
             scheduleLearnerResume(lastError: message)
         case .fail:
-            signaling = nil
-            isStarting = false
-            roomCode = nil
-            signalingNote = nil
-            phase = .failed(message)
+            if mode == .learner {
+                releaseCall(stopBroadcast: true, next: .ended(message))
+            } else {
+                signaling = nil
+                isStarting = false
+                roomCode = nil
+                signalingNote = nil
+                phase = .failed(message)
+            }
+        }
+    }
+
+    private var callHasFinished: Bool {
+        switch phase {
+        case .idle, .ended:
+            return true
+        default:
+            return false
+        }
+    }
+
+    private func releaseCall(stopBroadcast: Bool, next: Phase) {
+        if stopBroadcast {
+            broadcastStopSignal.requestStop()
+        }
+        let client = signaling
+        signaling = nil
+        reconnectTask?.cancel()
+        reconnectTask = nil
+        reconnectAttempts = 0
+        webRTC?.close()
+        webRTC = nil
+        replayKitReceiver.stop()
+        remoteVideoTrack = nil
+        remoteVideoSize = nil
+        clearAnnotations()
+        isMicrophoneMuted = false
+        isScreenSharing = false
+        localScreenImage = nil
+        isPointerLensActive = false
+        pointerLensError = nil
+        signalingNote = nil
+        pointerLens.stop()
+        screenSharingExpiryTask?.cancel()
+        pendingMediaSignals.removeAll()
+        roomCode = nil
+        isStarting = false
+        phase = next
+        Task {
+            await client?.end()
         }
     }
 
@@ -663,6 +704,8 @@ final class HomeViewModel: ObservableObject {
         guard appIsActive, reconnectAttempts < 4 else {
             if !appIsActive, roomCode != nil {
                 phase = .connecting
+            } else if mode == .learner {
+                releaseCall(stopBroadcast: true, next: .ended(lastError))
             } else {
                 phase = .failed(lastError)
             }

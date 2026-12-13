@@ -56,6 +56,48 @@ final class HomeViewModelTests: XCTestCase {
         XCTAssertNil(pointerLens.annotationUpdates.last?.target)
     }
 
+    func testLearnerPeerLeaveStaysOnEndedRoomAndRetryStartsANewRoom() throws {
+        let container = FileManager.default.temporaryDirectory
+            .appendingPathComponent(UUID().uuidString, isDirectory: true)
+        try FileManager.default.createDirectory(
+            at: container,
+            withIntermediateDirectories: true
+        )
+        defer {
+            try? FileManager.default.removeItem(at: container)
+        }
+        let stopSignal = BroadcastStopSignal(containerURL: container)
+        let model = HomeViewModel(
+            environment: ["POINTAT_SERVER_URL": "ws://127.0.0.1:8080"],
+            pointerLens: RecordingPointerLens(),
+            broadcastStopSignal: stopSignal
+        )
+        model.mode = .learner
+
+        model.handle(.peerLeft(reason: "bye"))
+
+        guard case .ended(let message) = model.phase else {
+            return XCTFail("expected the learner to stay on an ended room")
+        }
+        XCTAssertEqual(message, "家人已结束这次帮助")
+        XCTAssertNil(model.roomCode)
+        XCTAssertTrue(stopSignal.isStopRequested)
+
+        model.requestHelpAgain()
+        XCTAssertEqual(model.phase, .connecting)
+        XCTAssertNil(model.roomCode)
+    }
+
+    func testTeacherPeerLeaveReturnsHome() {
+        let model = HomeViewModel(
+            environment: ["POINTAT_SERVER_URL": "ws://127.0.0.1:8080"],
+            pointerLens: RecordingPointerLens()
+        )
+        model.mode = .teacher
+        model.handle(.peerLeft(reason: "bye"))
+        XCTAssertEqual(model.phase, .idle)
+    }
+
     func testEndingLearnerSessionSignalsReplayKitToStop() throws {
         let container = FileManager.default.temporaryDirectory
             .appendingPathComponent(UUID().uuidString, isDirectory: true)

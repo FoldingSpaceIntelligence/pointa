@@ -37,7 +37,7 @@ enum CallConnectionStatus {
         switch phase {
         case .paired:
             return "已连接"
-        case .failed(let message):
+        case .ended(let message), .failed(let message):
             return message
         default:
             return "连接中…"

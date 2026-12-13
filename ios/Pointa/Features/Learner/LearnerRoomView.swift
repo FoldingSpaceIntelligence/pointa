@@ -17,7 +17,10 @@ struct LearnerRoomView: View {
             VStack(spacing: 0) {
                 header
 
-                if model.phase == .paired {
+                if let endedMessage {
+                    endedCard(endedMessage)
+                        .padding(.top, 24)
+                } else if model.phase == .paired {
                     connectedCard
                         .padding(.top, 24)
                 } else {
@@ -29,8 +32,10 @@ struct LearnerRoomView: View {
 
                 statusRow
 
-                shareSection
-                    .padding(.top, 16)
+                if endedMessage == nil {
+                    shareSection
+                        .padding(.top, 16)
+                }
 
                 controls
                     .padding(.top, 18)
@@ -77,16 +82,35 @@ struct LearnerRoomView: View {
         }
     }
 
+    private var endedMessage: String? {
+        if case .ended(let message) = model.phase {
+            return message
+        }
+        return nil
+    }
+
+    private var headerTitle: String {
+        if endedMessage != nil {
+            return "本次帮助已结束"
+        }
+        return model.phase == .paired ? "家人已连接" : "把房间号告诉家人"
+    }
+
+    private var headerSubtitle: String {
+        if endedMessage != nil {
+            return "旧房间号已经失效"
+        }
+        return model.phase == .paired
+            ? "现在可以开始共享屏幕"
+            : "家人输入房间号，就能看到你的屏幕"
+    }
+
     private var header: some View {
         VStack(spacing: 8) {
-            Text(model.phase == .paired ? "家人已连接" : "把房间号告诉家人")
+            Text(headerTitle)
                 .font(.system(size: 24, weight: .bold))
                 .foregroundStyle(Color.pointaInk)
-            Text(
-                model.phase == .paired
-                    ? "现在可以开始共享屏幕"
-                    : "家人输入房间号，就能看到你的屏幕"
-            )
+            Text(headerSubtitle)
             .font(.system(size: 14))
             .foregroundStyle(Color.pointaMuted)
             .multilineTextAlignment(.center)
@@ -138,6 +162,21 @@ struct LearnerRoomView: View {
         .padding(.vertical, 26)
         .background(Color.white)
         .clipShape(RoundedRectangle(cornerRadius: 22, style: .continuous))
+    }
+
+    private func endedCard(_ message: String) -> some View {
+        VStack(alignment: .leading, spacing: 8) {
+            Text(message)
+                .font(.system(size: 17, weight: .bold))
+                .foregroundStyle(Color.pointaInk)
+            Text("可以再次请求帮助，或返回首页")
+                .font(.system(size: 12))
+                .foregroundStyle(Color.pointaMuted)
+        }
+        .padding(18)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .background(Color.white)
+        .clipShape(RoundedRectangle(cornerRadius: 18, style: .continuous))
     }
 
     private var connectedCard: some View {
@@ -247,7 +286,32 @@ struct LearnerRoomView: View {
 
     @ViewBuilder
     private var controls: some View {
-        if model.phase == .paired {
+        if endedMessage != nil {
+            VStack(spacing: 12) {
+                Button {
+                    model.requestHelpAgain()
+                } label: {
+                    Text("再次请求帮助")
+                        .font(.system(size: 16, weight: .bold))
+                        .foregroundStyle(Color.white)
+                        .frame(maxWidth: .infinity, minHeight: 52)
+                        .background(Color.pointaGreen)
+                        .clipShape(RoundedRectangle(cornerRadius: 16, style: .continuous))
+                }
+                .buttonStyle(.plain)
+
+                Button {
+                    model.endSession()
+                    dismiss()
+                } label: {
+                    Text("返回首页")
+                        .font(.system(size: 14))
+                        .foregroundStyle(Color.pointaMuted)
+                        .frame(maxWidth: .infinity, minHeight: 44)
+                }
+                .buttonStyle(.plain)
+            }
+        } else if model.phase == .paired {
             HStack(spacing: 20) {
                 Button {
                     model.toggleMicrophone()
@@ -299,7 +363,7 @@ struct LearnerRoomView: View {
             return note
         }
         switch model.phase {
-        case .failed(let message):
+        case .ended(let message), .failed(let message):
             return message
         case .paired:
             return model.isScreenSharing ? "屏幕共享中" : "已连接，等待开始共享"
@@ -312,6 +376,9 @@ struct LearnerRoomView: View {
 
     private var waitDotColor: Color {
         if case .failed = model.phase {
+            return Color.pointaCoral
+        }
+        if case .ended = model.phase {
             return Color.pointaCoral
         }
         if model.phase == .paired || model.isScreenSharing {
