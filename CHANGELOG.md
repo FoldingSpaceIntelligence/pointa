@@ -2,6 +2,25 @@
 
 All notable public changes are recorded here. The project follows semantic versioning once a stable release exists.
 
+## [1.0.0] - 2026-12-13
+
+### Added
+
+- Added the in-app usage guide and compact helper call layout across iOS, Android, and HarmonyOS.
+- Added learner permission recovery and room-resume support for short signaling disconnects.
+- Added app-controlled ReplayKit broadcast shutdown on iOS.
+
+### Changed
+
+- Unified all client version names at `1.0.0` and advanced build numbers to `21`.
+- Shared room invitations as plain text without URLs so they can be sent through WeChat.
+- Restored the iOS helper video canvas to use the available screen while retaining a compact control area.
+
+### Fixed
+
+- Reset stale WebRTC failures before entering teacher pairing and stopped stale state from blocking the keypad.
+- Preserved a waiting room when the learner briefly backgrounds the app to share the room number.
+
 ## [0.10.0] - 2026-12-11
 
 ### Changed
