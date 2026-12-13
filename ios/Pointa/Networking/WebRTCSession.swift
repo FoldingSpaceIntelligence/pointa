@@ -40,6 +40,7 @@ final class WebRTCSession: NSObject {
     private let videoSource: RTCVideoSource?
     private var videoCapturer: PixelBufferVideoCapturer?
     private var dataChannel: RTCDataChannel?
+    private var annotationOutbox = AnnotationOutbox()
     private var pendingCandidates: [RTCIceCandidate] = []
     private var hasRemoteDescription = false
     private var captureOutputSize: ScreenCaptureEncoderProfile.Size?
@@ -183,30 +184,11 @@ final class WebRTCSession: NSObject {
     }
 
     func send(_ annotation: AnnotationMessage) {
-        guard dataChannel != nil else {
+        guard let payload = annotation.wireData() else {
             return
         }
-        switch annotation {
-        case .clear:
-            sendJSON(["v": 1, "type": "clear"])
-        case .point(let point):
-            sendJSON([
-                "v": 1,
-                "type": "point",
-                "id": point.id,
-                "x": point.point.x,
-                "y": point.point.y,
-                "ttl": point.ttl
-            ])
-        case .stroke(let stroke):
-            sendJSON([
-                "v": 1,
-                "type": "stroke",
-                "id": stroke.id,
-                "points": stroke.points.map { [$0.x, $0.y] },
-                "width": stroke.width,
-                "ttl": stroke.ttl
-            ])
+        emitOnMain { [weak self] in
+            self?.annotationOutbox.submit(payload) { self?.deliver($0) ?? false }
         }
     }
 
@@ -217,6 +199,7 @@ final class WebRTCSession: NSObject {
     }
 
     func close() {
+        annotationOutbox.removeAll()
         dataChannel?.close()
         dataChannel = nil
         peerConnection.close()
@@ -355,11 +338,15 @@ final class WebRTCSession: NSObject {
         }
     }
 
-    private func sendJSON(_ object: [String: Any]) {
-        guard let data = try? JSONSerialization.data(withJSONObject: object) else {
-            return
+    private func flushQueuedAnnotations() {
+        annotationOutbox.flush { deliver($0) }
+    }
+
+    private func deliver(_ payload: Data) -> Bool {
+        guard let dataChannel, dataChannel.readyState == .open else {
+            return false
         }
-        dataChannel?.sendData(RTCDataBuffer(data: data, isBinary: false))
+        return dataChannel.sendData(RTCDataBuffer(data: payload, isBinary: false))
     }
 
     private func emitOnMain(_ action: @escaping () -> Void) {
@@ -421,7 +408,10 @@ extension WebRTCSession: RTCPeerConnectionDelegate {
     func peerConnection(_ peerConnection: RTCPeerConnection, didOpen dataChannel: RTCDataChannel) {
         dataChannel.delegate = self
         self.dataChannel = dataChannel
-        emitOnMain { [weak self] in self?.onDataChannelOpen?() }
+        emitOnMain { [weak self] in
+            self?.flushQueuedAnnotations()
+            self?.onDataChannelOpen?()
+        }
     }
 
     func peerConnection(
@@ -440,7 +430,10 @@ extension WebRTCSession: RTCPeerConnectionDelegate {
 extension WebRTCSession: RTCDataChannelDelegate {
     func dataChannelDidChangeState(_ dataChannel: RTCDataChannel) {
         if dataChannel.readyState == .open {
-            emitOnMain { [weak self] in self?.onDataChannelOpen?() }
+            emitOnMain { [weak self] in
+                self?.flushQueuedAnnotations()
+                self?.onDataChannelOpen?()
+            }
         }
     }
 

@@ -323,4 +323,31 @@ enum AnnotationMessage: Equatable, Sendable {
             throw ProtocolError.unsupportedMessage(type)
         }
     }
+
+    func wireData() -> Data? {
+        let object: [String: Any]
+        switch self {
+        case .clear:
+            object = ["v": 1, "type": "clear"]
+        case .point(let point):
+            object = [
+                "v": 1,
+                "type": "point",
+                "id": point.id,
+                "x": point.point.x,
+                "y": point.point.y,
+                "ttl": point.ttl
+            ]
+        case .stroke(let stroke):
+            object = [
+                "v": 1,
+                "type": "stroke",
+                "id": stroke.id,
+                "points": stroke.points.map { [$0.x, $0.y] },
+                "width": stroke.width,
+                "ttl": stroke.ttl
+            ]
+        }
+        return try? JSONSerialization.data(withJSONObject: object)
+    }
 }
