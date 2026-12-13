@@ -239,9 +239,14 @@ final class WebRTCSession: NSObject {
             audioSession.unlockForConfiguration()
         }
         do {
-            try audioSession.setCategory(.playAndRecord)
-            try audioSession.setMode(.voiceChat)
+            try audioSession.setCategory(
+                .playAndRecord,
+                with: [.defaultToSpeaker, .allowBluetooth]
+            )
+            try audioSession.setMode(.videoChat)
             try audioSession.overrideOutputAudioPort(.speaker)
+            try audioSession.setPreferredSampleRate(48_000)
+            try audioSession.setPreferredIOBufferDuration(0.01)
             try audioSession.setActive(true)
         } catch {
             emitOnMain { [weak self] in
@@ -251,7 +256,15 @@ final class WebRTCSession: NSObject {
     }
 
     private func addMicrophone() {
-        let source = Self.factory.audioSource(with: nil)
+        let constraints = RTCMediaConstraints(
+            mandatoryConstraints: [
+                "googAutoGainControl": "true",
+                "googNoiseSuppression": "true",
+                "googEchoCancellation": "true"
+            ],
+            optionalConstraints: nil
+        )
+        let source = Self.factory.audioSource(with: constraints)
         let track = Self.factory.audioTrack(with: source, trackId: "pointa-audio")
         peerConnection.add(track, streamIds: ["pointa"])
     }

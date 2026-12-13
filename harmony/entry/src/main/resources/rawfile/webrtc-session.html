@@ -55,11 +55,11 @@
     .status.live { color: var(--green); border-color: #a9d0c5; background: #edf7f3; }
     .stage {
       position: relative;
-      height: min(58vh, 520px);
+      height: min(54vh, 480px);
       margin-top: 14px;
       overflow: hidden;
       background: #111;
-      border-radius: 14px;
+      border-radius: 12px;
     }
     #remoteVideo {
       width: 100%;
@@ -127,7 +127,7 @@
     }
     input:focus { border-color: var(--green); box-shadow: 0 0 0 3px #cde8df; }
     .primary, .secondary {
-      min-height: 48px;
+      min-height: 45px;
       border-radius: 10px;
       border: 1px solid transparent;
       font-weight: 700;
@@ -441,6 +441,9 @@
         };
         peer.ontrack = event => {
           remoteVideo.srcObject = event.streams[0];
+          remoteVideo.volume = 1.0;
+          remoteVideo.muted = false;
+          remoteVideo.play().catch(() => {});
           setStatus('已连接，可以开始指点', true);
           statusEl.classList.add(stageStatusClass);
           scheduleTeacherControlsHide();
@@ -456,7 +459,15 @@
         };
         peer.ondatachannel = event => setupDataChannel(event.channel);
 
-        const microphone = await navigator.mediaDevices.getUserMedia({ audio: true });
+        const microphone = await navigator.mediaDevices.getUserMedia({
+          audio: {
+            channelCount: 1,
+            sampleRate: 48000,
+            echoCancellation: true,
+            noiseSuppression: true,
+            autoGainControl: true
+          }
+        });
         localStream = new MediaStream();
         microphone.getAudioTracks().forEach(track => {
           localStream.addTrack(track);

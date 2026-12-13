@@ -21,20 +21,23 @@ class CallControlsLayoutTest {
         val mic = layout.byId("btnMic")
         val hangup = layout.byId("btnHangup")
         val collapsed = layout.byId("btnShowControls")
+        val videoCanvas = layout.byId("videoCanvas")
 
-        assertEquals("30dp", controls.androidAttribute("layout_marginBottom"))
+        assertEquals("24dp", controls.androidAttribute("layout_marginBottom"))
         assertFalse(controls.hasAttributeNS(androidNamespace, "background"))
         assertFalse(controls.hasAttributeNS(androidNamespace, "padding"))
 
-        assertEquals("58dp", mic.androidAttribute("layout_width"))
-        assertEquals("58dp", mic.androidAttribute("layout_height"))
-        assertEquals("15dp", mic.androidAttribute("padding"))
+        assertEquals("48dp", mic.androidAttribute("layout_width"))
+        assertEquals("48dp", mic.androidAttribute("layout_height"))
+        assertEquals("13dp", mic.androidAttribute("padding"))
 
-        assertEquals("60dp", hangup.androidAttribute("layout_width"))
-        assertEquals("60dp", hangup.androidAttribute("layout_height"))
-        assertEquals("26dp", hangup.androidAttribute("layout_marginStart"))
-        assertEquals("16dp", hangup.androidAttribute("padding"))
+        assertEquals("48dp", hangup.androidAttribute("layout_width"))
+        assertEquals("48dp", hangup.androidAttribute("layout_height"))
+        assertEquals("18dp", hangup.androidAttribute("layout_marginStart"))
+        assertEquals("13dp", hangup.androidAttribute("padding"))
         assertEquals("84dp", collapsed.androidAttribute("layout_marginBottom"))
+        assertEquals("104dp", videoCanvas.androidAttribute("layout_marginBottom"))
+        assertEquals("34dp", videoCanvas.androidAttribute("layout_marginTop"))
     }
 
     private fun Element.androidAttribute(name: String): String =

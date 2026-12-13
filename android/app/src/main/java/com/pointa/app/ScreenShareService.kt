@@ -247,7 +247,8 @@ class ScreenShareService : Service() {
             videoTrack = ctx.factory.createVideoTrack("screen", videoSource)
 
             try {
-                audioSource = ctx.factory.createAudioSource(MediaConstraints())
+                audioSource =
+                    ctx.factory.createAudioSource(CallAudioRoute.captureConstraints())
                 audioTrack = audioSource?.let {
                     ctx.factory.createAudioTrack("mic", it).also { track ->
                         track.setEnabled(!learnerMuted)
@@ -473,14 +474,7 @@ class ScreenShareService : Service() {
 
     private fun setSpeaker(on: Boolean) {
         try {
-            val am = getSystemService(AudioManager::class.java)
-            if (on) {
-                am.mode = AudioManager.MODE_IN_COMMUNICATION
-                am.isSpeakerphoneOn = true
-            } else {
-                am.isSpeakerphoneOn = false
-                am.mode = AudioManager.MODE_NORMAL
-            }
+            CallAudioRoute.setSpeaker(this, on)
         } catch (e: Exception) {
             Log.w(TAG, "audio mode failed", e)
         }

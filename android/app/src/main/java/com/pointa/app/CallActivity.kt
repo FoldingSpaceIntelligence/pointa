@@ -204,7 +204,7 @@ class CallActivity : Activity(), SignalClient.Listener {
         if (pc != null) return
         val ctx = rtc ?: return
         try {
-            audioSource = ctx.factory.createAudioSource(MediaConstraints())
+            audioSource = ctx.factory.createAudioSource(CallAudioRoute.captureConstraints())
             audioTrack = audioSource?.let { ctx.factory.createAudioTrack("mic", it) }
             pc = ctx.factory.createPeerConnection(
                 RtcContext.rtcConfig(IceConfig.get(this)),
@@ -495,16 +495,7 @@ class CallActivity : Activity(), SignalClient.Listener {
     }
 
     private fun setSpeaker(on: Boolean) {
-        try {
-            val am = getSystemService(AudioManager::class.java)
-            if (on) {
-                am.mode = AudioManager.MODE_IN_COMMUNICATION
-                am.isSpeakerphoneOn = true
-            } else {
-                am.isSpeakerphoneOn = false
-                am.mode = AudioManager.MODE_NORMAL
-            }
-        } catch (_: Exception) { }
+        try { CallAudioRoute.setSpeaker(this, on) } catch (_: Exception) { }
     }
 
     override fun onDestroy() {

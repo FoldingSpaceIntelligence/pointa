@@ -19,12 +19,15 @@ struct SessionCallView: View {
                     remotePoint: model.remoteAnnotationPoint,
                     strokes: model.activeStrokes,
                     canAnnotate: model.mode == .teacher,
-                    cornerRadius: 0,
+                    cornerRadius: 14,
                     onVideoSize: model.updateRemoteVideoSize,
                     onPoint: model.sendPoint,
                     onStroke: { model.sendStroke(points: $0) }
                 )
                 .frame(maxWidth: .infinity, maxHeight: .infinity)
+                .padding(.horizontal, 10)
+                .padding(.top, 34)
+                .padding(.bottom, 104)
 
                 if model.remoteVideoSize == nil {
                     VStack(spacing: 10) {
@@ -87,15 +90,15 @@ struct SessionCallView: View {
 
                 Group {
                     if controlsVisible {
-                        HStack(spacing: 26) {
+                        HStack(spacing: 20) {
                             Button {
                                 model.toggleMicrophone()
                                 scheduleControlsHide()
                             } label: {
                                 Image(systemName: model.isMicrophoneMuted ? "mic.slash.fill" : "mic.fill")
-                                    .font(.system(size: 22, weight: .medium))
+                                    .font(.system(size: 18, weight: .medium))
                                     .foregroundStyle(Color.white)
-                                    .frame(width: 58, height: 58)
+                                    .frame(width: 48, height: 48)
                                     .background(Color.white.opacity(0.16))
                                     .clipShape(Circle())
                             }
@@ -107,9 +110,9 @@ struct SessionCallView: View {
                                 returnHome()
                             } label: {
                                 Image(systemName: "phone.down.fill")
-                                    .font(.system(size: 22, weight: .semibold))
+                                    .font(.system(size: 18, weight: .semibold))
                                     .foregroundStyle(Color.white)
-                                    .frame(width: 60, height: 60)
+                                    .frame(width: 48, height: 48)
                                     .background(Color.pointaCoral)
                                     .clipShape(Circle())
                             }
@@ -136,7 +139,7 @@ struct SessionCallView: View {
                         .padding(.horizontal, 16)
                     }
                 }
-                .padding(.bottom, controlsVisible ? 30 : 84)
+                .padding(.bottom, controlsVisible ? 20 : 24)
             }
         }
         .navigationBarBackButtonHidden(true)
