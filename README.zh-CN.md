@@ -41,10 +41,10 @@
 | HarmonyOS | 签名身份和 DevEco 工程骨架已完成；录屏与 WebRTC 可行性推进中 |
 | 公开 Android 包 | 已内置官方服务，也可切换自建 |
 
-当前 Android 版本为 `0.10.0`。发布 APK 已内置官方信令服务，首次使用不再需要自己部署；高级用户仍然可以切换为自己的服务器。
+当前 Android 版本为 `0.10.1`。发布 APK 已内置官方信令服务，首次使用不再需要自己部署；高级用户仍然可以切换为自己的服务器。
 
 Android、iOS、HarmonyOS、地区版本和发布身份的统一定义见
-[docs/PLATFORMS.md](docs/PLATFORMS.md)。
+[最新 PRD](docs/PRD.md) 和 [docs/PLATFORMS.md](docs/PLATFORMS.md)。
 
 ## 产品边界
 
