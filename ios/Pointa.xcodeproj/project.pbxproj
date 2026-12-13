@@ -15,6 +15,8 @@
 		1C4FADE8B2D94F6A91C04013 /* AnnotationFadeTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1C4FADE8B2D94F6A91C04012 /* AnnotationFadeTests.swift */; };
 		5D0E0A11B2D94F6A91C05011 /* SignalingDropPolicy.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5D0E0A11B2D94F6A91C05010 /* SignalingDropPolicy.swift */; };
 		5D0E0A11B2D94F6A91C05013 /* SignalingDropPolicyTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5D0E0A11B2D94F6A91C05012 /* SignalingDropPolicyTests.swift */; };
+		6E11C0DEB2D94F6A91C06011 /* LearnerMicrophone.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6E11C0DEB2D94F6A91C06010 /* LearnerMicrophone.swift */; };
+		6E11C0DEB2D94F6A91C06013 /* LearnerMicrophoneTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6E11C0DEB2D94F6A91C06012 /* LearnerMicrophoneTests.swift */; };
 		07BF70FED201692BFEB800C8 /* SignalingClient.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6BB5A491FE092EEDAA550DC2 /* SignalingClient.swift */; };
 		0CF0A445E4BF034758D836F9 /* RemoteVideoView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BECD439BA4C3A1C915630E7E /* RemoteVideoView.swift */; };
 		152F217CD909FD8F37F2D1FD /* WebRTC in Frameworks */ = {isa = PBXBuildFile; productRef = DC55C9D5A4BA38C7D849B333 /* WebRTC */; };
@@ -97,6 +99,8 @@
 		1C4FADE8B2D94F6A91C04012 /* AnnotationFadeTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AnnotationFadeTests.swift; sourceTree = "<group>"; };
 		5D0E0A11B2D94F6A91C05010 /* SignalingDropPolicy.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SignalingDropPolicy.swift; sourceTree = "<group>"; };
 		5D0E0A11B2D94F6A91C05012 /* SignalingDropPolicyTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SignalingDropPolicyTests.swift; sourceTree = "<group>"; };
+		6E11C0DEB2D94F6A91C06010 /* LearnerMicrophone.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LearnerMicrophone.swift; sourceTree = "<group>"; };
+		6E11C0DEB2D94F6A91C06012 /* LearnerMicrophoneTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LearnerMicrophoneTests.swift; sourceTree = "<group>"; };
 		10EE60D93F8BCFCEC776D2DC /* PointaApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PointaApp.swift; sourceTree = "<group>"; };
 		1A71D7C81A44A0121FAE8BE9 /* ScreenCaptureEncoderProfileTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScreenCaptureEncoderProfileTests.swift; sourceTree = "<group>"; };
 		26E676D30FFB6742529EACC4 /* ServerSettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ServerSettingsView.swift; sourceTree = "<group>"; };
@@ -208,6 +212,7 @@
 		544A8422C91F3CACB952E9AB /* Learner */ = {
 			isa = PBXGroup;
 			children = (
+				6E11C0DEB2D94F6A91C06010 /* LearnerMicrophone.swift */,
 				9B0FA337018BCDC3BAB3F5BC /* LearnerRoomView.swift */,
 				5D86F02924CDD3839582210F /* RoomInvite.swift */,
 			);
@@ -227,6 +232,7 @@
 			isa = PBXGroup;
 			children = (
 				1C4FADE8B2D94F6A91C04012 /* AnnotationFadeTests.swift */,
+				6E11C0DEB2D94F6A91C06012 /* LearnerMicrophoneTests.swift */,
 				5D0E0A11B2D94F6A91C05012 /* SignalingDropPolicyTests.swift */,
 				0A17C4E8B2D94F6A91C03E12 /* AnnotationOutboxTests.swift */,
 				62BABBC0B087C6804B324EA9 /* BroadcastPickerTests.swift */,
@@ -483,6 +489,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				1C4FADE8B2D94F6A91C04013 /* AnnotationFadeTests.swift in Sources */,
+				6E11C0DEB2D94F6A91C06013 /* LearnerMicrophoneTests.swift in Sources */,
 				5D0E0A11B2D94F6A91C05013 /* SignalingDropPolicyTests.swift in Sources */,
 				0A17C4E8B2D94F6A91C03E13 /* AnnotationOutboxTests.swift in Sources */,
 				FE5F1CA76D7E685D3FC3D3BD /* BroadcastPickerTests.swift in Sources */,
@@ -523,6 +530,7 @@
 				6DA93B61A06C3316592F10F3 /* HomeView.swift in Sources */,
 				B054AD20E1106FBFB3F03905 /* HomeViewModel.swift in Sources */,
 				8BFF7ACF1440E5A758160563 /* IceConfigurationLoader.swift in Sources */,
+				6E11C0DEB2D94F6A91C06011 /* LearnerMicrophone.swift in Sources */,
 				6AF2F7C1F6BAA08C43F08038 /* LearnerRoomView.swift in Sources */,
 				94A030A6B5955F87B623E156 /* PointaApp.swift in Sources */,
 				8D0B623A78D4C8667AD0BA10 /* PointerLensGeometry.swift in Sources */,

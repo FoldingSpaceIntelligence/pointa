@@ -45,7 +45,7 @@ final class WebRTCSession: NSObject {
     private var hasRemoteDescription = false
     private var captureOutputSize: ScreenCaptureEncoderProfile.Size?
 
-    init(role: Role, iceServers: [WebRTCIceServer]) {
+    init(role: Role, iceServers: [WebRTCIceServer], capturesMicrophone: Bool = true) {
         self.role = role
 
         let configuration = RTCConfiguration()
@@ -89,7 +89,9 @@ final class WebRTCSession: NSObject {
         super.init()
         peerConnection.delegate = self
         configureAudio()
-        addMicrophone()
+        if capturesMicrophone {
+            addMicrophone()
+        }
         if role == .learner {
             addScreenTrack()
             createAnnotationChannel()

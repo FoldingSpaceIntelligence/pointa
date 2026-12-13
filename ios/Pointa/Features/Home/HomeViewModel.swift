@@ -76,6 +76,7 @@ final class HomeViewModel: ObservableObject {
     @Published private(set) var activeStrokes: [StrokeAnnotation] = []
     @Published private(set) var strokeOpacities: [String: Double] = [:]
     @Published private(set) var isMicrophoneMuted = false
+    @Published private(set) var isMicrophoneAvailable = true
     @Published private(set) var isScreenSharing = false
     @Published private(set) var localScreenImage: UIImage?
     @Published private(set) var isPointerLensActive = false
@@ -157,6 +158,9 @@ final class HomeViewModel: ObservableObject {
         roomCode = nil
         phase = .connecting
         isScreenSharing = false
+        if mode == .learner {
+            prepareLearnerMicrophone()
+        }
 
         let client = makeClient()
         signaling?.disconnect()
@@ -207,6 +211,27 @@ final class HomeViewModel: ObservableObject {
             return
         }
         start()
+    }
+
+    private func prepareLearnerMicrophone() {
+        let session = AVAudioSession.sharedInstance()
+        switch session.recordPermission {
+        case .granted:
+            isMicrophoneAvailable = true
+        case .denied:
+            isMicrophoneAvailable = false
+        case .undetermined:
+            session.requestRecordPermission { [weak self] granted in
+                Task { @MainActor in
+                    self?.isMicrophoneAvailable = granted
+                    if !granted {
+                        self?.webRTC?.setMicrophoneEnabled(false)
+                    }
+                }
+            }
+        @unknown default:
+            isMicrophoneAvailable = false
+        }
     }
 
     func updateJoinCode(_ rawValue: String) {
@@ -405,9 +430,11 @@ final class HomeViewModel: ObservableObject {
 
         Task {
             let iceServers = await IceConfigurationLoader.load(for: serverURL)
+            let capturesMicrophone = role == .teacher || self.isMicrophoneAvailable
             let session = WebRTCSession(
                 role: role == .learner ? .learner : .teacher,
-                iceServers: iceServers
+                iceServers: iceServers,
+                capturesMicrophone: capturesMicrophone
             )
             session.onSignal = { [weak self] signal in
                 guard let self else {

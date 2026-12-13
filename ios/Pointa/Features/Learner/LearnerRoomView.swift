@@ -368,7 +368,9 @@ struct LearnerRoomView: View {
         case .paired:
             return model.isScreenSharing ? "屏幕共享中" : "已连接，等待开始共享"
         case .waiting:
-            return "正在等待家人输入"
+            return LearnerMicrophone.waitingText(
+                microphoneAvailable: model.isMicrophoneAvailable
+            )
         default:
             return "正在生成房间号…"
         }
