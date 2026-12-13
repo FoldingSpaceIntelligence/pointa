@@ -9,14 +9,17 @@ data class LearnerPrerequisiteState(
 enum class LearnerStartStep {
     RequestOverlayPermission,
     RequestRuntimePermissions,
+    RequestRuntimePermissionSettings,
     RequestScreenCapture,
 }
 
 object LearnerStartPolicy {
     fun next(state: LearnerPrerequisiteState): LearnerStartStep = when {
-        !state.overlayGranted -> LearnerStartStep.RequestOverlayPermission
-        !state.runtimePermissionsRequested && state.missingRuntimePermissions ->
+        state.missingRuntimePermissions && !state.runtimePermissionsRequested ->
             LearnerStartStep.RequestRuntimePermissions
+        state.missingRuntimePermissions ->
+            LearnerStartStep.RequestRuntimePermissionSettings
+        !state.overlayGranted -> LearnerStartStep.RequestOverlayPermission
         else -> LearnerStartStep.RequestScreenCapture
     }
 }

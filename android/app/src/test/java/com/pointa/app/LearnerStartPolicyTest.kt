@@ -5,7 +5,7 @@ import org.junit.Test
 
 class LearnerStartPolicyTest {
     @Test
-    fun `overlay permission comes before runtime permissions and screen capture`() {
+    fun `runtime permissions come before overlay and screen capture`() {
         val step = LearnerStartPolicy.next(
             LearnerPrerequisiteState(
                 overlayGranted = false,
@@ -14,7 +14,7 @@ class LearnerStartPolicyTest {
             ),
         )
 
-        assertEquals(LearnerStartStep.RequestOverlayPermission, step)
+        assertEquals(LearnerStartStep.RequestRuntimePermissions, step)
     }
 
     @Test
@@ -31,7 +31,7 @@ class LearnerStartPolicyTest {
     }
 
     @Test
-    fun `screen capture is requested only after prerequisites were handled`() {
+    fun `denied runtime permissions stay blocked after the first request`() {
         val step = LearnerStartPolicy.next(
             LearnerPrerequisiteState(
                 overlayGranted = true,
@@ -40,7 +40,20 @@ class LearnerStartPolicyTest {
             ),
         )
 
-        assertEquals(LearnerStartStep.RequestScreenCapture, step)
+        assertEquals(LearnerStartStep.RequestRuntimePermissionSettings, step)
+    }
+
+    @Test
+    fun `overlay permission is requested after runtime permissions are complete`() {
+        val step = LearnerStartPolicy.next(
+            LearnerPrerequisiteState(
+                overlayGranted = false,
+                runtimePermissionsRequested = false,
+                missingRuntimePermissions = false,
+            ),
+        )
+
+        assertEquals(LearnerStartStep.RequestOverlayPermission, step)
     }
 
     @Test

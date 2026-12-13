@@ -1,6 +1,7 @@
 package com.pointa.app
 
 import android.app.Activity
+import android.app.AlertDialog
 import android.app.Dialog
 import android.content.pm.PackageManager
 import android.content.Intent
@@ -22,6 +23,7 @@ class MainActivity : Activity() {
 
     private var serverDialog: Dialog? = null
     private var overlayDialog: Dialog? = null
+    private var runtimePermissionDialog: AlertDialog? = null
     private var learnerFlowPending = false
     private var runtimePermissionsRequested = false
     private var runtimeRequestPending = false
@@ -47,6 +49,9 @@ class MainActivity : Activity() {
             }
             startActivity(Intent(this, KeypadActivity::class.java))
         }
+        findViewById<View>(R.id.btnHelp).setOnClickListener {
+            startActivity(Intent(this, HelpActivity::class.java))
+        }
 
         // Hidden developer entry for switching between local and self-hosted servers.
         findViewById<View>(R.id.wordmark).setOnLongClickListener {
@@ -59,7 +64,9 @@ class MainActivity : Activity() {
 
     override fun onResume() {
         super.onResume()
-        if (learnerFlowPending && !runtimeRequestPending) {
+        if (learnerFlowPending && !runtimeRequestPending &&
+            runtimePermissionDialog?.isShowing != true
+        ) {
             continueLearnerFlow()
         }
     }
@@ -96,7 +103,12 @@ class MainActivity : Activity() {
         if (requestCode != REQ_RUNTIME_PERMISSIONS) return
         runtimeRequestPending = false
         runtimePermissionsRequested = true
-        continueLearnerFlow()
+        val missing = missingRuntimePermissions()
+        if (missing.isEmpty()) {
+            continueLearnerFlow()
+        } else {
+            showRuntimePermissionDialog(missing)
+        }
     }
 
     private fun beginLearnerFlow() {
@@ -108,18 +120,7 @@ class MainActivity : Activity() {
     private fun continueLearnerFlow() {
         if (!learnerFlowPending || runtimeRequestPending) return
 
-        val missing = mutableListOf<String>()
-        if (checkSelfPermission(android.Manifest.permission.RECORD_AUDIO) !=
-            PackageManager.PERMISSION_GRANTED
-        ) {
-            missing.add(android.Manifest.permission.RECORD_AUDIO)
-        }
-        if (Build.VERSION.SDK_INT >= 33 &&
-            checkSelfPermission(android.Manifest.permission.POST_NOTIFICATIONS) !=
-            PackageManager.PERMISSION_GRANTED
-        ) {
-            missing.add(android.Manifest.permission.POST_NOTIFICATIONS)
-        }
+        val missing = missingRuntimePermissions()
 
         val step = LearnerStartPolicy.next(
             LearnerPrerequisiteState(
@@ -135,12 +136,66 @@ class MainActivity : Activity() {
                 runtimeRequestPending = true
                 requestPermissions(missing.toTypedArray(), REQ_RUNTIME_PERMISSIONS)
             }
+            LearnerStartStep.RequestRuntimePermissionSettings ->
+                showRuntimePermissionDialog(missing)
             LearnerStartStep.RequestScreenCapture -> {
                 dismissOverlayGuide()
                 learnerFlowPending = false
                 requestCapture()
             }
         }
+    }
+
+    private fun missingRuntimePermissions(): List<String> = buildList {
+        if (checkSelfPermission(android.Manifest.permission.RECORD_AUDIO) !=
+            PackageManager.PERMISSION_GRANTED
+        ) {
+            add(android.Manifest.permission.RECORD_AUDIO)
+        }
+        if (Build.VERSION.SDK_INT >= 33 &&
+            checkSelfPermission(android.Manifest.permission.POST_NOTIFICATIONS) !=
+            PackageManager.PERMISSION_GRANTED
+        ) {
+            add(android.Manifest.permission.POST_NOTIFICATIONS)
+        }
+    }
+
+    private fun showRuntimePermissionDialog(missing: List<String>) {
+        if (runtimePermissionDialog?.isShowing == true || missing.isEmpty()) return
+
+        val labels = missing.joinToString("、") {
+            when (it) {
+                android.Manifest.permission.RECORD_AUDIO -> "麦克风"
+                android.Manifest.permission.POST_NOTIFICATIONS -> "通知"
+                else -> it
+            }
+        }
+        val dialog = AlertDialog.Builder(this)
+            .setTitle("还需要权限")
+            .setMessage("缺少${labels}权限。授权后才能生成房间号并开始共享。")
+            .setCancelable(false)
+            .setPositiveButton("重新申请") { _, _ ->
+                runtimePermissionsRequested = false
+                continueLearnerFlow()
+            }
+            .setNegativeButton("去设置") { _, _ ->
+                openAppPermissionSettings()
+            }
+            .create()
+        dialog.setOnDismissListener {
+            if (runtimePermissionDialog === dialog) runtimePermissionDialog = null
+        }
+        runtimePermissionDialog = dialog
+        dialog.show()
+    }
+
+    private fun openAppPermissionSettings() {
+        startActivity(
+            Intent(
+                Settings.ACTION_APPLICATION_DETAILS_SETTINGS,
+                Uri.parse("package:$packageName")
+            )
+        )
     }
 
     private fun showOverlayGuide() {
