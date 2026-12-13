@@ -114,10 +114,12 @@ Build the current unsigned developer HAP:
 ./scripts/package-release.sh
 ```
 
-The output is `dist/pointa-harmony-<version>-unsigned.hap`. It is suitable for
-CI and GitHub Release inspection, but it is not directly installable on a
-retail HarmonyOS phone. A developer must sign it with their Huawei developer
-certificate and a provisioning profile for the target device before running:
+The output is `dist/pointa-harmony-<version>-unsigned.hap` with a matching
+`.sha256` file. GitHub Releases publish this artifact together with the Android
+APK. It is suitable for inspection and developer signing, but it is not directly
+installable on a retail HarmonyOS phone. A developer must sign it with their
+Huawei developer certificate and a provisioning profile for the target device
+before running:
 
 ```bash
 hdc install pointa-harmony-<version>-signed.hap

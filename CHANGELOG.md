@@ -2,6 +2,18 @@
 
 All notable public changes are recorded here. The project follows semantic versioning once a stable release exists.
 
+## [1.0.2] - 2026-12-13
+
+### Changed
+
+- GitHub Releases now publish both the official Android APK and the HarmonyOS HAP.
+- The release workflow installs and caches Huawei Command Line Tools 26.0.1 on Linux.
+- HarmonyOS release builds embed the encoded official signaling endpoint while source builds remain unconfigured.
+
+### Notes
+
+- The HarmonyOS HAP is an unsigned developer artifact and must be signed with a Huawei certificate and provisioning profile before physical-device installation.
+
 ## [1.0.1] - 2026-12-13
 
 ### Changed

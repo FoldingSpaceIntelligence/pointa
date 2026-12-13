@@ -1,17 +1,19 @@
 # Release process
 
-The official Android APK is built by `.github/workflows/release.yml` when a version tag is pushed.
+The official Android APK and unsigned HarmonyOS HAP are built by
+`.github/workflows/release.yml` when a version tag is pushed.
 
 ## Version source
 
-The tag must match `versionName` in `android/app/build.gradle`:
+The tag must match `versionName` in both Android and HarmonyOS app metadata:
 
 ```text
-Tag:          v0.9.2
-versionName:  0.9.2
+Tag:              v1.0.2
+Android version:  1.0.2
+Harmony version:  1.0.2
 ```
 
-`versionCode` must still be increased for every published APK.
+Both `versionCode` values must be increased for every published build.
 
 ## Required GitHub Actions secrets
 
@@ -23,6 +25,11 @@ versionName:  0.9.2
 
 The workflow recreates the ignored `android/release.keystore` and `android/keystore.properties` files at build time. Signing material must never be committed.
 `POINTAT_SERVER_URL` must be the official `wss://` signaling endpoint. Gradle encodes it into `BuildConfig.DEFAULT_SERVER_URL_OBFUSCATED`, and the client decodes it at runtime.
+The same secret is encoded into the HarmonyOS HAP before compilation and then
+cleared from the working tree.
+
+The HarmonyOS Command Line Tools archive is downloaded from Huawei's official
+distribution service and verified against its published SHA-256 before use.
 
 ## Local Store Uploads
 
@@ -61,8 +68,9 @@ fastlane ios beta
 
 ## Publish a release
 
-1. Update `versionCode`, `versionName`, and the matching section in `CHANGELOG.md`.
-2. Run the Android tests and build locally.
+1. Update Android and HarmonyOS `versionCode`/`versionName`, the iOS marketing
+   version, and the matching section in `CHANGELOG.md`.
+2. Run the Android and HarmonyOS tests and builds locally.
 3. Commit and push `main`.
 4. Create and push an annotated tag:
 
@@ -71,13 +79,17 @@ git tag -a v0.9.2 -m "pointa v0.9.2"
 git push origin v0.9.2
 ```
 
-The workflow verifies the tag, builds the official APK with the
-`POINTAT_SERVER_URL` secret, checks that the endpoint did not leak as plaintext,
-generates a SHA-256 file, and creates or updates the GitHub Release with one APK.
+The workflow verifies the tag, builds the official APK and HarmonyOS HAP with
+the `POINTAT_SERVER_URL` secret, checks that the endpoint did not leak as
+plaintext, generates SHA-256 files, and publishes both artifacts in the GitHub
+Release.
 
 ## Release boundary
 
 - The release APK includes the official signaling endpoint in encoded form.
+- The HarmonyOS HAP includes the same encoded endpoint but remains unsigned;
+  sign it with the Huawei release certificate and provisioning profile before
+  physical-device installation.
 - The encoding prevents casual string inspection; it is not a security boundary.
 - The client still needs server-side limits and abuse controls for the official endpoint.
 - Self-hosting remains a runtime option, not a separate APK.

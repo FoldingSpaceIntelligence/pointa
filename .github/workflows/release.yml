@@ -17,7 +17,7 @@ jobs:
       - uses: actions/setup-java@v5
         with:
           distribution: temurin
-          java-version: "17"
+          java-version: "21"
           cache: gradle
 
       - name: Verify tag and changelog
@@ -26,8 +26,15 @@ jobs:
           tag="${GITHUB_REF_NAME}"
           version="${tag#v}"
           gradle_version="$(sed -n 's/.*versionName "\([^"]*\)".*/\1/p' android/app/build.gradle)"
+          harmony_version="$(
+            node -e "const fs=require('fs');const value=fs.readFileSync('harmony/AppScope/app.json5','utf8');process.stdout.write(value.match(/\"versionName\"\\s*:\\s*\"([^\"]+)\"/)[1])"
+          )"
           if [[ "$version" != "$gradle_version" ]]; then
             echo "Tag $tag does not match Android versionName $gradle_version" >&2
+            exit 1
+          fi
+          if [[ "$version" != "$harmony_version" ]]; then
+            echo "Tag $tag does not match HarmonyOS versionName $harmony_version" >&2
             exit 1
           fi
           bash scripts/release-notes.sh "$version" > /dev/null
@@ -63,6 +70,54 @@ jobs:
           POINTAT_SERVER_URL: ${{ secrets.POINTAT_SERVER_URL }}
         run: ./gradlew --no-daemon test assembleDomesticRelease
 
+      - name: Free disk space for HarmonyOS toolchain
+        run: |
+          set -euo pipefail
+          sudo rm -rf /usr/local/lib/android/sdk /usr/share/dotnet /opt/ghc \
+            /opt/hostedtoolcache/CodeQL
+          df -h
+
+      - name: Cache HarmonyOS command-line tools
+        uses: actions/cache@v4
+        with:
+          path: ${{ runner.temp }}/harmony-command-line-tools
+          key: harmony-cli-26.0.1.450-linux-x64-v1
+
+      - name: Install HarmonyOS command-line tools
+        env:
+          HARMONY_CLI_URL: "https://contentcenter-vali-drcn.dbankcdn.cn/pvt_2/DeveloperAlliance_package_901_9/76/v3/onIag_JPQmmQCmVGARgwRw/commandline-tools-linux-x64-26.0.1.450.zip?HW-CC-KV=V1&HW-CC-Date=20261213T042339Z&HW-CC-Expire=315360000&HW-CC-Sign=7D808F61633D78D5508F89343F914E28C52BAF79A6759F3196FB34D672F7AF4E"
+          HARMONY_CLI_SHA256: "a884ba67162d1678a352fbe4eddb233042953429b5bd93802232e0feeb2022c3"
+        run: |
+          set -euo pipefail
+          tools_root="$RUNNER_TEMP/harmony-command-line-tools"
+          if [[ ! -x "$tools_root/command-line-tools/bin/hvigorw" ]]; then
+            archive="$RUNNER_TEMP/harmony-command-line-tools.zip"
+            curl --fail --location --retry 5 --retry-all-errors \
+              --output "$archive" "$HARMONY_CLI_URL"
+            echo "$HARMONY_CLI_SHA256  $archive" | sha256sum -c -
+            mkdir -p "$tools_root"
+            unzip -q "$archive" -d "$tools_root"
+            chmod +x "$tools_root"/command-line-tools/bin/*
+            rm -f "$archive"
+          fi
+
+      - name: Build official HarmonyOS HAP
+        env:
+          POINTAT_SERVER_URL: ${{ secrets.POINTAT_SERVER_URL }}
+          HARMONY_TOOLS_DIR: ${{ runner.temp }}/harmony-command-line-tools/command-line-tools
+        working-directory: harmony
+        run: |
+          set -euo pipefail
+          trap 'node scripts/generate-server-config.mjs --clear' EXIT
+          node scripts/generate-server-config.mjs
+          if ! grep -Eq "const ENCODED_SERVER_URL = '[^']+'" \
+            entry/src/main/ets/config/BuiltinServerUrl.ets; then
+            echo "HarmonyOS build is missing its encoded server URL" >&2
+            exit 1
+          fi
+          "$HARMONY_TOOLS_DIR/bin/ohpm" install --all
+          ./scripts/package-release.sh
+
       - name: Package release assets
         env:
           POINTAT_SERVER_URL: ${{ secrets.POINTAT_SERVER_URL }}
@@ -71,9 +126,14 @@ jobs:
           mkdir -p dist
           apk_name="pointa-${GITHUB_REF_NAME}.apk"
           cp android/app/build/outputs/apk/domestic/release/app-domestic-release.apk "dist/$apk_name"
+          version="${GITHUB_REF_NAME#v}"
+          harmony_src="harmony/dist/pointa-harmony-${version}-unsigned.hap"
+          harmony_name="pointa-${GITHUB_REF_NAME}-harmony-unsigned.hap"
+          cp "$harmony_src" "dist/$harmony_name"
           (
             cd dist
             sha256sum "$apk_name" > "$apk_name.sha256"
+            sha256sum "$harmony_name" > "$harmony_name.sha256"
           )
           build_config="android/app/build/generated/source/buildConfig/domestic/release/com/pointa/app/BuildConfig.java"
           if grep -F 'DEFAULT_SERVER_URL_OBFUSCATED = ""' "$build_config" >/dev/null; then
@@ -90,6 +150,10 @@ jobs:
               exit 1
             fi
           done < <(unzip -Z1 "dist/$apk_name" | grep -E '^classes[0-9]*\.dex$')
+          if unzip -p "dist/$harmony_name" | strings | grep -F -- "$POINTAT_SERVER_URL" >/dev/null; then
+            echo "Official server URL leaked as plaintext into the HarmonyOS HAP" >&2
+            exit 1
+          fi
 
       - name: Write release notes
         run: |
@@ -97,14 +161,15 @@ jobs:
           version="${GITHUB_REF_NAME#v}"
           notes_file="$RUNNER_TEMP/release-notes.md"
           {
-            echo "# pointa ${GITHUB_REF_NAME} - official Android build"
+            echo "# pointa ${GITHUB_REF_NAME} - Android + HarmonyOS build"
             echo
-            echo "This APK includes the official signaling server, so no server setup is required."
+            echo "Both artifacts include the official signaling server, so no server setup is required."
             echo
             echo "- The official WSS endpoint is encoded in the build and decoded at runtime."
             echo "- The endpoint is not a secret; it protects against casual plaintext inspection, not a determined client inspection."
             echo "- Advanced users can still switch to their own signaling server from the hidden server settings entry."
-            echo "- The APK and SHA-256 checksum are attached below."
+            echo "- The HarmonyOS HAP is unsigned. Sign it with a Huawei developer certificate and provisioning profile before installing on a physical device."
+            echo "- Android APK, HarmonyOS HAP, and SHA-256 checksums are attached below."
             echo
             echo "## What's changed"
             echo
@@ -118,7 +183,7 @@ jobs:
         run: |
           set -euo pipefail
           tag="${GITHUB_REF_NAME}"
-          title="pointa ${tag} - official Android build"
+          title="pointa ${tag} - Android + HarmonyOS build"
           if gh release view "$tag" >/dev/null 2>&1; then
             gh release upload "$tag" dist/* --clobber
             gh release edit "$tag" --title "$title" --notes-file "$RELEASE_NOTES_FILE" --latest

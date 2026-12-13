@@ -42,7 +42,10 @@ Two phones, one app:
 | HarmonyOS | Signing identity and DevEco scaffold ready; screen-capture and WebRTC feasibility in progress |
 | Public Android build | Official server included; custom server optional |
 
-The current Android package is `0.10.0`. The release APK includes the official signaling server, so a first-time user can start without deploying infrastructure. Advanced users can still switch to their own server.
+The current release is `1.0.2`. GitHub Releases publish both the official
+Android APK and an unsigned HarmonyOS developer HAP. Both include the encoded
+official signaling service, so a first-time user can start without deploying
+infrastructure. Advanced users can still switch to their own server.
 
 The source-of-truth plan for Android, iOS, HarmonyOS, market variants, and
 release identity is [docs/PLATFORMS.md](docs/PLATFORMS.md).
