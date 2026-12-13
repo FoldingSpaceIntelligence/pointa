@@ -1,5 +1,12 @@
 import SwiftUI
 
+enum CallVideoLayout {
+    static let horizontalInset: CGFloat = 0
+    static let topInset: CGFloat = 0
+    static let bottomInset: CGFloat = 72
+    static let cornerRadius: CGFloat = 10
+}
+
 struct SessionCallView: View {
     @ObservedObject var model: HomeViewModel
     let onReturnHome: () -> Void
@@ -19,15 +26,15 @@ struct SessionCallView: View {
                     remotePoint: model.remoteAnnotationPoint,
                     strokes: model.activeStrokes,
                     canAnnotate: model.mode == .teacher,
-                    cornerRadius: 14,
+                    cornerRadius: CallVideoLayout.cornerRadius,
                     onVideoSize: model.updateRemoteVideoSize,
                     onPoint: model.sendPoint,
                     onStroke: { model.sendStroke(points: $0) }
                 )
                 .frame(maxWidth: .infinity, maxHeight: .infinity)
-                .padding(.horizontal, 10)
-                .padding(.top, 34)
-                .padding(.bottom, 104)
+                .padding(.horizontal, CallVideoLayout.horizontalInset)
+                .padding(.top, CallVideoLayout.topInset)
+                .padding(.bottom, CallVideoLayout.bottomInset)
 
                 if model.remoteVideoSize == nil {
                     VStack(spacing: 10) {

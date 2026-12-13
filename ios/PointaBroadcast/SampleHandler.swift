@@ -7,11 +7,27 @@ final class SampleHandler: RPBroadcastSampleHandler {
         .cacheIntermediates: false
     ])
     private var lastFrameTimestamp: CFTimeInterval = 0
+    private let stopSignal = BroadcastStopSignal()
+
+    override func broadcastStarted(withSetupInfo setupInfo: [String: NSObject]?) {
+        super.broadcastStarted(withSetupInfo: setupInfo)
+        stopSignal.beginBroadcast()
+    }
 
     override func processSampleBuffer(
         _ sampleBuffer: CMSampleBuffer,
         with sampleBufferType: RPSampleBufferType
     ) {
+        if stopSignal.isStopRequested {
+            finishBroadcastWithError(
+                NSError(
+                    domain: "tech.foldingspace.pointa.broadcast",
+                    code: 1,
+                    userInfo: [NSLocalizedDescriptionKey: "你已结束共享"]
+                )
+            )
+            return
+        }
         guard sampleBufferType == .video,
               let pixelBuffer = CMSampleBufferGetImageBuffer(sampleBuffer) else {
             return

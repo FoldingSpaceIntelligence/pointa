@@ -67,7 +67,11 @@ final class HomeViewModel: ObservableObject {
     private var annotationExpiryTask: Task<Void, Never>?
     private var strokeExpiryTasks: [String: Task<Void, Never>] = [:]
     private var screenSharingExpiryTask: Task<Void, Never>?
+    private var reconnectTask: Task<Void, Never>?
+    private var reconnectAttempts = 0
+    private var appIsActive = true
     private let pointerLens: any PointerLensControlling
+    private let broadcastStopSignal: BroadcastStopSignal
     private static let customServerKey = "pointa.ios.customServerURL"
 
     var needsServerURL: Bool {
@@ -90,13 +94,15 @@ final class HomeViewModel: ObservableObject {
 
     init(
         environment: [String: String] = ProcessInfo.processInfo.environment,
-        pointerLens: (any PointerLensControlling)? = nil
+        pointerLens: (any PointerLensControlling)? = nil,
+        broadcastStopSignal: BroadcastStopSignal = BroadcastStopSignal()
     ) {
         serverURL = ServerConfiguration.bundledURL?.absoluteString
             ?? environment["POINTAT_SERVER_URL"]
             ?? UserDefaults.standard.string(forKey: Self.customServerKey)
             ?? ""
         self.pointerLens = pointerLens ?? PointerLensPiPController()
+        self.broadcastStopSignal = broadcastStopSignal
 
         self.pointerLens.onActiveChanged = { [weak self] active in
             self?.isPointerLensActive = active
@@ -120,6 +126,9 @@ final class HomeViewModel: ObservableObject {
         guard canStart else {
             return
         }
+        reconnectTask?.cancel()
+        reconnectTask = nil
+        reconnectAttempts = 0
         let room = mode == .teacher ? RoomCode(joinCode) : nil
         isStarting = true
         roomCode = nil
@@ -138,16 +147,45 @@ final class HomeViewModel: ObservableObject {
                     roomCode: room
                 )
             } catch {
-                phase = .failed(error.localizedDescription)
-                signaling = nil
+                handleSignalingFailure(error.localizedDescription)
             }
             isStarting = false
         }
     }
 
+    func appDidBecomeActive() {
+        appIsActive = true
+        guard mode == .learner,
+              roomCode != nil,
+              webRTC == nil,
+              !isStarting else {
+            return
+        }
+        reconnectAttempts = 0
+        resumeLearnerRoom()
+    }
+
+    func appDidEnterBackground() {
+        appIsActive = false
+        reconnectTask?.cancel()
+        reconnectTask = nil
+        if mode == .learner, roomCode != nil, webRTC == nil {
+            signaling?.disconnect()
+            signaling = nil
+            isStarting = false
+            phase = .connecting
+        }
+    }
+
     func endSession() {
+        if mode == .learner {
+            broadcastStopSignal.requestStop()
+        }
         let client = signaling
         signaling = nil
+        reconnectTask?.cancel()
+        reconnectTask = nil
+        reconnectAttempts = 0
         webRTC?.close()
         webRTC = nil
         replayKitReceiver.stop()
@@ -175,6 +213,14 @@ final class HomeViewModel: ObservableObject {
 
     func updateJoinCode(_ rawValue: String) {
         joinCode = String(rawValue.filter(\.isNumber).prefix(6))
+    }
+
+    func prepareForRole(_ role: Mode) {
+        if phase != .idle || roomCode != nil || isScreenSharing {
+            endSession()
+        }
+        joinCode = ""
+        mode = role
     }
 
     func sendPoint(x: Double, y: Double) {
@@ -286,9 +332,7 @@ final class HomeViewModel: ObservableObject {
                 self?.handle(message)
             },
             onFailure: { [weak self] message in
-                self?.phase = .failed(message)
-                self?.roomCode = nil
-                self?.isStarting = false
+                self?.handleSignalingFailure(message)
             },
             onClosed: { [weak self] in
                 guard let self, self.phase != .idle else {
@@ -306,9 +350,11 @@ final class HomeViewModel: ObservableObject {
         switch message {
         case .registered(let id, _, _):
             roomCode = id
+            reconnectAttempts = 0
             phase = .waiting
         case .paired(_, let id):
             roomCode = id
+            reconnectAttempts = 0
             phase = .connecting
             startMedia(role: messageRole(message))
         case .peerLeft:
@@ -474,6 +520,68 @@ final class HomeViewModel: ObservableObject {
             self?.activeStrokes.removeAll { $0.id == stroke.id }
             self?.strokeExpiryTasks[stroke.id] = nil
             self?.refreshPointerLensAnnotations()
+        }
+    }
+
+    private func handleSignalingFailure(_ message: String) {
+        signaling = nil
+        isStarting = false
+        if mode == .learner, roomCode != nil, webRTC == nil {
+            phase = .connecting
+            scheduleLearnerResume(lastError: message)
+            return
+        }
+        roomCode = nil
+        phase = .failed(message)
+    }
+
+    private func scheduleLearnerResume(lastError: String) {
+        guard appIsActive, reconnectAttempts < 4 else {
+            if !appIsActive, roomCode != nil {
+                phase = .connecting
+            } else {
+                phase = .failed(lastError)
+            }
+            return
+        }
+        reconnectTask?.cancel()
+        reconnectAttempts += 1
+        let attempt = reconnectAttempts
+        reconnectTask = Task { [weak self] in
+            try? await Task.sleep(for: .milliseconds(500 * attempt))
+            guard !Task.isCancelled else {
+                return
+            }
+            self?.resumeLearnerRoom()
+        }
+    }
+
+    private func resumeLearnerRoom() {
+        guard appIsActive,
+              mode == .learner,
+              let roomCode,
+              webRTC == nil,
+              !isStarting else {
+            return
+        }
+        isStarting = true
+        phase = .connecting
+        let client = makeClient()
+        signaling?.disconnect()
+        signaling = client
+        let serverURL = serverURL
+
+        Task {
+            do {
+                try await client.connect(
+                    rawURL: serverURL,
+                    role: .learner,
+                    roomCode: roomCode
+                )
+            } catch {
+                handleSignalingFailure(error.localizedDescription)
+            }
+            isStarting = false
         }
     }
 

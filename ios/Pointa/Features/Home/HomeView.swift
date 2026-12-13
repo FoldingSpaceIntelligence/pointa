@@ -237,7 +237,6 @@ struct HomeView: View {
     }
 
     private func choose(_ mode: HomeViewModel.Mode) {
-        model.mode = mode
         if model.needsServerURL {
             pendingMode = mode
             showServerSettings = true
@@ -247,7 +246,7 @@ struct HomeView: View {
     }
 
     private func proceed(to mode: HomeViewModel.Mode) {
-        model.mode = mode
+        model.prepareForRole(mode)
         switch mode {
         case .learner:
             navigate(.learner)

@@ -11,6 +11,7 @@ enum AppRoute: Hashable {
 struct RootView: View {
     @StateObject private var model = HomeViewModel()
     @State private var path: [AppRoute] = []
+    @Environment(\.scenePhase) private var scenePhase
 
     var body: some View {
         NavigationStack(path: $path) {
@@ -31,6 +32,16 @@ struct RootView: View {
                 }
         }
         .tint(Color.pointaOrange)
+        .onChange(of: scenePhase) { _, phase in
+            switch phase {
+            case .active:
+                model.appDidBecomeActive()
+            case .background:
+                model.appDidEnterBackground()
+            default:
+                break
+            }
+        }
     }
 
     private func navigate(to route: AppRoute) {

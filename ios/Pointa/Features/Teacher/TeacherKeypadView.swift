@@ -121,9 +121,6 @@ struct TeacherKeypadView: View {
         guard digits.count < 6 else {
             return
         }
-        if case .failed = model.phase {
-            return
-        }
         digits.append(value)
         if digits.count == 6 {
             model.updateJoinCode(digits)
