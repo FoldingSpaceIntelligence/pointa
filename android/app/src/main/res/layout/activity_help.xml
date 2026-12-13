@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/cream"
+    android:orientation="vertical"
+    android:paddingStart="24dp"
+    android:paddingTop="16dp"
+    android:paddingEnd="24dp"
+    android:paddingBottom="20dp">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center_vertical"
+        android:orientation="horizontal">
+
+        <Button
+            android:id="@+id/btnHelpBack"
+            android:layout_width="44dp"
+            android:layout_height="44dp"
+            android:background="?android:attr/selectableItemBackgroundBorderless"
+            android:minWidth="0dp"
+            android:text="‹"
+            android:textAllCaps="false"
+            android:textColor="@color/ink"
+            android:textSize="28sp" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="8dp"
+            android:text="指点一下怎么用的"
+            android:textColor="@color/ink"
+            android:textSize="24sp"
+            android:textStyle="bold" />
+    </LinearLayout>
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_marginTop="16dp"
+        android:layout_weight="1"
+        android:fillViewport="true">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingBottom="20dp">
+
+            <TextView
+                style="@style/HelpSectionTitle"
+                android:text="先分清两个角色" />
+            <TextView
+                style="@style/HelpSectionBody"
+                android:text="“我不会”是学习端，共享自己的屏幕。“我来教”是教学端，输入房间号后看屏幕并指导。" />
+
+            <TextView
+                style="@style/HelpSectionTitle"
+                android:text="先给必要权限" />
+            <TextView
+                style="@style/HelpSectionBody"
+                android:text="学习端需要系统屏幕共享授权和麦克风；Android 还需要通知和悬浮窗权限。权限不齐时不会生成房间号。" />
+
+            <TextView
+                style="@style/HelpSectionTitle"
+                android:text="用房间号连接" />
+            <TextView
+                style="@style/HelpSectionBody"
+                android:text="学习端生成 6 位房间号后，复制或分享给家人。教学端输入这 6 位数字，输满会自动连接。" />
+
+            <TextView
+                style="@style/HelpSectionTitle"
+                android:text="一边说，一边指" />
+            <TextView
+                style="@style/HelpSectionBody"
+                android:text="双方可以双向通话。教学端拖动画线，轻点点按；红色标记 3 秒后消失。" />
+
+            <TextView
+                style="@style/HelpSectionTitle"
+                android:text="看指导的位置" />
+            <TextView
+                style="@style/HelpSectionBody"
+                android:text="Android 学习端直接显示在目标 App 上方。iOS 和 HarmonyOS 使用指点镜，在小窗里看当前屏幕和红色标注。" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:gravity="center"
+                android:text="只指不控 · 不录像 · 不保存屏幕历史"
+                android:textColor="@color/muted"
+                android:textSize="12sp" />
+        </LinearLayout>
+    </ScrollView>
+</LinearLayout>

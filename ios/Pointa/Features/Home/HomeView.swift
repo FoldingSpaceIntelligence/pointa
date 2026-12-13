@@ -28,24 +28,14 @@ struct HomeView: View {
 
             Spacer(minLength: 28)
 
-            roleCard(
+            learnerRoleCard(
                 title: "我不会",
                 subtitle: "点击后开始共享屏幕",
                 symbol: "questionmark",
                 foreground: .white,
                 background: Color.pointaGreen,
                 iconBackground: Color.white.opacity(0.15)
-            ) {
-                choose(.learner)
-            }
-            .overlay {
-                if !model.needsServerURL, !model.isScreenSharing {
-                    BroadcastPickerTriggerView()
-                        .frame(maxWidth: .infinity, maxHeight: .infinity)
-                        .clipShape(RoundedRectangle(cornerRadius: 26, style: .continuous))
-                        .accessibilityLabel("我不会，开始共享屏幕")
-                }
-            }
+            )
 
             roleCard(
                 title: "我来教",
@@ -62,18 +52,27 @@ struct HomeView: View {
             Spacer(minLength: 34)
 
             Button {
-                navigate(.pointerLens)
+                navigate(.help)
             } label: {
-                Text("不录像 · 不控制手机")
-                    .font(.system(size: 11))
-                    .foregroundStyle(Color.pointaMuted)
+                Label("指点一下怎么用的", systemImage: "book.closed")
+                    .font(.system(size: 12, weight: .semibold))
+                    .foregroundStyle(Color.pointaInk)
+                    .padding(.horizontal, 16)
+                    .frame(minHeight: 40)
+                    .background(Color.white)
+                    .clipShape(Capsule())
             }
             .buttonStyle(.plain)
+
+            Text("不录像 · 不控制手机")
+                .font(.system(size: 11))
+                .foregroundStyle(Color.pointaMuted)
+                .padding(.top, 8)
 
             Text(version)
                 .font(.system(size: 11))
                 .foregroundStyle(Color.pointaMuted)
-                .padding(.top, 6)
+                .padding(.top, 4)
         }
         .padding(.horizontal, 24)
         .padding(.top, 8)
@@ -147,39 +146,94 @@ struct HomeView: View {
         action: @escaping () -> Void
     ) -> some View {
         Button(action: action) {
-            HStack(spacing: 16) {
-                Image(systemName: symbol)
-                    .font(.system(size: 22, weight: .bold))
-                    .foregroundStyle(foreground)
-                    .frame(width: 46, height: 46)
-                    .background(iconBackground)
-                    .clipShape(RoundedRectangle(cornerRadius: 15, style: .continuous))
-
-                VStack(alignment: .leading, spacing: 2) {
-                    Text(title)
-                        .font(.system(size: 28, weight: .bold))
-                    Text(subtitle)
-                        .font(.system(size: 12))
-                        .opacity(0.72)
-                }
-                .foregroundStyle(foreground)
-
-                Spacer(minLength: 0)
-            }
-            .padding(20)
-            .frame(maxWidth: .infinity, minHeight: 104, alignment: .leading)
-            .background(background)
-            .clipShape(RoundedRectangle(cornerRadius: 26, style: .continuous))
-            .overlay {
-                if background == Color.white {
-                    RoundedRectangle(cornerRadius: 26, style: .continuous)
-                        .stroke(Color.pointaLine, lineWidth: 1)
-                }
-            }
-            .contentShape(RoundedRectangle(cornerRadius: 26, style: .continuous))
+            roleCardContent(
+                title: title,
+                subtitle: subtitle,
+                symbol: symbol,
+                foreground: foreground,
+                background: background,
+                iconBackground: iconBackground
+            )
         }
         .buttonStyle(RoleCardButtonStyle())
         .accessibilityLabel("\(title)，\(subtitle)")
+    }
+
+    private func learnerRoleCard(
+        title: String,
+        subtitle: String,
+        symbol: String,
+        foreground: Color,
+        background: Color,
+        iconBackground: Color
+    ) -> some View {
+        roleCardContent(
+            title: title,
+            subtitle: subtitle,
+            symbol: symbol,
+            foreground: foreground,
+            background: background,
+            iconBackground: iconBackground
+        )
+        .overlay {
+            if !model.isScreenSharing {
+                if model.needsServerURL {
+                    Button {
+                        choose(.learner)
+                    } label: {
+                        Color.clear
+                            .contentShape(Rectangle())
+                    }
+                    .buttonStyle(.plain)
+                    .accessibilityLabel("我不会，设置服务器")
+                } else {
+                    BroadcastPickerTriggerView()
+                        .frame(maxWidth: .infinity, maxHeight: .infinity)
+                        .clipShape(RoundedRectangle(cornerRadius: 26, style: .continuous))
+                        .accessibilityLabel("我不会，开始共享屏幕")
+                }
+            }
+        }
+    }
+
+    private func roleCardContent(
+        title: String,
+        subtitle: String,
+        symbol: String,
+        foreground: Color,
+        background: Color,
+        iconBackground: Color
+    ) -> some View {
+        HStack(spacing: 16) {
+            Image(systemName: symbol)
+                .font(.system(size: 22, weight: .bold))
+                .foregroundStyle(foreground)
+                .frame(width: 46, height: 46)
+                .background(iconBackground)
+                .clipShape(RoundedRectangle(cornerRadius: 15, style: .continuous))
+
+            VStack(alignment: .leading, spacing: 2) {
+                Text(title)
+                    .font(.system(size: 28, weight: .bold))
+                Text(subtitle)
+                    .font(.system(size: 12))
+                    .opacity(0.72)
+            }
+            .foregroundStyle(foreground)
+
+            Spacer(minLength: 0)
+        }
+        .padding(20)
+        .frame(maxWidth: .infinity, minHeight: 104, alignment: .leading)
+        .background(background)
+        .clipShape(RoundedRectangle(cornerRadius: 26, style: .continuous))
+        .overlay {
+            if background == Color.white {
+                RoundedRectangle(cornerRadius: 26, style: .continuous)
+                    .stroke(Color.pointaLine, lineWidth: 1)
+            }
+        }
+        .contentShape(RoundedRectangle(cornerRadius: 26, style: .continuous))
     }
 
     private func choose(_ mode: HomeViewModel.Mode) {

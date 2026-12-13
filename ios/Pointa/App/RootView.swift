@@ -5,6 +5,7 @@ enum AppRoute: Hashable {
     case teacher
     case pointerLens
     case call
+    case help
 }
 
 struct RootView: View {
@@ -24,6 +25,8 @@ struct RootView: View {
                         PointerLensLabView()
                     case .call:
                         SessionCallView(model: model, onReturnHome: returnHome)
+                    case .help:
+                        HelpView()
                     }
                 }
         }

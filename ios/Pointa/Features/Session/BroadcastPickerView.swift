@@ -21,7 +21,8 @@ struct BroadcastPickerView: UIViewRepresentable {
 struct BroadcastPickerTriggerView: UIViewRepresentable {
     func makeUIView(context: Context) -> FullSurfaceBroadcastPickerView {
         let picker = FullSurfaceBroadcastPickerView(frame: .zero)
-        picker.preferredExtension = "\(Bundle.main.bundleIdentifier ?? "com.pointa.app.cn").broadcast"
+        picker.preferredExtension =
+            "\(Bundle.main.bundleIdentifier ?? "com.pointa.app.cn").broadcast"
         picker.showsMicrophoneButton = true
         picker.backgroundColor = .clear
         picker.alpha = 0.02
@@ -34,6 +35,19 @@ struct BroadcastPickerTriggerView: UIViewRepresentable {
 }
 
 final class FullSurfaceBroadcastPickerView: RPSystemBroadcastPickerView {
+    override func layoutSubviews() {
+        super.layoutSubviews()
+        guard let button = BroadcastPickerButtonLocator.firstButton(in: self) else {
+            return
+        }
+        // ReplayKit exposes only its small native record control. Expanding that
+        // control to the card keeps the system-owned sheet while making the whole
+        // learner card tappable.
+        button.frame = bounds
+        button.accessibilityLabel = "开始共享屏幕"
+        button.accessibilityHint = "打开系统广播选择器"
+    }
+
     override func hitTest(_ point: CGPoint, with event: UIEvent?) -> UIView? {
         guard self.point(inside: point, with: event) else {
             return nil
@@ -53,7 +67,8 @@ enum BroadcastPickerButtonLocator {
         guard let button = firstButton(in: root) else {
             return false
         }
-        button.sendActions(for: .allTouchEvents)
+        button.sendActions(for: .touchDown)
+        button.sendActions(for: .touchUpInside)
         return true
     }
 

@@ -1,4 +1,5 @@
 import { common } from '@kit.AbilityKit';
+import { router } from '@kit.ArkUI';
 import { ScreenCaptureProbe } from '../capture/ScreenCaptureProbe';
 import { BUILTIN_SERVER_URL } from '../config/BuiltinServerUrl';
 import { PointerLensPanel } from '../pointer/PointerLensPanel';
@@ -260,6 +261,15 @@ struct Index {
         if (this.webRTCSessionVisible) {
           WebRTCSessionView({ serverUrl: this.serverUrl })
         }
+
+        Button('指点一下怎么用的')
+          .width('100%')
+          .backgroundColor('#FFFFFF')
+          .fontColor('#1A1917')
+          .border({ width: 1, color: '#E6E1D6' })
+          .onClick(() => {
+            router.pushUrl({ url: 'pages/Help' });
+          })
       }
       .width('100%')
       .padding(24)

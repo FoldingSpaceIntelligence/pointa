@@ -18,6 +18,7 @@
 		21E4AD943B3722FD148581A0 /* ScreenCaptureEncoderProfileTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1A71D7C81A44A0121FAE8BE9 /* ScreenCaptureEncoderProfileTests.swift */; };
 		32FDE97DFE16A3AD5BFAA25D /* BroadcastPickerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = CC7ADB952F38DEB4ACBEBEEA /* BroadcastPickerView.swift */; };
 		351930DAB4D13AEA7A6B3AFB /* SessionCallView.swift in Sources */ = {isa = PBXBuildFile; fileRef = D5618FC7C4088EEA86E88DFE /* SessionCallView.swift */; };
+		37F70198AD55E9D30093C4DF /* HelpView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B27CD50D35CCE67173E92F2D /* HelpView.swift */; };
 		3E0655A77AAAC7ABE1A4B7B3 /* PointerLensOverlay.swift in Sources */ = {isa = PBXBuildFile; fileRef = 72A7B44965C03C7DA9151160 /* PointerLensOverlay.swift */; };
 		4DC05792F3F7936BD4A62958 /* SampleHandler.swift in Sources */ = {isa = PBXBuildFile; fileRef = 647C875E20EB74AE534145E5 /* SampleHandler.swift */; };
 		69327AAF713277795FB18DFF /* HomeViewModelTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 29147CDEFF46CA85E6429C4F /* HomeViewModelTests.swift */; };
@@ -111,6 +112,7 @@
 		A061260E0737770E3A6FFB08 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
 		A237BBC5E26D5243D9BBBA44 /* WebRTCSignalMapper.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WebRTCSignalMapper.swift; sourceTree = "<group>"; };
 		AEF777A5A40B2E6F1162499E /* PointerLensGeometryTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PointerLensGeometryTests.swift; sourceTree = "<group>"; };
+		B27CD50D35CCE67173E92F2D /* HelpView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HelpView.swift; sourceTree = "<group>"; };
 		B8B04F25674642DC4B0D4747 /* Pointa.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = Pointa.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		BECD439BA4C3A1C915630E7E /* RemoteVideoView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RemoteVideoView.swift; sourceTree = "<group>"; };
 		C5103887376EAA311B5C1F26 /* PointerLensRenderingTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PointerLensRenderingTests.swift; sourceTree = "<group>"; };
@@ -215,6 +217,14 @@
 			path = PointaTests;
 			sourceTree = "<group>";
 		};
+		A5ECAC8DF0B8FE9CCDE30809 /* Help */ = {
+			isa = PBXGroup;
+			children = (
+				B27CD50D35CCE67173E92F2D /* HelpView.swift */,
+			);
+			path = Help;
+			sourceTree = "<group>";
+		};
 		B0122411DCCBE5D7FDD71D3C /* Home */ = {
 			isa = PBXGroup;
 			children = (
@@ -268,6 +278,7 @@
 		DB840700D0F9BD0C2E2E1CFB /* Features */ = {
 			isa = PBXGroup;
 			children = (
+				A5ECAC8DF0B8FE9CCDE30809 /* Help */,
 				B0122411DCCBE5D7FDD71D3C /* Home */,
 				544A8422C91F3CACB952E9AB /* Learner */,
 				B0F7BA71AC3ADB1C295D8446 /* PointerLens */,
@@ -466,6 +477,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				32FDE97DFE16A3AD5BFAA25D /* BroadcastPickerView.swift in Sources */,
+				37F70198AD55E9D30093C4DF /* HelpView.swift in Sources */,
 				6DA93B61A06C3316592F10F3 /* HomeView.swift in Sources */,
 				B054AD20E1106FBFB3F03905 /* HomeViewModel.swift in Sources */,
 				8BFF7ACF1440E5A758160563 /* IceConfigurationLoader.swift in Sources */,
