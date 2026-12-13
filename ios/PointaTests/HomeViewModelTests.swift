@@ -68,6 +68,32 @@ final class HomeViewModelTests: XCTestCase {
         XCTAssertEqual(model.phase, .idle)
         XCTAssertEqual(model.joinCode, "")
     }
+
+    func testHealthyWaitingSocketIsNotReopenedWhenTheAppBecomesActive() {
+        XCTAssertFalse(
+            LearnerRoomRecovery.shouldResume(
+                appIsActive: true,
+                mode: .learner,
+                hasRoomCode: true,
+                hasMedia: false,
+                signalingIsActive: true,
+                isStarting: false
+            )
+        )
+    }
+
+    func testWaitingRoomResumesOnlyAfterTheSocketStops() {
+        XCTAssertTrue(
+            LearnerRoomRecovery.shouldResume(
+                appIsActive: true,
+                mode: .learner,
+                hasRoomCode: true,
+                hasMedia: false,
+                signalingIsActive: false,
+                isStarting: false
+            )
+        )
+    }
 }
 
 @MainActor

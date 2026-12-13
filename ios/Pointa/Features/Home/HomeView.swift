@@ -176,22 +176,23 @@ struct HomeView: View {
             iconBackground: iconBackground
         )
         .overlay {
-            if !model.isScreenSharing {
-                if model.needsServerURL {
-                    Button {
-                        choose(.learner)
-                    } label: {
-                        Color.clear
-                            .contentShape(Rectangle())
-                    }
-                    .buttonStyle(.plain)
-                    .accessibilityLabel("我不会，设置服务器")
-                } else {
-                    BroadcastPickerTriggerView()
-                        .frame(maxWidth: .infinity, maxHeight: .infinity)
-                        .clipShape(RoundedRectangle(cornerRadius: 26, style: .continuous))
-                        .accessibilityLabel("我不会，开始共享屏幕")
+            if model.needsServerURL {
+                Button {
+                    choose(.learner)
+                } label: {
+                    Color.clear
+                        .contentShape(Rectangle())
                 }
+                .buttonStyle(.plain)
+                .accessibilityLabel("我不会，设置服务器")
+            } else {
+                BroadcastPickerTriggerView()
+                    .frame(maxWidth: .infinity, maxHeight: .infinity)
+                    .clipShape(RoundedRectangle(cornerRadius: 26, style: .continuous))
+                    .opacity(model.isScreenSharing ? 0 : 1)
+                    .allowsHitTesting(!model.isScreenSharing)
+                    .accessibilityHidden(model.isScreenSharing)
+                    .accessibilityLabel("我不会，开始共享屏幕")
             }
         }
     }

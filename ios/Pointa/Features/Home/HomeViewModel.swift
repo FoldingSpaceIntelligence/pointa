@@ -3,6 +3,24 @@ import AVFoundation
 import UIKit
 import WebRTC
 
+enum LearnerRoomRecovery {
+    static func shouldResume(
+        appIsActive: Bool,
+        mode: HomeViewModel.Mode,
+        hasRoomCode: Bool,
+        hasMedia: Bool,
+        signalingIsActive: Bool,
+        isStarting: Bool
+    ) -> Bool {
+        appIsActive &&
+            mode == .learner &&
+            hasRoomCode &&
+            !hasMedia &&
+            !signalingIsActive &&
+            !isStarting
+    }
+}
+
 @MainActor
 final class HomeViewModel: ObservableObject {
     enum Mode: String, CaseIterable, Identifiable {
@@ -155,10 +173,14 @@ final class HomeViewModel: ObservableObject {
 
     func appDidBecomeActive() {
         appIsActive = true
-        guard mode == .learner,
-              roomCode != nil,
-              webRTC == nil,
-              !isStarting else {
+        guard LearnerRoomRecovery.shouldResume(
+            appIsActive: appIsActive,
+            mode: mode,
+            hasRoomCode: roomCode != nil,
+            hasMedia: webRTC != nil,
+            signalingIsActive: signaling != nil,
+            isStarting: isStarting
+        ) else {
             return
         }
         reconnectAttempts = 0
@@ -169,12 +191,6 @@ final class HomeViewModel: ObservableObject {
         appIsActive = false
         reconnectTask?.cancel()
         reconnectTask = nil
-        if mode == .learner, roomCode != nil, webRTC == nil {
-            signaling?.disconnect()
-            signaling = nil
-            isStarting = false
-            phase = .connecting
-        }
     }
 
     func endSession() {

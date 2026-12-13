@@ -50,39 +50,145 @@
             android:paddingBottom="20dp">
 
             <TextView
-                style="@style/HelpSectionTitle"
-                android:text="先分清两个角色" />
-            <TextView
-                style="@style/HelpSectionBody"
-                android:text="“我不会”是学习端，共享自己的屏幕。“我来教”是教学端，输入房间号后看屏幕并指导。" />
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="@drawable/bg_ghost_card"
+                android:padding="14dp"
+                android:text="开始前：学习端先允许屏幕共享和麦克风；Android 还需要通知和悬浮窗。"
+                android:textColor="@color/muted"
+                android:textSize="12sp" />
 
-            <TextView
-                style="@style/HelpSectionTitle"
-                android:text="先给必要权限" />
-            <TextView
-                style="@style/HelpSectionBody"
-                android:text="学习端需要系统屏幕共享授权和麦克风；Android 还需要通知和悬浮窗权限。权限不齐时不会生成房间号。" />
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="18dp"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
 
-            <TextView
-                style="@style/HelpSectionTitle"
-                android:text="用房间号连接" />
-            <TextView
-                style="@style/HelpSectionBody"
-                android:text="学习端生成 6 位房间号后，复制或分享给家人。教学端输入这 6 位数字，输满会自动连接。" />
+                <ImageView
+                    android:layout_width="92dp"
+                    android:layout_height="200dp"
+                    android:background="@drawable/bg_help_shot"
+                    android:clipToOutline="true"
+                    android:scaleType="centerCrop"
+                    android:src="@drawable/help_home"
+                    android:contentDescription="选择我不会页面截图" />
 
-            <TextView
-                style="@style/HelpSectionTitle"
-                android:text="一边说，一边指" />
-            <TextView
-                style="@style/HelpSectionBody"
-                android:text="双方可以双向通话。教学端拖动画线，轻点点按；红色标记 3 秒后消失。" />
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="16dp"
+                    android:layout_weight="1"
+                    android:orientation="vertical">
 
-            <TextView
-                style="@style/HelpSectionTitle"
-                android:text="看指导的位置" />
-            <TextView
-                style="@style/HelpSectionBody"
-                android:text="Android 学习端直接显示在目标 App 上方。iOS 和 HarmonyOS 使用指点镜，在小窗里看当前屏幕和红色标注。" />
+                    <TextView
+                        style="@style/HelpSectionTitle"
+                        android:layout_marginTop="0dp"
+                        android:text="1. 点“我不会”" />
+                    <TextView
+                        style="@style/HelpSectionBody"
+                        android:text="需要帮助的人点绿色卡片，接下来会打开系统屏幕共享。" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="18dp"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <ImageView
+                    android:layout_width="92dp"
+                    android:layout_height="200dp"
+                    android:background="@drawable/bg_help_shot"
+                    android:clipToOutline="true"
+                    android:scaleType="centerCrop"
+                    android:src="@drawable/help_room"
+                    android:contentDescription="房间号页面截图" />
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="16dp"
+                    android:layout_weight="1"
+                    android:orientation="vertical">
+
+                    <TextView
+                        style="@style/HelpSectionTitle"
+                        android:layout_marginTop="0dp"
+                        android:text="2. 把房间号发给家人" />
+                    <TextView
+                        style="@style/HelpSectionBody"
+                        android:text="系统开始共享后，复制或分享这 6 位数字。页面会一直显示当前房间号。" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="18dp"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <ImageView
+                    android:layout_width="92dp"
+                    android:layout_height="200dp"
+                    android:background="@drawable/bg_help_shot"
+                    android:clipToOutline="true"
+                    android:scaleType="centerCrop"
+                    android:src="@drawable/help_teacher"
+                    android:contentDescription="输入房间号页面截图" />
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="16dp"
+                    android:layout_weight="1"
+                    android:orientation="vertical">
+
+                    <TextView
+                        style="@style/HelpSectionTitle"
+                        android:layout_marginTop="0dp"
+                        android:text="3. 家人输入房间号" />
+                    <TextView
+                        style="@style/HelpSectionBody"
+                        android:text="教学端点“我来教”，输入 6 位数字，输满后会自动连接。" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="18dp"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <ImageView
+                    android:layout_width="92dp"
+                    android:layout_height="200dp"
+                    android:background="@drawable/bg_help_shot"
+                    android:clipToOutline="true"
+                    android:scaleType="centerCrop"
+                    android:src="@drawable/help_pointer"
+                    android:contentDescription="指点圈画页面截图" />
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="16dp"
+                    android:layout_weight="1"
+                    android:orientation="vertical">
+
+                    <TextView
+                        style="@style/HelpSectionTitle"
+                        android:layout_marginTop="0dp"
+                        android:text="4. 看屏幕，跟着红圈操作" />
+                    <TextView
+                        style="@style/HelpSectionBody"
+                        android:text="教学端可以圈画或点按。红色痕迹约 3 秒后消失，只指不控。" />
+                </LinearLayout>
+            </LinearLayout>
 
             <TextView
                 android:layout_width="match_parent"

@@ -2,6 +2,19 @@
 
 All notable public changes are recorded here. The project follows semantic versioning once a stable release exists.
 
+## [1.0.1] - 2026-12-13
+
+### Changed
+
+- Reworked the in-app guide into four captioned, step-by-step screenshots.
+- Preserved the native broadcast picker view while sharing so the system lifecycle remains stable.
+
+### Fixed
+
+- Prevented a healthy waiting room from being re-registered and replaced with a second room number.
+- Ended ReplayKit broadcasts immediately through the extension notification instead of waiting for another screen frame.
+- Restored the iOS teacher video canvas to the available screen area with a compact bottom control reserve.
+
 ## [1.0.0] - 2026-12-13
 
 ### Added

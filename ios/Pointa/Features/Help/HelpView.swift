@@ -23,34 +23,44 @@ struct HelpView: View {
                     Spacer()
                 }
 
-                helpSection(
-                    icon: "person.2",
-                    title: "先分清两个角色",
-                    body: "“我不会”是学习端，共享自己的屏幕。“我来教”是教学端，输入房间号后看屏幕并指导。"
+                HStack(spacing: 10) {
+                    Image(systemName: "lock.shield")
+                        .foregroundStyle(Color.pointaGreen)
+                    Text("学习端先允许屏幕共享和麦克风；Android 还需要通知和悬浮窗。")
+                        .font(.system(size: 12, weight: .medium))
+                        .foregroundStyle(Color.pointaMuted)
+                        .fixedSize(horizontal: false, vertical: true)
+                }
+                .padding(14)
+                .background(Color.white)
+                .clipShape(RoundedRectangle(cornerRadius: 14, style: .continuous))
+
+                guideStep(
+                    number: 1,
+                    asset: "HelpHome",
+                    title: "点“我不会”",
+                    body: "需要帮助的人点绿色卡片。接下来会打开系统屏幕共享。"
                 )
 
-                helpSection(
-                    icon: "lock.shield",
-                    title: "先给必要权限",
-                    body: "学习端需要系统屏幕共享授权、麦克风；Android 还需要通知和悬浮窗。权限不齐时不会生成房间号。"
+                guideStep(
+                    number: 2,
+                    asset: "HelpRoom",
+                    title: "把房间号发给家人",
+                    body: "系统开始共享后，复制或分享这 6 位数字。页面会一直显示当前房间号。"
                 )
 
-                helpSection(
-                    icon: "number",
-                    title: "用房间号连接",
-                    body: "学习端生成 6 位房间号后，复制或分享给家人。教学端点“我来教”，输入这 6 位数字，输满会自动连接。"
+                guideStep(
+                    number: 3,
+                    asset: "HelpTeacher",
+                    title: "家人输入房间号",
+                    body: "教学端点“我来教”，输入 6 位数字，输满后会自动连接。"
                 )
 
-                helpSection(
-                    icon: "hand.tap",
-                    title: "一边说，一边指",
-                    body: "双方可以双向通话。教学端拖动屏幕画线，轻点点按；红色标记 3 秒后消失。"
-                )
-
-                helpSection(
-                    icon: "rectangle.inset.filled",
-                    title: "看指导的位置",
-                    body: "Android 学习端直接显示在目标 App 上方。iOS 和 HarmonyOS 使用指点镜，在小窗里看当前屏幕和红色标注。"
+                guideStep(
+                    number: 4,
+                    asset: "HelpPointer",
+                    title: "看屏幕，跟着红圈操作",
+                    body: "教学端可以圈画或点按。红色痕迹约 3 秒后消失，只指不控。"
                 )
 
                 Text("只指不控 · 不录像 · 不保存屏幕历史")
@@ -65,28 +75,39 @@ struct HelpView: View {
         .navigationBarBackButtonHidden(true)
     }
 
-    private func helpSection(
-        icon: String,
+    private func guideStep(
+        number: Int,
+        asset: String,
         title: String,
         body: String
     ) -> some View {
-        HStack(alignment: .top, spacing: 14) {
-            Image(systemName: icon)
-                .font(.system(size: 18, weight: .medium))
-                .foregroundStyle(Color.pointaGreen)
-                .frame(width: 38, height: 38)
+        HStack(alignment: .center, spacing: 16) {
+            Image(asset)
+                .resizable()
+                .scaledToFit()
+                .frame(width: 108, height: 226)
                 .background(Color.white)
-                .clipShape(RoundedRectangle(cornerRadius: 10, style: .continuous))
+                .clipShape(RoundedRectangle(cornerRadius: 14, style: .continuous))
+                .overlay(alignment: .topLeading) {
+                    Text("\(number)")
+                        .font(.system(size: 12, weight: .bold))
+                        .foregroundStyle(Color.white)
+                        .frame(width: 28, height: 28)
+                        .background(Color.pointaCoral)
+                        .clipShape(Circle())
+                        .padding(8)
+                }
 
             VStack(alignment: .leading, spacing: 6) {
                 Text(title)
-                    .font(.system(size: 16, weight: .bold))
+                    .font(.system(size: 17, weight: .bold))
                     .foregroundStyle(Color.pointaInk)
                 Text(body)
-                    .font(.system(size: 14))
+                    .font(.system(size: 13))
                     .foregroundStyle(Color.pointaMuted)
                     .fixedSize(horizontal: false, vertical: true)
             }
+            Spacer(minLength: 0)
         }
     }
 }
