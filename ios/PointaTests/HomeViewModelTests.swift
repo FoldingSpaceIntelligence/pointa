@@ -1,4 +1,5 @@
 import AVFoundation
+import Combine
 import UIKit
 import XCTest
 @testable import Pointa
@@ -48,16 +49,26 @@ final class HomeViewModelTests: XCTestCase {
             environment: ["POINTAT_SERVER_URL": "not-a-websocket-url"],
             pointerLens: RecordingPointerLens()
         )
+        // Wait on the published phase instead of polling for a fixed 500 ms:
+        // the first attempt on a cold simulator can take longer than that to
+        // hand the invalid-URL failure back to the main actor.
+        let failed = expectation(
+            description: "expected the invalid connection attempt to fail"
+        )
+        var cancellable: AnyCancellable?
+        cancellable = model.$phase
+            .sink { phase in
+                if case .failed = phase {
+                    failed.fulfill()
+                }
+            }
+        defer { cancellable?.cancel() }
+
         model.mode = .teacher
         model.updateJoinCode("123456")
         model.start()
 
-        for _ in 0..<50 {
-            if case .failed = model.phase {
-                break
-            }
-            try await Task.sleep(for: .milliseconds(10))
-        }
+        await fulfillment(of: [failed], timeout: 5)
         guard case .failed = model.phase else {
             return XCTFail("expected the invalid connection attempt to fail")
         }
