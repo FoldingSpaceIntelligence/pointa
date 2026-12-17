@@ -49,7 +49,7 @@ pointa 只指点，不控制手机，不录像，不要求账号。
 
 例如 `fix/android-learner-mic`、`feat/ios-pointer-lens`、`docs/agent-harness`。一个分支一件事。代理不要 push、不要开 PR、不要 force-push，除非用户在当次对话里明确要求。
 
-CI（`.github/workflows/ci.yml`）在推送到 `main`、`dev` 和所有 PR 上跑四项。改了哪一块，就在本地跑对应命令，再声称完成：
+CI（`.github/workflows/ci.yml`）在推送到 `main`、`dev` 和所有 PR 上跑五项。改了哪一块，就在本地跑对应命令，再声称完成：
 
 | 范围 | 命令 |
 |---|---|
@@ -57,7 +57,7 @@ CI（`.github/workflows/ci.yml`）在推送到 `main`、`dev` 和所有 PR 上�
 | `android/` | `cd android && ./gradlew test assembleDebug` |
 | `website/` | `docker build -t pointa-website website` |
 | `harmony/protocol/` | `cd harmony/protocol && bun test` |
-| `ios/` 行为 | `cd ios && xcodegen generate` 后 `xcodebuild ... test`，并做真机检查 |
+| `ios/` 行为 | `cd ios && xcodegen generate`；CI 动态取一个可用 iPhone 模拟器 `UDID`，跑 `xcodebuild test -project Pointa.xcodeproj -scheme PointaDomestic -destination "platform=iOS Simulator,id=$UDID" -quiet CODE_SIGNING_ALLOWED=NO` 和 `xcodebuild build -project Pointa.xcodeproj -scheme PointaGlobal -destination "platform=iOS Simulator,id=$UDID" -quiet CODE_SIGNING_ALLOWED=NO`；并做真机检查 |
 | 网站文案或布局 | 本地静态服务打开页面，把改过的交互点一遍 |
 
 发布标签 `vX.Y.Z` 打在 `main` 上。标签必须同时匹配 Android 与 HarmonyOS 的 `versionName`；每次上架都要同时提高两边的 `versionCode`。`release.yml` 发布 Android APK、HarmonyOS 未签名开发 HAP，以及两份 SHA-256。HAP 需要华为 certificate/profile 签名后才能装到零售设备。细节见 [docs/RELEASE.md](docs/RELEASE.md)。不要在功能分支上打发布标签。
