@@ -1,4 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">指点一下</string>
+    <string name="action_back">返回</string>
+    <string name="action_backspace">删除</string>
 </resources>

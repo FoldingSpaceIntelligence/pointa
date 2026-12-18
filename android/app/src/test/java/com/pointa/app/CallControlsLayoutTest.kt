@@ -16,7 +16,7 @@ class CallControlsLayoutTest {
         .documentElement
 
     @Test
-    fun `teacher controls use compact floating button sizes`() {
+    fun `teacher controls follow the upgraded call layout tokens`() {
         val controls = layout.byId("teacherControls")
         val mic = layout.byId("btnMic")
         val hangup = layout.byId("btnHangup")
@@ -27,15 +27,18 @@ class CallControlsLayoutTest {
         assertFalse(controls.hasAttributeNS(androidNamespace, "background"))
         assertFalse(controls.hasAttributeNS(androidNamespace, "padding"))
 
-        assertEquals("48dp", mic.androidAttribute("layout_width"))
-        assertEquals("48dp", mic.androidAttribute("layout_height"))
-        assertEquals("13dp", mic.androidAttribute("padding"))
+        assertEquals("56dp", mic.androidAttribute("layout_width"))
+        assertEquals("56dp", mic.androidAttribute("layout_height"))
+        assertEquals("16dp", mic.androidAttribute("padding"))
 
-        assertEquals("48dp", hangup.androidAttribute("layout_width"))
-        assertEquals("48dp", hangup.androidAttribute("layout_height"))
-        assertEquals("18dp", hangup.androidAttribute("layout_marginStart"))
-        assertEquals("13dp", hangup.androidAttribute("padding"))
-        assertEquals("84dp", collapsed.androidAttribute("layout_marginBottom"))
+        assertEquals("56dp", hangup.androidAttribute("layout_width"))
+        assertEquals("56dp", hangup.androidAttribute("layout_height"))
+        assertEquals("46dp", hangup.androidAttribute("layout_marginStart"))
+        assertEquals("16dp", hangup.androidAttribute("padding"))
+        assertEquals("48dp", collapsed.androidAttribute("layout_height"))
+        assertEquals("72dp", collapsed.androidAttribute("minWidth"))
+        assertEquals("14sp", collapsed.androidAttribute("textSize"))
+        assertEquals("36dp", collapsed.androidAttribute("layout_marginBottom"))
         assertEquals("104dp", videoCanvas.androidAttribute("layout_marginBottom"))
         assertEquals("34dp", videoCanvas.androidAttribute("layout_marginTop"))
     }
