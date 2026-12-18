@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- pointa Phase 1A design tokens: spacing / radii / sizes.
+     Reference asset for cm-mxr1sn2a-v2e7r - NOT applied to the repo. -->
+<resources>
+    <!-- 4pt spacing grid -->
+    <dimen name="space_1">4dp</dimen>
+    <dimen name="space_2">8dp</dimen>
+    <dimen name="space_3">12dp</dimen>
+    <dimen name="space_4">16dp</dimen>
+    <dimen name="space_5">20dp</dimen>
+    <dimen name="space_6">24dp</dimen>
+    <dimen name="space_7">32dp</dimen>
+    <dimen name="space_8">40dp</dimen>
+    <dimen name="space_9">48dp</dimen>
+    <dimen name="space_10">64dp</dimen>
+
+    <!-- radii -->
+    <dimen name="radius_xs">8dp</dimen>
+    <dimen name="radius_sm">12dp</dimen>
+    <dimen name="radius_md">16dp</dimen>
+    <dimen name="radius_input">14dp</dimen>
+    <dimen name="radius_lg">22dp</dimen>
+    <dimen name="radius_xl">26dp</dimen>
+    <dimen name="radius_pill">999dp</dimen>
+
+    <!-- sizes / touch -->
+    <dimen name="touch_min">48dp</dimen>
+    <dimen name="button_height">52dp</dimen>
+    <dimen name="button_height_compact">50dp</dimen>
+    <dimen name="key_height">60dp</dimen>
+    <dimen name="key_gap">8dp</dimen>
+    <dimen name="slot_height">64dp</dimen>
+    <dimen name="control_circle">56dp</dimen>
+    <dimen name="overlay_pill_height">52dp</dimen>
+    <dimen name="screen_x">24dp</dimen>
+    <dimen name="home_headline_size">34sp</dimen>
+</resources>

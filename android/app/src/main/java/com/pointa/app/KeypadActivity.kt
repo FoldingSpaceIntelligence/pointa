@@ -35,7 +35,8 @@ class KeypadActivity : Activity() {
             val row = keypad.getChildAt(i) as? LinearLayout ?: continue
             for (j in 0 until row.childCount) {
                 val key = row.getChildAt(j) as? TextView ?: continue
-                key.setOnClickListener { onKey(key.text.toString()) }
+                val value = if (key.id == R.id.keyBackspace) "⌫" else key.text.toString()
+                key.setOnClickListener { onKey(value) }
             }
         }
         render()

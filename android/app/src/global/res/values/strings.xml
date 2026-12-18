@@ -1,0 +1,183 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Global flavor: full English override. This is the default fallback for every locale,
+     so devices with German / Japanese / etc. system languages still see English. -->
+<resources>
+    <string name="app_name">pointa</string>
+    <string name="action_back">Back</string>
+    <string name="action_backspace">Backspace</string>
+
+    <!-- Home -->
+    <string name="home_tagline">Teaching your parents tech,\nwithout “no, the other one.”</string>
+    <string name="home_sub">You see her screen. Circle exactly where to tap.\nShe taps — you only point.</string>
+    <string name="demo_strip_text">Circle the spot,\nit fades in about 3 seconds</string>
+    <string name="role_learner_title">I need help</string>
+    <string name="role_learner_sub">Let family see my screen — they can point, not control.</string>
+    <string name="role_teacher_title">I\'ll help</string>
+    <string name="role_teacher_sub">Enter the room code and see their screen.</string>
+    <string name="home_help">How pointa works</string>
+    <string name="home_privacy">Point only · No recording</string>
+    <string name="app_version_format">pointa v%1$s</string>
+
+    <!-- MainActivity: share cancelled + runtime permissions -->
+    <string name="toast_share_cancelled">Screen sharing cancelled</string>
+    <string name="permission_mic_label">Microphone</string>
+    <string name="permission_notif_label">Notifications</string>
+    <string name="list_separator">", "</string>
+    <string name="perm_dialog_title">Permissions needed</string>
+    <string name="perm_dialog_message">Missing: %1$s. Allow access to get a room code and start sharing.</string>
+    <string name="perm_dialog_retry">Ask again</string>
+    <string name="perm_dialog_settings">Open settings</string>
+
+    <!-- Overlay permission guide -->
+    <string name="overlay_guide_title">Allow display over other apps to start</string>
+    <string name="overlay_guide_desc">Follow the 4 steps below. When you come back to pointa, the setup continues automatically.</string>
+    <string name="overlay_guide_open">Open display settings</string>
+    <string name="overlay_guide_stop">Stop and go back</string>
+
+    <!-- Guide step 1 -->
+    <string name="guide_step1_title">1 / 4 · Open settings</string>
+    <string name="guide_step1_body">Tap “Open display settings” to open Settings</string>
+    <string name="guide_step1_mock_title">pointa · Permissions</string>
+    <string name="guide_step1_mock_row">Display over other apps</string>
+    <string name="guide_step1_mock_state">Off</string>
+    <string name="guide_step1_mock_button">Allow display over other apps</string>
+
+    <!-- Guide step 2 -->
+    <string name="guide_step2_title">2 / 4 · Find the app</string>
+    <string name="guide_step2_body">In Settings, open Apps and find pointa</string>
+    <string name="guide_step2_mock_title">Settings · Apps</string>
+    <string name="guide_step2_mock_row">Apps &amp; services</string>
+    <string name="guide_step2_mock_app">pointa</string>
+
+    <!-- Guide step 3 -->
+    <string name="guide_step3_title">3 / 4 · Turn it on</string>
+    <string name="guide_step3_body">Open pointa\'s app settings and turn on Display over other apps</string>
+    <string name="guide_step3_mock_title">pointa · App info</string>
+    <string name="guide_step3_mock_note">This lets your family circle and point on your screen</string>
+
+    <!-- Guide step 4 -->
+    <string name="guide_step4_title">4 / 4 · Go back to pointa</string>
+    <string name="guide_step4_body">After turning it on, go back to pointa</string>
+    <string name="guide_step4_mock_state">Display over other apps is on. You can start sharing.</string>
+    <string name="guide_step4_mock_button">Back to pointa</string>
+
+    <!-- Learner / room -->
+    <string name="learner_room_title">Tell your family the room code</string>
+    <string name="learner_room_sub">They enter the room code to see your screen</string>
+    <string name="learner_code_placeholder">Creating…</string>
+    <string name="learner_copy">Copy room code</string>
+    <string name="learner_copied">Copied</string>
+    <string name="learner_share">Share room code</string>
+    <string name="learner_creating">Creating room code…</string>
+    <string name="learner_go_home">Go to home screen</string>
+    <string name="learner_ask_again">Ask for help again</string>
+    <string name="learner_stop_sharing">Stop sharing</string>
+    <string name="learner_stop_and_back">Stop sharing and go back</string>
+    <string name="ended_peer_toast">Your family ended this session</string>
+    <string name="err_connection_closed">Can\'t reach the server. Check your connection and try again.</string>
+    <string name="err_share_start_failed">Screen sharing couldn\'t start. Please ask for help again.</string>
+    <string name="err_rtc_init_failed">Video couldn\'t start. Please ask for help again.</string>
+    <string name="err_room_code_failed">Couldn\'t create a room code. Please ask for help again.</string>
+    <string name="toast_no_share_permission">Screen sharing permission wasn\'t granted</string>
+    <string name="ended_default">This session has ended</string>
+    <string name="ended_share_stopped">Screen sharing stopped. Please ask for help again.</string>
+    <string name="ended_permission_expired">Screen sharing permission expired</string>
+    <string name="preparing_title">Preparing to share</string>
+    <string name="preparing_sub">Your family will see your screen once connected</string>
+    <string name="preparing_room">Preparing the room…</string>
+    <string name="overlay_first_title">Turn on display over other apps first</string>
+    <string name="overlay_first_sub">You can get a room code after turning it on</string>
+    <string name="overlay_first_id">One more permission needed</string>
+    <string name="overlay_first_wait">Turn it on in Settings to get a room code</string>
+    <string name="overlay_first_hint">Turn on “Display over other apps” in Settings, then come back to pointa</string>
+    <string name="waiting_room">Waiting for family to enter the room code</string>
+    <string name="waiting_room_mic_off">Waiting for family to enter the room code (microphone off)</string>
+    <string name="connected_title">Your family connected</string>
+    <string name="connected_sub">Your screen is being shared. You can switch back to the app you were using.</string>
+    <string name="connected_id">Sharing your screen</string>
+    <string name="connected_wait">Your family is connected. Switch back to the app you were using.</string>
+    <string name="ended_title">This session has ended</string>
+    <string name="ended_sub">The old room code no longer works</string>
+    <string name="ended_wait">Ask for help again, or go back to the home screen.</string>
+    <string name="ended_home_button">Back to home</string>
+    <string name="toast_room_still_creating">The room code is still being created. One moment.</string>
+    <string name="clipboard_label">pointa room code</string>
+    <string name="toast_room_copied">Room code copied</string>
+    <string name="share_subject">pointa: room code %1$s</string>
+    <string name="share_chooser_title">Share room code</string>
+    <string name="room_invite_message">pointa — room code %1$s</string>
+
+    <!-- Screen sharing foreground notification -->
+    <string name="notif_waiting">Waiting for family…</string>
+    <string name="notif_peer_ended">The other person ended the session</string>
+    <string name="notif_connecting">Connecting…</string>
+    <string name="notif_connection_failed">Connection failed</string>
+    <string name="notif_family_connected">Family connected</string>
+    <string name="notif_waiting_short">Waiting for family…</string>
+    <string name="notif_action_stop">Stop sharing</string>
+    <string name="notif_action_demo">Test annotation</string>
+    <string name="channel_screen_share">Screen sharing</string>
+    <string name="channel_screen_share_desc">Status updates while sharing your screen</string>
+
+    <!-- Call -->
+    <string name="call_connecting">Connecting…</string>
+    <string name="call_hint_gesture">Drag to draw · Tap to point</string>
+    <string name="call_mic_desc">Microphone</string>
+    <string name="call_hangup_desc">End</string>
+    <string name="call_controls">Controls</string>
+    <string name="err_call_init">Couldn\'t start the call</string>
+    <string name="toast_mic_off">Microphone muted</string>
+    <string name="toast_mic_on">Microphone on</string>
+    <string name="call_failed">Connection failed</string>
+    <string name="call_connected">Connected</string>
+    <string name="status_peer_ended">The other person ended the session</string>
+    <string name="err_not_found">That code is wrong or has expired</string>
+    <string name="err_rate_limited">Too many attempts — try again shortly</string>
+    <string name="err_already_paired">This session has already ended</string>
+    <string name="err_connect_code">Connection failed: %1$s</string>
+    <string name="status_weak">Weak connection — the picture continues</string>
+    <string name="status_disconnected">Connection lost</string>
+
+    <!-- Overlay pill -->
+    <string name="pill_sharing">Sharing</string>
+    <string name="pill_mic_desc">Microphone</string>
+    <string name="pill_end_desc">End this session</string>
+    <string name="overlay_mic_turn_on">Turn microphone on</string>
+    <string name="overlay_mic_mute">Mute microphone</string>
+    <string name="overlay_family_helping">Your family is helping</string>
+
+    <!-- Help -->
+    <string name="help_title">How pointa works</string>
+    <string name="help_intro">Before you start: the person asking for help allows screen sharing and the microphone. On Android, notifications and display over other apps are needed too.</string>
+    <string name="help_shot_learner_cd">Screenshot: the I need help screen</string>
+    <string name="help_step1_title">1. Tap “I need help”</string>
+    <string name="help_step1_desc">The person who needs help taps the green card, then follows the on-screen prompts to allow screen sharing.</string>
+    <string name="help_shot_room_cd">Screenshot: the room code screen</string>
+    <string name="help_step2_title">2. Send the room code to your family</string>
+    <string name="help_step2_desc">Once sharing starts, copy or share the 6 digits. The room code stays on screen.</string>
+    <string name="help_shot_keypad_cd">Screenshot: the enter room code screen</string>
+    <string name="help_step3_title">3. They enter the room code</string>
+    <string name="help_step3_desc">The helper taps “I\'ll help”, enters the 6 digits, and connects automatically.</string>
+    <string name="help_shot_pointer_cd">Screenshot: the pointer annotation screen</string>
+    <string name="help_step4_title">4. Watch your screen and follow the red circle</string>
+    <string name="help_step4_desc">The helper can circle or tap to point. Red marks fade in about 3 seconds. Point only, never control.</string>
+    <string name="help_boundary">Point only · No recording · No screen history saved</string>
+
+    <!-- Server settings dialog -->
+    <string name="server_connect_title">Connect to your own server</string>
+    <string name="server_settings_title">Set a custom server</string>
+    <string name="server_body_open_source">This build has no built-in server. Both phones must enter the same signaling address.</string>
+    <string name="server_body_custom">You\'re using your own server. Both phones must enter the same address.</string>
+    <string name="action_save">Save</string>
+    <string name="action_save_continue">Save and continue</string>
+    <string name="action_cancel">Cancel</string>
+    <string name="action_close">Close</string>
+    <string name="server_address_title">Server address</string>
+    <string name="server_builtin_body">Using the app\'s built-in server. The address is hidden. Most people don\'t need to change it.</string>
+    <string name="server_error_scheme">Address must start with ws:// or wss:// (ws:// is for local testing only and is not encrypted)</string>
+    <string name="toast_server_saved">Server address saved</string>
+
+    <!-- Keypad (secondary, localized for completeness) -->
+    <string name="keypad_title">Enter the 6-digit room code</string>
+    <string name="keypad_sub">Connects automatically after 6 digits</string>
+</resources>

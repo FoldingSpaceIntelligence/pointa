@@ -1,61 +1,62 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="wrap_content"
-    android:layout_height="44dp"
+    android:layout_height="52dp"
     android:background="@drawable/bg_overlay_pill"
     android:elevation="4dp"
     android:orientation="horizontal"
     android:gravity="center_vertical"
-    android:paddingStart="14dp"
-    android:paddingEnd="3dp">
+    android:paddingStart="16dp"
+    android:paddingEnd="6dp">
 
     <View
-        android:layout_width="6dp"
-        android:layout_height="6dp"
+        android:layout_width="8dp"
+        android:layout_height="8dp"
         android:background="@drawable/bg_dot_green" />
 
     <TextView
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_marginStart="7dp"
+        android:layout_marginStart="8dp"
         android:id="@+id/tvPillText"
-        android:text="共享中"
+        android:text="@string/pill_sharing"
         android:textColor="@color/white"
-        android:textSize="11sp" />
+        android:textSize="14sp"
+        android:fontFamily="sans-serif-medium" />
 
     <FrameLayout
         android:id="@+id/btnMic"
-        android:layout_width="44dp"
-        android:layout_height="44dp"
-        android:layout_marginStart="5dp"
+        android:layout_width="48dp"
+        android:layout_height="48dp"
+        android:layout_marginStart="2dp"
         android:clickable="true"
-        android:contentDescription="麦克风"
+        android:contentDescription="@string/pill_mic_desc"
         android:focusable="true">
 
         <ImageView
             android:id="@+id/ivPillMic"
-            android:layout_width="32dp"
-            android:layout_height="32dp"
+            android:layout_width="40dp"
+            android:layout_height="40dp"
             android:layout_gravity="center"
             android:background="@drawable/bg_pill_end"
-            android:padding="8dp"
+            android:padding="9dp"
             android:src="@drawable/ic_mic" />
     </FrameLayout>
 
     <FrameLayout
         android:id="@+id/btnStop"
-        android:layout_width="44dp"
-        android:layout_height="44dp"
+        android:layout_width="48dp"
+        android:layout_height="48dp"
         android:clickable="true"
-        android:contentDescription="结束本次帮助"
+        android:contentDescription="@string/pill_end_desc"
         android:focusable="true">
 
         <ImageView
-            android:layout_width="32dp"
-            android:layout_height="32dp"
+            android:layout_width="40dp"
+            android:layout_height="40dp"
             android:layout_gravity="center"
             android:background="@drawable/bg_control_hangup"
-            android:padding="8dp"
+            android:padding="9dp"
             android:src="@drawable/ic_hangup" />
     </FrameLayout>
 </LinearLayout>

@@ -17,8 +17,8 @@
 
         <Button
             android:id="@+id/btnHelpBack"
-            android:layout_width="44dp"
-            android:layout_height="44dp"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
             android:background="?android:attr/selectableItemBackgroundBorderless"
             android:minWidth="0dp"
             android:text="‹"
@@ -30,7 +30,7 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginStart="8dp"
-            android:text="指点一下怎么用的"
+            android:text="@string/help_title"
             android:textColor="@color/ink"
             android:textSize="24sp"
             android:textStyle="bold" />
@@ -54,7 +54,7 @@
                 android:layout_height="wrap_content"
                 android:background="@drawable/bg_ghost_card"
                 android:padding="14dp"
-                android:text="开始前：学习端先允许屏幕共享和麦克风；Android 还需要通知和悬浮窗。"
+                android:text="@string/help_intro"
                 android:textColor="@color/muted"
                 android:textSize="12sp" />
 
@@ -66,13 +66,14 @@
                 android:orientation="horizontal">
 
                 <ImageView
+                    android:id="@+id/helpShotLearner"
                     android:layout_width="92dp"
                     android:layout_height="200dp"
                     android:background="@drawable/bg_help_shot"
                     android:clipToOutline="true"
                     android:scaleType="centerCrop"
                     android:src="@drawable/help_home"
-                    android:contentDescription="选择我不会页面截图" />
+                    android:contentDescription="@string/help_shot_learner_cd" />
 
                 <LinearLayout
                     android:layout_width="0dp"
@@ -84,10 +85,10 @@
                     <TextView
                         style="@style/HelpSectionTitle"
                         android:layout_marginTop="0dp"
-                        android:text="1. 点“我不会”" />
+                        android:text="@string/help_step1_title" />
                     <TextView
                         style="@style/HelpSectionBody"
-                        android:text="需要帮助的人点绿色卡片，接下来会打开系统屏幕共享。" />
+                        android:text="@string/help_step1_desc" />
                 </LinearLayout>
             </LinearLayout>
 
@@ -99,13 +100,14 @@
                 android:orientation="horizontal">
 
                 <ImageView
+                    android:id="@+id/helpShotRoom"
                     android:layout_width="92dp"
                     android:layout_height="200dp"
                     android:background="@drawable/bg_help_shot"
                     android:clipToOutline="true"
                     android:scaleType="centerCrop"
                     android:src="@drawable/help_room"
-                    android:contentDescription="房间号页面截图" />
+                    android:contentDescription="@string/help_shot_room_cd" />
 
                 <LinearLayout
                     android:layout_width="0dp"
@@ -117,10 +119,10 @@
                     <TextView
                         style="@style/HelpSectionTitle"
                         android:layout_marginTop="0dp"
-                        android:text="2. 把房间号发给家人" />
+                        android:text="@string/help_step2_title" />
                     <TextView
                         style="@style/HelpSectionBody"
-                        android:text="系统开始共享后，复制或分享这 6 位数字。页面会一直显示当前房间号。" />
+                        android:text="@string/help_step2_desc" />
                 </LinearLayout>
             </LinearLayout>
 
@@ -132,13 +134,14 @@
                 android:orientation="horizontal">
 
                 <ImageView
+                    android:id="@+id/helpShotKeypad"
                     android:layout_width="92dp"
                     android:layout_height="200dp"
                     android:background="@drawable/bg_help_shot"
                     android:clipToOutline="true"
                     android:scaleType="centerCrop"
                     android:src="@drawable/help_teacher"
-                    android:contentDescription="输入房间号页面截图" />
+                    android:contentDescription="@string/help_shot_keypad_cd" />
 
                 <LinearLayout
                     android:layout_width="0dp"
@@ -150,10 +153,10 @@
                     <TextView
                         style="@style/HelpSectionTitle"
                         android:layout_marginTop="0dp"
-                        android:text="3. 家人输入房间号" />
+                        android:text="@string/help_step3_title" />
                     <TextView
                         style="@style/HelpSectionBody"
-                        android:text="教学端点“我来教”，输入 6 位数字，输满后会自动连接。" />
+                        android:text="@string/help_step3_desc" />
                 </LinearLayout>
             </LinearLayout>
 
@@ -165,13 +168,14 @@
                 android:orientation="horizontal">
 
                 <ImageView
+                    android:id="@+id/helpShotPointer"
                     android:layout_width="92dp"
                     android:layout_height="200dp"
                     android:background="@drawable/bg_help_shot"
                     android:clipToOutline="true"
                     android:scaleType="centerCrop"
                     android:src="@drawable/help_pointer"
-                    android:contentDescription="指点圈画页面截图" />
+                    android:contentDescription="@string/help_shot_pointer_cd" />
 
                 <LinearLayout
                     android:layout_width="0dp"
@@ -183,10 +187,10 @@
                     <TextView
                         style="@style/HelpSectionTitle"
                         android:layout_marginTop="0dp"
-                        android:text="4. 看屏幕，跟着红圈操作" />
+                        android:text="@string/help_step4_title" />
                     <TextView
                         style="@style/HelpSectionBody"
-                        android:text="教学端可以圈画或点按。红色痕迹约 3 秒后消失，只指不控。" />
+                        android:text="@string/help_step4_desc" />
                 </LinearLayout>
             </LinearLayout>
 
@@ -195,7 +199,7 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="10dp"
                 android:gravity="center"
-                android:text="只指不控 · 不录像 · 不保存屏幕历史"
+                android:text="@string/help_boundary"
                 android:textColor="@color/muted"
                 android:textSize="12sp" />
         </LinearLayout>

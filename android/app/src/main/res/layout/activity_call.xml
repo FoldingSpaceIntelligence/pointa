@@ -2,7 +2,7 @@
 <FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@android:color/black">
+    android:background="@color/dark">
 
     <FrameLayout
         android:id="@+id/videoCanvas"
@@ -37,11 +37,12 @@
         android:gravity="center_vertical"
         android:paddingStart="11dp"
         android:paddingEnd="11dp"
-        android:paddingTop="7dp"
-        android:paddingBottom="7dp"
+        android:paddingTop="6dp"
+        android:paddingBottom="6dp"
         android:clickable="false">
 
         <View
+            android:id="@+id/statusDot"
             android:layout_width="6dp"
             android:layout_height="6dp"
             android:background="@drawable/bg_dot_green" />
@@ -51,9 +52,10 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginStart="6dp"
-            android:text="连接中…"
+            android:text="@string/call_connecting"
             android:textColor="@color/white"
-            android:textSize="11sp" />
+            android:textSize="12.5sp"
+            android:fontFamily="sans-serif-medium" />
     </LinearLayout>
 
     <TextView
@@ -61,15 +63,15 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_gravity="bottom|center_horizontal"
-        android:layout_marginBottom="112dp"
+        android:layout_marginBottom="128dp"
         android:background="@drawable/bg_hint"
         android:paddingStart="12dp"
         android:paddingEnd="12dp"
         android:paddingTop="7dp"
         android:paddingBottom="7dp"
-        android:text="拖动 = 画　·　轻点 = 点"
+        android:text="@string/call_hint_gesture"
         android:textColor="#D9FFFFFF"
-        android:textSize="10.5sp"
+        android:textSize="12.5sp"
         android:clickable="false" />
 
     <LinearLayout
@@ -83,40 +85,46 @@
 
         <ImageButton
             android:id="@+id/btnMic"
-            android:layout_width="48dp"
-            android:layout_height="48dp"
+            android:layout_width="56dp"
+            android:layout_height="56dp"
             android:background="@drawable/bg_control_mic"
             android:elevation="8dp"
-            android:padding="13dp"
+            android:padding="16dp"
             android:scaleType="centerInside"
             android:src="@drawable/ic_mic"
-            android:contentDescription="麦克风" />
+            android:contentDescription="@string/call_mic_desc" />
 
         <ImageButton
             android:id="@+id/btnHangup"
-            android:layout_width="48dp"
-            android:layout_height="48dp"
-            android:layout_marginStart="18dp"
+            android:layout_width="56dp"
+            android:layout_height="56dp"
+            android:layout_marginStart="46dp"
             android:background="@drawable/bg_control_hangup"
-            android:padding="13dp"
+            android:padding="16dp"
             android:scaleType="centerInside"
             android:src="@drawable/ic_hangup"
-            android:contentDescription="挂断" />
+            android:contentDescription="@string/call_hangup_desc" />
     </LinearLayout>
 
     <TextView
         android:id="@+id/btnShowControls"
-        android:layout_width="52dp"
-        android:layout_height="40dp"
+        android:layout_width="wrap_content"
+        android:layout_height="48dp"
+        android:minWidth="72dp"
         android:layout_gravity="bottom|end"
         android:layout_marginEnd="16dp"
-        android:layout_marginBottom="84dp"
+        android:layout_marginBottom="36dp"
         android:background="@drawable/bg_call_controls"
         android:clickable="true"
         android:focusable="true"
         android:gravity="center"
-        android:text="控制"
+        android:paddingStart="16dp"
+        android:paddingEnd="16dp"
+        android:drawableStart="@drawable/ic_sliders"
+        android:drawableTint="@color/white"
+        android:drawablePadding="6dp"
+        android:text="@string/call_controls"
         android:textColor="@color/white"
-        android:textSize="11sp"
+        android:textSize="14sp"
         android:visibility="gone" />
 </FrameLayout>

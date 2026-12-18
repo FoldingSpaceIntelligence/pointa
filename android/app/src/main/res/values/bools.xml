@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Domestic flavor keeps the old screenshots on the help page. -->
+    <bool name="help_show_screenshots">true</bool>
+</resources>

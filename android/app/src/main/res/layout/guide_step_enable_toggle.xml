@@ -12,7 +12,7 @@
         android:paddingTop="4dp"
         android:paddingEnd="9dp"
         android:paddingBottom="4dp"
-        android:text="3 / 4 · 打开开关"
+        android:text="@string/guide_step3_title"
         android:textColor="@color/green"
         android:textSize="11sp"
         android:textStyle="bold" />
@@ -21,7 +21,7 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_marginTop="7dp"
-        android:text="进入「指点一下」后，点击悬浮窗权限开关"
+        android:text="@string/guide_step3_body"
         android:textColor="@color/ink"
         android:textSize="14sp"
         android:textStyle="bold" />
@@ -44,7 +44,7 @@
             <TextView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="指点一下 · 应用信息"
+                android:text="@string/guide_step3_mock_title"
                 android:textColor="@color/muted"
                 android:textSize="11sp" />
 
@@ -62,7 +62,7 @@
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
-                    android:text="显示在其他应用的上层"
+                    android:text="@string/guide_step1_mock_row"
                     android:textColor="@color/ink"
                     android:textSize="12sp" />
 
@@ -84,7 +84,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="9dp"
-                android:text="打开后，家人才能在屏幕上圈点"
+                android:text="@string/guide_step3_mock_note"
                 android:textColor="@color/muted"
                 android:textSize="11sp" />
         </LinearLayout>

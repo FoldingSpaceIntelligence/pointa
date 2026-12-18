@@ -10,8 +10,8 @@ import okhttp3.WebSocketListener
 import org.json.JSONObject
 
 /**
- * 极简信令客户端：一条 WebSocket，JSON 消息。
- * 回调统一切回主线程，方便直接操作 UI/WebRTC。
+ * Minimal signaling client: one WebSocket, JSON messages.
+ * Callbacks are dispatched on the main thread so UI/WebRTC can be used directly.
  */
 class SignalClient(private val listener: Listener) {
 
