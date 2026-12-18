@@ -20,7 +20,7 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_marginTop="18dp"
-        android:text="开启悬浮窗才能开始"
+        android:text="@string/overlay_guide_title"
         android:textColor="@color/ink"
         android:textSize="23sp"
         android:textStyle="bold" />
@@ -29,7 +29,7 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_marginTop="7dp"
-        android:text="跟着下面 4 个画面操作。开启后回到指点一下，会自动继续。"
+        android:text="@string/overlay_guide_desc"
         android:textColor="@color/muted"
         android:textSize="14sp" />
 
@@ -103,7 +103,7 @@
         android:layout_height="52dp"
         android:layout_marginTop="16dp"
         android:background="@drawable/bg_cta"
-        android:text="去开启悬浮窗"
+        android:text="@string/overlay_guide_open"
         android:textAllCaps="false"
         android:textColor="@color/white"
         android:textSize="16sp"
@@ -115,7 +115,7 @@
         android:layout_height="48dp"
         android:layout_marginTop="8dp"
         android:background="?android:attr/selectableItemBackgroundBorderless"
-        android:text="停止共享并返回"
+        android:text="@string/overlay_guide_stop"
         android:textAllCaps="false"
         android:textColor="@color/muted"
         android:textSize="14sp" />

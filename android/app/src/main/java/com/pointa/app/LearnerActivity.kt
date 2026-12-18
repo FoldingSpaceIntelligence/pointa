@@ -69,14 +69,14 @@ class LearnerActivity : Activity() {
                 ScreenShareService.ACTION_STARTED -> {
                     startRequested = false
                     serviceStarted = true
-                    tvWaiting.text = "正在生成房间号…"
+                    tvWaiting.text = getString(R.string.learner_creating)
                 }
                 ScreenShareService.ACTION_ENDED -> {
                     startRequested = false
                     serviceStarted = false
                     Toast.makeText(
                         this@LearnerActivity,
-                        "家人已结束这次帮助",
+                        getString(R.string.ended_peer_toast),
                         Toast.LENGTH_SHORT
                     ).show()
                     returnHome()
@@ -85,10 +85,10 @@ class LearnerActivity : Activity() {
                     startRequested = false
                     val code = intent.getStringExtra(ScreenShareService.EXTRA_ERROR_CODE)
                     val message = when (code) {
-                        "connection_closed" -> "无法连接服务器，请检查网络后重试"
-                        "foreground_start_failed" -> "屏幕共享启动失败，请重新请求帮助"
-                        "rtc_init_failed" -> "视频初始化失败，请重新请求帮助"
-                        else -> "房间号生成失败，请重新请求帮助"
+                        "connection_closed" -> getString(R.string.err_connection_closed)
+                        "foreground_start_failed" -> getString(R.string.err_share_start_failed)
+                        "rtc_init_failed" -> getString(R.string.err_rtc_init_failed)
+                        else -> getString(R.string.err_room_code_failed)
                     }
                     showEnded(message)
                 }
@@ -120,7 +120,7 @@ class LearnerActivity : Activity() {
         paired = savedInstanceState?.getBoolean(STATE_PAIRED) ?: false
         ended = savedInstanceState?.getBoolean(STATE_ENDED) ?: false
         if (projectionResultCode != RESULT_OK || projectionResultData == null) {
-            Toast.makeText(this, "没有获得屏幕共享授权", Toast.LENGTH_SHORT).show()
+            Toast.makeText(this, getString(R.string.toast_no_share_permission), Toast.LENGTH_SHORT).show()
             finish()
             return
         }
@@ -137,7 +137,7 @@ class LearnerActivity : Activity() {
 
         prepareRoom()
         if (ended) {
-            showEnded("本次帮助已经结束")
+            showEnded(getString(R.string.ended_default))
         } else if (Settings.canDrawOverlays(this)) {
             ScreenShareService.currentId?.let(::showId)
         }
@@ -164,7 +164,7 @@ class LearnerActivity : Activity() {
             showConnectedActions()
         }
         if (serviceStarted && !ScreenShareService.isRunning) {
-            showEnded("屏幕共享已经停止，请重新请求帮助")
+            showEnded(getString(R.string.ended_share_stopped))
         }
     }
 
@@ -177,7 +177,7 @@ class LearnerActivity : Activity() {
             return
         }
         if (serviceStarted && !ScreenShareService.isRunning) {
-            showEnded("屏幕共享已经停止，请重新请求帮助")
+            showEnded(getString(R.string.ended_share_stopped))
             return
         }
 
@@ -198,12 +198,12 @@ class LearnerActivity : Activity() {
     private fun startScreenShare() {
         if (ended || serviceStarted || startRequested) return
         val resultData = projectionResultData ?: run {
-            showEnded("屏幕共享授权已失效")
+            showEnded(getString(R.string.ended_permission_expired))
             return
         }
 
         prepareRoom()
-        tvWaiting.text = "正在生成房间号…"
+        tvWaiting.text = getString(R.string.learner_creating)
         startRequested = true
         try {
             startForegroundService(
@@ -215,35 +215,35 @@ class LearnerActivity : Activity() {
             )
         } catch (_: Exception) {
             startRequested = false
-            showEnded("屏幕共享启动失败，请重新请求帮助")
+            showEnded(getString(R.string.err_share_start_failed))
         }
     }
 
     private fun prepareRoom() {
-        tvRoomTitle.text = "正在准备共享"
-        tvRoomSubtitle.text = "家人连接后会直接看到你的屏幕"
-        tvId.text = "正在生成…"
+        tvRoomTitle.text = getString(R.string.preparing_title)
+        tvRoomSubtitle.text = getString(R.string.preparing_sub)
+        tvId.text = getString(R.string.learner_code_placeholder)
         tvId.textSize = 46f
-        tvWaiting.text = "正在准备房间…"
+        tvWaiting.text = getString(R.string.preparing_room)
         tvWaiting.setTextColor(getColor(R.color.muted))
         btnCopy.visibility = View.GONE
         btnHome.visibility = View.GONE
         btnRequestAgain.visibility = View.GONE
-        btnBack.text = "取消并停止共享"
+        btnBack.text = getString(R.string.learner_stop_sharing)
     }
 
     private fun showOverlayBlocked() {
         if (serviceStarted || ended) return
-        tvRoomTitle.text = "先开启悬浮窗"
-        tvRoomSubtitle.text = "开启后才能生成房间号"
-        tvId.text = "还需要一个权限"
+        tvRoomTitle.text = getString(R.string.overlay_first_title)
+        tvRoomSubtitle.text = getString(R.string.overlay_first_sub)
+        tvId.text = getString(R.string.overlay_first_id)
         tvId.textSize = 24f
-        tvWaiting.text = "手动开启后才能生成房间号"
+        tvWaiting.text = getString(R.string.overlay_first_wait)
         tvWaiting.setTextColor(getColor(R.color.muted))
         btnCopy.visibility = View.GONE
         btnHome.visibility = View.GONE
         btnRequestAgain.visibility = View.GONE
-        btnBack.text = "停止共享并返回"
+        btnBack.text = getString(R.string.learner_stop_and_back)
     }
 
     private fun showOverlayGuide() {
@@ -267,7 +267,7 @@ class LearnerActivity : Activity() {
         dialog.findViewById<Button>(R.id.btnOpenOverlay).setOnClickListener {
             Toast.makeText(
                 this,
-                "在设置里打开“显示在其他应用的上层”，然后返回指点一下",
+                getString(R.string.overlay_first_hint),
                 Toast.LENGTH_LONG
             ).show()
             dialog.dismiss()
@@ -343,8 +343,8 @@ class LearnerActivity : Activity() {
             return
         }
         dismissOverlayGuide()
-        tvRoomTitle.text = "把房间号告诉家人"
-        tvRoomSubtitle.text = "家人输入房间号，就能看到你的屏幕"
+        tvRoomTitle.text = getString(R.string.learner_room_title)
+        tvRoomSubtitle.text = getString(R.string.learner_room_sub)
         currentId = id
         tvId.text = id.chunked(3).joinToString(" ")
         tvId.textSize = 46f
@@ -354,7 +354,7 @@ class LearnerActivity : Activity() {
         btnHome.visibility = if (paired || ScreenShareService.isConnected) View.VISIBLE else View.GONE
         if (!paired) {
             tvWaiting.text =
-                if (micDenied) "等家人输入房间号（麦克风未开启）" else "等家人输入房间号"
+                if (micDenied) getString(R.string.waiting_room_mic_off) else getString(R.string.waiting_room)
             tvWaiting.setTextColor(getColor(R.color.muted))
             startWaitingDot()
         }
@@ -367,11 +367,11 @@ class LearnerActivity : Activity() {
         dotAnimator?.cancel()
         waitDot.alpha = 1f
         dismissOverlayGuide()
-        tvRoomTitle.text = "家人已连接"
-        tvRoomSubtitle.text = "屏幕正在共享，可以切回要操作的 App"
-        tvId.text = "正在共享屏幕"
+        tvRoomTitle.text = getString(R.string.connected_title)
+        tvRoomSubtitle.text = getString(R.string.connected_sub)
+        tvId.text = getString(R.string.connected_id)
         tvId.textSize = 24f
-        tvWaiting.text = "家人已连上，可以切回要操作的 App"
+        tvWaiting.text = getString(R.string.connected_wait)
         tvWaiting.setTextColor(getColor(R.color.green))
         btnCopy.visibility = View.GONE
         btnShare.visibility = View.GONE
@@ -404,16 +404,16 @@ class LearnerActivity : Activity() {
         paired = false
         currentId = null
         dotAnimator?.cancel()
-        tvRoomTitle.text = "本次帮助已结束"
-        tvRoomSubtitle.text = "旧房间号已经失效"
+        tvRoomTitle.text = getString(R.string.ended_title)
+        tvRoomSubtitle.text = getString(R.string.ended_sub)
         tvId.text = message
         tvId.textSize = 24f
-        tvWaiting.text = "可以再次请求帮助，或返回首页"
+        tvWaiting.text = getString(R.string.ended_wait)
         tvWaiting.setTextColor(getColor(R.color.muted))
         btnCopy.visibility = View.GONE
         btnHome.visibility = View.GONE
         btnRequestAgain.visibility = View.VISIBLE
-        btnBack.text = "返回首页"
+        btnBack.text = getString(R.string.ended_home_button)
         dismissOverlayGuide()
     }
 
@@ -450,31 +450,31 @@ class LearnerActivity : Activity() {
 
     private fun copyId() {
         val id = currentId ?: run {
-            Toast.makeText(this, "房间号还在生成，稍等一下", Toast.LENGTH_SHORT).show()
+            Toast.makeText(this, getString(R.string.toast_room_still_creating), Toast.LENGTH_SHORT).show()
             return
         }
         val clipboard = getSystemService(ClipboardManager::class.java)
-        clipboard.setPrimaryClip(ClipData.newPlainText("指点一下房间号", id))
-        Toast.makeText(this, "房间号已复制", Toast.LENGTH_SHORT).show()
-        btnCopy.text = "已复制"
+        clipboard.setPrimaryClip(ClipData.newPlainText(getString(R.string.clipboard_label), id))
+        Toast.makeText(this, getString(R.string.toast_room_copied), Toast.LENGTH_SHORT).show()
+        btnCopy.text = getString(R.string.learner_copied)
         btnCopy.setTextColor(getColor(R.color.green))
         btnCopy.postDelayed({
-            btnCopy.text = "复制房间号"
+            btnCopy.text = getString(R.string.learner_copy)
             btnCopy.setTextColor(getColor(R.color.ink))
         }, 1600)
     }
 
     private fun shareId() {
         val id = currentId ?: run {
-            Toast.makeText(this, "房间号还在生成，稍等一下", Toast.LENGTH_SHORT).show()
+            Toast.makeText(this, getString(R.string.toast_room_still_creating), Toast.LENGTH_SHORT).show()
             return
         }
         val share = Intent(Intent.ACTION_SEND).apply {
             type = "text/plain"
-            putExtra(Intent.EXTRA_SUBJECT, "指点一下：房间号 $id")
-            putExtra(Intent.EXTRA_TEXT, RoomInvite.message(id))
+            putExtra(Intent.EXTRA_SUBJECT, getString(R.string.share_subject, id))
+            putExtra(Intent.EXTRA_TEXT, RoomInvite.message(getString(R.string.room_invite_message), id))
         }
-        startActivity(Intent.createChooser(share, "分享房间号"))
+        startActivity(Intent.createChooser(share, getString(R.string.share_chooser_title)))
     }
 
     private fun stopShareAndFinish() {
