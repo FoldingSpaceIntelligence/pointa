@@ -76,8 +76,8 @@ struct RemoteVideoSurface: View {
                                     }
                                 }
                         )
-                        .accessibilityLabel("共享画面")
-                        .accessibilityHint("轻点需要指点给家人的位置")
+                        .accessibilityLabel(L10n("call_remote_video_a11y"))
+                        .accessibilityHint(L10n("call_remote_video_hint"))
                 }
             }
         }

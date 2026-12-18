@@ -5,109 +5,120 @@ struct HelpView: View {
 
     var body: some View {
         ScrollView {
-            VStack(alignment: .leading, spacing: 24) {
-                HStack {
+            VStack(alignment: .leading, spacing: 16) {
+                HStack(spacing: 8) {
                     Button {
                         dismiss()
                     } label: {
-                        Image(systemName: "chevron.left")
+                        Image(systemName: PointaSymbol.back)
                             .font(.system(size: 20, weight: .semibold))
                             .foregroundStyle(Color.pointaInk)
-                            .frame(width: 44, height: 44)
+                            .frame(width: PointaTouch.minTarget, height: PointaTouch.minTarget)
                     }
                     .buttonStyle(.plain)
+                    .accessibilityLabel(L10n("action_back"))
 
-                    Text("指点一下怎么用的")
-                        .font(.system(size: 24, weight: .bold))
+                    Text(L10n("help_title"))
+                        .font(PointaFont.scaled(28, weight: .bold, relativeTo: .title1))
                         .foregroundStyle(Color.pointaInk)
-                    Spacer()
+                        .fixedSize(horizontal: false, vertical: true)
+                    Spacer(minLength: 0)
                 }
 
-                HStack(spacing: 10) {
+                HStack(alignment: .top, spacing: 10) {
                     Image(systemName: "lock.shield")
                         .foregroundStyle(Color.pointaGreen)
-                    Text("学习端先允许屏幕共享和麦克风；Android 还需要通知和悬浮窗。")
-                        .font(.system(size: 12, weight: .medium))
+                    Text(L10n("help_intro"))
+                        .font(PointaFont.scaled(13, weight: .medium, relativeTo: .footnote))
                         .foregroundStyle(Color.pointaMuted)
                         .fixedSize(horizontal: false, vertical: true)
                 }
                 .padding(14)
+                .frame(maxWidth: .infinity, alignment: .leading)
                 .background(Color.white)
                 .clipShape(RoundedRectangle(cornerRadius: 14, style: .continuous))
 
                 guideStep(
                     number: 1,
-                    asset: "HelpHome",
-                    title: "点“我不会”",
-                    body: "需要帮助的人点绿色卡片。接下来会打开系统屏幕共享。"
+                    title: L10n("help_step1_title"),
+                    body: L10n("help_step1_desc")
                 )
 
                 guideStep(
                     number: 2,
-                    asset: "HelpRoom",
-                    title: "把房间号发给家人",
-                    body: "系统开始共享后，复制或分享这 6 位数字。页面会一直显示当前房间号。"
+                    title: L10n("help_step2_title"),
+                    body: L10n("help_step2_desc")
                 )
 
                 guideStep(
                     number: 3,
-                    asset: "HelpTeacher",
-                    title: "家人输入房间号",
-                    body: "教学端点“我来教”，输入 6 位数字，输满后会自动连接。"
+                    title: L10n("help_step3_title"),
+                    body: L10n("help_step3_desc")
                 )
 
                 guideStep(
                     number: 4,
-                    asset: "HelpPointer",
-                    title: "看屏幕，跟着红圈操作",
-                    body: "教学端可以圈画或点按。红色痕迹约 3 秒后消失，只指不控。"
+                    title: L10n("help_step4_title"),
+                    body: L10n("help_step4_desc")
                 )
 
-                Text("只指不控 · 不录像 · 不保存屏幕历史")
-                    .font(.system(size: 12, weight: .medium))
-                    .foregroundStyle(Color.pointaMuted)
-                    .frame(maxWidth: .infinity)
-                    .padding(.vertical, 8)
+                VStack(alignment: .leading, spacing: 6) {
+                    HStack(alignment: .top, spacing: 8) {
+                        Image(systemName: PointaSymbol.shield)
+                            .font(.system(size: 15, weight: .semibold))
+                        Text(L10n("help_boundary"))
+                            .font(PointaFont.scaled(13.5, weight: .bold, relativeTo: .footnote))
+                            .fixedSize(horizontal: false, vertical: true)
+                    }
+                    .foregroundStyle(Color.pointaOnDark)
+                    Text(L10n("help_boundary_note"))
+                        .font(PointaFont.scaled(13, relativeTo: .footnote))
+                        .foregroundStyle(Color.pointaOnDarkMuted)
+                        .fixedSize(horizontal: false, vertical: true)
+                }
+                .padding(.horizontal, 17)
+                .padding(.vertical, 15)
+                .frame(maxWidth: .infinity, alignment: .leading)
+                .background(Color.pointaDark)
+                .clipShape(RoundedRectangle(cornerRadius: 20, style: .continuous))
             }
             .padding(24)
         }
+        .scrollBounceBehavior(.basedOnSize)
         .background(Color.pointaCanvas.ignoresSafeArea())
         .navigationBarBackButtonHidden(true)
     }
 
     private func guideStep(
         number: Int,
-        asset: String,
         title: String,
         body: String
     ) -> some View {
-        HStack(alignment: .center, spacing: 16) {
-            Image(asset)
-                .resizable()
-                .scaledToFit()
-                .frame(width: 108, height: 226)
-                .background(Color.white)
-                .clipShape(RoundedRectangle(cornerRadius: 14, style: .continuous))
-                .overlay(alignment: .topLeading) {
-                    Text("\(number)")
-                        .font(.system(size: 12, weight: .bold))
-                        .foregroundStyle(Color.white)
-                        .frame(width: 28, height: 28)
-                        .background(Color.pointaCoral)
-                        .clipShape(Circle())
-                        .padding(8)
-                }
+        HStack(alignment: .top, spacing: 12) {
+            Text("\(number)")
+                .font(PointaFont.scaled(15, weight: .bold, relativeTo: .body))
+                .foregroundStyle(Color.white)
+                .frame(width: 30, height: 30)
+                .background(Color.pointaGreen)
+                .clipShape(RoundedRectangle(cornerRadius: 10, style: .continuous))
+                .accessibilityHidden(true)
 
-            VStack(alignment: .leading, spacing: 6) {
+            VStack(alignment: .leading, spacing: 4) {
                 Text(title)
-                    .font(.system(size: 17, weight: .bold))
+                    .font(PointaFont.scaled(16, weight: .semibold, relativeTo: .body))
                     .foregroundStyle(Color.pointaInk)
+                    .fixedSize(horizontal: false, vertical: true)
                 Text(body)
-                    .font(.system(size: 13))
+                    .font(PointaFont.scaled(13, relativeTo: .footnote))
                     .foregroundStyle(Color.pointaMuted)
                     .fixedSize(horizontal: false, vertical: true)
             }
             Spacer(minLength: 0)
         }
+        .padding(14)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .background(Color.white)
+        .clipShape(RoundedRectangle(cornerRadius: 18, style: .continuous))
+        .accessibilityElement(children: .combine)
     }
 }

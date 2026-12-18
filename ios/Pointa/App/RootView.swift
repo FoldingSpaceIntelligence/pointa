@@ -52,14 +52,3 @@ struct RootView: View {
         path.removeAll()
     }
 }
-
-extension Color {
-    static let pointaCanvas = Color(red: 251 / 255, green: 249 / 255, blue: 244 / 255)
-    static let pointaCreamDeep = Color(red: 241 / 255, green: 237 / 255, blue: 227 / 255)
-    static let pointaInk = Color(red: 26 / 255, green: 25 / 255, blue: 23 / 255)
-    static let pointaMuted = Color(red: 121 / 255, green: 113 / 255, blue: 98 / 255)
-    static let pointaOrange = Color(red: 255 / 255, green: 77 / 255, blue: 46 / 255)
-    static let pointaCoral = Color(red: 255 / 255, green: 77 / 255, blue: 46 / 255)
-    static let pointaGreen = Color(red: 14 / 255, green: 107 / 255, blue: 79 / 255)
-    static let pointaLine = Color(red: 230 / 255, green: 225 / 255, blue: 214 / 255)
-}

@@ -28,9 +28,9 @@
 		<true/>
 	</dict>
 	<key>NSLocalNetworkUsageDescription</key>
-	<string>连接家庭设备上的指点服务，不保存屏幕内容。</string>
+	<string>$(POINTA_LOCAL_NETWORK_USAGE)</string>
 	<key>NSMicrophoneUsageDescription</key>
-	<string>通话时使用麦克风，让你和家人都能说明需要点哪里。</string>
+	<string>$(POINTA_MIC_USAGE)</string>
 	<key>PointaServerURLObfuscated</key>
 	<string>$(POINTA_SERVER_URL_OBFUSCATED)</string>
 	<key>PointaAppGroup</key>
