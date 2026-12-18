@@ -35,17 +35,17 @@ import org.webrtc.VideoSource
 import org.webrtc.VideoTrack
 
 /**
- * 她的屏幕共享 + WebRTC offerer。
+ * Learner screen sharing + WebRTC offerer.
  *
- * 流程：
- *   1. 前台服务 + 悬浮批注层
- *   2. WS 连上信令，register 拿 6 位数字（广播给 LearnerActivity）
- *   3. 老师 join 后 paired → 建 PeerConnection：
- *        屏幕视频轨 + 麦克风音频轨 + DataChannel(annotations)
- *   4. createOffer → /signal 发出去；answer/ICE 回来
- *   5. DataChannel 收到老师的 stroke/point → OverlayCanvasView
+ * Flow:
+ *   1. Foreground service + overlay annotation layer
+ *   2. WS connects to signaling, register returns the 6-digit code (broadcast to LearnerActivity)
+ *   3. After the teacher joins and pairs -> create PeerConnection:
+ *        screen video track + microphone audio track + DataChannel(annotations)
+ *   4. createOffer -> send via /signal; answer/ICE come back
+ *   5. DataChannel receives the teacher's stroke/point -> OverlayCanvasView
  *
- * 局域网 M4：ICE 为空（host candidates）；M5 再接 TURN。
+ * LAN M4: ICE is empty (host candidates); M5 adds TURN.
  */
 class ScreenShareService : Service() {
 
@@ -102,7 +102,7 @@ class ScreenShareService : Service() {
     private fun startSharing(intent: Intent) {
         startInProgress = true
         try {
-            startForegroundWithType("正在等待家人…")
+            startForegroundWithType(getString(R.string.notif_waiting))
         } catch (e: Exception) {
             Log.e(TAG, "foreground start failed", e)
             broadcastError("foreground_start_failed")
@@ -154,7 +154,7 @@ class ScreenShareService : Service() {
                 currentId = id
                 val i = Intent(ACTION_ID).setPackage(packageName).putExtra(EXTRA_ID, id)
                 sendBroadcast(i)
-                updateNotification("正在等待家人…")
+                updateNotification(getString(R.string.notif_waiting))
             }
 
             override fun onPaired(role: String, id: String) {
@@ -172,7 +172,7 @@ class ScreenShareService : Service() {
                 main.post {
                     if (isRunning) {
                         sendBroadcast(Intent(ACTION_ENDED).setPackage(packageName))
-                        updateNotification("对方已结束")
+                        updateNotification(getString(R.string.notif_peer_ended))
                         stopSelf()
                     }
                 }
@@ -205,7 +205,7 @@ class ScreenShareService : Service() {
             return
         }
         sessionStarted = true
-        updateNotification("正在连接…")
+        updateNotification(getString(R.string.notif_connecting))
 
         try {
             val ctx = RtcContext(this)
@@ -273,7 +273,7 @@ class ScreenShareService : Service() {
         } catch (e: Exception) {
             Log.e(TAG, "startRtc failed", e)
             broadcastError("rtc_init_failed")
-            updateNotification("连接失败")
+            updateNotification(getString(R.string.notif_connection_failed))
             stopSelf()
         }
     }
@@ -388,7 +388,7 @@ class ScreenShareService : Service() {
             if (newState == PeerConnection.PeerConnectionState.CONNECTED) {
                 main.post {
                     overlay?.setConnected(true)
-                    updateNotification("家人已连接")
+                    updateNotification(getString(R.string.notif_family_connected))
                 }
             } else if (newState == PeerConnection.PeerConnectionState.DISCONNECTED ||
                 newState == PeerConnection.PeerConnectionState.FAILED ||
@@ -396,7 +396,7 @@ class ScreenShareService : Service() {
             ) {
                 main.post {
                     overlay?.setConnected(false)
-                    updateNotification("等待家人…")
+                    updateNotification(getString(R.string.notif_waiting_short))
                 }
             }
         }
@@ -510,13 +510,13 @@ class ScreenShareService : Service() {
         )
         val builder = Notification.Builder(this, CHANNEL_ID)
             .setSmallIcon(R.drawable.ic_notify)
-            .setContentTitle("指点一下")
+            .setContentTitle(getString(R.string.app_name))
             .setContentText(text)
             .setOngoing(true)
             .setOnlyAlertOnce(true)
             .setShowWhen(false)
             .setContentIntent(open)
-            .addAction(0, "结束共享", stop)
+            .addAction(0, getString(R.string.notif_action_stop), stop)
 
         if (BuildConfig.DEBUG) {
             val demo = PendingIntent.getService(
@@ -524,7 +524,7 @@ class ScreenShareService : Service() {
                 Intent(this, ScreenShareService::class.java).setAction(ACTION_DEMO),
                 PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT
             )
-            builder.addAction(0, "测试批注", demo)
+            builder.addAction(0, getString(R.string.notif_action_demo), demo)
         }
         return builder.build()
     }
@@ -546,10 +546,10 @@ class ScreenShareService : Service() {
         val manager = getSystemService(NotificationManager::class.java)
         val channel = NotificationChannel(
             CHANNEL_ID,
-            "屏幕共享",
+            getString(R.string.channel_screen_share),
             NotificationManager.IMPORTANCE_LOW
         )
-        channel.description = "共享屏幕时的状态通知"
+        channel.description = getString(R.string.channel_screen_share_desc)
         manager.createNotificationChannel(channel)
     }
 

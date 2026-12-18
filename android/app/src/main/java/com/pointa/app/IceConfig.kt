@@ -10,8 +10,8 @@ import org.webrtc.PeerConnection
 import java.util.concurrent.TimeUnit
 
 /**
- * 从信令服务的 /ice 拉 STUN/TURN 配置，缓存到进程内。
- * 局域网：只有 STUN（host candidates 也能通）；公网：服务端配 TURN_* 后自动带上。
+ * Fetches STUN/TURN config from the signaling server's /ice and caches it in-process.
+ * LAN: STUN only (host candidates work too); public: TURN is included once the server sets TURN_*.
  */
 object IceConfig {
     private const val TAG = "IceConfig"

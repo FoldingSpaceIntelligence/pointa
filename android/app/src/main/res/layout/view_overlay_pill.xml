@@ -19,7 +19,7 @@
         android:layout_height="wrap_content"
         android:layout_marginStart="8dp"
         android:id="@+id/tvPillText"
-        android:text="共享中"
+        android:text="@string/pill_sharing"
         android:textColor="@color/white"
         android:textSize="14sp"
         android:fontFamily="sans-serif-medium" />
@@ -30,7 +30,7 @@
         android:layout_height="48dp"
         android:layout_marginStart="2dp"
         android:clickable="true"
-        android:contentDescription="麦克风"
+        android:contentDescription="@string/pill_mic_desc"
         android:focusable="true">
 
         <ImageView
@@ -48,7 +48,7 @@
         android:layout_width="48dp"
         android:layout_height="48dp"
         android:clickable="true"
-        android:contentDescription="结束本次帮助"
+        android:contentDescription="@string/pill_end_desc"
         android:focusable="true">
 
         <ImageView
