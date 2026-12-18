@@ -46,7 +46,7 @@
             android:lineSpacingExtra="2dp"
             android:text="@string/home_tagline"
             android:textColor="@color/ink"
-            android:textSize="34sp"
+            android:textSize="@dimen/home_headline_size"
             android:textStyle="bold" />
 
         <TextView

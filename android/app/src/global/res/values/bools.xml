@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Global English build hides the legacy Chinese help screenshots. -->
+    <bool name="help_show_screenshots">false</bool>
+</resources>

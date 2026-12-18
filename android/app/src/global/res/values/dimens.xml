@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Slightly smaller display size so the longer English headline wraps gracefully on 360dp. -->
+    <dimen name="home_headline_size">30sp</dimen>
+</resources>

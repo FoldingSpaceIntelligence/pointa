@@ -33,4 +33,5 @@
     <dimen name="control_circle">56dp</dimen>
     <dimen name="overlay_pill_height">52dp</dimen>
     <dimen name="screen_x">24dp</dimen>
+    <dimen name="home_headline_size">34sp</dimen>
 </resources>
