@@ -18,7 +18,7 @@ struct SessionCallView: View {
 
     var body: some View {
         ZStack {
-            Color.black.ignoresSafeArea()
+            Color.pointaDark.ignoresSafeArea()
 
             if let track = model.remoteVideoTrack {
                 RemoteVideoSurface(
@@ -41,26 +41,27 @@ struct SessionCallView: View {
                         if waitExpired {
                             Image(systemName: "wifi.exclamationmark")
                                 .font(.system(size: 24, weight: .medium))
-                            Text("还没有收到对方画面")
+                            Text(L10n("call_no_video"))
                         } else {
                             ProgressView()
                                 .tint(Color.white)
-                            Text("正在接收画面…")
+                            Text(L10n("call_receiving_video"))
                         }
                     }
-                    .font(.system(size: 14))
+                    .font(PointaFont.scaled(14, relativeTo: .body))
                     .foregroundStyle(Color.white.opacity(0.82))
                     .padding(.horizontal, 18)
                     .padding(.vertical, 14)
                     .background(Color.black.opacity(0.72))
                     .clipShape(RoundedRectangle(cornerRadius: 14, style: .continuous))
+                    .fixedSize(horizontal: false, vertical: true)
                 }
             } else {
                 VStack(spacing: 12) {
                     ProgressView()
                         .tint(Color.white)
                     Text(model.phase.title)
-                        .font(.system(size: 14))
+                        .font(PointaFont.scaled(14, relativeTo: .body))
                         .foregroundStyle(Color.white.opacity(0.8))
                 }
             }
@@ -69,14 +70,15 @@ struct SessionCallView: View {
                 HStack {
                     HStack(spacing: 6) {
                         Circle()
-                            .fill(model.phase == .paired ? Color.pointaGreen : Color.orange)
-                            .frame(width: 6, height: 6)
+                            .fill(statusDotColor)
+                            .frame(width: 7, height: 7)
                         Text(statusText)
-                            .font(.system(size: 11))
+                            .font(PointaFont.scaled(12.5, weight: .medium, relativeTo: .caption1))
                             .foregroundStyle(Color.white)
+                            .lineLimit(2)
                     }
                     .padding(.horizontal, 11)
-                    .padding(.vertical, 7)
+                    .padding(.vertical, 6)
                     .background(Color.black.opacity(0.58))
                     .clipShape(Capsule())
                     Spacer()
@@ -86,45 +88,67 @@ struct SessionCallView: View {
 
                 Spacer()
 
-                Text("拖动 = 画　·　轻点 = 点")
-                    .font(.system(size: 11))
-                    .foregroundStyle(Color.white.opacity(0.75))
-                    .padding(.horizontal, 12)
-                    .padding(.vertical, 7)
-                    .background(Color.black.opacity(0.48))
-                    .clipShape(Capsule())
-                    .padding(.bottom, 112)
+                VStack(spacing: 6) {
+                    Text(L10n("call_hint_gesture"))
+                        .font(PointaFont.scaled(12.5, weight: .medium, relativeTo: .caption1))
+                        .foregroundStyle(Color.white.opacity(0.85))
+                        .padding(.horizontal, 12)
+                        .padding(.vertical, 6)
+                        .background(Color.black.opacity(0.48))
+                        .clipShape(Capsule())
+                    Text(L10n("call_hint_ttl"))
+                        .font(PointaFont.scaled(12.5, weight: .medium, relativeTo: .caption1))
+                        .foregroundStyle(Color.white.opacity(0.75))
+                        .padding(.horizontal, 12)
+                        .padding(.vertical, 6)
+                        .background(Color.black.opacity(0.48))
+                        .clipShape(Capsule())
+                }
+                .fixedSize(horizontal: false, vertical: true)
+                .padding(.bottom, 112)
 
                 Group {
                     if controlsVisible {
-                        HStack(spacing: 20) {
+                        HStack(spacing: 28) {
                             Button {
                                 model.toggleMicrophone()
                                 scheduleControlsHide()
                             } label: {
-                                Image(systemName: model.isMicrophoneMuted ? "mic.slash.fill" : "mic.fill")
-                                    .font(.system(size: 18, weight: .medium))
-                                    .foregroundStyle(Color.white)
-                                    .frame(width: 48, height: 48)
-                                    .background(Color.white.opacity(0.16))
-                                    .clipShape(Circle())
+                                VStack(spacing: 6) {
+                                    Image(systemName: model.isMicrophoneMuted ? "mic.slash.fill" : "mic.fill")
+                                        .font(.system(size: 20, weight: .medium))
+                                        .foregroundStyle(Color.white)
+                                        .frame(width: 56, height: 56)
+                                        .background(Color.white.opacity(0.16))
+                                        .clipShape(Circle())
+                                    Text(L10n("call_action_mute"))
+                                        .font(PointaFont.scaled(12, weight: .medium, relativeTo: .caption1))
+                                        .foregroundStyle(Color.white.opacity(0.9))
+                                }
                             }
                             .buttonStyle(.plain)
-                            .accessibilityLabel(model.isMicrophoneMuted ? "打开麦克风" : "关闭麦克风")
+                            .accessibilityLabel(
+                                L10n(model.isMicrophoneMuted ? "call_mic_a11y_on" : "call_mic_a11y_off")
+                            )
 
                             Button {
                                 model.endSession()
                                 returnHome()
                             } label: {
-                                Image(systemName: "phone.down.fill")
-                                    .font(.system(size: 18, weight: .semibold))
-                                    .foregroundStyle(Color.white)
-                                    .frame(width: 48, height: 48)
-                                    .background(Color.pointaCoral)
-                                    .clipShape(Circle())
+                                VStack(spacing: 6) {
+                                    Image(systemName: "phone.down.fill")
+                                        .font(.system(size: 20, weight: .semibold))
+                                        .foregroundStyle(Color.white)
+                                        .frame(width: 56, height: 56)
+                                        .background(Color.pointaCoral)
+                                        .clipShape(Circle())
+                                    Text(L10n("call_action_end"))
+                                        .font(PointaFont.scaled(12, weight: .medium, relativeTo: .caption1))
+                                        .foregroundStyle(Color.white.opacity(0.9))
+                                }
                             }
                             .buttonStyle(.plain)
-                            .accessibilityLabel("挂断")
+                            .accessibilityLabel(L10n("call_hangup_a11y"))
                         }
                         .transition(.opacity.combined(with: .scale(scale: 0.92)))
                     } else {
@@ -133,15 +157,16 @@ struct SessionCallView: View {
                             Button {
                                 showControls()
                             } label: {
-                                Text("控制")
-                                    .font(.system(size: 11, weight: .semibold))
+                                Label(L10n("call_controls"), systemImage: PointaSymbol.controls)
+                                    .font(PointaFont.scaled(14, weight: .semibold, relativeTo: .body))
                                     .foregroundStyle(Color.white)
-                                    .frame(width: 52, height: 40)
+                                    .padding(.horizontal, 16)
+                                    .frame(minHeight: 48)
                                     .background(Color.black.opacity(0.58))
-                                    .clipShape(RoundedRectangle(cornerRadius: 12, style: .continuous))
+                                    .clipShape(Capsule())
                             }
                             .buttonStyle(.plain)
-                            .accessibilityLabel("显示通话控制")
+                            .accessibilityLabel(L10n("call_a11y_show_controls"))
                         }
                         .padding(.horizontal, 16)
                     }
@@ -181,6 +206,18 @@ struct SessionCallView: View {
         }
     }
 
+    private var statusDotColor: Color {
+        switch model.phase {
+        case .paired:
+            return Color.pointaGreen
+        case .failed:
+            return Color.pointaError
+        default:
+            // Inline amber for the connecting state on the dark call surface.
+            return Color(red: 224 / 255, green: 160 / 255, blue: 0)
+        }
+    }
+
     private func scheduleControlsHide() {
         hideControlsTask?.cancel()
         hideControlsTask = Task {
@@ -212,11 +249,11 @@ struct SessionCallView: View {
     private var statusText: String {
         switch model.phase {
         case .paired:
-            return "已连接"
+            return L10n("call_status_connected")
         case .failed(let message):
             return message
         default:
-            return "连接中…"
+            return L10n("call_status_connecting")
         }
     }
 }

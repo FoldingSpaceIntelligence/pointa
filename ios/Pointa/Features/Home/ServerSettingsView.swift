@@ -21,54 +21,56 @@ struct ServerSettingsView: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 18) {
-            Text("连接自建服务器")
-                .font(.system(size: 24, weight: .bold))
+            Text(L10n("server_connect_title"))
+                .font(PointaFont.scaled(22, weight: .bold, relativeTo: .title2))
                 .foregroundStyle(Color.pointaInk)
-            Text("开源版不内置服务器。两台手机需要填写同一个信令地址。")
-                .font(.system(size: 14))
+            Text(L10n("server_body_open_source"))
+                .font(PointaFont.scaled(14, relativeTo: .body))
                 .foregroundStyle(Color.pointaMuted)
                 .lineSpacing(4)
 
             VStack(alignment: .leading, spacing: 8) {
-                Text("服务器地址")
-                    .font(.system(size: 12, weight: .semibold))
+                Text(L10n("server_address_title"))
+                    .font(PointaFont.scaled(13, weight: .semibold, relativeTo: .caption1))
                     .foregroundStyle(Color.pointaMuted)
                 TextField("wss://signal.example.com", text: $value)
                     .keyboardType(.URL)
                     .textInputAutocapitalization(.never)
                     .autocorrectionDisabled()
+                    .font(PointaFont.scaled(16, relativeTo: .body))
                     .padding(.horizontal, 12)
-                    .frame(height: 46)
+                    .frame(minHeight: 48)
                     .background(Color.white)
-                    .clipShape(RoundedRectangle(cornerRadius: 10, style: .continuous))
+                    .clipShape(RoundedRectangle(cornerRadius: PointaRadius.md, style: .continuous))
                     .overlay {
-                        RoundedRectangle(cornerRadius: 10, style: .continuous)
-                            .stroke(error == nil ? Color.pointaLine : Color.pointaCoral, lineWidth: 1)
+                        RoundedRectangle(cornerRadius: PointaRadius.md, style: .continuous)
+                            .stroke(error == nil ? Color.pointaLine : Color.pointaError, lineWidth: 1)
                     }
-                    .accessibilityLabel("服务器地址")
+                    .accessibilityLabel(L10n("server_address_title"))
                 if let error {
                     Text(error)
-                        .font(.system(size: 12))
-                        .foregroundStyle(Color.pointaCoral)
+                        .font(PointaFont.scaled(13.5, relativeTo: .footnote))
+                        .foregroundStyle(Color.pointaError)
+                        .fixedSize(horizontal: false, vertical: true)
                 }
             }
 
             Button {
                 save()
             } label: {
-                Text("保存并继续")
-                    .font(.system(size: 16, weight: .bold))
-                    .frame(maxWidth: .infinity, minHeight: 52)
+                Text(L10n("action_save_continue"))
+                    .font(PointaFont.scaled(16, weight: .bold, relativeTo: .body))
+                    .frame(maxWidth: .infinity, minHeight: PointaTouch.buttonHeight)
             }
             .buttonStyle(.plain)
             .foregroundStyle(Color.white)
             .background(Color.pointaGreen)
-            .clipShape(RoundedRectangle(cornerRadius: 16, style: .continuous))
+            .clipShape(RoundedRectangle(cornerRadius: PointaRadius.md, style: .continuous))
 
-            Button("取消", action: onCancel)
-                .font(.system(size: 14))
+            Button(L10n("action_cancel"), action: onCancel)
+                .font(PointaFont.scaled(14, relativeTo: .body))
                 .foregroundStyle(Color.pointaMuted)
-                .frame(maxWidth: .infinity, minHeight: 44)
+                .frame(maxWidth: .infinity, minHeight: PointaTouch.minTarget)
                 .buttonStyle(.plain)
 
             Spacer(minLength: 0)
@@ -80,7 +82,7 @@ struct ServerSettingsView: View {
     private func save() {
         let normalized = value.trimmingCharacters(in: .whitespacesAndNewlines)
         guard normalized.hasPrefix("ws://") || normalized.hasPrefix("wss://") else {
-            error = "地址需要以 ws:// 或 wss:// 开头"
+            error = L10n("server_error_scheme")
             return
         }
         error = nil

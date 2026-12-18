@@ -13,75 +13,120 @@ struct TeacherKeypadView: View {
     )
 
     var body: some View {
-        VStack(spacing: 0) {
-            HStack(spacing: 8) {
-                Button {
-                    dismiss()
-                } label: {
-                    Image(systemName: "chevron.left")
-                        .font(.system(size: 22, weight: .medium))
-                        .foregroundStyle(Color.pointaInk)
-                        .frame(width: 44, height: 44)
-                }
-                .buttonStyle(.plain)
-                Text("输入对方的数字")
-                    .font(.system(size: 17, weight: .bold))
-                    .foregroundStyle(Color.pointaInk)
-                Spacer()
-            }
-
-            Text("输满 6 位自动连接")
-                .font(.system(size: 12))
-                .foregroundStyle(Color.pointaMuted)
-                .frame(maxWidth: .infinity, alignment: .leading)
-                .padding(.top, 20)
-
-            HStack(spacing: 6) {
-                ForEach(0..<6, id: \.self) { index in
-                    Text(character(at: index))
-                        .font(.system(size: 27, weight: .light))
-                        .foregroundStyle(Color.pointaInk)
-                        .frame(maxWidth: .infinity, minHeight: 58)
-                        .background(Color.white)
-                        .clipShape(RoundedRectangle(cornerRadius: 12, style: .continuous))
-                        .overlay {
-                            RoundedRectangle(cornerRadius: 12, style: .continuous)
-                                .stroke(Color.pointaLine, lineWidth: 1)
-                        }
-                }
-            }
-            .padding(.top, 10)
-
-            Text(errorText)
-                .font(.system(size: 11))
-                .foregroundStyle(Color.pointaCoral)
-                .frame(maxWidth: .infinity, minHeight: 18)
-                .padding(.top, 8)
-
-            Spacer(minLength: 20)
-
-            LazyVGrid(columns: columns, spacing: 10) {
-                ForEach(1...9, id: \.self) { number in
-                    key("\(number)") {
-                        append("\(number)")
+        GeometryReader { proxy in
+            ScrollView {
+                VStack(spacing: 0) {
+                HStack(spacing: 8) {
+                    Button {
+                        dismiss()
+                    } label: {
+                        Image(systemName: PointaSymbol.back)
+                            .font(.system(size: 22, weight: .medium))
+                            .foregroundStyle(Color.pointaInk)
+                            .frame(width: PointaTouch.minTarget, height: PointaTouch.minTarget)
                     }
+                    .buttonStyle(.plain)
+                    .accessibilityLabel(L10n("action_back"))
+
+                    Text(L10n("keypad_title"))
+                        .font(PointaFont.scaled(22, weight: .bold, relativeTo: .title2))
+                        .foregroundStyle(Color.pointaInk)
+                    Spacer()
                 }
-                Color.clear
-                    .frame(height: 62)
-                key("0") {
-                    append("0")
+
+                Text(L10n("keypad_sub"))
+                    .font(PointaFont.scaled(14, relativeTo: .body))
+                    .foregroundStyle(Color.pointaMuted)
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                    .padding(.top, 14)
+
+                slotRow
+                    .padding(.top, 10)
+
+                errorRow
+
+                Spacer(minLength: 20)
+
+                LazyVGrid(columns: columns, spacing: 10) {
+                    ForEach(1...9, id: \.self) { number in
+                        key("\(number)") {
+                            append("\(number)")
+                        }
+                    }
+                    Color.clear
+                        .frame(height: PointaTouch.keypadKeyHeight)
+                    key("0") {
+                        append("0")
+                    }
+                    backspaceKey
                 }
-                key("⌫", size: 22) {
-                    deleteLast()
                 }
+                .padding(24)
+                .frame(maxWidth: .infinity, minHeight: proxy.size.height, alignment: .top)
             }
-        }
-        .padding(24)
-        .frame(maxWidth: .infinity, maxHeight: .infinity)
+            .scrollBounceBehavior(.basedOnSize)
+            .frame(maxWidth: .infinity, maxHeight: .infinity)
         .background(Color.pointaCanvas.ignoresSafeArea())
-        .navigationBarBackButtonHidden(true)
+            .navigationBarBackButtonHidden(true)
+        }
         .onAppear {
             model.mode = .teacher
+        }
+    }
+
+    private var slotRow: some View {
+        HStack(spacing: 6) {
+            ForEach(0..<6, id: \.self) { index in
+                let focused = index == digits.count && digits.count < 6
+                Text(character(at: index))
+                    .font(PointaFont.scaled(28, weight: .semibold, relativeTo: .title2))
+                    .monospacedDigit()
+                    .foregroundStyle(Color.pointaInk)
+                    .frame(maxWidth: .infinity, minHeight: PointaTouch.slotHeight)
+                    .background(Color.white)
+                    .clipShape(RoundedRectangle(cornerRadius: PointaRadius.input, style: .continuous))
+                    .overlay {
+                        RoundedRectangle(cornerRadius: PointaRadius.input, style: .continuous)
+                            .stroke(
+                                focused ? Color.pointaGreen : Color.pointaLine,
+                                lineWidth: focused ? 2 : 1
+                            )
+                    }
+                    .shadow(
+                        color: focused ? Color.pointaGreen.opacity(0.12) : .clear,
+                        radius: 4
+                    )
+            }
+        }
+    }
+
+    @ViewBuilder
+    private var errorRow: some View {
+        if !errorText.isEmpty {
+            HStack(alignment: .top, spacing: 6) {
+                Image(systemName: PointaSymbol.alert)
+                    .font(.system(size: 14, weight: .semibold))
+                Text(errorText)
+                    .font(PointaFont.scaled(14, weight: .semibold, relativeTo: .footnote))
+                    .multilineTextAlignment(.leading)
+                    .fixedSize(horizontal: false, vertical: true)
+                Spacer(minLength: 0)
+            }
+            .foregroundStyle(Color.pointaError)
+            .padding(.horizontal, 12)
+            .padding(.vertical, 9)
+            .background(Color.pointaErrorSoft)
+            .clipShape(RoundedRectangle(cornerRadius: 14, style: .continuous))
+            .overlay {
+                RoundedRectangle(cornerRadius: 14, style: .continuous)
+                    .stroke(Color.pointaError.opacity(0.35), lineWidth: 1)
+            }
+            .padding(.top, 10)
+            .accessibilityElement(children: .combine)
+        } else {
+            Color.clear
+                .frame(height: 24)
+                .padding(.top, 10)
         }
     }
 
@@ -94,19 +139,33 @@ struct TeacherKeypadView: View {
 
     private func key(
         _ title: String,
-        size: CGFloat = 26,
         action: @escaping () -> Void
     ) -> some View {
         Button(action: action) {
             Text(title)
-                .font(.system(size: size, weight: .regular))
+                .font(PointaFont.scaled(28, weight: .medium, relativeTo: .title2))
                 .foregroundStyle(Color.pointaInk)
-                .frame(maxWidth: .infinity, minHeight: 62)
+                .frame(maxWidth: .infinity, minHeight: PointaTouch.keypadKeyHeight)
                 .background(Color.white)
-                .clipShape(RoundedRectangle(cornerRadius: 16, style: .continuous))
+                .clipShape(RoundedRectangle(cornerRadius: PointaRadius.input, style: .continuous))
         }
         .buttonStyle(KeypadButtonStyle())
-        .accessibilityLabel(title == "⌫" ? "删除" : title)
+        .accessibilityLabel(title)
+    }
+
+    private var backspaceKey: some View {
+        Button {
+            deleteLast()
+        } label: {
+            Image(systemName: PointaSymbol.backspace)
+                .font(.system(size: 24, weight: .medium))
+                .foregroundStyle(Color.pointaInk)
+                .frame(maxWidth: .infinity, minHeight: PointaTouch.keypadKeyHeight)
+                .background(Color.white)
+                .clipShape(RoundedRectangle(cornerRadius: PointaRadius.input, style: .continuous))
+        }
+        .buttonStyle(KeypadButtonStyle())
+        .accessibilityLabel(L10n("keypad_delete_a11y"))
     }
 
     private func character(at index: Int) -> String {

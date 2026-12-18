@@ -1,0 +1,172 @@
+/* pointa — English (global flavor) */
+
+/* Common */
+"action_back" = "Back";
+"action_backspace" = "Backspace";
+"home_brand" = "pointa";
+
+/* Home */
+"home_headline_line1" = "Teaching your parents tech,";
+"home_headline_line2" = "without ";
+"home_headline_accent" = "“no, the other one.”";
+"home_headline_a11y" = "Teaching your parents tech, without “no, the other one.”";
+"home_sub" = "You see her screen. Circle exactly where to tap.\nShe taps — you only point.";
+"home_demo_text" = "Circle the spot,\nit fades in about 3 seconds";
+"role_learner_title" = "I need help";
+"role_learner_sub" = "Let family see my screen — they can point, not control.";
+"role_teacher_title" = "I'll help";
+"role_teacher_sub" = "Enter the room code and see their screen.";
+"home_help" = "How pointa works";
+"home_privacy" = "Point only · No recording";
+"home_a11y_longpress" = "Long press to set the server address";
+"home_role_a11y" = "%@, %@";
+"home_learner_a11y_start" = "I need help, start sharing my screen";
+"home_learner_a11y_setup" = "I need help, set up server";
+
+/* HomeViewModel phases and errors */
+"phase_idle" = "Not connected";
+"phase_connecting" = "Connecting";
+"phase_waiting" = "Waiting for family to join";
+"phase_paired" = "Connected to your family";
+"pointer_lens_error_generic" = "Couldn't start Pointer Lens right now";
+"error_not_found" = "That code is wrong or has expired";
+"error_already_paired" = "This session has already ended";
+"error_rate_limited" = "Too many attempts — try again shortly";
+"error_not_in_session" = "You're not connected yet";
+"error_signaling_code" = "Signaling error: %@";
+
+/* Server settings */
+"server_connect_title" = "Connect to your own server";
+"server_body_open_source" = "This build has no built-in server. Both phones must enter the same signaling address.";
+"server_address_title" = "Server address";
+"server_error_scheme" = "Address must start with ws:// or wss:// (ws:// is for local testing only and is not encrypted)";
+"action_save_continue" = "Save and continue";
+"action_cancel" = "Cancel";
+
+/* Learner room */
+"room_title_waiting" = "Tell your family the room code";
+"room_title_connected" = "Family connected";
+"room_sub_connected" = "You can start sharing your screen now";
+"room_sub_waiting" = "They enter the room code to see your screen";
+"room_code_placeholder" = "Creating…";
+"room_code_a11y" = "Room code %@";
+"room_code_creating_a11y" = "Creating room code";
+"room_label_micro" = "ROOM CODE";
+"room_copied" = "Copied";
+"room_copy" = "Copy";
+"room_share" = "Share room code";
+"room_connected_sharing_title" = "Sharing your screen";
+"room_connected_waiting_title" = "Connected";
+"room_connected_sharing_sub" = "Your family can now see your screen and point at it";
+"room_connected_waiting_sub" = "Tap the button below to start system screen sharing";
+"room_step_share" = "Sharing on";
+"room_step_wait" = "Waiting for family";
+"room_step_point" = "Ready to point";
+"room_safety_1" = "Family can only see your screen and circle or point — they can't control your phone.";
+"room_safety_2" = "This room code stops working when you end sharing.";
+"room_pointer_lens_active" = "Pointer Lens is showing";
+"room_pointer_lens_active_sub" = "Swipe up from the bottom to return to the home screen — your family's marks will appear in Pointer Lens";
+"room_pointer_lens_start" = "Start Pointer Lens";
+"room_sharing_on" = "Sharing is on";
+"room_wait_family_join" = "Waiting for your family to enter the room code and connect";
+"room_pointer_lens_started_hint" = "Pointer Lens started. Swipe up from the bottom to return to the home screen.";
+"room_mic_a11y_on" = "Turn microphone on";
+"room_mic_a11y_off" = "Mute microphone";
+"room_hangup_a11y" = "End call";
+"room_stop_sharing" = "Stop sharing";
+"room_sharing_active" = "Screen sharing";
+"room_connected_waiting_share" = "Connected, waiting for sharing to start";
+"room_waiting_code" = "Waiting for your family to enter the code";
+"room_creating_code" = "Creating room code…";
+
+/* Lens card (iOS only; never for store screenshots before cm-ios-qa passes) */
+"lens_card_title" = "Start Pointer Lens, then swipe home";
+"lens_step_1" = "Tap “Start Pointer Lens” — a small window appears";
+"lens_step_2" = "Swipe up from the bottom to go home or open the app";
+"lens_step_3" = "Their red circle appears in the lens and fades in about 3 seconds";
+"lens_brand" = "POINTA · Pointer Lens";
+"lens_a11y_label" = "Pointer Lens, showing where your helper is pointing";
+"lens_a11y_hint" = "Drag to move, drag the bottom-right corner to resize";
+"lens_close_a11y" = "Close Pointer Lens";
+"lens_waiting_teacher" = "Waiting for your helper to point";
+"lens_hint_teacher_points" = "The red circle is where your helper is pointing";
+"lens_resize_a11y" = "Resize Pointer Lens";
+"lens_resize_hint" = "Drag the bottom-right corner to resize Pointer Lens";
+"lens_error_unsupported" = "This device doesn't support Pointer Lens";
+"lens_error_not_ready" = "Pointer Lens isn't ready yet";
+"lens_error_no_image" = "No screen image is available to display yet";
+"lens_error_init" = "Pointer Lens couldn't initialize";
+"lens_error_start" = "Pointer Lens couldn't start right now. Please try again.";
+
+/* Lens lab (secondary) */
+"lens_lab_title" = "Pointer Lens Lab";
+"lens_lab_point" = "Helper points";
+"lens_lab_hide" = "Hide Pointer Lens";
+"lens_lab_show" = "Show Pointer Lens";
+"lens_lab_zoom" = "Current magnification 2.2x";
+"lens_lab_photos" = "Photos";
+"lens_lab_done" = "Done";
+"lens_lab_photo_title" = "Beach photo";
+"lens_lab_photo_meta" = "Today 09:18 · Album";
+"lens_lab_share" = "Share";
+"lens_lab_add_album" = "Add to Album";
+"lens_lab_delete_photo" = "Delete Photo";
+
+/* Teacher keypad */
+"keypad_title" = "Enter the 6-digit room code";
+"keypad_sub" = "Connects automatically after 6 digits";
+"keypad_delete_a11y" = "Delete";
+
+/* Call */
+"call_status_connected" = "Connected";
+"call_status_connecting" = "Connecting…";
+"call_receiving_video" = "Receiving the picture…";
+"call_no_video" = "Still waiting for their screen";
+"call_hint_gesture" = "Drag to draw · Tap to point";
+"call_hint_ttl" = "Circles fade in about 3 seconds";
+"call_action_mute" = "Mute";
+"call_action_end" = "End";
+"call_controls" = "Controls";
+"call_a11y_show_controls" = "Show call controls";
+"call_mic_a11y_on" = "Turn microphone on";
+"call_mic_a11y_off" = "Mute microphone";
+"call_hangup_a11y" = "End call";
+"call_remote_video_a11y" = "Shared screen";
+"call_remote_video_hint" = "Tap where you want to point for your family";
+
+/* Broadcast picker */
+"broadcast_a11y_start" = "Start sharing your screen";
+"broadcast_a11y_hint" = "Opens the system broadcast picker";
+"broadcast_start_title" = "Start sharing your screen";
+"broadcast_start_hint" = "Tap the record button and choose “pointa” in the system prompt";
+"broadcast_session_ended" = "You ended screen sharing";
+
+/* Help */
+"help_title" = "How pointa works";
+"help_intro" = "Before you start: the person asking for help allows screen sharing and the microphone.";
+"help_step1_title" = "Tap “I need help”";
+"help_step1_desc" = "The person who needs help taps the green card, then follows the on-screen prompts to allow screen sharing.";
+"help_step2_title" = "Send the room code";
+"help_step2_desc" = "Copy or share the 6 digits. The code stays on screen.";
+"help_step3_title" = "Enter the room code";
+"help_step3_desc" = "The helper taps “I'll help”, enters the 6 digits, and connects.";
+"help_step4_title" = "Watch, then tap the red circle";
+"help_step4_desc" = "The helper can draw or tap to point. Marks fade in about 3 seconds. Point, never control.";
+"help_boundary" = "Point only · No recording · No screen history saved";
+"help_boundary_note" = "Your screen is shared only during this session, and you can stop sharing anytime.";
+
+/* Signaling / WebRTC / protocol errors */
+"error_signaling_url" = "Signaling address must start with wss://";
+"error_room_code_length" = "Enter the 6-digit room code";
+"error_signaling_not_connected" = "Signaling connection isn't ready";
+"error_signal_decode" = "Received signaling data that couldn't be decoded";
+"error_signal_unknown" = "Received an unknown signaling message";
+"error_audio_session_failed" = "Audio session setup failed: %@";
+"error_webrtc_network_failed" = "WebRTC network connection failed";
+"error_sdp_empty" = "SDP content is empty";
+"error_message_not_json" = "Message is not valid JSON";
+"error_message_invalid_format" = "Invalid message format: %@";
+"error_message_unsupported_type" = "Unsupported server message: %@";
+
+/* Share invite */
+"room_invite_message" = "pointa — room code %@";
