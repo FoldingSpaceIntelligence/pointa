@@ -7,6 +7,7 @@ struct HomeView: View {
     @State private var pendingMode: HomeViewModel.Mode?
     @State private var showServerSettings = false
     @State private var learnerNavigationScheduled = false
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
 
     private var displayName: String {
         Bundle.main.object(forInfoDictionaryKey: "CFBundleDisplayName") as? String
@@ -27,8 +28,10 @@ struct HomeView: View {
                         .padding(.top, 18)
                     subtitle
                         .padding(.top, 10)
-                    demoStrip
-                        .padding(.top, 22)
+                    if !dynamicTypeSize.isAccessibilitySize {
+                        demoStrip
+                            .padding(.top, 22)
+                    }
 
                     Spacer(minLength: 24)
 
