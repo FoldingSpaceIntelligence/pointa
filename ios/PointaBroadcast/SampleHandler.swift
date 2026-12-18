@@ -97,6 +97,16 @@ final class SampleHandler: RPBroadcastSampleHandler {
         }
     }
 
+    private func localizedBroadcastString(_ key: String) -> String {
+        let bundleID = Bundle.main.bundleIdentifier ?? ""
+        let code = bundleID.contains(".global") ? "en" : "zh-Hans"
+        if let path = Bundle.main.path(forResource: code, ofType: "lproj"),
+           let bundle = Bundle(path: path) {
+            return NSLocalizedString(key, bundle: bundle, comment: "")
+        }
+        return key
+    }
+
     private var appGroupIdentifier: String {
         Bundle.main.object(forInfoDictionaryKey: "PointaAppGroup") as? String ?? ""
     }
@@ -111,7 +121,7 @@ final class SampleHandler: RPBroadcastSampleHandler {
             NSError(
                 domain: "tech.foldingspace.pointa.broadcast",
                 code: 1,
-                userInfo: [NSLocalizedDescriptionKey: "你已结束共享"]
+                userInfo: [NSLocalizedDescriptionKey: localizedBroadcastString("broadcast_session_ended")]
             )
         )
     }

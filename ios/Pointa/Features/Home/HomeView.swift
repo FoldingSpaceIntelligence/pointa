@@ -10,7 +10,7 @@ struct HomeView: View {
 
     private var displayName: String {
         Bundle.main.object(forInfoDictionaryKey: "CFBundleDisplayName") as? String
-            ?? "指点一下"
+            ?? L10n("home_brand")
     }
 
     private var version: String {
@@ -19,67 +19,61 @@ struct HomeView: View {
     }
 
     var body: some View {
-        VStack(spacing: 0) {
-            wordmark
-            Text("看见她的屏幕，直接指给她看")
-                .font(.system(size: 12, weight: .regular))
-                .foregroundStyle(Color.pointaMuted)
-                .padding(.top, 14)
+        GeometryReader { proxy in
+            ScrollView {
+                VStack(spacing: 0) {
+                    wordmark
+                    headline
+                        .padding(.top, 18)
+                    subtitle
+                        .padding(.top, 10)
+                    demoStrip
+                        .padding(.top, 22)
 
-            Spacer(minLength: 28)
+                    Spacer(minLength: 24)
 
-            learnerRoleCard(
-                title: "我不会",
-                subtitle: "点击后开始共享屏幕",
-                symbol: "questionmark",
-                foreground: .white,
-                background: Color.pointaGreen,
-                iconBackground: Color.white.opacity(0.15)
-            )
+                    learnerRoleCard(
+                        title: L10n("role_learner_title"),
+                        subtitle: L10n("role_learner_sub"),
+                        symbol: PointaSymbol.learnerHand,
+                        foreground: .white,
+                        iconForeground: .white,
+                        background: Color.pointaGreen,
+                        iconBackground: Color.white.opacity(0.15)
+                    )
 
-            roleCard(
-                title: "我来教",
-                subtitle: "输入对方的数字",
-                symbol: "pencil",
-                foreground: Color.pointaInk,
-                background: Color.white,
-                iconBackground: Color.pointaCreamDeep
-            ) {
-                choose(.teacher)
-            }
-            .padding(.top, 14)
+                    roleCard(
+                        title: L10n("role_teacher_title"),
+                        subtitle: L10n("role_teacher_sub"),
+                        symbol: PointaSymbol.teacherPen,
+                        foreground: Color.pointaInk,
+                        iconForeground: Color.pointaGreen,
+                        background: Color.white,
+                        iconBackground: Color.pointaGreenSoft
+                    ) {
+                        choose(.teacher)
+                    }
+                    .padding(.top, 14)
 
-            Spacer(minLength: 34)
+                    Spacer(minLength: 34)
 
-            Button {
-                navigate(.help)
-            } label: {
-                Label("指点一下怎么用的", systemImage: "book.closed")
-                    .font(.system(size: 12, weight: .semibold))
-                    .foregroundStyle(Color.pointaInk)
-                    .padding(.horizontal, 16)
-                    .frame(minHeight: 40)
-                    .background(Color.white)
-                    .clipShape(Capsule())
-            }
-            .buttonStyle(.plain)
-
-            Text("不录像 · 不控制手机")
-                .font(.system(size: 11))
-                .foregroundStyle(Color.pointaMuted)
+                    helpButton
+                    privacyRow
+                        .padding(.top, 12)
+                    Text(version)
+                        .font(PointaFont.scaled(11, relativeTo: .caption2))
+                        .foregroundStyle(Color.pointaMuted)
+                        .padding(.top, 6)
+                }
+                .padding(.horizontal, 24)
                 .padding(.top, 8)
-
-            Text(version)
-                .font(.system(size: 11))
-                .foregroundStyle(Color.pointaMuted)
-                .padding(.top, 4)
+                .padding(.bottom, 24)
+                .frame(maxWidth: .infinity, minHeight: proxy.size.height, alignment: .top)
+            }
+            .scrollBounceBehavior(.basedOnSize)
+            .background(Color.pointaCanvas.ignoresSafeArea())
+            .navigationBarHidden(true)
         }
-        .padding(.horizontal, 24)
-        .padding(.top, 8)
-        .padding(.bottom, 24)
-        .frame(maxWidth: .infinity, maxHeight: .infinity)
-        .background(Color.pointaCanvas.ignoresSafeArea())
-        .navigationBarHidden(true)
         .sheet(isPresented: $showServerSettings) {
             ServerSettingsView(
                 currentValue: model.serverURL,
@@ -97,7 +91,7 @@ struct HomeView: View {
                     showServerSettings = false
                 }
             )
-            .presentationDetents([.height(380)])
+            .presentationDetents([.height(420)])
             .presentationDragIndicator(.visible)
         }
         .onAppear {
@@ -119,21 +113,116 @@ struct HomeView: View {
 
     private var wordmark: some View {
         HStack(spacing: 8) {
-            BrandMarkView(size: 22)
-            Text("指点一下")
-                .font(.system(size: 14, weight: .bold))
+            BrandMarkView(size: 26)
+            Text(L10n("home_brand"))
+                .font(PointaFont.scaled(16, weight: .bold, relativeTo: .headline))
                 .foregroundStyle(Color.pointaInk)
-                .tracking(0.8)
+                .tracking(0.9)
         }
-        .padding(.top, 12)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .padding(.top, 8)
         .contentShape(Rectangle())
         .onLongPressGesture(minimumDuration: 1.2) {
             pendingMode = nil
             showServerSettings = true
         }
         .accessibilityElement(children: .combine)
-        .accessibilityLabel("指点一下")
-        .accessibilityHint("长按设置服务器地址")
+        .accessibilityLabel(L10n("home_brand"))
+        .accessibilityHint(L10n("home_a11y_longpress"))
+    }
+
+    private var headline: some View {
+        (
+            Text(L10n("home_headline_line1")).foregroundColor(Color.pointaInk)
+                + Text("\n")
+                + Text(L10n("home_headline_line2")).foregroundColor(Color.pointaInk)
+                + Text(L10n("home_headline_accent")).foregroundColor(Color.pointaGreen)
+        )
+        .font(PointaFont.scaled(34, weight: .bold, relativeTo: .largeTitle))
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .fixedSize(horizontal: false, vertical: true)
+        .accessibilityElement(children: .combine)
+        .accessibilityLabel(L10n("home_headline_a11y"))
+    }
+
+    private var subtitle: some View {
+        Text(L10n("home_sub"))
+            .font(PointaFont.scaled(15.5, relativeTo: .body))
+            .foregroundStyle(Color.pointaInkSoft)
+            .lineSpacing(4)
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .fixedSize(horizontal: false, vertical: true)
+    }
+
+    private var demoStrip: some View {
+        HStack(spacing: 10) {
+            VStack(alignment: .leading, spacing: 6) {
+                Capsule()
+                    .fill(Color.pointaCreamDeep)
+                    .frame(width: 64, height: 8)
+                Capsule()
+                    .fill(Color.pointaCreamDeep)
+                    .frame(width: 92, height: 8)
+                Capsule()
+                    .fill(Color.pointaCreamDeep)
+                    .frame(width: 44, height: 8)
+            }
+            .frame(maxWidth: .infinity, alignment: .leading)
+
+            ZStack {
+                Circle()
+                    .stroke(Color.pointaOrange, lineWidth: 2)
+                    .frame(width: 40, height: 40)
+                Circle()
+                    .fill(Color.pointaOrange)
+                    .frame(width: 8, height: 8)
+            }
+
+            Text(L10n("home_demo_text"))
+                .font(PointaFont.scaled(12.5, relativeTo: .footnote))
+                .foregroundStyle(Color.pointaInk)
+                .lineSpacing(2)
+                .fixedSize(horizontal: false, vertical: true)
+        }
+        .padding(.horizontal, 18)
+        .frame(maxWidth: .infinity, minHeight: 78)
+        .background(Color.white)
+        .clipShape(RoundedRectangle(cornerRadius: 18, style: .continuous))
+        .overlay {
+            RoundedRectangle(cornerRadius: 18, style: .continuous)
+                .stroke(Color.pointaLine, lineWidth: 1)
+        }
+        .accessibilityHidden(true)
+    }
+
+    private var helpButton: some View {
+        Button {
+            navigate(.help)
+        } label: {
+            Label(L10n("home_help"), systemImage: PointaSymbol.book)
+                .font(PointaFont.scaled(14, weight: .semibold, relativeTo: .body))
+                .foregroundStyle(Color.pointaInk)
+                .padding(.horizontal, 18)
+                .frame(minHeight: PointaTouch.minTarget)
+                .background(Color.white)
+                .clipShape(Capsule())
+                .overlay {
+                    Capsule()
+                        .stroke(Color.pointaLine, lineWidth: 1)
+                }
+        }
+        .buttonStyle(.plain)
+    }
+
+    private var privacyRow: some View {
+        HStack(spacing: 5) {
+            Image(systemName: PointaSymbol.shield)
+                .font(.system(size: 13, weight: .medium))
+            Text(L10n("home_privacy"))
+                .font(PointaFont.scaled(13, relativeTo: .footnote))
+        }
+        .foregroundStyle(Color.pointaMuted)
+        .accessibilityElement(children: .combine)
     }
 
     private func roleCard(
@@ -141,6 +230,7 @@ struct HomeView: View {
         subtitle: String,
         symbol: String,
         foreground: Color,
+        iconForeground: Color,
         background: Color,
         iconBackground: Color,
         action: @escaping () -> Void
@@ -151,12 +241,18 @@ struct HomeView: View {
                 subtitle: subtitle,
                 symbol: symbol,
                 foreground: foreground,
+                iconForeground: iconForeground,
                 background: background,
-                iconBackground: iconBackground
+                iconBackground: iconBackground,
+                titleSize: 21,
+                subtitleSize: 13.5,
+                subtitleColor: Color.pointaMuted,
+                minHeight: 84,
+                showsChevron: true
             )
         }
         .buttonStyle(RoleCardButtonStyle())
-        .accessibilityLabel("\(title)，\(subtitle)")
+        .accessibilityLabel(L10n("home_role_a11y", title, subtitle))
     }
 
     private func learnerRoleCard(
@@ -164,6 +260,7 @@ struct HomeView: View {
         subtitle: String,
         symbol: String,
         foreground: Color,
+        iconForeground: Color,
         background: Color,
         iconBackground: Color
     ) -> some View {
@@ -172,8 +269,14 @@ struct HomeView: View {
             subtitle: subtitle,
             symbol: symbol,
             foreground: foreground,
+            iconForeground: iconForeground,
             background: background,
-            iconBackground: iconBackground
+            iconBackground: iconBackground,
+            titleSize: 25,
+            subtitleSize: 14,
+            subtitleColor: Color.pointaOnGreen,
+            minHeight: 108,
+            showsChevron: false
         )
         .overlay {
             if model.needsServerURL {
@@ -184,7 +287,7 @@ struct HomeView: View {
                         .contentShape(Rectangle())
                 }
                 .buttonStyle(.plain)
-                .accessibilityLabel("我不会，设置服务器")
+                .accessibilityLabel(L10n("home_learner_a11y_setup"))
             } else {
                 BroadcastPickerTriggerView()
                     .frame(maxWidth: .infinity, maxHeight: .infinity)
@@ -192,7 +295,7 @@ struct HomeView: View {
                     .opacity(model.isScreenSharing ? 0 : 1)
                     .allowsHitTesting(!model.isScreenSharing)
                     .accessibilityHidden(model.isScreenSharing)
-                    .accessibilityLabel("我不会，开始共享屏幕")
+                    .accessibilityLabel(L10n("home_learner_a11y_start"))
             }
         }
     }
@@ -202,30 +305,45 @@ struct HomeView: View {
         subtitle: String,
         symbol: String,
         foreground: Color,
+        iconForeground: Color,
         background: Color,
-        iconBackground: Color
+        iconBackground: Color,
+        titleSize: CGFloat,
+        subtitleSize: CGFloat,
+        subtitleColor: Color,
+        minHeight: CGFloat,
+        showsChevron: Bool
     ) -> some View {
         HStack(spacing: 16) {
             Image(systemName: symbol)
-                .font(.system(size: 22, weight: .bold))
-                .foregroundStyle(foreground)
+                .font(.system(size: 24, weight: .semibold))
+                .foregroundStyle(iconForeground)
                 .frame(width: 46, height: 46)
                 .background(iconBackground)
                 .clipShape(RoundedRectangle(cornerRadius: 15, style: .continuous))
+                .accessibilityHidden(true)
 
             VStack(alignment: .leading, spacing: 2) {
                 Text(title)
-                    .font(.system(size: 28, weight: .bold))
+                    .font(PointaFont.scaled(titleSize, weight: .bold, relativeTo: .title2))
+                    .foregroundStyle(foreground)
                 Text(subtitle)
-                    .font(.system(size: 12))
-                    .opacity(0.72)
+                    .font(PointaFont.scaled(subtitleSize, relativeTo: .body))
+                    .foregroundStyle(subtitleColor)
+                    .fixedSize(horizontal: false, vertical: true)
             }
-            .foregroundStyle(foreground)
 
             Spacer(minLength: 0)
+
+            if showsChevron {
+                Image(systemName: PointaSymbol.chevronRight)
+                    .font(.system(size: 15, weight: .semibold))
+                    .foregroundStyle(Color.pointaMuted)
+                    .accessibilityHidden(true)
+            }
         }
-        .padding(20)
-        .frame(maxWidth: .infinity, minHeight: 104, alignment: .leading)
+        .padding(18)
+        .frame(maxWidth: .infinity, minHeight: minHeight, alignment: .leading)
         .background(background)
         .clipShape(RoundedRectangle(cornerRadius: 26, style: .continuous))
         .overlay {

@@ -26,8 +26,8 @@ struct BroadcastPickerTriggerView: UIViewRepresentable {
         picker.showsMicrophoneButton = true
         picker.backgroundColor = .clear
         picker.alpha = 0.02
-        picker.accessibilityLabel = "开始共享屏幕"
-        picker.accessibilityHint = "打开系统广播选择器"
+        picker.accessibilityLabel = L10n("broadcast_a11y_start")
+        picker.accessibilityHint = L10n("broadcast_a11y_hint")
         return picker
     }
 
@@ -44,8 +44,8 @@ final class FullSurfaceBroadcastPickerView: RPSystemBroadcastPickerView {
         // control to the card keeps the system-owned sheet while making the whole
         // learner card tappable.
         button.frame = bounds
-        button.accessibilityLabel = "开始共享屏幕"
-        button.accessibilityHint = "打开系统广播选择器"
+        button.accessibilityLabel = L10n("broadcast_a11y_start")
+        button.accessibilityHint = L10n("broadcast_a11y_hint")
     }
 
     override func hitTest(_ point: CGPoint, with event: UIEvent?) -> UIView? {
@@ -88,13 +88,13 @@ enum BroadcastPickerButtonLocator {
 struct BroadcastStartButton: View {
     var body: some View {
         VStack(spacing: 10) {
-            Text("开始共享屏幕")
-                .font(.system(size: 17, weight: .bold))
+            Text(L10n("broadcast_start_title"))
+                .font(PointaFont.scaled(17, weight: .bold, relativeTo: .headline))
                 .foregroundStyle(Color.pointaInk)
             BroadcastPickerView()
                 .frame(width: 82, height: 82)
-            Text("点击录制按钮，在系统弹窗选择“指点一下”")
-                .font(.system(size: 12))
+            Text(L10n("broadcast_start_hint"))
+                .font(PointaFont.scaled(13, relativeTo: .footnote))
                 .foregroundStyle(Color.pointaMuted)
                 .multilineTextAlignment(.center)
         }
@@ -108,7 +108,7 @@ struct BroadcastStartButton: View {
                 .stroke(Color.pointaLine, lineWidth: 1)
         }
         .accessibilityElement(children: .combine)
-        .accessibilityLabel("开始共享屏幕")
-        .accessibilityHint("打开系统广播选择器")
+        .accessibilityLabel(L10n("broadcast_a11y_start"))
+        .accessibilityHint(L10n("broadcast_a11y_hint"))
     }
 }

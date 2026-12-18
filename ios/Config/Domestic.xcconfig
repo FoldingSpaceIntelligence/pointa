@@ -1,5 +1,8 @@
 POINTA_BUNDLE_IDENTIFIER = com.pointa.app.cn
 POINTA_DISPLAY_NAME = 指点一下
 POINTA_APP_GROUP_ID = group.com.pointa.app.cn
+POINTA_LOCAL_NETWORK_USAGE = 连接家庭设备上的指点服务，不保存屏幕内容。
+POINTA_MIC_USAGE = 通话时使用麦克风，让你和家人都能说明需要点哪里。
+POINTA_BROADCAST_DISPLAY_NAME = 指点一下 屏幕共享
 POINTA_SERVER_URL_OBFUSCATED =
 #include? "ServerSecrets.xcconfig"
