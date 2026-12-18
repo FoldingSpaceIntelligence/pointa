@@ -62,3 +62,68 @@ jobs:
           bun --version
           bun test
         working-directory: harmony/protocol
+
+  ios:
+    runs-on: macos-latest
+    timeout-minutes: 30
+    defaults:
+      run:
+        working-directory: ios
+    steps:
+      - uses: actions/checkout@v5
+      - name: Install XcodeGen
+        run: |
+          if ! command -v xcodegen >/dev/null 2>&1; then
+            brew install xcodegen
+          fi
+          xcodegen --version
+      - run: xcodegen generate
+      - name: Pick an available iPhone simulator
+        id: simulator
+        run: |
+          python3 - <<'PY' >> "$GITHUB_OUTPUT"
+          import json, re, subprocess, sys
+
+          data = json.loads(
+              subprocess.check_output(
+                  ["xcrun", "simctl", "list", "devices", "available", "--json"]
+              )
+          )
+          runtimes = []
+          for runtime, devices in data.get("devices", {}).items():
+              match = re.search(r"\.iOS-(\d+)-(\d+)$", runtime)
+              if match:
+                  runtimes.append((tuple(map(int, match.groups())), runtime, devices))
+          runtimes.sort(key=lambda item: item[0], reverse=True)
+          for _, runtime, devices in runtimes:
+              for device in devices:
+                  if device.get("isAvailable") and device.get("name", "").startswith("iPhone"):
+                      print(f"udid={device['udid']}")
+                      print(f"runtime={runtime}")
+                      print(f"name={device['name']}")
+                      sys.exit(0)
+          print("::error::No available iPhone simulator found", file=sys.stderr)
+          sys.exit(1)
+          PY
+      - name: Test PointaDomestic on the iPhone simulator
+        env:
+          SIMULATOR_UDID: ${{ steps.simulator.outputs.udid }}
+          SIMULATOR_NAME: ${{ steps.simulator.outputs.name }}
+          SIMULATOR_RUNTIME: ${{ steps.simulator.outputs.runtime }}
+        run: |
+          echo "Using $SIMULATOR_NAME ($SIMULATOR_RUNTIME), UDID $SIMULATOR_UDID"
+          xcodebuild test \
+            -project Pointa.xcodeproj \
+            -scheme PointaDomestic \
+            -destination "platform=iOS Simulator,id=$SIMULATOR_UDID" \
+            CODE_SIGNING_ALLOWED=NO
+      - name: Build PointaGlobal for the iPhone simulator
+        env:
+          SIMULATOR_UDID: ${{ steps.simulator.outputs.udid }}
+        run: |
+          xcodebuild build \
+            -project Pointa.xcodeproj \
+            -scheme PointaGlobal \
+            -destination "platform=iOS Simulator,id=$SIMULATOR_UDID" \
+            -quiet \
+            CODE_SIGNING_ALLOWED=NO
