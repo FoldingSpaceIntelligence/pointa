@@ -67,6 +67,7 @@ targets:
     sources:
       - path: PointaBroadcast
       - path: Pointa/Features/Session/BroadcastStopSignal.swift
+      - path: Pointa/Features/Session/ScreenFrameStore.swift
     configFiles:
       Debug: Config/Domestic.xcconfig
       Release: Config/Domestic.xcconfig

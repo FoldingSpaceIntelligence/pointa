@@ -11,11 +11,13 @@
 		03EE2852AC9CDED918083283 /* ReplayKitFrameReceiver.swift in Sources */ = {isa = PBXBuildFile; fileRef = F44FC5E8FE88550CFD12F312 /* ReplayKitFrameReceiver.swift */; };
 		07BF70FED201692BFEB800C8 /* SignalingClient.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6BB5A491FE092EEDAA550DC2 /* SignalingClient.swift */; };
 		0CF0A445E4BF034758D836F9 /* RemoteVideoView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BECD439BA4C3A1C915630E7E /* RemoteVideoView.swift */; };
+		0E4D7880B9E1BD74A1EA68C4 /* ScreenFrameStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = B9575D8521A14BF2A789D7C3 /* ScreenFrameStore.swift */; };
 		152F217CD909FD8F37F2D1FD /* WebRTC in Frameworks */ = {isa = PBXBuildFile; productRef = DC55C9D5A4BA38C7D849B333 /* WebRTC */; };
 		197A932CCCC253364EB99D06 /* ServerConfiguration.swift in Sources */ = {isa = PBXBuildFile; fileRef = 90CD6B55AB1C1509EC7A4906 /* ServerConfiguration.swift */; };
 		206541D2DC361C9C204D9490 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 6CA968B1EED0B8BEF0BD4DB2 /* Assets.xcassets */; };
 		212B39C6742D47627506ABB8 /* WebRTCSession.swift in Sources */ = {isa = PBXBuildFile; fileRef = 663CEA12395AFAB05AF8A48B /* WebRTCSession.swift */; };
 		21E4AD943B3722FD148581A0 /* ScreenCaptureEncoderProfileTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1A71D7C81A44A0121FAE8BE9 /* ScreenCaptureEncoderProfileTests.swift */; };
+		2F31A4C75F71D96A388ABA88 /* ScreenFrameStoreTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0B104D0F494A0486BBF67E9B /* ScreenFrameStoreTests.swift */; };
 		32FDE97DFE16A3AD5BFAA25D /* BroadcastPickerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = CC7ADB952F38DEB4ACBEBEEA /* BroadcastPickerView.swift */; };
 		340DF5B8136E9E3A8B252F27 /* BroadcastStopSignalTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = EFFA19BA8193DE262F34DD10 /* BroadcastStopSignalTests.swift */; };
 		351930DAB4D13AEA7A6B3AFB /* SessionCallView.swift in Sources */ = {isa = PBXBuildFile; fileRef = D5618FC7C4088EEA86E88DFE /* SessionCallView.swift */; };
@@ -29,6 +31,7 @@
 		6AF2F7C1F6BAA08C43F08038 /* LearnerRoomView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9B0FA337018BCDC3BAB3F5BC /* LearnerRoomView.swift */; };
 		6DA93B61A06C3316592F10F3 /* HomeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 86C125432E47F988B7282D57 /* HomeView.swift */; };
 		76D3319AD410E42BD08E48EE /* WebRTCSignalMapper.swift in Sources */ = {isa = PBXBuildFile; fileRef = A237BBC5E26D5243D9BBBA44 /* WebRTCSignalMapper.swift */; };
+		79D8F1AE9DC9B0C3187E4FAB /* ScreenFrameStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = B9575D8521A14BF2A789D7C3 /* ScreenFrameStore.swift */; };
 		7F6FB161C2B5AC9057668B97 /* RootView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F8E2B99514BE0B7E21EB3D72 /* RootView.swift */; };
 		8BFF7ACF1440E5A758160563 /* IceConfigurationLoader.swift in Sources */ = {isa = PBXBuildFile; fileRef = 655DA5EC229EDD9B5ADE61FF /* IceConfigurationLoader.swift */; };
 		8C0EB5775A5B5F42D8B4423B /* RemoteVideoSurface.swift in Sources */ = {isa = PBXBuildFile; fileRef = 471C8BBA0DCF195708F0DF4A /* RemoteVideoSurface.swift */; };
@@ -85,6 +88,7 @@
 /* End PBXCopyFilesBuildPhase section */
 
 /* Begin PBXFileReference section */
+		0B104D0F494A0486BBF67E9B /* ScreenFrameStoreTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScreenFrameStoreTests.swift; sourceTree = "<group>"; };
 		10EE60D93F8BCFCEC776D2DC /* PointaApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PointaApp.swift; sourceTree = "<group>"; };
 		1A71D7C81A44A0121FAE8BE9 /* ScreenCaptureEncoderProfileTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScreenCaptureEncoderProfileTests.swift; sourceTree = "<group>"; };
 		26E676D30FFB6742529EACC4 /* ServerSettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ServerSettingsView.swift; sourceTree = "<group>"; };
@@ -120,6 +124,7 @@
 		AEF777A5A40B2E6F1162499E /* PointerLensGeometryTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PointerLensGeometryTests.swift; sourceTree = "<group>"; };
 		B27CD50D35CCE67173E92F2D /* HelpView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HelpView.swift; sourceTree = "<group>"; };
 		B8B04F25674642DC4B0D4747 /* Pointa.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = Pointa.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		B9575D8521A14BF2A789D7C3 /* ScreenFrameStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScreenFrameStore.swift; sourceTree = "<group>"; };
 		BECD439BA4C3A1C915630E7E /* RemoteVideoView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RemoteVideoView.swift; sourceTree = "<group>"; };
 		C5103887376EAA311B5C1F26 /* PointerLensRenderingTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PointerLensRenderingTests.swift; sourceTree = "<group>"; };
 		CC7ADB952F38DEB4ACBEBEEA /* BroadcastPickerView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BroadcastPickerView.swift; sourceTree = "<group>"; };
@@ -187,6 +192,7 @@
 				471C8BBA0DCF195708F0DF4A /* RemoteVideoSurface.swift */,
 				BECD439BA4C3A1C915630E7E /* RemoteVideoView.swift */,
 				F44FC5E8FE88550CFD12F312 /* ReplayKitFrameReceiver.swift */,
+				B9575D8521A14BF2A789D7C3 /* ScreenFrameStore.swift */,
 				D5618FC7C4088EEA86E88DFE /* SessionCallView.swift */,
 			);
 			path = Session;
@@ -224,6 +230,7 @@
 				5A393CA7B5DB15BE3E9A1853 /* ProtocolMessagesTests.swift */,
 				EEAD7A79092ADC88F7A56032 /* RoomInviteTests.swift */,
 				1A71D7C81A44A0121FAE8BE9 /* ScreenCaptureEncoderProfileTests.swift */,
+				0B104D0F494A0486BBF67E9B /* ScreenFrameStoreTests.swift */,
 				D0AFC3656782D1D4BD083F73 /* ServerConfigurationTests.swift */,
 				F9781B9E2EBE531053E0A4B3 /* WebRTCSignalMapperTests.swift */,
 			);
@@ -475,6 +482,7 @@
 				A230D44BF0045D1DCA13209D /* ProtocolMessagesTests.swift in Sources */,
 				B0322B733647E61A97014499 /* RoomInviteTests.swift in Sources */,
 				21E4AD943B3722FD148581A0 /* ScreenCaptureEncoderProfileTests.swift in Sources */,
+				2F31A4C75F71D96A388ABA88 /* ScreenFrameStoreTests.swift in Sources */,
 				9BAD0F63C9305B685266BB72 /* ServerConfigurationTests.swift in Sources */,
 				DBE316164E58FFB95616CFB8 /* WebRTCSignalMapperTests.swift in Sources */,
 			);
@@ -486,6 +494,7 @@
 			files = (
 				652AB7AAC595E1DB4B109279 /* BroadcastStopSignal.swift in Sources */,
 				4DC05792F3F7936BD4A62958 /* SampleHandler.swift in Sources */,
+				79D8F1AE9DC9B0C3187E4FAB /* ScreenFrameStore.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -512,6 +521,7 @@
 				F8234E420EE9ED729690A0BE /* RoomInvite.swift in Sources */,
 				7F6FB161C2B5AC9057668B97 /* RootView.swift in Sources */,
 				D1DE737932939C39640C2043 /* ScreenCaptureEncoderProfile.swift in Sources */,
+				0E4D7880B9E1BD74A1EA68C4 /* ScreenFrameStore.swift in Sources */,
 				197A932CCCC253364EB99D06 /* ServerConfiguration.swift in Sources */,
 				BC9900341967905B9ED6171C /* ServerSettingsView.swift in Sources */,
 				351930DAB4D13AEA7A6B3AFB /* SessionCallView.swift in Sources */,

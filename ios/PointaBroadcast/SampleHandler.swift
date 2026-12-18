@@ -8,12 +8,14 @@ final class SampleHandler: RPBroadcastSampleHandler {
     ])
     private var lastFrameTimestamp: CFTimeInterval = 0
     private let stopSignal = BroadcastStopSignal()
+    private let frameStore = ScreenFrameStore()
     private var observingStop = false
     private var finished = false
 
     override func broadcastStarted(withSetupInfo setupInfo: [String: NSObject]?) {
         super.broadcastStarted(withSetupInfo: setupInfo)
         stopSignal.beginBroadcast()
+        frameStore.delete()
         CFNotificationCenterAddObserver(
             CFNotificationCenterGetDarwinNotifyCenter(),
             Unmanaged.passUnretained(self).toOpaque(),
@@ -36,11 +38,13 @@ final class SampleHandler: RPBroadcastSampleHandler {
     }
 
     override func broadcastFinished() {
+        frameStore.delete()
         removeStopObserver()
         super.broadcastFinished()
     }
 
     deinit {
+        frameStore.delete()
         removeStopObserver()
     }
 
@@ -50,6 +54,9 @@ final class SampleHandler: RPBroadcastSampleHandler {
     ) {
         if stopSignal.isStopRequested {
             finishForAppRequest()
+            return
+        }
+        guard !finished else {
             return
         }
         guard sampleBufferType == .video,
@@ -82,19 +89,8 @@ final class SampleHandler: RPBroadcastSampleHandler {
         ) else {
             return
         }
-        guard let container = FileManager.default.containerURL(
-            forSecurityApplicationGroupIdentifier: appGroupIdentifier
-        ) else {
-            return
-        }
-        do {
-            try data.write(
-                to: container.appendingPathComponent("pointa-screen-frame.jpg"),
-                options: .atomic
-            )
-        } catch {
-            // Keep the broadcast alive; the containing app may retry on the next frame.
-        }
+        // Keep the broadcast alive when a write fails; the containing app may retry on the next frame.
+        frameStore.write(data)
     }
 
     private var appGroupIdentifier: String {
@@ -106,6 +102,7 @@ final class SampleHandler: RPBroadcastSampleHandler {
             return
         }
         finished = true
+        frameStore.delete()
         removeStopObserver()
         finishBroadcastWithError(
             NSError(
