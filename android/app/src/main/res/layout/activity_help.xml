@@ -17,8 +17,8 @@
 
         <Button
             android:id="@+id/btnHelpBack"
-            android:layout_width="44dp"
-            android:layout_height="44dp"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
             android:background="?android:attr/selectableItemBackgroundBorderless"
             android:minWidth="0dp"
             android:text="‹"
