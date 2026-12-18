@@ -241,6 +241,9 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="10dp"
             android:layout_gravity="center_horizontal"
+            android:drawableStart="@drawable/ic_shield"
+            android:drawableTint="@color/muted"
+            android:drawablePadding="4dp"
             android:text="只指不控 · 不录像"
             android:textColor="@color/muted"
             android:textSize="13sp" />
