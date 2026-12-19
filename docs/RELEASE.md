@@ -3,6 +3,17 @@
 The official Android APK and unsigned HarmonyOS HAP are built by
 `.github/workflows/release.yml` when a version tag is pushed.
 
+## Release branch policy
+
+`main` is the release branch and the only source of official releases. `dev`
+is the integration branch: changes reach `main` only after review and green
+CI. A release tag must point at a commit that is reachable from `main`; the
+workflow rejects tags that are not ancestors of `main`.
+
+`v1.0.2` was tagged on `dev` before this guard existed. That tag, its GitHub
+Release, and earlier published tags stay where they are; the guard applies to
+new tags only. Never move or re-point an already published tag.
+
 ## Version source
 
 The tag must match `versionName` in both Android and HarmonyOS app metadata:
@@ -60,7 +71,7 @@ To create a draft on another track:
 fastlane android play_upload track:production release_status:draft
 ```
 
-The TestFlight lane is defined for the future native iOS project:
+The TestFlight lane targets the native iOS app (`ios/Pointa.xcodeproj`):
 
 ```bash
 fastlane ios beta
@@ -69,20 +80,25 @@ fastlane ios beta
 ## Publish a release
 
 1. Update Android and HarmonyOS `versionCode`/`versionName`, the iOS marketing
-   version, and the matching section in `CHANGELOG.md`.
-2. Run the Android and HarmonyOS tests and builds locally.
-3. Commit and push `main`.
-4. Create and push an annotated tag:
+   version, and the matching section in `CHANGELOG.md` on `dev`.
+2. Run the Android and HarmonyOS tests and builds locally; wait for green CI.
+3. Open a pull request from `dev` to `main`, get review, and merge it. Never
+   force-push `main`.
+4. On `main`, create and push an annotated tag:
 
 ```bash
 git tag -a v0.9.2 -m "pointa v0.9.2"
 git push origin v0.9.2
 ```
 
-The workflow verifies the tag, builds the official APK and HarmonyOS HAP with
+The workflow first checks that the tagged commit is reachable from `main`, then
+verifies the tag and changelog, builds the official APK and HarmonyOS HAP with
 the `POINTAT_SERVER_URL` secret, checks that the endpoint did not leak as
 plaintext, generates SHA-256 files, and publishes both artifacts in the GitHub
-Release.
+Release. A tag created on `dev` or a feature branch is rejected.
+
+Historical note: `v1.0.2` was tagged on `dev` before this guard existed and its
+GitHub Release targets `dev`. It stays unchanged; do not move it to `main`.
 
 ## Release boundary
 
