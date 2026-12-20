@@ -12,6 +12,7 @@
 
 <p align="center">
   <a href="README.zh-CN.md">中文</a> ·
+  <a href="https://github.com/FoldingSpaceIntelligence/pointa/releases/tag/v1.0.2">Download Android APK</a> ·
   <a href="https://pointa.foldingspace.tech">Website</a> ·
   <a href="https://pointa.foldingspace.tech/brand.html">Brand</a> ·
   <a href="docs/ROADMAP.md">Roadmap</a>
@@ -33,19 +34,22 @@ Two phones, one app:
 
 | Area | Status |
 |---|---|
-| Android app | Tested end-to-end on physical devices |
+| Android app | v1.0.2 (versionCode 23) domestic APK tested end-to-end on physical devices; Chinese UI |
 | Signaling service | Node.js, tested |
 | WebRTC screen and audio | Working over public WSS and TURN |
 | Chinese | Available |
-| English app UI | In progress |
-| iOS | ReplayKit research; free China and paid overseas variants planned |
-| HarmonyOS | Signing identity and DevEco scaffold ready; screen-capture and WebRTC feasibility in progress |
-| Public Android build | Official server included; custom server optional |
+| English app UI | In progress; not in the current public APK |
+| iOS | Native Swift prototype in device validation; free China and paid overseas App Store variants not yet released (no App Store upload) |
+| HarmonyOS | Signing identity and DevEco scaffold ready; unsigned developer HAP published; screen-capture and WebRTC feasibility in progress, not yet a usable remote-help client |
+| Public Android build | v1.0.2 APK includes the official server; custom server optional; the paid Google Play global variant is not in production |
 
-The current release is `1.0.2`. GitHub Releases publish both the official
-Android APK and an unsigned HarmonyOS developer HAP. Both include the encoded
-official signaling service, so a first-time user can start without deploying
-infrastructure. Advanced users can still switch to their own server.
+The current release is [`1.0.2`](https://github.com/FoldingSpaceIntelligence/pointa/releases/tag/v1.0.2).
+The GitHub release includes the official domestic Android APK and an unsigned
+HarmonyOS developer HAP. The APK includes the encoded official signaling
+service, so a first-time user can start without deploying infrastructure;
+advanced users can still switch to their own server. The HAP is a developer
+artifact: it must be signed with a Huawei certificate and provisioning profile,
+and the HarmonyOS client is not yet usable for remote help.
 
 The source-of-truth plan for Android, iOS, HarmonyOS, market variants, and
 release identity is [docs/PLATFORMS.md](docs/PLATFORMS.md).
@@ -56,7 +60,7 @@ release identity is [docs/PLATFORMS.md](docs/PLATFORMS.md).
 - The signaling server pairs sessions and forwards WebRTC SDP/ICE messages; it does not carry screen content.
 - Screen, voice, and annotations use WebRTC. TURN is optional but usually required across mobile networks.
 - Android's system screen-sharing consent remains visible and can be ended at any time.
-- iOS cannot present a cross-app annotation layer the same way Android can. The iOS version needs a different interaction model and is not presented as complete.
+- iOS cannot present a cross-app annotation layer the same way Android can. It uses a native prototype with open defects and is not presented as complete.
 
 ## Try the interface
 
@@ -145,7 +149,7 @@ overlay annotations        WebRTC        drawing canvas
 
 ## Roadmap
 
-The next work is focused on release quality, bilingual app UI, accessibility, clearer connection states, contribution infrastructure, and an iOS proof of concept.
+The next work is focused on iOS device validation and App Store readiness, release quality, bilingual app UI, accessibility, and clearer connection states.
 
 Read [docs/ROADMAP.md](docs/ROADMAP.md) and [docs/IOS.md](docs/IOS.md).
 

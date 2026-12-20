@@ -165,7 +165,7 @@
 > The honest limits:
 >
 > – Android hides overlays above the system Settings on some devices (a platform limit)
-> – iOS needs a different interaction model; not supported
+> – iOS is still a native prototype with open defects; not on the App Store yet
 > – self-hosting a signaling server + TURN remains available for advanced users
 > – tested on physical Android devices; more vendor reports welcome
 
@@ -237,7 +237,7 @@
 > 诚实的限制：
 >
 > – 部分 Android 系统设置页会盖住悬浮层（平台限制）
-> – iOS 需要另一套交互，暂不支持
+> – iOS 原生原型仍在验证、有开放缺陷，尚未上架
 > – 高级用户可以自行部署信令 + TURN，官方包可直接使用
 > – 真机验证过，欢迎更多机型反馈
 
@@ -342,7 +342,7 @@
 
 1. **不要承诺远程控制**：产品故意不做；被问就回答「只指，不控制」。
 2. **Settings 遮挡**：部分 Android 系统设置页会盖住悬浮层；视频里避开，FAQ 里承认。
-3. **iOS**：明确「研究中」，不要暗示即将支持。
+3. **iOS**：原生原型在验证中、仍有开放缺陷，尚未上架；不要暗示即将支持。
 4. **自建门槛**：官方包可以直接使用，自建信令 + TURN 是给高级用户的可选路径；不要把它说成唯一的下载方式。
 5. **隐私/安全审查**：所有权限、服务器职责、TURN 中继要能一句话说清。
 6. **商店/备案**：中国大陆应用商店和 APP 备案是另一条线，见 `docs/STORE.md`，别混进这次发布。

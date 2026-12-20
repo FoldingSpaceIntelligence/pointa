@@ -12,6 +12,7 @@
 
 <p align="center">
   <a href="README.md">English</a> ·
+  <a href="https://github.com/FoldingSpaceIntelligence/pointa/releases/tag/v1.0.2">下载 Android APK</a> ·
   <a href="https://pointa.foldingspace.tech">官网</a> ·
   <a href="https://pointa.foldingspace.tech/brand.html">品牌规范</a> ·
   <a href="docs/ROADMAP.md">路线图</a>
@@ -32,16 +33,16 @@
 
 | 模块 | 状态 |
 |---|---|
-| Android 客户端 | 真机端到端验证通过 |
+| Android 客户端 | v1.0.2（versionCode 23）国内版 APK 真机端到端验证通过；中文界面 |
 | 6 位数字信令服务 | 已实现，测试通过 |
 | 公网 WebRTC / TURN | 已验证 |
 | 中文界面 | 已可用 |
-| 英文界面 | 整理中 |
-| iOS | ReplayKit 技术研究；国内免费版和海外付费版待实现 |
-| HarmonyOS | 签名身份和 DevEco 工程骨架已完成；录屏与 WebRTC 可行性推进中 |
-| 公开 Android 包 | 已内置官方服务，也可切换自建 |
+| 英文界面 | 整理中；当前公开 APK 尚未包含 |
+| iOS | 原生 Swift 原型，真机验证与缺陷修复中；国内免费版和海外付费版尚未上架（无 App Store 上传构建） |
+| HarmonyOS | 签名身份和 DevEco 工程骨架已完成；已发布未签名开发 HAP；录屏与 WebRTC 可行性仍在推进，尚不能用于完整远程帮助 |
+| 公开 Android 包 | v1.0.2 APK 已内置官方服务，也可切换自建；Google Play 海外付费版尚未进入正式发布 |
 
-当前版本为 `1.0.2`。GitHub Release 同时发布官方 Android APK 和未签名的 HarmonyOS 开发 HAP。两者都已内置编码后的官方信令服务，首次使用不再需要自己部署；高级用户仍然可以切换为自己的服务器。
+当前版本为 [`1.0.2`](https://github.com/FoldingSpaceIntelligence/pointa/releases/tag/v1.0.2)。GitHub Release 同时发布官方国内 Android APK 和未签名的 HarmonyOS 开发 HAP。APK 已内置编码后的官方信令服务，首次使用不再需要自己部署；高级用户仍然可以切换为自己的服务器。HAP 是开发产物，必须用华为证书和描述文件签名后才能安装到零售设备；HarmonyOS 客户端目前还不能用于完整远程帮助。
 
 Android、iOS、HarmonyOS、地区版本和发布身份的统一定义见
 [最新 PRD](docs/PRD.md) 和 [docs/PLATFORMS.md](docs/PLATFORMS.md)。
@@ -52,7 +53,7 @@ Android、iOS、HarmonyOS、地区版本和发布身份的统一定义见
 - 服务端只负责 6 位数字配对和转发 SDP/ICE，不承载屏幕内容。
 - 屏幕、语音和批注走 WebRTC；跨运营商网络通常需要 TURN。
 - Android 每次共享都会显示系统录屏授权，她可以随时结束。
-- iOS 不允许以 Android 的方式跨 App 悬浮批注，因此 iOS 需要另一套交互，目前不宣称已支持。
+- iOS 不允许以 Android 的方式跨 App 悬浮批注，因此 iOS 用指点镜替代；目前是仍有开放缺陷的原生原型，不宣称已支持。
 
 ## 打开交互原型
 
@@ -139,7 +140,7 @@ MediaProjection + 麦克风                  屏幕渲染 + 麦克风
 
 ## 路线图
 
-近期重点是发布质量、App 中英双语、无障碍、连接状态提示、开源协作基础设施，以及 iOS 可行性验证。
+近期重点是 iOS 真机验证与 App Store 上架准备、发布质量、App 中英双语、无障碍、连接状态提示和开源协作基础设施。
 
 读取 [路线图](docs/ROADMAP.md) 和 [iOS 技术路线](docs/IOS.md)。
 

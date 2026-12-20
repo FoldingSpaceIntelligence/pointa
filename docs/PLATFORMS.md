@@ -52,7 +52,7 @@ together.
 
 ```text
 android/        current Kotlin/XML client
-ios/            native Swift client, added by the iOS implementation PR
+ios/            native Swift client (in validation)
 harmony/        HarmonyOS feasibility scaffold and capture/protocol spike
 server/         signaling reference service
 website/        public project site
@@ -120,14 +120,15 @@ Release work should prioritize:
 iOS needs a different interaction model. A normal App Store app cannot draw a
 non-touchable overlay above arbitrary apps the way Android can.
 
-The first milestone is a ReplayKit Broadcast Upload Extension spike. It must
-prove screen delivery, voice, understandable guidance while the learner remains
-in another app, and acceptable battery/latency behavior. Do not claim parity
-before those checks pass.
+A native Swift prototype now exists (see `ios/README.md`), including a ReplayKit
+Broadcast Upload Extension prototype and a pointer lens. It still has open
+physical-device defects and has not passed App Store validation. Do not claim
+parity before those checks pass.
 
 The two iOS listings share source and the company distribution certificate but
 need separate App IDs, provisioning profiles, App Store Connect records, and
-regional availability.
+regional availability. As of 2026-12-11, two App Store Connect records exist;
+builds and device validation remain pending.
 
 ### HarmonyOS
 
@@ -135,7 +136,7 @@ HarmonyOS is a separate native client with the domestic package
 `com.pointa.app.hos`. The signing identity exists, but that does not imply a
 working app or approval.
 
-Before implementation, run a focused feasibility spike for:
+Before claiming store readiness, validate on HarmonyOS:
 
 - screen capture and the visible system consent model;
 - microphone capture and playback;
@@ -193,9 +194,8 @@ A platform feature is complete only when:
 ## Current sequence
 
 1. Stabilize the shared contract and Android behavior.
-2. Complete the iOS ReplayKit spike with an external iOS contributor.
-3. Split Android domestic and global build variants when store work begins.
+2. Validate the iOS native prototype on physical devices, fix its launch blockers, and prepare the two App Store submissions.
+3. Validate the Android domestic and Google Play variants, APP filing, and the first store listings.
 4. Run the HarmonyOS capture and WebRTC feasibility spike in the native scaffold.
-5. Add platform code ownership and CI jobs as each real directory lands.
+5. Maintain platform CI jobs and add code ownership when maintainers are ready.
 6. Evaluate shared non-UI code only after duplication is measured.
-

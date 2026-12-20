@@ -2,7 +2,9 @@
 
 This roadmap separates shipped work from planned work. Dates are intentions, not release promises.
 
-## Now: Android 0.10 release quality
+> **Status note (2026-12-20):** the latest release is v1.0.2, and the v1.0.2 tag predates the `main` release-branch policy. For current state see README.md, ios/README.md, and the open GitHub issues.
+
+## Now: Android release quality
 
 - [x] Android screen sharing, voice, pointing, and three-second marks.
 - [x] Six-digit pairing and self-hosted signaling service.
@@ -13,7 +15,7 @@ This roadmap separates shipped work from planned work. Dates are intentions, not
 - [ ] Collect physical-device reports across Xiaomi, OPPO, vivo, Honor, Huawei, Samsung, and Google devices.
 - [ ] Add a short first-run explanation for overlay permission and Android's system screen-sharing consent.
 
-## Next: v0.10 bilingual and accessibility
+## Next: bilingual and accessibility
 
 - [ ] Move Android user-facing text into string resources.
 - [ ] Add complete English and Simplified Chinese app resources.
@@ -23,7 +25,7 @@ This roadmap separates shipped work from planned work. Dates are intentions, not
 - [ ] Add a vendor-specific troubleshooting page without cluttering the two main flows.
 - [ ] Publish a privacy note that explains what the signaling server and TURN relay can see.
 
-## Next: v1.0 trustworthy public release
+## Next: trustworthy public release
 
 - [ ] Verify the official APK build is reproducible from a clean environment.
 - [ ] Add a proper release signing process and checksum.
@@ -34,14 +36,16 @@ This roadmap separates shipped work from planned work. Dates are intentions, not
 - [ ] Document incident response and minimum server hardening.
 - [ ] Decide whether anonymous usage metrics are ever appropriate. The default remains none.
 
-## Research: iOS editions
+## In progress: iOS editions
 
-- [ ] Build a ReplayKit Broadcast Upload Extension proof of concept.
+- [x] Build a ReplayKit Broadcast Upload Extension proof of concept.
 - [ ] Test whether the helper can inspect a shared screen while the learner stays in a target app.
 - [ ] Design a voice-first and pointer-first interaction that respects iOS platform limits.
 - [x] Decide on two iOS products: free `指点一下` in mainland China and paid-up-front `pointa` overseas.
-- [ ] Implement separate build configurations for `com.pointa.app.cn` and `com.pointa.app.global`.
-- [ ] Prepare separate regional App Store Connect records and provisioning profiles.
+- [x] Implement separate build configurations for `com.pointa.app.cn` and `com.pointa.app.global`.
+- [x] Prepare separate regional App Store Connect records (as of 2026-12-11; no builds uploaded yet).
+- [ ] Prepare provisioning profiles and upload builds for both App Store Connect records.
+- [ ] Resolve the open iOS launch blockers tracked in GitHub issues #13, #17, #19, #21, and #22.
 - [ ] Validate App Review requirements, privacy disclosures, and broadcast-extension behavior.
 
 See [IOS.md](IOS.md) for technical constraints.
