@@ -15,7 +15,7 @@ boundaries live in [Platform strategy](docs/PLATFORMS.md).
 - Improve Chinese or English product copy.
 - Audit accessibility, touch targets, font scaling, or privacy language.
 - Improve signaling tests, protocol compatibility, or self-hosting docs.
-- Build an iOS ReplayKit spike without claiming feature parity.
+- Work on the native iOS client and its physical-device validation without claiming App Store availability.
 - Investigate HarmonyOS capture, permissions, and WebRTC support.
 
 ## Before opening an issue
@@ -58,12 +58,14 @@ Then open `http://127.0.0.1:4173/`.
 
 ### iOS and HarmonyOS
 
-The `ios/` directory is still a planning placeholder. `harmony/` now contains a
-DevEco project scaffold, tested signaling protocol logic, and a local screen
-capture probe, but it is not a usable remote-help client yet. The next
-contribution must include physical-device evidence in a draft pull request
-against `dev`. Follow the platform plans in [PLATFORMS.md](docs/PLATFORMS.md),
-[HARMONY.md](docs/HARMONY.md), and the platform readmes.
+The `ios/` directory contains a native Swift prototype (ReplayKit, voice, and a
+pointer lens) that is still in physical-device validation and is not on the App
+Store. `harmony/` contains a DevEco project scaffold, tested signaling protocol
+logic, and a local screen-capture probe, but it is not a usable remote-help
+client yet. Contributions must include physical-device evidence in a draft pull
+request against `dev`. Follow the platform plans in
+[PLATFORMS.md](docs/PLATFORMS.md), [HARMONY.md](docs/HARMONY.md), and the
+platform readmes.
 
 ## Branch and pull-request flow
 
@@ -99,8 +101,8 @@ bar.
 
 pointa intentionally avoids remote control. Do not add accessibility-service
 tapping, automated input injection, invisible recording, or account-based
-cloud history without a public design discussion. Do not describe planned iOS
-or HarmonyOS work as shipped.
+cloud history without a public design discussion. Do not describe in-validation
+iOS or feasibility-stage HarmonyOS work as shipped.
 
 ## License
 
