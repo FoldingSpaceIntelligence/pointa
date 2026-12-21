@@ -1,6 +1,6 @@
 <p align="center">
-  <a href="https://pointa.foldingspace.tech/brand.html">
-    <img src="website/assets/og-launch.png" width="100%" alt="指点一下 pointa: an open-source Android remote-guidance tool">
+  <a href="docs/media/pointa-en.mp4?raw=true">
+    <img src="docs/media/pointa-en.jpg" width="100%" alt="Watch pointa in 30 seconds: a circle around Font size appears on both phones">
   </a>
 </p>
 
@@ -9,6 +9,10 @@
 <p align="center"><strong>English brand: pointa · 中文品牌：指点一下</strong></p>
 
 <p align="center">An open-source Android remote-guidance tool that lets you see a family member's screen and point directly to the next step.</p>
+
+<p align="center"><a href="docs/media/pointa-en.mp4?raw=true"><strong>▶ Watch the 30-second demo</strong></a> · <a href="docs/media/pointa-zh.mp4?raw=true">中文版</a></p>
+
+<p align="center"><em>Animated demo with an English mockup. The current Android app UI is in Chinese; iOS is still in validation.</em></p>
 
 <p align="center">
   <a href="README.zh-CN.md">中文</a> ·

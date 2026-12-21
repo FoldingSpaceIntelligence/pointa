@@ -1,6 +1,6 @@
 <p align="center">
-  <a href="https://pointa.foldingspace.tech/brand.html">
-    <img src="website/assets/og-launch.png" width="100%" alt="指点一下 pointa: 开源 Android 远程指点工具">
+  <a href="docs/media/pointa-zh.mp4?raw=true">
+    <img src="docs/media/pointa-zh.jpg" width="100%" alt="观看 30 秒演示：圈出字体大小，两台手机同时看见标记">
   </a>
 </p>
 
@@ -9,6 +9,10 @@
 <p align="center"><strong>中文品牌：指点一下 · English brand: pointa</strong></p>
 
 <p align="center">一个开源的 Android 远程指点工具：看见家人的屏幕，直接指给她看。</p>
+
+<p align="center"><a href="docs/media/pointa-zh.mp4?raw=true"><strong>▶ 观看 30 秒演示</strong></a> · <a href="docs/media/pointa-en.mp4?raw=true">English</a></p>
+
+<p align="center"><em>英文演示使用英文示意界面；当前 Android 应用界面为中文，iOS 仍在验证中。</em></p>
 
 <p align="center">
   <a href="README.md">English</a> ·
