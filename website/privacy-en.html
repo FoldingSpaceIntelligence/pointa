@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f3eee2">
+  <meta name="description" content="pointa website privacy policy v1.0: who we are, what information we process, and your rights.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Privacy Policy · pointa">
+  <meta property="og:description" content="pointa website privacy policy v1.0: who we are, what information we process, and your rights.">
+  <meta property="og:url" content="https://pointa.foldingspace.tech/privacy-en.html">
+  <link rel="icon" href="assets/favicon.svg?v=20261221-privacy" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css?v=20261221-privacy">
+  <link rel="stylesheet" href="privacy.css?v=20261221-privacy">
+  <title>Privacy Policy · pointa</title>
+</head>
+<body class="privacy-page">
+  <header class="press-header">
+    <a class="brand" href="index.html" aria-label="pointa home">
+      <img class="brand-mark" src="assets/logo-mark.svg" width="36" height="36" alt="">
+      <span class="brand-name">指<span class="brand-point">点</span>一下 <b class="brand-latin">poin<em>t</em>a</b></span>
+    </a>
+    <div class="privacy-top-actions">
+      <a href="privacy.html" hreflang="zh-CN" lang="zh-CN">中文</a>
+      <a class="press-back" href="index.html">← Back to website</a>
+    </div>
+  </header>
+  <main class="privacy-main">
+    <article class="privacy-document">
+<h1>pointa Privacy Policy</h1>
+<p><strong>Version: v1.0</strong><br>
+<strong>Effective date: 【Replace at launch with YYYY-MM-DD】</strong><br>
+<strong>Last updated: 【Replace at launch with YYYY-MM-DD, same day as the effective date】</strong></p>
+<p>pointa ("the App", "we", "us") is an open-source remote helping tool: a learner shares their screen with a family member or friend in a live session. The helper can see the screen, talk by voice, and point at things by drawing temporary marks that fade after about three seconds. <strong>We only point — we never control.</strong> We do not remotely control the device, do not record video, do not keep a screen history, and do not require an account.</p>
+<p>Please read this policy before using the App. By using the App you acknowledge this policy.</p>
+<h2>1. Who we are</h2>
+<ul><li>Operator: 空间折叠智能（深圳）有限公司 (registered legal name in Chinese; the Chinese name prevails)</li><li>Address: North side, 19-003, Tianlong Mobile Headquarters Building, Tongfa South Road, Xili Community, Xili Subdistrict, Nanshan District, Shenzhen, Guangdong, China (English rendering; the registered Chinese address prevails: 深圳市南山区西丽街道西丽社区同发南路天珑移动总部大厦北侧 19-003)</li><li>Contact email: contact@foldingspace.tech</li><li>Data protection contact: contact@foldingspace.tech</li></ul>
+<h2>2. Our boundaries</h2>
+<ol><li><strong>No remote control.</strong> We do not request accessibility-control access, do not inject taps, swipes, or text, and do not operate the other person's device.</li><li><strong>No recording, no screen history.</strong> Screen content is transmitted only for the live session you explicitly authorise. The App does not create recordings, does not store a screen history, and provides no replay. On Android, frames are not written to disk. The iOS editions are still in validation and not yet released; their screen-frame handling is described in §3 and will be updated on this page to reflect the shipped behaviour before release.</li><li><strong>No account.</strong> No sign-up or login; we do not collect your phone number, email address, or contacts.</li><li><strong>No unrelated content.</strong> Where the Android overlay permission is used, it is only to draw the helper's pointer marks on the learner's screen — not to read other apps.</li><li><strong>No third-party analytics, advertising, or crash-reporting SDKs in the current version.</strong></li></ol>
+<h2>3. Information we process and when</h2>
+<p>The core functions rely on the permissions below. Each permission is requested or authorised at the moment of use. You can turn permissions off in system settings at any time; refusing a permission may make the related function unavailable.</p>
+<div class="privacy-table-wrap"><table><thead><tr><th>Function / moment</th><th>Information involved</th><th>Permission / consent</th><th>Purpose</th><th>Retained?</th></tr></thead><tbody><tr><td>Connecting a session</td><td>Network information needed to establish a connection (network state, IP address, ports); 6-digit room code; SDP/ICE connection negotiation data</td><td>Internet access</td><td>Pair the two devices and establish a WebRTC session</td><td>Room code and connection state exist in memory only for the session and are deleted when the session ends or times out; the official signalling/TURN service keeps no access logs</td></tr><tr><td>Sharing the screen (learner taps "I need help")</td><td>The screen content visible at that time</td><td>Each time through the system screen-capture / screen-broadcast consent; you can stop at any time</td><td>Show the screen to the other participant in this session in real time</td><td><strong>Not recorded, no history, no replay.</strong> On Android frames are not written to disk. The iOS editions are still in validation and not yet released; their latest-frame handoff and end-of-sharing cleanup will be described here according to the shipped behaviour before release.</td></tr><tr><td>Voice</td><td>Microphone audio</td><td>Microphone permission (Android, requested when the learner starts sharing) / the system prompt (iOS)</td><td>Real-time voice between the two participants</td><td>Not recorded, not stored</td></tr><tr><td>Pointer marks</td><td>Normalised coordinates and display state of the helper's marks</td><td>Overlay permission (Android only; requested before sharing)</td><td>Show a temporary circle/line/dot so the learner sees where to tap; disappears after about 3 seconds</td><td>Not stored</td></tr><tr><td>Ongoing-session notice</td><td>No personal data; locally generated notification (Android 13+)</td><td>Notification permission (Android)</td><td>Show that screen sharing / the call is running and let you stop it</td><td>Not stored</td></tr><tr><td>Audio routing (Android)</td><td>No personal data</td><td>Modify audio settings (install-time)</td><td>Switch speaker/earpiece so both people can hear</td><td>Not stored</td></tr><tr><td>Custom server settings (optional)</td><td>A server address you type in yourself</td><td>—</td><td>For advanced users running a self-hosted server</td><td>Stored only in the App's private storage on this device; removed when you uninstall or clear app data</td></tr></tbody></table></div>
+<p>About network information: signalling and TURN relay services must process network addresses to connect the two devices. <strong>The official signalling and TURN relay service keeps no access logs; room pairing and connection state are held in memory only and are deleted when the session ends or times out.</strong> If you choose a third-party or self-hosted server, that operator's practices apply.</p>
+<p>About third-party components: the App uses the open-source WebRTC library locally to carry audio, video, and the data channel. It does not send usage data back to the library's maintainers. We have not integrated third-party analytics, advertising, or crash-reporting SDKs.</p>
+<h2>4. How we share information</h2>
+<p>We do not sell your personal information. Information is transmitted only as necessary for the live session:</p>
+<ol><li><strong>The other participant.</strong> When you start screen sharing and pair successfully, the other participant can see your screen, hear your voice, and send pointer marks. Use the App only with people you trust.</li><li><strong>Communication service providers (processors).</strong> The official signalling and TURN relay service is provided by the operator, with nodes located in mainland China. It processes only the connection information described in §3, keeps no access logs, holds room pairing and connection state in memory only (deleted when the session ends or times out), and does not receive stored screen or audio content from the App.</li><li><strong>Purchases.</strong> The App is sold through the Apple App Store and Google Play. Those stores process your payment and account information under their own privacy policies; we do not receive your card or full payment details.</li><li><strong>Legal requirements.</strong> We may provide information where required by law or a competent authority; where lawful and appropriate we will tell you.</li><li><strong>No advertising sharing (current version).</strong> The current overseas paid App contains no third-party advertising SDK and does not provide your information to ad platforms.</li></ol>
+<h2>5. Storage, retention, and security</h2>
+<ul><li><strong>Not stored:</strong> audio, screen history, and pointer marks are not saved to a library, not uploaded to cloud storage, and not offered as history. Sharing stops when the session ends. The iOS editions' screen-frame handling is still in validation and will be described here according to the shipped behaviour before their release.</li><li><strong>On-device storage:</strong> on Android, only the optional custom server address (until you delete it). On iOS, the optional server configuration plus the single latest-frame handoff file described in §3, whose end-of-sharing cleanup is still pending validation.</li><li><strong>Server session data:</strong> in the current open-source code the signalling server keeps room pairing and connection state in memory only and deletes it when the session ends or times out; there is no database or file storage. <strong>The official signalling and TURN relay service keeps no access logs.</strong></li><li><strong>Security:</strong> the official service uses <code>wss://</code> for signalling, and WebRTC media is encrypted with DTLS-SRTP; each screen share requires explicit system authorisation; the overlay permission is used only to show pointer marks.</li><li><strong>Retention:</strong> except for the on-device custom server setting you enter and where law requires otherwise, we do not keep your screen or voice content.</li><li><strong>International transfers:</strong> the official TURN relay nodes are located in mainland China and the official service does not actively transfer your data out of mainland China. If you are outside mainland China and use the official service, your connection data is processed in mainland China. If you choose a third-party or self-hosted server, that server's location and practices apply. Where a transfer requires additional notice or safeguards under applicable law, we will provide them as required.</li></ul>
+<h2>6. Your rights</h2>
+<ul><li>You can <strong>stop sharing</strong> at any time in the session UI or system broadcast controls; capture and transmission stop.</li><li>You can <strong>withdraw or disable</strong> microphone, notification, overlay (Android), and local-network permissions in system settings. Refusing a permission can prevent the related function.</li><li>There is no account, so there is no account profile to access, correct, or delete, and the App keeps no screen/audio history to delete.</li><li>Depending on where you live, you may have additional rights (for example to access, correct, delete, or restrict processing of personal information, or to object). To make a request or ask a question, contact us using §1. We will respond within the period required by applicable law.</li></ul>
+<h2>7. Children</h2>
+<p>The App is intended for ordinary users who help family or friends use a phone. It is not directed to children. If you are under the age required by your jurisdiction to consent to data processing, please use the App with the involvement and consent of a parent or guardian. If we learn we processed a child's information without required consent, we will delete it as required by law.</p>
+<h2>8. Changes to this policy</h2>
+<p>We may update this policy for operational or legal reasons. We will post the updated version on this website and indicate material changes before they take effect. Where required, we will ask for your consent again.</p>
+<h2>9. Contact</h2>
+<p>Questions, requests, or complaints about this policy or our processing: contact@foldingspace.tech.</p>
+    </article>
+  </main>
+  <footer class="press-footer">
+    <p>pointa · 指点一下 · MIT License</p>
+    <div>
+      <a href="index.html">Website</a>
+      <a href="press.html">Press kit</a>
+      <a href="brand.html">Brand</a>
+      <a href="privacy.html">中文</a>
+      <a href="https://github.com/FoldingSpaceIntelligence/pointa">GitHub</a>
+    </div>
+  </footer>
+</body>
+</html>

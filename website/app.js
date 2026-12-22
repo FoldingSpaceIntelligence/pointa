@@ -161,7 +161,8 @@ const translations = {
     starAria: "在 GitHub 上给项目一个 Star",
     shareOnX: "分享到 X",
     pressKit: "媒体资料",
-    brandGuide: "品牌规范"
+    brandGuide: "品牌规范",
+    footerPrivacy: "隐私政策"
   },
   en: {
     skipLink: "Skip to main content",
@@ -325,7 +326,8 @@ const translations = {
     starAria: "Star the project on GitHub",
     shareOnX: "Share on X",
     pressKit: "Press kit",
-    brandGuide: "Brand"
+    brandGuide: "Brand",
+    footerPrivacy: "Privacy Policy"
   }
 };
 
