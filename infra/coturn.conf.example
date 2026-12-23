@@ -15,6 +15,9 @@ max-port=65535
 # 固定账号（测试用；生产建议 TURN REST API 临时凭据）
 user=pointat:CHANGE_ME_STRONG_PASSWORD
 
-# 日志
-log-file=stdout
+# 日志：官方服务口径为不留存 TURN 访问日志（见 docs/PRIVACY-LOGGING.md）。
+# 丢弃到 /dev/null 并关闭 stdout；如确需排障，仅在获授权的临时窗口开启，
+# 排障结束立即恢复，并记录保留目的与时长。
+log-file=/dev/null
 simple-log
+no-stdout-log

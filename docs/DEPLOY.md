@@ -50,12 +50,12 @@ curl https://signal.example.com/ice
 # 应包含 stun:signal.example.com:3478 和 turn:signal.example.com:3478
 ```
 
-TURN 日志：
+TURN 验证（默认不留存 TURN 访问日志）：
 
-```bash
-docker compose -f docker-compose.public.yml logs -f coturn
-# 出现 session ... allocation / relay 即生效
-```
+coturn 配置为 `--log-file=/dev/null --simple-log --no-stdout-log`（不保留 TURN 访问日志），
+不再通过 `docker logs` 判断是否生效。请用两台手机按 [§5 公网验证](#5-公网验证) 实际走通跨网会话；
+`/ice` 返回 TURN 地址且跨网会话成功即 TURN 生效。如排障确需日志，须经运营负责人授权，
+临时改回 `--log-file=stdout --simple-log` 并记录保留目的/时长，排障后立即恢复。
 
 ## 2. 打包
 
@@ -114,7 +114,7 @@ export POINTAT_SERVER_URL='wss://<你的信令域名>'
 1. 两台手机装同一个包
 2. 一台切 4G，一台家里 WiFi
 3. 走「我不会 / 我来教」，看屏幕/声音/画笔
-4. coturn 日志出现 relay 分配 = TURN 生效
+4. 跨网会话两端画面/声音/圈画正常 = TURN 生效（默认不保留 coturn 访问日志；不要依赖 `docker logs`）
 5. 连不上排查：
    - `/ice` 有没有 TURN
    - 安全组/ufw 是否放行 3478、49160-49200
