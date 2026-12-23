@@ -235,6 +235,22 @@
                 android:textColor="@color/on_dark"
                 android:textSize="13sp" />
 
+            <Button
+                android:id="@+id/btnPrivacyPolicy"
+                android:layout_width="wrap_content"
+                android:layout_height="48dp"
+                android:layout_gravity="center_horizontal"
+                android:layout_marginTop="14dp"
+                android:background="@drawable/bg_copy"
+                android:minWidth="0dp"
+                android:paddingStart="18dp"
+                android:paddingEnd="18dp"
+                android:text="@string/help_privacy_link"
+                android:textAllCaps="false"
+                android:textColor="@color/ink"
+                android:textSize="14sp"
+                android:textStyle="bold" />
+
             <TextView
                 android:id="@+id/tvFilingNumber"
                 android:layout_width="match_parent"

@@ -8,6 +8,9 @@
     <string name="filing_number">粤ICP备2026013551号-7A</string>
     <string name="filing_url">https://beian.miit.gov.cn</string>
     <string name="toast_filing_no_browser">没有找到可用的浏览器，请手动打开 beian.miit.gov.cn 查看备案信息</string>
+    <string name="help_privacy_link">隐私与权限说明</string>
+    <string name="privacy_policy_url">https://pointa.foldingspace.tech/privacy.html</string>
+    <string name="toast_privacy_no_browser">没有找到可用的浏览器，请手动打开隐私政策页面</string>
 
     <!-- Home -->
     <string name="home_tagline">教爸妈用手机，\n别再喊「点上面那个」</string>

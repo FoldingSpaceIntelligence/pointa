@@ -5,6 +5,9 @@
     <string name="app_name">pointa</string>
     <string name="action_back">Back</string>
     <string name="action_backspace">Backspace</string>
+    <string name="help_privacy_link">Privacy &amp; permissions</string>
+    <string name="privacy_policy_url">https://pointa.foldingspace.tech/privacy-en.html</string>
+    <string name="toast_privacy_no_browser">No browser available. Please open the privacy policy page manually.</string>
 
     <!-- Home -->
     <string name="home_tagline">Teaching your parents tech,\nwithout “no, the other one.”</string>

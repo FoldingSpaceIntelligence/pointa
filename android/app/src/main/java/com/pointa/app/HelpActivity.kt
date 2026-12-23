@@ -15,6 +15,7 @@ class HelpActivity : Activity() {
         setContentView(R.layout.activity_help)
         Ui.creamBars(this)
         findViewById<View>(R.id.btnHelpBack).setOnClickListener { finish() }
+        findViewById<View>(R.id.btnPrivacyPolicy).setOnClickListener { openPrivacyPolicy() }
 
         val filingNumber = findViewById<TextView>(R.id.tvFilingNumber)
         if (BuildConfig.FLAVOR == "domestic") {
@@ -28,6 +29,14 @@ class HelpActivity : Activity() {
             startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(getString(R.string.filing_url))))
         } catch (error: ActivityNotFoundException) {
             Toast.makeText(this, R.string.toast_filing_no_browser, Toast.LENGTH_SHORT).show()
+        }
+    }
+
+    private fun openPrivacyPolicy() {
+        try {
+            startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(getString(R.string.privacy_policy_url))))
+        } catch (error: ActivityNotFoundException) {
+            Toast.makeText(this, R.string.toast_privacy_no_browser, Toast.LENGTH_SHORT).show()
         }
     }
 }
