@@ -2,6 +2,17 @@
 
 All notable public changes are recorded here. The project follows semantic versioning once a stable release exists.
 
+## [1.0.3] - 2026-12-23
+
+### Changed
+
+- Android, iOS, and HarmonyOS now share version name `1.0.3` and build number `24`.
+
+### Added
+
+- Android: refreshed the Chinese interface with the Phase 1A design tokens and priority screen updates (#29).
+- Android: the domestic help page now shows the app filing number `粤ICP备2026013551号-7A` and links to https://beian.miit.gov.cn (#44).
+
 ## [1.0.2] - 2026-12-13
 
 ### Changed
