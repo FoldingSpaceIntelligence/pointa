@@ -15,16 +15,17 @@
         android:gravity="center_vertical"
         android:orientation="horizontal">
 
-        <Button
+        <ImageView
             android:id="@+id/btnHelpBack"
             android:layout_width="48dp"
             android:layout_height="48dp"
+            android:padding="12dp"
+            android:src="@drawable/ic_back"
+            android:tint="@color/ink"
+            android:contentDescription="@string/action_back"
             android:background="?android:attr/selectableItemBackgroundBorderless"
-            android:minWidth="0dp"
-            android:text="‹"
-            android:textAllCaps="false"
-            android:textColor="@color/ink"
-            android:textSize="28sp" />
+            android:clickable="true"
+            android:focusable="true" />
 
         <TextView
             android:layout_width="wrap_content"
@@ -32,7 +33,7 @@
             android:layout_marginStart="8dp"
             android:text="指点一下怎么用的"
             android:textColor="@color/ink"
-            android:textSize="24sp"
+            android:textSize="28sp"
             android:textStyle="bold" />
     </LinearLayout>
 
@@ -56,148 +57,183 @@
                 android:padding="14dp"
                 android:text="开始前：学习端先允许屏幕共享和麦克风；Android 还需要通知和悬浮窗。"
                 android:textColor="@color/muted"
-                android:textSize="12sp" />
+                android:textSize="13sp" />
 
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="18dp"
-                android:gravity="center_vertical"
-                android:orientation="horizontal">
+                android:layout_marginTop="12dp"
+                android:background="@drawable/bg_step_card"
+                android:orientation="horizontal"
+                android:paddingStart="14dp"
+                android:paddingTop="13dp"
+                android:paddingEnd="14dp"
+                android:paddingBottom="13dp">
 
-                <ImageView
-                    android:layout_width="92dp"
-                    android:layout_height="200dp"
-                    android:background="@drawable/bg_help_shot"
-                    android:clipToOutline="true"
-                    android:scaleType="centerCrop"
-                    android:src="@drawable/help_home"
-                    android:contentDescription="选择我不会页面截图" />
+                <TextView
+                    android:layout_width="30dp"
+                    android:layout_height="30dp"
+                    android:background="@drawable/bg_step_number"
+                    android:gravity="center"
+                    android:text="1"
+                    android:textColor="@color/white"
+                    android:textSize="16sp"
+                    android:textStyle="bold" />
 
                 <LinearLayout
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
-                    android:layout_marginStart="16dp"
+                    android:layout_marginStart="12dp"
                     android:layout_weight="1"
                     android:orientation="vertical">
 
                     <TextView
                         style="@style/HelpSectionTitle"
                         android:layout_marginTop="0dp"
-                        android:text="1. 点“我不会”" />
+                        android:text="点「我不会」" />
+
                     <TextView
                         style="@style/HelpSectionBody"
-                        android:text="需要帮助的人点绿色卡片，接下来会打开系统屏幕共享。" />
+                        android:layout_marginTop="5dp"
+                        android:text="需要帮助的人点绿色卡片，按系统提示允许共享屏幕。" />
                 </LinearLayout>
             </LinearLayout>
 
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="18dp"
-                android:gravity="center_vertical"
-                android:orientation="horizontal">
+                android:layout_marginTop="12dp"
+                android:background="@drawable/bg_step_card"
+                android:orientation="horizontal"
+                android:paddingStart="14dp"
+                android:paddingTop="13dp"
+                android:paddingEnd="14dp"
+                android:paddingBottom="13dp">
 
-                <ImageView
-                    android:layout_width="92dp"
-                    android:layout_height="200dp"
-                    android:background="@drawable/bg_help_shot"
-                    android:clipToOutline="true"
-                    android:scaleType="centerCrop"
-                    android:src="@drawable/help_room"
-                    android:contentDescription="房间号页面截图" />
+                <TextView
+                    android:layout_width="30dp"
+                    android:layout_height="30dp"
+                    android:background="@drawable/bg_step_number"
+                    android:gravity="center"
+                    android:text="2"
+                    android:textColor="@color/white"
+                    android:textSize="16sp"
+                    android:textStyle="bold" />
 
                 <LinearLayout
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
-                    android:layout_marginStart="16dp"
+                    android:layout_marginStart="12dp"
                     android:layout_weight="1"
                     android:orientation="vertical">
 
                     <TextView
                         style="@style/HelpSectionTitle"
                         android:layout_marginTop="0dp"
-                        android:text="2. 把房间号发给家人" />
+                        android:text="把房间号发给家人" />
+
                     <TextView
                         style="@style/HelpSectionBody"
-                        android:text="系统开始共享后，复制或分享这 6 位数字。页面会一直显示当前房间号。" />
+                        android:layout_marginTop="5dp"
+                        android:text="复制或分享这 6 位数字。页面会一直显示当前房间号。" />
                 </LinearLayout>
             </LinearLayout>
 
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="18dp"
-                android:gravity="center_vertical"
-                android:orientation="horizontal">
+                android:layout_marginTop="12dp"
+                android:background="@drawable/bg_step_card"
+                android:orientation="horizontal"
+                android:paddingStart="14dp"
+                android:paddingTop="13dp"
+                android:paddingEnd="14dp"
+                android:paddingBottom="13dp">
 
-                <ImageView
-                    android:layout_width="92dp"
-                    android:layout_height="200dp"
-                    android:background="@drawable/bg_help_shot"
-                    android:clipToOutline="true"
-                    android:scaleType="centerCrop"
-                    android:src="@drawable/help_teacher"
-                    android:contentDescription="输入房间号页面截图" />
+                <TextView
+                    android:layout_width="30dp"
+                    android:layout_height="30dp"
+                    android:background="@drawable/bg_step_number"
+                    android:gravity="center"
+                    android:text="3"
+                    android:textColor="@color/white"
+                    android:textSize="16sp"
+                    android:textStyle="bold" />
 
                 <LinearLayout
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
-                    android:layout_marginStart="16dp"
+                    android:layout_marginStart="12dp"
                     android:layout_weight="1"
                     android:orientation="vertical">
 
                     <TextView
                         style="@style/HelpSectionTitle"
                         android:layout_marginTop="0dp"
-                        android:text="3. 家人输入房间号" />
+                        android:text="家人输入房间号" />
+
                     <TextView
                         style="@style/HelpSectionBody"
-                        android:text="教学端点“我来教”，输入 6 位数字，输满后会自动连接。" />
+                        android:layout_marginTop="5dp"
+                        android:text="教学端点「我来教」，输入 6 位数字，输满后会自动连接。" />
                 </LinearLayout>
             </LinearLayout>
 
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="18dp"
-                android:gravity="center_vertical"
-                android:orientation="horizontal">
+                android:layout_marginTop="12dp"
+                android:background="@drawable/bg_step_card"
+                android:orientation="horizontal"
+                android:paddingStart="14dp"
+                android:paddingTop="13dp"
+                android:paddingEnd="14dp"
+                android:paddingBottom="13dp">
 
-                <ImageView
-                    android:layout_width="92dp"
-                    android:layout_height="200dp"
-                    android:background="@drawable/bg_help_shot"
-                    android:clipToOutline="true"
-                    android:scaleType="centerCrop"
-                    android:src="@drawable/help_pointer"
-                    android:contentDescription="指点圈画页面截图" />
+                <TextView
+                    android:layout_width="30dp"
+                    android:layout_height="30dp"
+                    android:background="@drawable/bg_step_number"
+                    android:gravity="center"
+                    android:text="4"
+                    android:textColor="@color/white"
+                    android:textSize="16sp"
+                    android:textStyle="bold" />
 
                 <LinearLayout
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
-                    android:layout_marginStart="16dp"
+                    android:layout_marginStart="12dp"
                     android:layout_weight="1"
                     android:orientation="vertical">
 
                     <TextView
                         style="@style/HelpSectionTitle"
                         android:layout_marginTop="0dp"
-                        android:text="4. 看屏幕，跟着红圈操作" />
+                        android:text="看屏幕，跟着红圈操作" />
+
                     <TextView
                         style="@style/HelpSectionBody"
+                        android:layout_marginTop="5dp"
                         android:text="教学端可以圈画或点按。红色痕迹约 3 秒后消失，只指不控。" />
                 </LinearLayout>
             </LinearLayout>
 
             <TextView
+                android:id="@+id/tvHelpBoundary"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="10dp"
+                android:layout_marginTop="14dp"
+                android:background="@drawable/bg_boundary_card"
+                android:fontFamily="sans-serif-medium"
                 android:gravity="center"
+                android:paddingStart="17dp"
+                android:paddingTop="15dp"
+                android:paddingEnd="17dp"
+                android:paddingBottom="15dp"
                 android:text="只指不控 · 不录像 · 不保存屏幕历史"
-                android:textColor="@color/muted"
-                android:textSize="12sp" />
+                android:textColor="@color/on_dark"
+                android:textSize="13sp" />
 
             <TextView
                 android:id="@+id/tvFilingNumber"
