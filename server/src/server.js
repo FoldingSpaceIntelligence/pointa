@@ -117,6 +117,20 @@ export function createSignalServer({
     }
   }
 
+  function leaveWaiting(ws) {
+    for (const [id, entry] of learners) {
+      if (entry.ws === ws) {
+        clearLearner(id);
+        if (entry.pendingTeacher?.readyState === WebSocket.OPEN) {
+          send(entry.pendingTeacher, { type: "error", code: "not_found" });
+        }
+      }
+      if (entry.pendingTeacher === ws) {
+        entry.pendingTeacher = null;
+      }
+    }
+  }
+
   function createId() {
     let id;
     do {
@@ -263,6 +277,7 @@ export function createSignalServer({
         }
         case "bye":
           endSession(ws, "bye");
+          leaveWaiting(ws);
           send(ws, { type: "bye" });
           break;
         default:
