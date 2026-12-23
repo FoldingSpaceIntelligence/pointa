@@ -502,7 +502,7 @@ h1 > span {
 
 .screenshot-phone img {
   width: 100%;
-  aspect-ratio: 1280 / 2772;
+  aspect-ratio: 1080 / 1920;
   object-fit: cover;
   border-radius: 29px;
 }
