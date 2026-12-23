@@ -3,9 +3,12 @@ import XCTest
 @testable import Pointa
 
 final class HelpGuideAssetTests: XCTestCase {
-    func testHelpGuideIncludesAllFourRealScreenshots() {
+    func testLegacyHelpScreenshotsAreNotShipped() {
         for name in ["HelpHome", "HelpRoom", "HelpTeacher", "HelpPointer"] {
-            XCTAssertNotNil(UIImage(named: name), "Missing help screenshot: \(name)")
+            XCTAssertNil(
+                UIImage(named: name),
+                "Legacy help screenshot must not ship: \(name)"
+            )
         }
     }
 }
