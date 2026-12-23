@@ -3,4 +3,7 @@
     <string name="app_name">指点一下</string>
     <string name="action_back">返回</string>
     <string name="action_backspace">删除</string>
+    <string name="filing_number">粤ICP备2026013551号-7A</string>
+    <string name="filing_url">https://beian.miit.gov.cn</string>
+    <string name="toast_filing_no_browser">没有找到可用的浏览器，请手动打开 beian.miit.gov.cn 查看备案信息</string>
 </resources>
