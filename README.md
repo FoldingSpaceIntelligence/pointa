@@ -16,7 +16,7 @@
 
 <p align="center">
   <a href="README.zh-CN.md">中文</a> ·
-  <a href="https://github.com/FoldingSpaceIntelligence/pointa/releases/tag/v1.0.3">Download Android APK</a> ·
+  <a href="https://github.com/FoldingSpaceIntelligence/pointa/releases/tag/v1.0.4">Download Android APK</a> ·
   <a href="https://pointa.foldingspace.tech">Website</a> ·
   <a href="https://pointa.foldingspace.tech/brand.html">Brand</a> ·
   <a href="docs/ROADMAP.md">Roadmap</a>
@@ -38,18 +38,18 @@ Two phones, one app:
 
 | Area | Status |
 |---|---|
-| Android app | v1.0.3 (versionCode 24) domestic APK; Chinese UI; v1.0.2 passed end-to-end physical-device testing |
+| Android app | v1.0.4 (versionCode 25) domestic APK; Chinese UI; v1.0.2 passed end-to-end physical-device testing |
 | Signaling service | Node.js, tested |
 | WebRTC screen and audio | Working over public WSS and TURN |
 | Chinese | Available |
 | English app UI | In progress; not in the current public APK |
 | iOS | Native Swift prototype in device validation; free China and paid overseas App Store variants not yet released (no App Store upload) |
 | HarmonyOS | Signing identity and DevEco scaffold ready; unsigned developer HAP published; screen-capture and WebRTC feasibility in progress, not yet a usable remote-help client |
-| Public Android build | v1.0.3 APK includes the official server; custom server optional; the paid Google Play global variant is not in production |
+| Public Android build | v1.0.4 APK includes the official server; custom server optional; the paid Google Play global variant is not in production |
 
-The current release is [`1.0.3`](https://github.com/FoldingSpaceIntelligence/pointa/releases/tag/v1.0.3).
-The domestic APK is 45,904,597 bytes with SHA-256
-`892098924d424506c2540ac79e860c5a9ad07cc99b98f42530b34658a49ac0f0`.
+The current release is [`1.0.4`](https://github.com/FoldingSpaceIntelligence/pointa/releases/tag/v1.0.4).
+The domestic APK is 44,675,069 bytes with SHA-256
+`442426cedc075b530889bc12aace7001a39559cbb2d2e27fe62ad037bd311246`.
 The GitHub release includes the official domestic Android APK and an unsigned
 HarmonyOS developer HAP. The APK includes the encoded official signaling
 service, so a first-time user can start without deploying infrastructure;
