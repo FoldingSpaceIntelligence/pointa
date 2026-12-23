@@ -16,7 +16,7 @@
 
 <p align="center">
   <a href="README.md">English</a> ·
-  <a href="https://github.com/FoldingSpaceIntelligence/pointa/releases/tag/v1.0.2">下载 Android APK</a> ·
+  <a href="https://github.com/FoldingSpaceIntelligence/pointa/releases/tag/v1.0.3">下载 Android APK</a> ·
   <a href="https://pointa.foldingspace.tech">官网</a> ·
   <a href="https://pointa.foldingspace.tech/brand.html">品牌规范</a> ·
   <a href="docs/ROADMAP.md">路线图</a>
@@ -37,16 +37,16 @@
 
 | 模块 | 状态 |
 |---|---|
-| Android 客户端 | v1.0.2（versionCode 23）国内版 APK 真机端到端验证通过；中文界面 |
+| Android 客户端 | v1.0.3（versionCode 24）国内版 APK；中文界面；v1.0.2 已通过真机端到端验证 |
 | 6 位数字信令服务 | 已实现，测试通过 |
 | 公网 WebRTC / TURN | 已验证 |
 | 中文界面 | 已可用 |
 | 英文界面 | 整理中；当前公开 APK 尚未包含 |
 | iOS | 原生 Swift 原型，真机验证与缺陷修复中；国内免费版和海外付费版尚未上架（无 App Store 上传构建） |
 | HarmonyOS | 签名身份和 DevEco 工程骨架已完成；已发布未签名开发 HAP；录屏与 WebRTC 可行性仍在推进，尚不能用于完整远程帮助 |
-| 公开 Android 包 | v1.0.2 APK 已内置官方服务，也可切换自建；Google Play 海外付费版尚未进入正式发布 |
+| 公开 Android 包 | v1.0.3 APK 已内置官方服务，也可切换自建；Google Play 海外付费版尚未进入正式发布 |
 
-当前版本为 [`1.0.2`](https://github.com/FoldingSpaceIntelligence/pointa/releases/tag/v1.0.2)。GitHub Release 同时发布官方国内 Android APK 和未签名的 HarmonyOS 开发 HAP。APK 已内置编码后的官方信令服务，首次使用不再需要自己部署；高级用户仍然可以切换为自己的服务器。HAP 是开发产物，必须用华为证书和描述文件签名后才能安装到零售设备；HarmonyOS 客户端目前还不能用于完整远程帮助。
+当前版本为 [`1.0.3`](https://github.com/FoldingSpaceIntelligence/pointa/releases/tag/v1.0.3)。国内版 APK 为 45,904,597 字节，SHA-256：`892098924d424506c2540ac79e860c5a9ad07cc99b98f42530b34658a49ac0f0`。GitHub Release 同时发布官方国内 Android APK 和未签名的 HarmonyOS 开发 HAP。APK 已内置编码后的官方信令服务，首次使用不再需要自己部署；高级用户仍然可以切换为自己的服务器。HAP 是开发产物，必须用华为证书和描述文件签名后才能安装到零售设备；HarmonyOS 客户端目前还不能用于完整远程帮助。
 
 Android、iOS、HarmonyOS、地区版本和发布身份的统一定义见
 [最新 PRD](docs/PRD.md) 和 [docs/PLATFORMS.md](docs/PLATFORMS.md)。
