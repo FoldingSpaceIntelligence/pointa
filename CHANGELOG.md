@@ -2,6 +2,14 @@
 
 All notable public changes are recorded here. The project follows semantic versioning once a stable release exists.
 
+## [1.0.4] - 2026-12-23
+
+### Changed
+
+- Android, iOS, and HarmonyOS now share version name `1.0.4` and build number `25`.
+- Android: removed the four legacy inline help screenshots (one embedded third-party personal data, and another an old room number) and replaced them with numbered text-only step cards; the boundary statement and the app filing number `粤ICP备2026013551号-7A` remain (#47).
+- Includes the 1.0.3 changes: the Android Phase 1A interface refresh (#29) and the domestic in-app filing number (#44).
+
 ## [1.0.3] - 2026-12-23
 
 ### Changed
