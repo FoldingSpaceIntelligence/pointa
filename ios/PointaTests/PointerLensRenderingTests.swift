@@ -27,6 +27,21 @@ final class PointerLensRenderingTests: XCTestCase {
         )
     }
 
+    func testLayerBackedPiPPreventsCaptureAndEnqueuesCompositedFrame() throws {
+        let controller = PointerLensPiPController()
+        XCTAssertTrue(controller.displayLayer.preventsCapture)
+        XCTAssertEqual(controller.displayLayer.videoGravity, .resizeAspect)
+
+        controller.update(
+            image: try makeImage(),
+            target: CGPoint(x: 0.5, y: 0.5),
+            strokes: []
+        )
+
+        XCTAssertGreaterThanOrEqual(controller.enqueuedFrameCount, 1)
+        XCTAssertNotNil(controller.renderedImage)
+    }
+
     private func makeImage() throws -> CGImage {
         let format = UIGraphicsImageRendererFormat()
         format.scale = 1
