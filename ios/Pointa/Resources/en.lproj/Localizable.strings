@@ -11,7 +11,7 @@
 "home_headline_accent" = "“no, the other one.”";
 "home_headline_a11y" = "Teaching your parents tech, without “no, the other one.”";
 "home_sub" = "You see her screen. Circle exactly where to tap.\nShe taps — you only point.";
-"home_demo_text" = "Circle the spot,\nit fades in about 3 seconds";
+"home_demo_text" = "Circle the spot,\nit fades after about 3 seconds";
 "role_learner_title" = "I need help";
 "role_learner_sub" = "Let family see my screen — they can point, not control.";
 "role_teacher_title" = "I'll help";
@@ -83,7 +83,7 @@
 "lens_card_title" = "Start Pointer Lens, then swipe home";
 "lens_step_1" = "Tap “Start Pointer Lens” — a small window appears";
 "lens_step_2" = "Swipe up from the bottom to go home or open the app";
-"lens_step_3" = "Their red circle appears in the lens and fades in about 3 seconds";
+"lens_step_3" = "Their red circle appears in the lens and fades after about 3 seconds";
 "lens_brand" = "POINTA · Pointer Lens";
 "lens_a11y_label" = "Pointer Lens, showing where your helper is pointing";
 "lens_a11y_hint" = "Drag to move, drag the bottom-right corner to resize";
@@ -123,7 +123,7 @@
 "call_receiving_video" = "Receiving the picture…";
 "call_no_video" = "Still waiting for their screen";
 "call_hint_gesture" = "Drag to draw · Tap to point";
-"call_hint_ttl" = "Circles fade in about 3 seconds";
+"call_hint_ttl" = "Circles fade after about 3 seconds";
 "call_action_mute" = "Mute";
 "call_action_end" = "End";
 "call_controls" = "Controls";
@@ -151,7 +151,7 @@
 "help_step3_title" = "Enter the room code";
 "help_step3_desc" = "The helper taps “I'll help”, enters the 6 digits, and connects.";
 "help_step4_title" = "Watch, then tap the red circle";
-"help_step4_desc" = "The helper can draw or tap to point. Marks fade in about 3 seconds. Point, never control.";
+"help_step4_desc" = "The helper can draw or tap to point. Marks fade after about 3 seconds. Point, never control.";
 "help_boundary" = "Point only · No recording · No screen history saved";
 "help_boundary_note" = "Your screen is shared only during this session, and you can stop sharing anytime.";
 
