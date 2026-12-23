@@ -223,7 +223,7 @@ class LearnerActivity : Activity() {
         tvRoomTitle.text = "正在准备共享"
         tvRoomSubtitle.text = "家人连接后会直接看到你的屏幕"
         tvId.text = "正在生成…"
-        tvId.textSize = 48f
+        tvId.textSize = 46f
         tvWaiting.text = "正在准备房间…"
         tvWaiting.setTextColor(getColor(R.color.muted))
         btnCopy.visibility = View.GONE
@@ -347,7 +347,7 @@ class LearnerActivity : Activity() {
         tvRoomSubtitle.text = "家人输入房间号，就能看到你的屏幕"
         currentId = id
         tvId.text = id.chunked(3).joinToString(" ")
-        tvId.textSize = 48f
+        tvId.textSize = 46f
         btnCopy.visibility = View.VISIBLE
         btnShare.visibility = View.VISIBLE
         btnRequestAgain.visibility = View.GONE

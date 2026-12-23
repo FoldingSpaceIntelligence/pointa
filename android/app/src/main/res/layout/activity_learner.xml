@@ -16,36 +16,37 @@
         android:layout_height="wrap_content"
         android:text="把房间号告诉家人"
         android:textColor="@color/ink"
-        android:textSize="24sp"
+        android:textSize="28sp"
         android:textStyle="bold" />
 
     <TextView
         android:id="@+id/tvRoomSubtitle"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_marginTop="9dp"
+        android:layout_marginTop="8dp"
         android:text="家人输入房间号，就能看到你的屏幕"
         android:textColor="@color/muted"
-        android:textSize="14sp" />
+        android:textSize="15sp" />
 
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginTop="28dp"
+        android:layout_marginTop="20dp"
         android:background="@drawable/bg_white_card"
         android:gravity="center_horizontal"
         android:orientation="vertical"
-        android:padding="24dp">
+        android:padding="20dp">
 
         <TextView
             android:id="@+id/tvId"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:fontFamily="sans-serif-light"
-            android:letterSpacing="0.06"
+            android:fontFamily="sans-serif-medium"
+            android:letterSpacing="0.07"
+            android:fontFeatureSettings="tnum"
             android:text="正在生成…"
             android:textColor="@color/ink"
-            android:textSize="48sp" />
+            android:textSize="46sp" />
 
         <LinearLayout
             android:layout_width="wrap_content"
@@ -57,30 +58,36 @@
             <Button
                 android:id="@+id/btnCopy"
                 android:layout_width="wrap_content"
-                android:layout_height="48dp"
+                android:layout_height="50dp"
                 android:background="@drawable/bg_copy"
                 android:minWidth="128dp"
                 android:paddingStart="18dp"
                 android:paddingEnd="18dp"
+                android:drawableStart="@drawable/ic_copy"
+                android:drawableTint="@color/ink"
+                android:drawablePadding="6dp"
                 android:text="复制房间号"
                 android:textAllCaps="false"
                 android:textColor="@color/ink"
-                android:textSize="14sp"
+                android:textSize="15sp"
                 android:visibility="gone" />
 
             <Button
                 android:id="@+id/btnShare"
                 android:layout_width="wrap_content"
-                android:layout_height="48dp"
+                android:layout_height="50dp"
                 android:layout_marginStart="10dp"
                 android:background="@drawable/bg_cta"
                 android:minWidth="96dp"
                 android:paddingStart="18dp"
                 android:paddingEnd="18dp"
+                android:drawableStart="@drawable/ic_share"
+                android:drawableTint="@color/white"
+                android:drawablePadding="6dp"
                 android:text="分享房间号"
                 android:textAllCaps="false"
                 android:textColor="@color/white"
-                android:textSize="14sp"
+                android:textSize="15sp"
                 android:visibility="gone" />
         </LinearLayout>
     </LinearLayout>
@@ -98,8 +105,8 @@
 
         <View
             android:id="@+id/waitDot"
-            android:layout_width="6dp"
-            android:layout_height="6dp"
+            android:layout_width="8dp"
+            android:layout_height="8dp"
             android:background="@drawable/bg_dot_green" />
 
         <TextView
@@ -109,7 +116,7 @@
             android:layout_marginStart="8dp"
             android:text="正在生成房间号…"
             android:textColor="@color/muted"
-            android:textSize="14sp" />
+            android:textSize="15sp" />
     </LinearLayout>
 
     <Button
@@ -144,8 +151,11 @@
         android:layout_height="48dp"
         android:layout_marginTop="16dp"
         android:background="?android:attr/selectableItemBackgroundBorderless"
+        android:drawableStart="@drawable/ic_stop"
+        android:drawableTint="@color/orange_deep"
+        android:drawablePadding="6dp"
         android:text="取消并停止共享"
         android:textAllCaps="false"
-        android:textColor="@color/muted"
-        android:textSize="14sp" />
+        android:textColor="@color/orange_deep"
+        android:textSize="15sp" />
 </LinearLayout>

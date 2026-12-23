@@ -13,14 +13,15 @@
         android:gravity="center_vertical"
         android:layout_marginTop="4dp">
 
-        <TextView
+        <ImageView
             android:id="@+id/btnBack"
-            android:layout_width="40dp"
-            android:layout_height="40dp"
-            android:gravity="center"
-            android:text="‹"
-            android:textColor="@color/ink"
-            android:textSize="34sp"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:padding="12dp"
+            android:src="@drawable/ic_back"
+            android:tint="@color/ink"
+            android:contentDescription="@string/action_back"
+            android:background="?android:attr/selectableItemBackgroundBorderless"
             android:clickable="true"
             android:focusable="true" />
 
@@ -28,19 +29,19 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginStart="8dp"
-            android:text="输入对方的数字"
+            android:text="输入 6 位房间号"
             android:textColor="@color/ink"
-            android:textSize="17sp"
+            android:textSize="22sp"
             android:textStyle="bold" />
     </LinearLayout>
 
     <TextView
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_marginTop="20dp"
+        android:layout_marginTop="14dp"
         android:text="输满 6 位自动连接"
         android:textColor="@color/muted"
-        android:textSize="11.5sp" />
+        android:textSize="14sp" />
 
     <LinearLayout
         android:layout_width="match_parent"
@@ -59,11 +60,16 @@
     <TextView
         android:id="@+id/tvError"
         android:layout_width="match_parent"
-        android:layout_height="18dp"
-        android:layout_marginTop="8dp"
+        android:layout_height="wrap_content"
+        android:minHeight="24dp"
+        android:layout_marginTop="10dp"
         android:gravity="center"
-        android:textColor="@color/coral"
-        android:textSize="11sp" />
+        android:drawableStart="@drawable/ic_alert"
+        android:drawableTint="@color/error"
+        android:drawablePadding="6dp"
+        android:fontFamily="sans-serif-medium"
+        android:textColor="@color/error"
+        android:textSize="14sp" />
 
     <Space
         android:layout_width="match_parent"
@@ -94,7 +100,12 @@
         <LinearLayout style="@style/KeyRow">
             <View style="@style/KeyEmpty" />
             <TextView style="@style/Key" android:text="0" />
-            <TextView style="@style/Key" android:text="⌫" android:textSize="22sp" />
+            <TextView
+                android:id="@+id/keyBackspace"
+                style="@style/Key"
+                android:drawableTop="@drawable/ic_backspace"
+                android:drawableTint="@color/ink"
+                android:contentDescription="@string/action_backspace" />
         </LinearLayout>
     </LinearLayout>
 </LinearLayout>

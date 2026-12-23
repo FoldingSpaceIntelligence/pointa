@@ -1,15 +1,44 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- pointa Phase 1A design tokens (work/pos-design/ui/tokens.json, 2026-12-17).
+     Legacy color names kept so existing drawables/layouts keep compiling.
+     This is a reference asset for cm-mxr1sn2a-v2e7r (pos-dev) - NOT applied to the repo. -->
 <resources>
-    <color name="cream">#FBF9F4</color>
-    <color name="cream_deep">#F1EDE3</color>
-    <color name="ink">#1A1917</color>
-    <color name="ink_soft">#3B3832</color>
-    <color name="muted">#797162</color>
-    <color name="green">#0E6B4F</color>
-    <color name="green_deep">#0A523D</color>
-    <color name="coral">#FF4D2E</color>
+    <!-- paper / surfaces -->
+    <color name="cream">#FAF7F1</color>
+    <color name="cream_deep">#F3EEE5</color>
     <color name="white">#FFFFFF</color>
-    <color name="line">#E6E1D6</color>
+
+    <!-- text -->
+    <color name="ink">#1B1A17</color>
+    <color name="ink_soft">#45413A</color>
+    <color name="muted">#6B6458</color>
+    <color name="on_green">#F2F8F5</color>
+    <color name="on_dark">#F5F2EA</color>
+    <color name="on_dark_muted">#B9B3A7</color>
+
+    <!-- brand -->
+    <color name="green">#0C6B4F</color>
+    <color name="green_deep">#0A5440</color>
+    <color name="green_soft">#E3F0EA</color>
+    <color name="green_tint">#F0F7F3</color>
+    <color name="coral">#FF4D2E</color>
+
+    <!-- semantic: orange is for marks / hangup only; orange text uses orange_deep -->
+    <color name="orange_deep">#C43C20</color>
+    <color name="orange_soft">#FDECE7</color>
+    <color name="error">#B3261E</color>
+    <color name="warning">#8A5A00</color>
+    <color name="success">#0E7A57</color>
+
+    <!-- lines -->
+    <color name="line">#E7E1D6</color>
+    <color name="line_strong">#CFC7B8</color>
+
+    <!-- dark call / overlay scene -->
+    <color name="dark">#0E0E0D</color>
+    <color name="dark_surface">#1C1C1A</color>
+
+    <!-- legacy names kept for compatibility (unused by Phase 1A recipes) -->
     <color name="mock_bg">#F1F0EB</color>
     <color name="mock_chevron">#C9C4B8</color>
     <color name="glass_dark">#9912110F</color>
