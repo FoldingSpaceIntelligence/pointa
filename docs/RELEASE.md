@@ -97,12 +97,24 @@ the `POINTAT_SERVER_URL` secret, checks that the endpoint did not leak as
 plaintext, generates SHA-256 files, and publishes both artifacts in the GitHub
 Release. A tag created on `dev` or a feature branch is rejected.
 
+The same tag workflow also builds the signed **global AAB** for Google Play
+(`com.pointa.app.global`) with the existing release secrets, verifies its
+package/version/signature, and uploads it **only as a 14-day workflow artifact**
+(`pointa-global-aab-v<versionName>-vc<versionCode>`, with `.sha256`). It is
+deliberately **not** copied into `dist/` and never attached to the public GitHub
+Release, because the global flavor is the paid app. Download it from the
+workflow run as an authorized maintainer and upload it to Google Play Console
+with an authorized Play account; the workflow does not upload to Play. See
+[docs/GLOBAL_AAB.md](GLOBAL_AAB.md) for the options, access caveats and the
+current-version backfill notes.
+
 Historical note: `v1.0.2` was tagged on `dev` before this guard existed and its
 GitHub Release targets `dev`. It stays unchanged; do not move it to `main`.
 
 ## Release boundary
 
 - The release APK includes the official signaling endpoint in encoded form.
+- The global AAB is a paid Google Play artifact: workflow artifact only (14 days), never a public GitHub Release asset.
 - The HarmonyOS HAP includes the same encoded endpoint but remains unsigned;
   sign it with the Huawei release certificate and provisioning profile before
   physical-device installation.
