@@ -60,9 +60,10 @@ jobs:
           ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
           ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
           POINTAT_SERVER_URL: ${{ secrets.POINTAT_SERVER_URL }}
+          GLOBAL_AAB_ENCRYPTION_PASSPHRASE: ${{ secrets.GLOBAL_AAB_ENCRYPTION_PASSPHRASE }}
         run: |
           set -euo pipefail
-          for name in ANDROID_KEYSTORE_BASE64 ANDROID_KEYSTORE_PASSWORD ANDROID_KEY_ALIAS ANDROID_KEY_PASSWORD POINTAT_SERVER_URL; do
+          for name in ANDROID_KEYSTORE_BASE64 ANDROID_KEYSTORE_PASSWORD ANDROID_KEY_ALIAS ANDROID_KEY_PASSWORD POINTAT_SERVER_URL GLOBAL_AAB_ENCRYPTION_PASSPHRASE; do
             if [[ -z "${!name:-}" ]]; then
               echo "Missing GitHub Actions secret: $name" >&2
               exit 1
@@ -100,7 +101,7 @@ jobs:
           echo "$bundletool_sha256  $bundletool_jar" | sha256sum -c -
 
       - name: Verify signed global AAB
-        id: global_aab
+        id: global_aab_verify
         env:
           POINTAT_SERVER_URL: ${{ secrets.POINTAT_SERVER_URL }}
         run: |
@@ -113,40 +114,97 @@ jobs:
             exit 1
           fi
           bash scripts/verify-global-aab.sh "$aab" "$RUNNER_TEMP/bundletool-all-1.18.1.jar" "$version_name" "$version_code"
-          artifact_name="pointa-global-aab-v${version_name}-vc${version_code}"
+          aab_sha256="$(sha256sum "$aab" | awk '{print $1}')"
+          aab_size="$(wc -c < "$aab" | tr -d ' ')"
+          {
+            echo "version_name=$version_name"
+            echo "version_code=$version_code"
+            echo "aab_sha256=$aab_sha256"
+            echo "aab_size=$aab_size"
+          } >> "$GITHUB_OUTPUT"
+          {
+            echo "Global AAB verified: package com.pointa.app.global, versionName ${version_name}, versionCode ${version_code}."
+            echo "Plaintext AAB is NOT uploaded; the next step encrypts it with the GLOBAL_AAB_ENCRYPTION_PASSPHRASE secret."
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Encrypt signed global AAB (AES-256)
+        id: global_aab
+        env:
+          GLOBAL_AAB_ENCRYPTION_PASSPHRASE: ${{ secrets.GLOBAL_AAB_ENCRYPTION_PASSPHRASE }}
+        run: |
+          set -euo pipefail
+          if [[ -z "${GLOBAL_AAB_ENCRYPTION_PASSPHRASE:-}" ]]; then
+            echo "Missing GitHub Actions secret: GLOBAL_AAB_ENCRYPTION_PASSPHRASE (required to encrypt the paid global AAB; plaintext fallback is disabled)." >&2
+            exit 1
+          fi
+          version_name="${{ steps.global_aab_verify.outputs.version_name }}"
+          version_code="${{ steps.global_aab_verify.outputs.version_code }}"
+          aab_sha256="${{ steps.global_aab_verify.outputs.aab_sha256 }}"
+          aab_size="${{ steps.global_aab_verify.outputs.aab_size }}"
+          aab="android/app/build/outputs/bundle/globalRelease/app-global-release.aab"
           aab_dir="$RUNNER_TEMP/global-aab"
+          rm -rf "$aab_dir"
           mkdir -p "$aab_dir"
-          aab_name="pointa-global-v${version_name}-vc${version_code}.aab"
-          cp "$aab" "$aab_dir/$aab_name"
-          aab_sha256="$(sha256sum "$aab_dir/$aab_name" | awk '{print $1}')"
-          aab_size="$(wc -c < "$aab_dir/$aab_name" | tr -d ' ')"
-          (cd "$aab_dir" && sha256sum "$aab_name" > "$aab_name.sha256")
+          enc_name="pointa-global-v${version_name}-vc${version_code}.aab.enc"
+          enc_path="$aab_dir/$enc_name"
+          openssl enc -aes-256-cbc -salt -pbkdf2 -iter 600000 -md sha256 \
+            -pass env:GLOBAL_AAB_ENCRYPTION_PASSPHRASE -in "$aab" -out "$enc_path"
+          roundtrip="$(mktemp)"
+          trap 'rm -f "$roundtrip"' EXIT
+          openssl enc -d -aes-256-cbc -pbkdf2 -iter 600000 -md sha256 \
+            -pass env:GLOBAL_AAB_ENCRYPTION_PASSPHRASE -in "$enc_path" -out "$roundtrip"
+          echo "${aab_sha256}  ${roundtrip}" | sha256sum -c -
+          rm -f "$roundtrip"
+          enc_sha256="$(sha256sum "$enc_path" | awk '{print $1}')"
+          enc_size="$(wc -c < "$enc_path" | tr -d ' ')"
+          (cd "$aab_dir" && sha256sum "$enc_name" > "$enc_name.sha256")
+          if [[ "$(find "$aab_dir" -maxdepth 1 -type f ! -name '*.aab.enc' ! -name '*.aab.enc.sha256' | wc -l | tr -d ' ')" != "0" ]]; then
+            echo "Refusing to upload unexpected files in $aab_dir" >&2
+            find "$aab_dir" -maxdepth 1 -type f >&2
+            exit 1
+          fi
+          artifact_name="pointa-global-aab-v${version_name}-vc${version_code}-encrypted"
           {
             echo "artifact_name=$artifact_name"
             echo "aab_dir=$aab_dir"
-            echo "sha256=$aab_sha256"
-            echo "size=$aab_size"
+            echo "enc_name=$enc_name"
+            echo "enc_sha256=$enc_sha256"
+            echo "enc_size=$enc_size"
+            echo "aab_sha256=$aab_sha256"
+            echo "aab_size=$aab_size"
             echo "version_name=$version_name"
             echo "version_code=$version_code"
           } >> "$GITHUB_OUTPUT"
           {
-            echo "## Global AAB for Google Play (workflow artifact only)"
+            echo "## Global AAB for Google Play (encrypted workflow artifact only)"
             echo
             echo "| field | value |"
             echo "|---|---|"
             echo "| artifact | \`${artifact_name}\` |"
-            echo "| file | \`${aab_name}\` |"
+            echo "| file | \`${enc_name}\` (+ \`.sha256\`) |"
             echo "| package | \`com.pointa.app.global\` |"
             echo "| versionName / versionCode | \`${version_name}\` / \`${version_code}\` |"
-            echo "| sha256 | \`${aab_sha256}\` |"
-            echo "| size (bytes) | ${aab_size} |"
-            echo "| signature | jarsigner verified (release keystore) |"
+            echo "| encryption | OpenSSL AES-256-CBC, PBKDF2-HMAC-SHA256, 600000 iterations, random salt |"
+            echo "| ciphertext sha256 | \`${enc_sha256}\` |"
+            echo "| plaintext AAB sha256 (verify after decrypt) | \`${aab_sha256}\` |"
+            echo "| size (plaintext / ciphertext bytes) | ${aab_size} / ${enc_size} |"
+            echo "| signature | jarsigner verified (release keystore) before encryption |"
             echo "| retention | 14 days |"
             echo
-            echo "**Not attached to the public GitHub Release.** Download from this workflow run's artifact as an authorized maintainer, verify the sha256, and upload to Google Play Console with an authorized Play account. Do not copy this AAB into the public release assets."
+            echo "**Only ciphertext is uploaded.** Plaintext AAB is never copied into the artifact directory or attached to the public GitHub Release. The passphrase comes only from the \`GLOBAL_AAB_ENCRYPTION_PASSPHRASE\` Actions secret; keep it in offline password storage and never commit/print it."
+            echo
+            echo "Authorized maintainer download & decrypt (example):"
+            echo '```bash'
+            echo "gh run download <run-id> -n ${artifact_name}"
+            echo "sha256sum -c ${enc_name}.sha256"
+            echo "openssl enc -d -aes-256-cbc -pbkdf2 -iter 600000 -md sha256 -pass env:GLOBAL_AAB_ENCRYPTION_PASSPHRASE -in ${enc_name} -out pointa-global-v${version_name}-vc${version_code}.aab"
+            echo "echo '${aab_sha256}  pointa-global-v${version_name}-vc${version_code}.aab' | sha256sum -c -"
+            echo '```'
+            echo
+            echo "Upload only the verified plaintext AAB to Google Play Console with an authorized Play account; the workflow never uploads to Play."
           } >> "$GITHUB_STEP_SUMMARY"
 
-      - name: Upload signed global AAB as workflow artifact
+      - name: Upload encrypted global AAB as workflow artifact
         uses: actions/upload-artifact@v4
         with:
           name: ${{ steps.global_aab.outputs.artifact_name }}

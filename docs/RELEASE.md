@@ -33,6 +33,7 @@ Both `versionCode` values must be increased for every published build.
 - `ANDROID_KEY_ALIAS`
 - `ANDROID_KEY_PASSWORD`
 - `POINTAT_SERVER_URL`
+- `GLOBAL_AAB_ENCRYPTION_PASSPHRASE` — passphrase used only to AES-256 encrypt the paid global AAB before it is uploaded as a workflow artifact (generate with `openssl rand -base64 32`, keep it in offline password storage). The release job fails closed when this secret is missing; plaintext AAB is never uploaded.
 
 The workflow recreates the ignored `android/release.keystore` and `android/keystore.properties` files at build time. Signing material must never be committed.
 `POINTAT_SERVER_URL` must be the official `wss://` signaling endpoint. Gradle encodes it into `BuildConfig.DEFAULT_SERVER_URL_OBFUSCATED`, and the client decodes it at runtime.
@@ -99,14 +100,20 @@ Release. A tag created on `dev` or a feature branch is rejected.
 
 The same tag workflow also builds the signed **global AAB** for Google Play
 (`com.pointa.app.global`) with the existing release secrets, verifies its
-package/version/signature, and uploads it **only as a 14-day workflow artifact**
-(`pointa-global-aab-v<versionName>-vc<versionCode>`, with `.sha256`). It is
-deliberately **not** copied into `dist/` and never attached to the public GitHub
-Release, because the global flavor is the paid app. Download it from the
-workflow run as an authorized maintainer and upload it to Google Play Console
-with an authorized Play account; the workflow does not upload to Play. See
-[docs/GLOBAL_AAB.md](GLOBAL_AAB.md) for the options, access caveats and the
-current-version backfill notes.
+package/version/signature and official server encoding, then encrypts it with
+OpenSSL AES-256-CBC (PBKDF2-HMAC-SHA256, 600000 iterations, random salt) using
+the `GLOBAL_AAB_ENCRYPTION_PASSPHRASE` secret. It uploads **only ciphertext**
+(`pointa-global-v<versionName>-vc<versionCode>.aab.enc` + `.sha256`) as a
+14-day workflow artifact named
+`pointa-global-aab-v<versionName>-vc<versionCode>-encrypted`. The plaintext AAB
+is never copied into `dist/`, never uploaded as an artifact and never attached
+to the public GitHub Release, because the global flavor is the paid app and
+artifacts in a public repository are publicly downloadable. Download the
+ciphertext as an authorized maintainer, decrypt it with the secret passphrase,
+verify the plaintext sha256 from the job summary, and upload it to Google Play
+Console with an authorized Play account; the workflow does not upload to Play.
+See [docs/GLOBAL_AAB.md](GLOBAL_AAB.md) for setup, decrypt steps, options and
+the current-version backfill notes.
 
 Historical note: `v1.0.2` was tagged on `dev` before this guard existed and its
 GitHub Release targets `dev`. It stays unchanged; do not move it to `main`.
@@ -114,7 +121,7 @@ GitHub Release targets `dev`. It stays unchanged; do not move it to `main`.
 ## Release boundary
 
 - The release APK includes the official signaling endpoint in encoded form.
-- The global AAB is a paid Google Play artifact: workflow artifact only (14 days), never a public GitHub Release asset.
+- The global AAB is a paid Google Play artifact: only its AES-256 ciphertext is uploaded as a 14-day workflow artifact; plaintext is never a public artifact or GitHub Release asset.
 - The HarmonyOS HAP includes the same encoded endpoint but remains unsigned;
   sign it with the Huawei release certificate and provisioning profile before
   physical-device installation.
