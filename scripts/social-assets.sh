@@ -16,4 +16,12 @@ OUT="$ROOT/website/assets"
   --force-device-scale-factor=1 --window-size=1500,500 \
   --screenshot="$OUT/x-header.png" "file://$ROOT/scripts/social/x-header.html"
 
-echo "wrote $OUT/og-launch.png and $OUT/x-header.png"
+SQUARE_PNG="${TMPDIR:-/tmp}/pointa-og-pointat.png"
+"$CHROME" --headless=new --disable-gpu --no-sandbox --disable-crash-reporter --disable-breakpad \
+  --hide-scrollbars --allow-file-access-from-files --user-data-dir="${TMPDIR:-/tmp}/pointat-chrome-profile" \
+  --force-device-scale-factor=1 --window-size=1200,1200 \
+  --screenshot="$SQUARE_PNG" "file://$ROOT/scripts/social/og-square.html"
+/usr/bin/sips -s format jpeg -s formatOptions 90 "$SQUARE_PNG" --out "$OUT/og-pointat.jpg" >/dev/null
+rm -f "$SQUARE_PNG"
+
+echo "wrote $OUT/og-launch.png, $OUT/x-header.png and $OUT/og-pointat.jpg"

@@ -99,7 +99,7 @@
 | 媒体资料页 | `website/press.html` | ✅ 已上线 |
 | 社交分享图 1200×630 | `website/assets/og-launch.png` | ✅ 已生成 |
 | X 头图 1500×500 | `website/assets/x-header.png` | ✅ 已生成 |
-| 截图（首页/她的屏幕/指点） | `website/assets/home.jpg`、`learner.jpg`、`overlay.jpg` | ✅ 真实截图 |
+| 截图（首页/共享确认/悬浮窗引导） | `website/assets/home.jpg`、`learner.jpg`、`overlay-guide.jpg` | ✅ v1.0.4 截图 |
 | 40 秒竖版视频 | 待拍 | ⏳ 用户 |
 | 2 分钟横版视频 | 待拍 | ⏳ 用户 |
 | X thread 文案 | 本文第 5 节 | ✅ 草稿 |
