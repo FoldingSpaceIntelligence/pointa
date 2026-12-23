@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<style>
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; width: 1200px; height: 1200px; overflow: hidden; }
+  body {
+    position: relative;
+    background:
+      linear-gradient(rgba(23,23,19,.045) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(23,23,19,.045) 1px, transparent 1px),
+      #f3eee2;
+    background-size: 64px 64px;
+    color: #171713;
+    font-family: "Avenir Next", "PingFang SC", "Hiragino Sans GB", sans-serif;
+  }
+  .brand { position: absolute; left: 72px; top: 62px; display: flex; align-items: center; gap: 14px; font-size: 30px; font-weight: 700; }
+  .brand svg { width: 58px; height: 58px; }
+  .brand b { font-weight: 600; color: #171713; font-size: 25px; }
+  .brand b em { color: #ff5032; font-style: normal; }
+  .brand .point { color: #ff5032; }
+  .kicker { position: absolute; left: 74px; top: 184px; color: #0d664b; font-size: 17px; font-weight: 700; letter-spacing: .2em; }
+  h1 { position: absolute; left: 68px; top: 226px; margin: 0; font-family: "Songti SC", "STSong", "Iowan Old Style", Georgia, serif; font-size: 108px; font-weight: 400; line-height: 1.06; letter-spacing: -.02em; }
+  h1 em { font-style: normal; color: #ff5032; }
+  .lede { position: absolute; left: 74px; top: 498px; margin: 0; color: #57564f; font-size: 28px; }
+  .chips { position: absolute; left: 74px; top: 572px; display: flex; flex-wrap: wrap; gap: 10px; max-width: 630px; }
+  .chips span { padding: 8px 16px; border: 1px solid rgba(23,23,19,.2); border-radius: 999px; font-size: 16px; color: #57564f; background: rgba(255,253,248,.55); }
+  .url { position: absolute; left: 74px; bottom: 64px; color: #57564f; font-size: 18px; letter-spacing: .04em; }
+  .phone { position: absolute; right: 62px; top: 300px; width: 386px; height: 660px; padding: 12px; border-radius: 54px; background: #171713; box-shadow: 0 44px 90px rgba(34,32,24,.32); }
+  .phone img { width: 362px; height: 636px; object-fit: cover; border-radius: 43px; display: block; }
+</style>
+</head>
+<body>
+  <div class="brand">
+    <svg viewBox="0 0 108 108"><circle cx="54" cy="54" r="28" fill="none" stroke="#1A1917" stroke-width="4"/><circle cx="72" cy="26" r="9" fill="#FF4D2E"/></svg>
+    <span>指<span class="point">点</span>一下 <b>poin<em>t</em>a</b></span>
+  </div>
+  <div class="kicker">开源 · ANDROID · v1.0.4</div>
+  <h1>看见，<br><em>比解释快。</em></h1>
+  <p class="lede">看见家人的屏幕，直接指给她看。</p>
+  <div class="chips"><span>只指，不控制</span><span>3 秒消失</span><span>不录像 · 不注册</span></div>
+  <div class="url">pointa.foldingspace.tech</div>
+  <div class="phone">
+    <img src="../../website/assets/screenshots/01-home.png" alt="">
+  </div>
+</body>
+</html>
