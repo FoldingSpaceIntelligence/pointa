@@ -9,10 +9,10 @@
     <!-- Home -->
     <string name="home_tagline">Teaching your parents tech,\nwithout “no, the other one.”</string>
     <string name="home_sub">You see her screen. Circle exactly where to tap.\nShe taps — you only point.</string>
-    <string name="demo_strip_text">Circle the spot,\nit fades in about 3 seconds</string>
+    <string name="demo_strip_text">Circle the spot,\nit fades after about 3 seconds</string>
     <string name="role_learner_title">I need help</string>
     <string name="role_learner_sub">Let family see my screen — they can point, not control.</string>
-    <string name="role_teacher_title">I\'ll help</string>
+    <string name="role_teacher_title">I’ll help</string>
     <string name="role_teacher_sub">Enter the room code and see their screen.</string>
     <string name="home_help">How pointa works</string>
     <string name="home_privacy">Point only · No recording</string>
@@ -131,7 +131,7 @@
     <string name="call_failed">Connection failed</string>
     <string name="call_connected">Connected</string>
     <string name="status_peer_ended">The other person ended the session</string>
-    <string name="err_not_found">That code is wrong or has expired</string>
+    <string name="err_not_found">That room code is wrong or has expired</string>
     <string name="err_rate_limited">Too many attempts — try again shortly</string>
     <string name="err_already_paired">This session has already ended</string>
     <string name="err_connect_code">Connection failed: %1$s</string>
@@ -149,18 +149,14 @@
     <!-- Help -->
     <string name="help_title">How pointa works</string>
     <string name="help_intro">Before you start: the person asking for help allows screen sharing and the microphone. On Android, notifications and display over other apps are needed too.</string>
-    <string name="help_shot_learner_cd">Screenshot: the I need help screen</string>
     <string name="help_step1_title">Tap “I need help”</string>
     <string name="help_step1_desc">The person who needs help taps the green card, then follows the on-screen prompts to allow screen sharing.</string>
-    <string name="help_shot_room_cd">Screenshot: the room code screen</string>
     <string name="help_step2_title">Send the room code to your family</string>
     <string name="help_step2_desc">Once sharing starts, copy or share the 6 digits. The room code stays on screen.</string>
-    <string name="help_shot_keypad_cd">Screenshot: the enter room code screen</string>
     <string name="help_step3_title">They enter the room code</string>
-    <string name="help_step3_desc">The helper taps “I\'ll help”, enters the 6 digits, and connects automatically.</string>
-    <string name="help_shot_pointer_cd">Screenshot: the pointer annotation screen</string>
+    <string name="help_step3_desc">The helper taps “I’ll help”, enters the 6 digits, and connects automatically.</string>
     <string name="help_step4_title">Watch your screen and follow the red circle</string>
-    <string name="help_step4_desc">The helper can circle or tap to point. Red marks fade in about 3 seconds. Point only, never control.</string>
+    <string name="help_step4_desc">The helper can circle or tap to point. Red marks fade after about 3 seconds. Point only, never control.</string>
     <string name="help_boundary">Point only · No recording · No screen history saved</string>
 
     <!-- Server settings dialog -->

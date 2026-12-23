@@ -152,16 +152,12 @@
     <!-- Help -->
     <string name="help_title">指点一下怎么用的</string>
     <string name="help_intro">开始前：学习端先允许屏幕共享和麦克风；Android 还需要通知和悬浮窗。</string>
-    <string name="help_shot_learner_cd">选择我不会页面截图</string>
     <string name="help_step1_title">点「我不会」</string>
     <string name="help_step1_desc">需要帮助的人点绿色卡片，按系统提示允许共享屏幕。</string>
-    <string name="help_shot_room_cd">房间号页面截图</string>
     <string name="help_step2_title">把房间号发给家人</string>
     <string name="help_step2_desc">复制或分享这 6 位数字。页面会一直显示当前房间号。</string>
-    <string name="help_shot_keypad_cd">输入房间号页面截图</string>
     <string name="help_step3_title">家人输入房间号</string>
     <string name="help_step3_desc">教学端点「我来教」，输入 6 位数字，输满后会自动连接。</string>
-    <string name="help_shot_pointer_cd">指点圈画页面截图</string>
     <string name="help_step4_title">看屏幕，跟着红圈操作</string>
     <string name="help_step4_desc">教学端可以圈画或点按。红色痕迹约 3 秒后消失，只指不控。</string>
     <string name="help_boundary">只指不控 · 不录像 · 不保存屏幕历史</string>
