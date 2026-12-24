@@ -172,3 +172,66 @@ test("a waiting room survives a brief learner disconnect and resumes the same id
     await app.close();
   }
 });
+
+test("connect/disconnect logs omit client IP while room pairing logs remain", async () => {
+  const logs = [];
+  const app = createSignalServer({ port: 0, host: "127.0.0.1", log: message => logs.push(String(message)) });
+  await app.listen();
+  const port = app.httpServer.address().port;
+  const base = `ws://127.0.0.1:${port}`;
+
+  const learner = await openClient(base);
+  let teacher;
+  try {
+    assert.equal((await learner.next()).type, "hello");
+    learner.send({ type: "register" });
+    const reg = await learner.next();
+    assert.match(reg.id, /^\d{6}$/);
+
+    teacher = await openClient(base);
+    assert.equal((await teacher.next()).type, "hello");
+    teacher.send({ type: "join", id: reg.id });
+    assert.equal((await learner.next()).type, "paired");
+    assert.equal((await teacher.next()).type, "paired");
+
+    teacher.close();
+    await new Promise(resolve => setTimeout(resolve, 100));
+    teacher = null;
+
+    assert.ok(logs.some(line => /^\[signal\] connect \(clients=\d+\)$/.test(line)), "connect log with count only missing");
+    assert.ok(logs.some(line => /^\[signal\] disconnect \(clients=\d+\)$/.test(line)), "disconnect log with count only missing");
+    assert.ok(logs.includes(`[signal] registered ${reg.id} (waiting=1)`), "registration log missing");
+    assert.ok(logs.includes(`[signal] paired ${reg.id}`), "pairing log missing");
+
+    // No client address may reach the log sink (IPv4, IPv6 or IPv4-mapped IPv6).
+    for (const line of logs) {
+      assert.doesNotMatch(line, /127\.0\.0\.1|::1|::ffff:/, `client IP leaked in log: ${line}`);
+    }
+  } finally {
+    learner.close();
+    teacher?.close();
+    await app.close();
+  }
+});
+
+test("per-IP join rate limiting still works after removing IP from connection logs", async () => {
+  const app = createSignalServer({ port: 0, host: "127.0.0.1", log: () => {} });
+  await app.listen();
+  const port = app.httpServer.address().port;
+  const client = await openClient(`ws://127.0.0.1:${port}`);
+
+  try {
+    assert.equal((await client.next()).type, "hello");
+    for (let attempt = 0; attempt < 10; attempt += 1) {
+      client.send({ type: "join", id: "000000" });
+      const response = await client.next();
+      assert.deepEqual([response.type, response.code], ["error", "not_found"]);
+    }
+    client.send({ type: "join", id: "000000" });
+    const limited = await client.next();
+    assert.deepEqual([limited.type, limited.code], ["error", "rate_limited"]);
+  } finally {
+    client.close();
+    await app.close();
+  }
+});

@@ -219,7 +219,7 @@ export function createSignalServer({
   wss.on("connection", (ws, req) => {
     ws.isAlive = true;
     const ip = req.socket.remoteAddress || "unknown";
-    log(`[signal] connect ${ip} (clients=${wss.clients.size})`);
+    log(`[signal] connect (clients=${wss.clients.size})`);
 
     send(ws, { type: "hello", service: "point-at-signal", protocol: 1 });
 
@@ -276,7 +276,7 @@ export function createSignalServer({
         if (entry.pendingTeacher === ws) entry.pendingTeacher = null;
       }
       endSession(ws, "disconnected");
-      log(`[signal] disconnect ${ip} (clients=${wss.clients.size})`);
+      log(`[signal] disconnect (clients=${wss.clients.size})`);
     });
 
     ws.on("error", err => log(`[signal] socket error ${err.message}`));

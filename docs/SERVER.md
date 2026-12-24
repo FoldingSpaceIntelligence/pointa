@@ -78,8 +78,11 @@ TURN_PASSWORD=<和 signal 的 TURN_CREDENTIAL 一致>
 
 ```bash
 docker ps | grep coturn
-docker logs -f <coturn容器>
 ```
+
+TURN 默认不保留访问日志（`--log-file=/dev/null --simple-log --no-stdout-log`，见 `docs/PRIVACY-LOGGING.md`），
+因此 `docker logs` 不会出现 relay/allocation 日志；改用下方公网实测验证。排障确需日志时须经运营负责人授权，
+临时改回 stdout 并记录目的/时长，排障后立即恢复。
 
 防火墙/安全组放行：`80/tcp`、`443/tcp`、`3478/tcp`、`3478/udp`、`49160-49200/udp`。
 
@@ -89,7 +92,7 @@ docker logs -f <coturn容器>
 curl "https://${SIGNAL_DOMAIN}/health"
 curl "https://${SIGNAL_DOMAIN}/ice"
 # 两台手机：一台 4G、一台 WiFi，走 6 位数字
-# coturn 日志出现 relay/allocation = TURN 生效
+# 两台手机跨网会话正常（媒体/圈画） = TURN 生效；默认不留存 coturn 访问日志
 ```
 
 ## 4. 官方 APK

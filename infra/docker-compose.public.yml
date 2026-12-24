@@ -57,9 +57,10 @@ services:
       - --no-cli
       - --no-tls
       - --no-dtls
-      - --log-file=stdout
+      # 不留存 TURN 访问日志：丢弃到 /dev/null 并关闭 stdout（排障需另获授权）
+      - --log-file=/dev/null
       - --simple-log
-      - --verbose
+      - --no-stdout-log
 
 volumes:
   caddy_data:
