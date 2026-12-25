@@ -23,6 +23,7 @@ class KeypadActivity : Activity() {
         Ui.creamBars(this)
 
         tvError = findViewById(R.id.tvError)
+        setError(null)
         slotViews = listOf(
             R.id.slot1, R.id.slot2, R.id.slot3,
             R.id.slot4, R.id.slot5, R.id.slot6
@@ -44,7 +45,7 @@ class KeypadActivity : Activity() {
 
     private fun onKey(key: String) {
         handler.removeCallbacksAndMessages(null)
-        tvError.text = ""
+        setError(null)
 
         if (key == "⌫") {
             if (digits.isNotEmpty()) digits.deleteCharAt(digits.length - 1)
@@ -56,6 +57,11 @@ class KeypadActivity : Activity() {
         if (digits.length == 6) {
             handler.postDelayed({ attempt() }, 80)
         }
+    }
+
+    private fun setError(message: String?) {
+        tvError.text = message.orEmpty()
+        tvError.visibility = if (message.isNullOrEmpty()) View.GONE else View.VISIBLE
     }
 
     private fun render() {
@@ -71,13 +77,13 @@ class KeypadActivity : Activity() {
     }
 
     private fun error(message: String) {
-        tvError.text = message
+        setError(message)
         Toast.makeText(this, message, Toast.LENGTH_SHORT).show()
         handler.postDelayed({
             digits.setLength(0)
             render()
         }, 500)
-        handler.postDelayed({ tvError.text = "" }, 2400)
+        handler.postDelayed({ setError(null) }, 2400)
     }
 
     override fun onDestroy() {
