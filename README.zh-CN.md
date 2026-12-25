@@ -43,10 +43,10 @@
 | 中文界面 | 已可用 |
 | 英文界面 | 整理中；当前公开 APK 尚未包含 |
 | iOS | 原生 Swift 原型，真机验证与缺陷修复中；国内免费版和海外付费版尚未上架（无 App Store 上传构建） |
-| HarmonyOS | 签名身份和 DevEco 工程骨架已完成；已发布未签名开发 HAP；录屏与 WebRTC 可行性仍在推进，尚不能用于完整远程帮助 |
+| HarmonyOS | 签名身份和 DevEco 工程骨架已完成；录屏与 WebRTC 可行性仍在推进；当前公开 Release 不提供 HAP，尚不能用于完整远程帮助 |
 | 公开 Android 包 | v1.0.4 APK 已内置官方服务，也可切换自建；Google Play 海外付费版尚未进入正式发布 |
 
-当前版本为 [`1.0.4`](https://github.com/FoldingSpaceIntelligence/pointa/releases/tag/v1.0.4)。国内版 APK 为 44,675,069 字节，SHA-256：`442426cedc075b530889bc12aace7001a39559cbb2d2e27fe62ad037bd311246`。GitHub Release 同时发布官方国内 Android APK 和未签名的 HarmonyOS 开发 HAP。APK 已内置编码后的官方信令服务，首次使用不再需要自己部署；高级用户仍然可以切换为自己的服务器。HAP 是开发产物，必须用华为证书和描述文件签名后才能安装到零售设备；HarmonyOS 客户端目前还不能用于完整远程帮助。
+当前版本为 [`1.0.4`](https://github.com/FoldingSpaceIntelligence/pointa/releases/tag/v1.0.4)。国内版 APK 为 44,675,069 字节，SHA-256：`442426cedc075b530889bc12aace7001a39559cbb2d2e27fe62ad037bd311246`。当前 GitHub Release 只有官方国内 Android APK 与 SHA-256 校验文件，不含 HarmonyOS HAP。APK 已内置编码后的官方信令服务，首次使用不再需要自己部署；高级用户仍然可以切换为自己的服务器。HarmonyOS 客户端目前还不能用于完整远程帮助。
 
 Android、iOS、HarmonyOS、地区版本和发布身份的统一定义见
 [最新 PRD](docs/PRD.md) 和 [docs/PLATFORMS.md](docs/PLATFORMS.md)。
