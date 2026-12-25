@@ -35,10 +35,10 @@ import org.webrtc.VideoTrack
 import java.nio.ByteBuffer
 
 /**
- * 老师端（answerer）：
- *   WS join 6 位数字 → 收 offer → 回 answer
- *   渲染她的屏幕视频 + 播放她的声音 + 发自己的麦克风
- *   在画面上画/点 → DataChannel(annotations) → 她的悬浮层
+ * Teacher side (answerer):
+ *   WS join with the 6-digit code -> receive offer -> send answer
+ *   Renders the learner's screen video + plays her audio + sends the teacher mic
+ *   Draw/tap on the video -> DataChannel(annotations) -> learner's overlay
  */
 class CallActivity : Activity(), SignalClient.Listener {
 
@@ -62,7 +62,7 @@ class CallActivity : Activity(), SignalClient.Listener {
     private var lastVideoW = 0
     private var lastVideoH = 0
 
-    /** 只读远端帧尺寸，用来把视频画面按比例放进屏幕（真实内容区）。 */
+    /** Reads the remote frame size so the video fits the real content area with the right aspect ratio. */
     private val videoSizeSink = object : VideoSink {
         override fun onFrame(frame: VideoFrame) {
             val w = frame.rotatedWidth
@@ -126,7 +126,7 @@ class CallActivity : Activity(), SignalClient.Listener {
             }
         } catch (e: Exception) {
             Log.e(TAG, "rtc init failed", e)
-            Toast.makeText(this, "通话初始化失败", Toast.LENGTH_LONG).show()
+            Toast.makeText(this, getString(R.string.err_call_init), Toast.LENGTH_LONG).show()
             finish()
             return
         }
@@ -169,7 +169,7 @@ class CallActivity : Activity(), SignalClient.Listener {
             muted = !muted
             audioTrack?.setEnabled(!muted)
             btnMic.setImageResource(if (muted) R.drawable.ic_mic_off else R.drawable.ic_mic)
-            Toast.makeText(this, if (muted) "麦克风已关闭" else "麦克风已开启", Toast.LENGTH_SHORT).show()
+            Toast.makeText(this, getString(if (muted) R.string.toast_mic_off else R.string.toast_mic_on), Toast.LENGTH_SHORT).show()
             scheduleTeacherControlsHide()
         }
 
@@ -184,14 +184,14 @@ class CallActivity : Activity(), SignalClient.Listener {
             findViewById<TextView>(R.id.hint).animate().alpha(0f).setDuration(600).start()
         }, 8000)
 
-        status("正在连接…")
+        status(getString(R.string.call_connecting))
         signal = SignalClient(this).also { it.connect(ServerConfig.wsUrl(this)) }
         scheduleTeacherControlsHide()
     }
 
     override fun onOpen() {
         signal?.join(sessionId)
-        status("正在连接…")
+        status(getString(R.string.call_connecting))
     }
 
     override fun onRegistered(id: String) = Unit
@@ -211,14 +211,14 @@ class CallActivity : Activity(), SignalClient.Listener {
                 pcObserver
             )
             audioTrack?.let { pc?.addTrack(it, listOf("mic")) }
-            status("正在连接…")
+            status(getString(R.string.call_connecting))
             pendingOffer?.let { offer ->
                 pendingOffer = null
                 applyOffer(offer)
             }
         } catch (e: Exception) {
             Log.e(TAG, "createPeer failed", e)
-            status("连接失败")
+            status(getString(R.string.call_failed))
         }
     }
 
@@ -332,7 +332,7 @@ class CallActivity : Activity(), SignalClient.Listener {
         }
         override fun onConnectionChange(newState: PeerConnection.PeerConnectionState?) {
             if (newState == PeerConnection.PeerConnectionState.CONNECTED) {
-                main.post { status("已连接") }
+                main.post { status(getString(R.string.call_connected)) }
             }
         }
     }
@@ -345,13 +345,14 @@ class CallActivity : Activity(), SignalClient.Listener {
             remoteVideoTrack = track
             track.addSink(videoSizeSink)
             track.addSink(remoteVideo)
-            status("已连接")
+            status(getString(R.string.call_connected))
         }
     }
 
     /**
-     * 把远端画面按原比例放进屏幕中间，左右/上下留黑边。
-     * DrawingView 与 video 用同一个内容区，老师画到哪里，她屏幕上就是哪里。
+     * Fits the remote video into the center of the screen with its original aspect ratio.
+     * DrawingView and the video share the same content area, so annotations line up with the
+     * coordinates the learner sees.
      */
     private fun applyVideoAspect(videoW: Int, videoH: Int) {
         if (videoW <= 0 || videoH <= 0) return
@@ -413,18 +414,18 @@ class CallActivity : Activity(), SignalClient.Listener {
 
     override fun onPeerLeft(reason: String) {
         if (finished) return
-        status("对方已结束")
-        Toast.makeText(this, "对方已结束", Toast.LENGTH_SHORT).show()
+        status(getString(R.string.status_peer_ended))
+        Toast.makeText(this, getString(R.string.status_peer_ended), Toast.LENGTH_SHORT).show()
         finish()
     }
 
     override fun onError(code: String) {
         if (finished) return
         val text = when (code) {
-            "not_found" -> "数字不对或已过期"
-            "rate_limited" -> "尝试太频繁，稍后再试"
-            "already_paired" -> "这通连接已经结束了"
-            else -> "连接失败：$code"
+            "not_found" -> getString(R.string.err_not_found)
+            "rate_limited" -> getString(R.string.err_rate_limited)
+            "already_paired" -> getString(R.string.err_already_paired)
+            else -> getString(R.string.err_connect_code, code)
         }
         Toast.makeText(this, text, Toast.LENGTH_LONG).show()
         status(text)
@@ -433,13 +434,13 @@ class CallActivity : Activity(), SignalClient.Listener {
 
     override fun onClosed() {
         if (finished) return
-        // 信令断开不代表媒体断开：已经拿到远端画面/已连接时，通话继续。
+        // A signaling drop does not mean media dropped: keep the call alive when video is flowing.
         if (videoSinkAdded || remoteVideoTrack != null) {
-            status("信号弱，画面继续")
+            status(getString(R.string.status_weak))
             return
         }
-        status("连接断开")
-        Toast.makeText(this, "连接断开", Toast.LENGTH_SHORT).show()
+        status(getString(R.string.status_disconnected))
+        Toast.makeText(this, getString(R.string.status_disconnected), Toast.LENGTH_SHORT).show()
         finish()
     }
 

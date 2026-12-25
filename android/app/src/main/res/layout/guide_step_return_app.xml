@@ -12,7 +12,7 @@
         android:paddingTop="4dp"
         android:paddingEnd="9dp"
         android:paddingBottom="4dp"
-        android:text="4 / 4 · 返回 App"
+        android:text="@string/guide_step4_title"
         android:textColor="@color/green"
         android:textSize="11sp"
         android:textStyle="bold" />
@@ -21,7 +21,7 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_marginTop="7dp"
-        android:text="打开开关后按返回键，回到「指点一下」"
+        android:text="@string/guide_step4_body"
         android:textColor="@color/ink"
         android:textSize="14sp"
         android:textStyle="bold" />
@@ -56,7 +56,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="5dp"
-                android:text="悬浮窗已开启，可以开始共享"
+                android:text="@string/guide_step4_mock_state"
                 android:textColor="@color/ink"
                 android:textSize="13sp"
                 android:textStyle="bold" />
@@ -67,7 +67,7 @@
                 android:layout_marginTop="6dp"
                 android:background="@drawable/bg_cta"
                 android:gravity="center"
-                android:text="返回指点一下"
+                android:text="@string/guide_step4_mock_button"
                 android:textColor="@color/white"
                 android:textSize="12sp"
                 android:textStyle="bold" />

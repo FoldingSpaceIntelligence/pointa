@@ -12,8 +12,8 @@ import kotlin.math.min
 import kotlin.math.pow
 
 /**
- * 跨 App 的批注画布：不接受触摸，只渲染服务端/本地注入的笔画。
- * 笔迹 3 秒淡出；坐标归一化到 [0,1]。
+ * Cross-app annotation canvas: not touchable, only renders strokes injected locally or by the server.
+ * Marks fade after 3 seconds; coordinates are normalized to [0,1].
  */
 class OverlayCanvasView @JvmOverloads constructor(
     context: Context,
@@ -59,7 +59,7 @@ class OverlayCanvasView @JvmOverloads constructor(
         invalidate()
     }
 
-    /** 本地演示：画一个圈 + 一个点，证明跨 App 悬浮层/3 秒淡出可用。 */
+    /** Local demo: draws a circle and a dot to prove the cross-app overlay / 3-second fade works. */
     fun showDemo() {
         val pts = ArrayList<FloatArray>(64)
         val cx = 0.5
