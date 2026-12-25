@@ -2,6 +2,17 @@
 
 All notable public changes are recorded here. The project follows semantic versioning once a stable release exists.
 
+## [1.0.5] - 2026-12-25
+
+### Changed
+
+- Android, iOS, and HarmonyOS now share version name `1.0.5` and build number `26`.
+- Android: the global build now includes English UI strings for core flows — home, permissions and screen sharing, call controls, help, and error messages — and uses the launcher name `pointa` (#30). Core flows are in English; some secondary screens remain localized progressively.
+
+### Added
+
+- Android: the Help page now includes a privacy and permissions link that opens the localized privacy policy (`https://pointa.foldingspace.tech/privacy-en.html` on global builds, `https://pointa.foldingspace.tech/privacy.html` on domestic builds) (#40).
+
 ## [1.0.4] - 2026-12-23
 
 ### Changed
