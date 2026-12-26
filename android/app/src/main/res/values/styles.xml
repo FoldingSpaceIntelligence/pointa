@@ -86,4 +86,9 @@
         <item name="android:textColor">@color/muted</item>
         <item name="android:textSize">13sp</item>
     </style>
+    <!-- Flat buttons: the framework Button style animates elevation (drop shadow). -->
+    <style name="WidgetPointaButton" parent="android:Widget.Material.Button">
+        <item name="android:stateListAnimator">@null</item>
+        <item name="android:elevation">0dp</item>
+    </style>
 </resources>

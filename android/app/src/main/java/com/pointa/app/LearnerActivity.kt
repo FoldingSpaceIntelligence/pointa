@@ -457,7 +457,7 @@ class LearnerActivity : Activity() {
         clipboard.setPrimaryClip(ClipData.newPlainText(getString(R.string.clipboard_label), id))
         Toast.makeText(this, getString(R.string.toast_room_copied), Toast.LENGTH_SHORT).show()
         btnCopy.text = getString(R.string.learner_copied)
-        btnCopy.setTextColor(getColor(R.color.green))
+        btnCopy.setTextColor(getColor(R.color.ink))
         btnCopy.postDelayed({
             btnCopy.text = getString(R.string.learner_copy)
             btnCopy.setTextColor(getColor(R.color.ink))

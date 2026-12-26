@@ -178,7 +178,7 @@
                 android:background="@drawable/bg_icon_ghost"
                 android:padding="11dp"
                 android:src="@drawable/ic_pen"
-                android:tint="@color/green"
+                android:tint="@color/ink"
                 android:contentDescription="@null" />
 
             <LinearLayout

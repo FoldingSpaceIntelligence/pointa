@@ -4,43 +4,43 @@
      This is a reference asset for cm-mxr1sn2a-v2e7r (pos-dev) - NOT applied to the repo. -->
 <resources>
     <!-- paper / surfaces -->
-    <color name="cream">#FAF7F1</color>
-    <color name="cream_deep">#F3EEE5</color>
+    <color name="cream">#FFFFFF</color>
+    <color name="cream_deep">#F2F2F7</color>
     <color name="white">#FFFFFF</color>
 
     <!-- text -->
-    <color name="ink">#1B1A17</color>
-    <color name="ink_soft">#45413A</color>
-    <color name="muted">#6B6458</color>
-    <color name="on_green">#F2F8F5</color>
-    <color name="on_dark">#F5F2EA</color>
-    <color name="on_dark_muted">#B9B3A7</color>
+    <color name="ink">#1C1C1E</color>
+    <color name="ink_soft">#3A3A3C</color>
+    <color name="muted">#6E6E73</color>
+    <color name="on_green">#FFFFFF</color>
+    <color name="on_dark">#FFFFFF</color>
+    <color name="on_dark_muted">#C7C7CC</color>
 
     <!-- brand -->
-    <color name="green">#0C6B4F</color>
-    <color name="green_deep">#0A5440</color>
-    <color name="green_soft">#E3F0EA</color>
-    <color name="green_tint">#F0F7F3</color>
+    <color name="green">#248A3D</color>
+    <color name="green_deep">#248A3D</color>
+    <color name="green_soft">#F2F2F7</color>
+    <color name="green_tint">#F2F2F7</color>
     <color name="coral">#FF4D2E</color>
 
     <!-- semantic: orange is for marks / hangup only; orange text uses orange_deep -->
-    <color name="orange_deep">#C43C20</color>
-    <color name="orange_soft">#FDECE7</color>
-    <color name="error">#B3261E</color>
+    <color name="orange_deep">#FF3B30</color>
+    <color name="orange_soft">#FFEBEB</color>
+    <color name="error">#FF3B30</color>
     <color name="warning">#8A5A00</color>
-    <color name="success">#0E7A57</color>
+    <color name="success">#248A3D</color>
 
     <!-- lines -->
-    <color name="line">#E7E1D6</color>
-    <color name="line_strong">#CFC7B8</color>
+    <color name="line">#E5E5EA</color>
+    <color name="line_strong">#C7C7CC</color>
 
     <!-- dark call / overlay scene -->
-    <color name="dark">#0E0E0D</color>
-    <color name="dark_surface">#1C1C1A</color>
+    <color name="dark">#000000</color>
+    <color name="dark_surface">#1C1C1E</color>
 
     <!-- legacy names kept for compatibility (unused by Phase 1A recipes) -->
-    <color name="mock_bg">#F1F0EB</color>
-    <color name="mock_chevron">#C9C4B8</color>
+    <color name="mock_bg">#F2F2F7</color>
+    <color name="mock_chevron">#C7C7CC</color>
     <color name="glass_dark">#9912110F</color>
     <color name="glass_white">#24FFFFFF</color>
     <color name="transparent">#00000000</color>
