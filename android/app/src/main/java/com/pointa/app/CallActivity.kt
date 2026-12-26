@@ -46,6 +46,7 @@ class CallActivity : Activity(), SignalClient.Listener {
     private lateinit var tvStatus: TextView
     private lateinit var drawing: DrawingView
     private lateinit var teacherControls: View
+    private lateinit var statusDot: View
     private lateinit var btnShowControls: View
 
     private var rtc: RtcContext? = null
@@ -106,6 +107,7 @@ class CallActivity : Activity(), SignalClient.Listener {
         tvStatus = findViewById(R.id.tvStatus)
         drawing = findViewById(R.id.drawing)
         teacherControls = findViewById(R.id.teacherControls)
+        statusDot = findViewById(R.id.statusDot)
         btnShowControls = findViewById(R.id.btnShowControls)
 
         if (checkSelfPermission(Manifest.permission.RECORD_AUDIO) != PackageManager.PERMISSION_GRANTED) {
@@ -184,14 +186,14 @@ class CallActivity : Activity(), SignalClient.Listener {
             findViewById<TextView>(R.id.hint).animate().alpha(0f).setDuration(600).start()
         }, 8000)
 
-        status(getString(R.string.call_connecting))
+        status(getString(R.string.call_connecting), Tone.PENDING)
         signal = SignalClient(this).also { it.connect(ServerConfig.wsUrl(this)) }
         scheduleTeacherControlsHide()
     }
 
     override fun onOpen() {
         signal?.join(sessionId)
-        status(getString(R.string.call_connecting))
+        status(getString(R.string.call_connecting), Tone.PENDING)
     }
 
     override fun onRegistered(id: String) = Unit
@@ -211,14 +213,14 @@ class CallActivity : Activity(), SignalClient.Listener {
                 pcObserver
             )
             audioTrack?.let { pc?.addTrack(it, listOf("mic")) }
-            status(getString(R.string.call_connecting))
+            status(getString(R.string.call_connecting), Tone.PENDING)
             pendingOffer?.let { offer ->
                 pendingOffer = null
                 applyOffer(offer)
             }
         } catch (e: Exception) {
             Log.e(TAG, "createPeer failed", e)
-            status(getString(R.string.call_failed))
+            status(getString(R.string.call_failed), Tone.ALERT)
         }
     }
 
@@ -332,7 +334,7 @@ class CallActivity : Activity(), SignalClient.Listener {
         }
         override fun onConnectionChange(newState: PeerConnection.PeerConnectionState?) {
             if (newState == PeerConnection.PeerConnectionState.CONNECTED) {
-                main.post { status(getString(R.string.call_connected)) }
+                main.post { status(getString(R.string.call_connected), Tone.LIVE) }
             }
         }
     }
@@ -345,7 +347,7 @@ class CallActivity : Activity(), SignalClient.Listener {
             remoteVideoTrack = track
             track.addSink(videoSizeSink)
             track.addSink(remoteVideo)
-            status(getString(R.string.call_connected))
+            status(getString(R.string.call_connected), Tone.LIVE)
         }
     }
 
@@ -414,7 +416,7 @@ class CallActivity : Activity(), SignalClient.Listener {
 
     override fun onPeerLeft(reason: String) {
         if (finished) return
-        status(getString(R.string.status_peer_ended))
+        status(getString(R.string.status_peer_ended), Tone.ALERT)
         Toast.makeText(this, getString(R.string.status_peer_ended), Toast.LENGTH_SHORT).show()
         finish()
     }
@@ -428,7 +430,7 @@ class CallActivity : Activity(), SignalClient.Listener {
             else -> getString(R.string.err_connect_code, code)
         }
         Toast.makeText(this, text, Toast.LENGTH_LONG).show()
-        status(text)
+        status(text, Tone.ALERT)
         finish()
     }
 
@@ -436,21 +438,35 @@ class CallActivity : Activity(), SignalClient.Listener {
         if (finished) return
         // A signaling drop does not mean media dropped: keep the call alive when video is flowing.
         if (videoSinkAdded || remoteVideoTrack != null) {
-            status(getString(R.string.status_weak))
+            status(getString(R.string.status_weak), Tone.PENDING)
             return
         }
-        status(getString(R.string.status_disconnected))
+        status(getString(R.string.status_disconnected), Tone.ALERT)
         Toast.makeText(this, getString(R.string.status_disconnected), Toast.LENGTH_SHORT).show()
         finish()
     }
 
-    private fun status(text: String) {
+    private enum class Tone { PENDING, LIVE, ALERT }
+
+    /** Status pill: text + a dot that follows the state (was always green). */
+    private fun status(text: String, tone: Tone) {
         tvStatus.text = text
+        statusDot.setBackgroundResource(
+            when (tone) {
+                Tone.PENDING -> R.drawable.bg_dot_amber
+                Tone.LIVE -> R.drawable.bg_dot_green
+                Tone.ALERT -> R.drawable.bg_dot_coral
+            }
+        )
     }
 
+    /**
+     * Mic / hang-up stay on screen for the whole call (redesign 2026-12-26: no collapse into a
+     * "Controls" pill). Auto-hide is intentionally disabled; [hideTeacherControls] is kept for
+     * callers that still reference it.
+     */
     private fun scheduleTeacherControlsHide() {
         main.removeCallbacks(hideControls)
-        main.postDelayed(hideControls, 2500)
     }
 
     private fun hideTeacherControls() {

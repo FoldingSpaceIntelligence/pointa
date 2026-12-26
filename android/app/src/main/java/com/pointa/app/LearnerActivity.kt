@@ -221,6 +221,8 @@ class LearnerActivity : Activity() {
 
     private fun prepareRoom() {
         tvRoomTitle.text = getString(R.string.preparing_title)
+        chrome(stopIcon = true, dot = R.drawable.bg_dot_amber)
+        tvId.textSize = 24f
         tvRoomSubtitle.text = getString(R.string.preparing_sub)
         tvId.text = getString(R.string.learner_code_placeholder)
         tvId.textSize = 46f
@@ -235,6 +237,8 @@ class LearnerActivity : Activity() {
     private fun showOverlayBlocked() {
         if (serviceStarted || ended) return
         tvRoomTitle.text = getString(R.string.overlay_first_title)
+        chrome(stopIcon = true, dot = R.drawable.bg_dot_amber)
+        tvId.textSize = 24f
         tvRoomSubtitle.text = getString(R.string.overlay_first_sub)
         tvId.text = getString(R.string.overlay_first_id)
         tvId.textSize = 24f
@@ -344,6 +348,8 @@ class LearnerActivity : Activity() {
         }
         dismissOverlayGuide()
         tvRoomTitle.text = getString(R.string.learner_room_title)
+        chrome(stopIcon = true, dot = R.drawable.bg_dot_green)
+        tvId.textSize = 48f
         tvRoomSubtitle.text = getString(R.string.learner_room_sub)
         currentId = id
         tvId.text = id.chunked(3).joinToString(" ")
@@ -368,6 +374,7 @@ class LearnerActivity : Activity() {
         waitDot.alpha = 1f
         dismissOverlayGuide()
         tvRoomTitle.text = getString(R.string.connected_title)
+        chrome(stopIcon = true, dot = R.drawable.bg_dot_green)
         tvRoomSubtitle.text = getString(R.string.connected_sub)
         tvId.text = getString(R.string.connected_id)
         tvId.textSize = 24f
@@ -399,12 +406,27 @@ class LearnerActivity : Activity() {
         }
     }
 
+    /**
+     * State chrome shared by every learner state (redesign 2026-12-26): the bottom button is a
+     * red "stop" while a session is alive and a plain "back to home" once it has ended; the
+     * status dot follows the state instead of staying green.
+     */
+    private fun chrome(stopIcon: Boolean, dot: Int) {
+        btnBack.setCompoundDrawablesRelativeWithIntrinsicBounds(
+            if (stopIcon) R.drawable.ic_stop else 0, 0, 0, 0
+        )
+        btnBack.setTextColor(getColor(if (stopIcon) R.color.orange_deep else R.color.ink))
+        waitDot.setBackgroundResource(dot)
+    }
+
     private fun showEnded(message: String) {
         ended = true
         paired = false
         currentId = null
         dotAnimator?.cancel()
         tvRoomTitle.text = getString(R.string.ended_title)
+        chrome(stopIcon = false, dot = R.drawable.bg_dot_inactive)
+        tvId.textSize = 24f
         tvRoomSubtitle.text = getString(R.string.ended_sub)
         tvId.text = message
         tvId.textSize = 24f
