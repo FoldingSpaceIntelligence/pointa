@@ -98,7 +98,7 @@
     <string name="connected_title">Your family connected</string>
     <string name="connected_sub">Your screen is being shared. You can switch back to the app you were using.</string>
     <string name="connected_id">Sharing your screen</string>
-    <string name="connected_wait">Your family is connected. Switch back to the app you were using.</string>
+    <string name="connected_wait">Your family is now pointing on your screen.</string>
     <string name="ended_title">This session has ended</string>
     <string name="ended_sub">The old room code no longer works</string>
     <string name="ended_wait">Ask for help again, or go back to the home screen.</string>
@@ -153,7 +153,7 @@
     <string name="help_title">How pointa works</string>
     <string name="help_intro">Before you start: the person asking for help allows screen sharing and the microphone. On Android, notifications and display over other apps are needed too.</string>
     <string name="help_step1_title">Tap “I need help”</string>
-    <string name="help_step1_desc">The person who needs help taps the green card, then follows the on-screen prompts to allow screen sharing.</string>
+    <string name="help_step1_desc">The person who needs help taps “I need help”, then follows the on-screen prompts to allow screen sharing.</string>
     <string name="help_step2_title">Send the room code to your family</string>
     <string name="help_step2_desc">Once sharing starts, copy or share the 6 digits. The room code stays on screen.</string>
     <string name="help_step3_title">They enter the room code</string>
