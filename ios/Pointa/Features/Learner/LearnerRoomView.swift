@@ -152,7 +152,7 @@ struct LearnerRoomView: View {
                     .foregroundStyle(Color.pointaInk)
                 Text(
                     model.isScreenSharing
-                        ? "家人现在能看到并指点你的屏幕"
+                        ? "家人正在你的屏幕上圈点"
                         : "点击下方按钮开启系统屏幕广播"
                 )
                 .font(.system(size: 12))
@@ -310,7 +310,7 @@ struct LearnerRoomView: View {
         if model.phase == .paired || model.isScreenSharing {
             return Color.pointaLive
         }
-        return Color.pointaMuted
+        return Color(red: 1, green: 159 / 255, blue: 10 / 255)
     }
 
 }

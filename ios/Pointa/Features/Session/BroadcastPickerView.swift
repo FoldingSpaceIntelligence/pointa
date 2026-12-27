@@ -101,12 +101,8 @@ struct BroadcastStartButton: View {
         .padding(.horizontal, 18)
         .padding(.vertical, 16)
         .frame(maxWidth: .infinity)
-        .background(Color.white)
+        .background(Color.pointaCreamDeep)
         .clipShape(RoundedRectangle(cornerRadius: 18, style: .continuous))
-        .overlay {
-            RoundedRectangle(cornerRadius: 18, style: .continuous)
-                .stroke(Color.pointaLine, lineWidth: 1)
-        }
         .accessibilityElement(children: .combine)
         .accessibilityLabel("开始共享屏幕")
         .accessibilityHint("打开系统广播选择器")
