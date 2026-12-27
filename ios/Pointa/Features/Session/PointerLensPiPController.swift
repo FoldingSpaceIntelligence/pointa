@@ -27,40 +27,64 @@ final class PointerLensPiPController: NSObject, PointerLensControlling {
     var onActiveChanged: ((Bool) -> Void)?
     var onError: ((String) -> Void)?
 
-    private weak var sourceView: UIView?
+    /// Sample-buffer-backed Picture in Picture content.
+    ///
+    /// The previous video-call PiP host rendered into a plain `UIImageView`, which
+    /// is not a supported video display layer for `AVPictureInPictureVideoCallViewController`
+    /// (it showed as a black window), and it lost the `preventsCapture` protection that
+    /// stopped ReplayKit from capturing the PiP window back into itself (recursive lens).
+    let displayLayer = AVSampleBufferDisplayLayer()
+
+    private let imageContext = CIContext(options: [.cacheIntermediates: false])
     private var controller: AVPictureInPictureController?
-    private let videoCallViewController = AVPictureInPictureVideoCallViewController()
-    private let imageView = UIImageView()
     private var image: CGImage?
     private var target: CGPoint?
     private var strokes: [StrokeAnnotation] = []
     private var lastRenderTime: CFTimeInterval = 0
+    private var timebase: CMTimebase?
     private(set) var renderedImage: CGImage?
+    private(set) var enqueuedFrameCount = 0
 
     override init() {
         super.init()
-        configureContentView()
+        displayLayer.videoGravity = .resizeAspect
+        displayLayer.preventsCapture = true
+        var timebase: CMTimebase?
+        if CMTimebaseCreateWithSourceClock(
+            allocator: kCFAllocatorDefault,
+            sourceClock: CMClockGetHostTimeClock(),
+            timebaseOut: &timebase
+        ) == noErr, let timebase {
+            displayLayer.controlTimebase = timebase
+            CMTimebaseSetRate(timebase, rate: 1)
+            self.timebase = timebase
+        }
+
+        let source = AVPictureInPictureController.ContentSource(
+            sampleBufferDisplayLayer: displayLayer,
+            playbackDelegate: self
+        )
+        let controller = AVPictureInPictureController(contentSource: source)
+        controller.delegate = self
+        controller.canStartPictureInPictureAutomaticallyFromInline = true
+        self.controller = controller
     }
 
     var isActive: Bool {
         controller?.isPictureInPictureActive == true
     }
 
-    func attach(sourceView: UIView) {
-        guard self.sourceView !== sourceView else {
-            return
-        }
-        self.sourceView = sourceView
-        rebuildController()
-    }
+    /// Retained for `PointerLensControlling` / `PointerLensPiPHost` compatibility.
+    /// A sample-buffer PiP has no anchor view, so there is nothing to attach.
+    func attach(sourceView: UIView) {}
 
     func start() -> Bool {
         guard AVPictureInPictureController.isPictureInPictureSupported() else {
             onError?("这台设备不支持系统指点镜")
             return false
         }
-        guard sourceView?.window != nil else {
-            onError?("指点镜还没有准备好")
+        guard let controller else {
+            onError?("指点镜初始化失败")
             return false
         }
         guard image != nil else {
@@ -69,14 +93,6 @@ final class PointerLensPiPController: NSObject, PointerLensControlling {
         }
 
         render(force: true)
-        guard let controller else {
-            rebuildController()
-            guard self.controller != nil else {
-                onError?("指点镜初始化失败")
-                return false
-            }
-            return start()
-        }
         guard controller.isPictureInPicturePossible else {
             onError?("系统暂时无法启动指点镜，请稍后重试")
             return false
@@ -91,7 +107,8 @@ final class PointerLensPiPController: NSObject, PointerLensControlling {
         target = nil
         strokes.removeAll()
         renderedImage = nil
-        imageView.image = nil
+        enqueuedFrameCount = 0
+        displayLayer.flush()
         onActiveChanged?(false)
     }
 
@@ -132,11 +149,7 @@ final class PointerLensPiPController: NSObject, PointerLensControlling {
             return
         }
         renderedImage = outputImage
-        imageView.image = UIImage(cgImage: outputImage)
-        let aspect = size.width / max(1, size.height)
-        videoCallViewController.preferredContentSize = aspect >= 1
-            ? CGSize(width: 640, height: 360)
-            : CGSize(width: 360, height: 640)
+        enqueue(outputImage)
     }
 
     private func drawAnnotations(
@@ -205,36 +218,71 @@ final class PointerLensPiPController: NSObject, PointerLensControlling {
         CGPoint(x: value.x * size.width, y: value.y * size.height)
     }
 
-    private func configureContentView() {
-        videoCallViewController.loadViewIfNeeded()
-        let view = videoCallViewController.view!
-        view.backgroundColor = .black
-        imageView.contentMode = .scaleAspectFit
-        imageView.clipsToBounds = true
-        imageView.translatesAutoresizingMaskIntoConstraints = false
-        view.addSubview(imageView)
-        NSLayoutConstraint.activate([
-            imageView.leadingAnchor.constraint(equalTo: view.leadingAnchor),
-            imageView.trailingAnchor.constraint(equalTo: view.trailingAnchor),
-            imageView.topAnchor.constraint(equalTo: view.topAnchor),
-            imageView.bottomAnchor.constraint(equalTo: view.bottomAnchor)
-        ])
-    }
-
-    private func rebuildController() {
-        controller?.delegate = nil
-        controller = nil
-        guard let sourceView, sourceView.window != nil else {
+    private func enqueue(_ image: CGImage) {
+        let width = image.width
+        let height = image.height
+        guard width > 0, height > 0 else {
             return
         }
-        let contentSource = AVPictureInPictureController.ContentSource(
-            activeVideoCallSourceView: sourceView,
-            contentViewController: videoCallViewController
+        var pixelBuffer: CVPixelBuffer?
+        let attributes: [CFString: Any] = [
+            kCVPixelBufferIOSurfacePropertiesKey: [:]
+        ]
+        guard CVPixelBufferCreate(
+            kCFAllocatorDefault,
+            width,
+            height,
+            kCVPixelFormatType_32BGRA,
+            attributes as CFDictionary,
+            &pixelBuffer
+        ) == kCVReturnSuccess, let pixelBuffer else {
+            return
+        }
+
+        imageContext.render(
+            CIImage(cgImage: image),
+            to: pixelBuffer,
+            bounds: CGRect(x: 0, y: 0, width: width, height: height),
+            colorSpace: CGColorSpaceCreateDeviceRGB()
         )
-        let controller = AVPictureInPictureController(contentSource: contentSource)
-        controller.delegate = self
-        controller.canStartPictureInPictureAutomaticallyFromInline = true
-        self.controller = controller
+
+        var format: CMVideoFormatDescription?
+        guard CMVideoFormatDescriptionCreateForImageBuffer(
+            allocator: kCFAllocatorDefault,
+            imageBuffer: pixelBuffer,
+            formatDescriptionOut: &format
+        ) == noErr, let format else {
+            return
+        }
+
+        var timing = CMSampleTimingInfo(
+            duration: .invalid,
+            presentationTimeStamp: CMClockGetTime(CMClockGetHostTimeClock()),
+            decodeTimeStamp: .invalid
+        )
+        var sampleBuffer: CMSampleBuffer?
+        guard CMSampleBufferCreateReadyWithImageBuffer(
+            allocator: kCFAllocatorDefault,
+            imageBuffer: pixelBuffer,
+            formatDescription: format,
+            sampleTiming: &timing,
+            sampleBufferOut: &sampleBuffer
+        ) == noErr, let sampleBuffer else {
+            return
+        }
+
+        if displayLayer.status == .failed {
+            displayLayer.flush()
+        }
+        CMSetAttachments(
+            sampleBuffer,
+            attachments: [
+                kCMSampleAttachmentKey_DisplayImmediately: true
+            ] as CFDictionary,
+            attachmentMode: kCMAttachmentMode_ShouldPropagate
+        )
+        displayLayer.enqueue(sampleBuffer)
+        enqueuedFrameCount += 1
     }
 }
 
@@ -262,6 +310,38 @@ extension PointerLensPiPController: AVPictureInPictureControllerDelegate {
         Task { @MainActor in
             onError?(error.localizedDescription)
         }
+    }
+}
+
+extension PointerLensPiPController: @preconcurrency AVPictureInPictureSampleBufferPlaybackDelegate {
+    func pictureInPictureControllerTimeRangeForPlayback(
+        _ pictureInPictureController: AVPictureInPictureController
+    ) -> CMTimeRange {
+        CMTimeRange(start: .zero, duration: .positiveInfinity)
+    }
+
+    func pictureInPictureControllerIsPlaybackPaused(
+        _ pictureInPictureController: AVPictureInPictureController
+    ) -> Bool {
+        false
+    }
+
+    func pictureInPictureController(
+        _ pictureInPictureController: AVPictureInPictureController,
+        setPlaying playing: Bool
+    ) {}
+
+    func pictureInPictureController(
+        _ pictureInPictureController: AVPictureInPictureController,
+        didTransitionToRenderSize newRenderSize: CMVideoDimensions
+    ) {}
+
+    func pictureInPictureController(
+        _ pictureInPictureController: AVPictureInPictureController,
+        skipByInterval skipInterval: CMTime,
+        completion completionHandler: @escaping () -> Void
+    ) {
+        completionHandler()
     }
 }
 
