@@ -114,21 +114,21 @@ struct LearnerRoomView: View {
                     } label: {
                         Text(copied ? "已复制" : "复制房间号")
                             .font(.system(size: 14, weight: .semibold))
-                            .foregroundStyle(copied ? Color.pointaGreen : Color.pointaInk)
+                            .foregroundStyle(Color.pointaInk)
                             .padding(.horizontal, 16)
                             .frame(minHeight: 46)
-                            .background(Color.pointaCanvas)
+                            .background(Color.pointaCreamDeep)
                             .clipShape(Capsule())
                     }
                     .buttonStyle(.plain)
 
                     ShareLink(item: RoomInvite.message(roomCode: roomCode.value)) {
-                        Label("分享", systemImage: "square.and.arrow.up")
+                        Label("分享房间号", systemImage: "square.and.arrow.up")
                             .font(.system(size: 14, weight: .semibold))
                             .foregroundStyle(Color.white)
                             .padding(.horizontal, 16)
                         .frame(minHeight: 46)
-                        .background(Color.pointaGreen)
+                        .background(Color.pointaPrimary)
                         .clipShape(Capsule())
                     }
                 }
@@ -216,7 +216,7 @@ struct LearnerRoomView: View {
                             .font(.system(size: 16, weight: .bold))
                             .foregroundStyle(Color.white)
                             .frame(maxWidth: .infinity, minHeight: 56)
-                            .background(Color.pointaGreen)
+                            .background(Color.pointaPrimary)
                             .clipShape(RoundedRectangle(cornerRadius: 16, style: .continuous))
                         }
                         .buttonStyle(.plain)
@@ -256,12 +256,8 @@ struct LearnerRoomView: View {
                         .font(.system(size: 20, weight: .medium))
                         .foregroundStyle(Color.pointaInk)
                         .frame(width: 56, height: 56)
-                        .background(Color.white)
+                        .background(Color.pointaCreamDeep)
                         .clipShape(Circle())
-                        .overlay {
-                            Circle()
-                                .stroke(Color.pointaLine, lineWidth: 1)
-                        }
                 }
                 .buttonStyle(.plain)
                 .accessibilityLabel(model.isMicrophoneMuted ? "打开麦克风" : "关闭麦克风")
@@ -274,7 +270,7 @@ struct LearnerRoomView: View {
                         .font(.system(size: 20, weight: .semibold))
                         .foregroundStyle(Color.white)
                         .frame(width: 58, height: 58)
-                        .background(Color.pointaCoral)
+                        .background(Color.pointaRed)
                         .clipShape(Circle())
                 }
                 .buttonStyle(.plain)
@@ -312,7 +308,7 @@ struct LearnerRoomView: View {
             return Color.pointaCoral
         }
         if model.phase == .paired || model.isScreenSharing {
-            return Color.pointaGreen
+            return Color.pointaLive
         }
         return Color.pointaMuted
     }

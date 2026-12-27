@@ -8,42 +8,27 @@ struct HomeView: View {
     @State private var showServerSettings = false
     @State private var learnerNavigationScheduled = false
 
-    private var displayName: String {
-        Bundle.main.object(forInfoDictionaryKey: "CFBundleDisplayName") as? String
-            ?? "指点一下"
-    }
-
-    private var version: String {
-        let value = Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String
-        return "\(displayName) v\(value ?? "0.1.0")"
-    }
-
     var body: some View {
+        // Home v2 (option A, owner decision 2026-12-27): wordmark, headline, two large role
+        // buttons, one help link, one privacy line — nothing else competes with the two actions.
         VStack(spacing: 0) {
             wordmark
-            Text("看见她的屏幕，直接指给她看")
-                .font(.system(size: 12, weight: .regular))
-                .foregroundStyle(Color.pointaMuted)
-                .padding(.top, 14)
 
-            Spacer(minLength: 28)
+            Text("教爸妈用手机，\n别再喊「点上面那个」")
+                .font(.system(size: 30, weight: .bold))
+                .tracking(-0.5)
+                .lineSpacing(3)
+                .foregroundStyle(Color.pointaInk)
+                .frame(maxWidth: .infinity, alignment: .leading)
+                .padding(.top, 30)
 
-            learnerRoleCard(
-                title: "我不会",
-                subtitle: "点击后开始共享屏幕",
-                symbol: "questionmark",
-                foreground: .white,
-                background: Color.pointaGreen,
-                iconBackground: Color.white.opacity(0.15)
-            )
+            Spacer(minLength: 24)
+
+            learnerRoleCard()
 
             roleCard(
                 title: "我来教",
-                subtitle: "输入对方的数字",
-                symbol: "pencil",
-                foreground: Color.pointaInk,
-                background: Color.white,
-                iconBackground: Color.pointaCreamDeep
+                subtitle: "输入房间号，看见对方的屏幕"
             ) {
                 choose(.teacher)
             }
@@ -54,25 +39,18 @@ struct HomeView: View {
             Button {
                 navigate(.help)
             } label: {
-                Label("指点一下怎么用的", systemImage: "book.closed")
-                    .font(.system(size: 12, weight: .semibold))
+                Text("指点一下怎么用的")
+                    .font(.system(size: 17, weight: .bold))
                     .foregroundStyle(Color.pointaInk)
                     .padding(.horizontal, 16)
-                    .frame(minHeight: 40)
-                    .background(Color.white)
-                    .clipShape(Capsule())
+                    .frame(minHeight: 48)
             }
             .buttonStyle(.plain)
 
-            Text("不录像 · 不控制手机")
-                .font(.system(size: 11))
+            Text("只指不控 · 不录像")
+                .font(.system(size: 13))
                 .foregroundStyle(Color.pointaMuted)
-                .padding(.top, 8)
-
-            Text(version)
-                .font(.system(size: 11))
-                .foregroundStyle(Color.pointaMuted)
-                .padding(.top, 4)
+                .padding(.top, 2)
         }
         .padding(.horizontal, 24)
         .padding(.top, 8)
@@ -119,9 +97,9 @@ struct HomeView: View {
 
     private var wordmark: some View {
         HStack(spacing: 8) {
-            BrandMarkView(size: 22)
+            BrandMarkView(size: 24)
             Text("指点一下")
-                .font(.system(size: 14, weight: .bold))
+                .font(.system(size: 16, weight: .bold))
                 .foregroundStyle(Color.pointaInk)
                 .tracking(0.8)
         }
@@ -139,41 +117,28 @@ struct HomeView: View {
     private func roleCard(
         title: String,
         subtitle: String,
-        symbol: String,
-        foreground: Color,
-        background: Color,
-        iconBackground: Color,
         action: @escaping () -> Void
     ) -> some View {
         Button(action: action) {
             roleCardContent(
                 title: title,
                 subtitle: subtitle,
-                symbol: symbol,
-                foreground: foreground,
-                background: background,
-                iconBackground: iconBackground
+                titleColor: Color.pointaInk,
+                subtitleColor: Color.pointaMuted,
+                background: Color.pointaCreamDeep
             )
         }
         .buttonStyle(RoleCardButtonStyle())
         .accessibilityLabel("\(title)，\(subtitle)")
     }
 
-    private func learnerRoleCard(
-        title: String,
-        subtitle: String,
-        symbol: String,
-        foreground: Color,
-        background: Color,
-        iconBackground: Color
-    ) -> some View {
+    private func learnerRoleCard() -> some View {
         roleCardContent(
-            title: title,
-            subtitle: subtitle,
-            symbol: symbol,
-            foreground: foreground,
-            background: background,
-            iconBackground: iconBackground
+            title: "我不会",
+            subtitle: "让家人看看我的屏幕，但不能控制",
+            titleColor: .white,
+            subtitleColor: Color.white.opacity(0.72),
+            background: Color.pointaPrimary
         )
         .overlay {
             if model.needsServerURL {
@@ -188,7 +153,7 @@ struct HomeView: View {
             } else {
                 BroadcastPickerTriggerView()
                     .frame(maxWidth: .infinity, maxHeight: .infinity)
-                    .clipShape(RoundedRectangle(cornerRadius: 26, style: .continuous))
+                    .clipShape(RoundedRectangle(cornerRadius: 22, style: .continuous))
                     .opacity(model.isScreenSharing ? 0 : 1)
                     .allowsHitTesting(!model.isScreenSharing)
                     .accessibilityHidden(model.isScreenSharing)
@@ -200,41 +165,24 @@ struct HomeView: View {
     private func roleCardContent(
         title: String,
         subtitle: String,
-        symbol: String,
-        foreground: Color,
-        background: Color,
-        iconBackground: Color
+        titleColor: Color,
+        subtitleColor: Color,
+        background: Color
     ) -> some View {
-        HStack(spacing: 16) {
-            Image(systemName: symbol)
-                .font(.system(size: 22, weight: .bold))
-                .foregroundStyle(foreground)
-                .frame(width: 46, height: 46)
-                .background(iconBackground)
-                .clipShape(RoundedRectangle(cornerRadius: 15, style: .continuous))
-
-            VStack(alignment: .leading, spacing: 2) {
-                Text(title)
-                    .font(.system(size: 28, weight: .bold))
-                Text(subtitle)
-                    .font(.system(size: 12))
-                    .opacity(0.72)
-            }
-            .foregroundStyle(foreground)
-
-            Spacer(minLength: 0)
+        VStack(spacing: 3) {
+            Text(title)
+                .font(.system(size: 27, weight: .bold))
+                .foregroundStyle(titleColor)
+            Text(subtitle)
+                .font(.system(size: 14))
+                .foregroundStyle(subtitleColor)
+                .multilineTextAlignment(.center)
         }
-        .padding(20)
-        .frame(maxWidth: .infinity, minHeight: 104, alignment: .leading)
+        .padding(16)
+        .frame(maxWidth: .infinity, minHeight: 96)
         .background(background)
-        .clipShape(RoundedRectangle(cornerRadius: 26, style: .continuous))
-        .overlay {
-            if background == Color.white {
-                RoundedRectangle(cornerRadius: 26, style: .continuous)
-                    .stroke(Color.pointaLine, lineWidth: 1)
-            }
-        }
-        .contentShape(RoundedRectangle(cornerRadius: 26, style: .continuous))
+        .clipShape(RoundedRectangle(cornerRadius: 22, style: .continuous))
+        .contentShape(RoundedRectangle(cornerRadius: 22, style: .continuous))
     }
 
     private func choose(_ mode: HomeViewModel.Mode) {

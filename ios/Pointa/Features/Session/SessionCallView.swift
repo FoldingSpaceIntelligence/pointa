@@ -69,7 +69,7 @@ struct SessionCallView: View {
                 HStack {
                     HStack(spacing: 6) {
                         Circle()
-                            .fill(model.phase == .paired ? Color.pointaGreen : Color.orange)
+                            .fill(model.phase == .paired ? Color.pointaLive : Color(red: 1, green: 159 / 255, blue: 10 / 255))
                             .frame(width: 6, height: 6)
                         Text(statusText)
                             .font(.system(size: 11))

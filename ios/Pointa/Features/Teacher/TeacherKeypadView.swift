@@ -42,12 +42,8 @@ struct TeacherKeypadView: View {
                         .font(.system(size: 27, weight: .light))
                         .foregroundStyle(Color.pointaInk)
                         .frame(maxWidth: .infinity, minHeight: 58)
-                        .background(Color.white)
+                        .background(Color.pointaCreamDeep)
                         .clipShape(RoundedRectangle(cornerRadius: 12, style: .continuous))
-                        .overlay {
-                            RoundedRectangle(cornerRadius: 12, style: .continuous)
-                                .stroke(Color.pointaLine, lineWidth: 1)
-                        }
                 }
             }
             .padding(.top, 10)
@@ -102,7 +98,6 @@ struct TeacherKeypadView: View {
                 .font(.system(size: size, weight: .regular))
                 .foregroundStyle(Color.pointaInk)
                 .frame(maxWidth: .infinity, minHeight: 62)
-                .background(Color.white)
                 .clipShape(RoundedRectangle(cornerRadius: 16, style: .continuous))
         }
         .buttonStyle(KeypadButtonStyle())

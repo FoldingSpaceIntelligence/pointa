@@ -39,12 +39,8 @@ struct ServerSettingsView: View {
                     .autocorrectionDisabled()
                     .padding(.horizontal, 12)
                     .frame(height: 46)
-                    .background(Color.white)
+                    .background(error == nil ? Color.pointaCreamDeep : Color.pointaRed.opacity(0.12))
                     .clipShape(RoundedRectangle(cornerRadius: 10, style: .continuous))
-                    .overlay {
-                        RoundedRectangle(cornerRadius: 10, style: .continuous)
-                            .stroke(error == nil ? Color.pointaLine : Color.pointaCoral, lineWidth: 1)
-                    }
                     .accessibilityLabel("服务器地址")
                 if let error {
                     Text(error)
@@ -62,7 +58,7 @@ struct ServerSettingsView: View {
             }
             .buttonStyle(.plain)
             .foregroundStyle(Color.white)
-            .background(Color.pointaGreen)
+            .background(Color.pointaPrimary)
             .clipShape(RoundedRectangle(cornerRadius: 16, style: .continuous))
 
             Button("取消", action: onCancel)
