@@ -7,6 +7,8 @@ struct HomeView: View {
     @State private var pendingMode: HomeViewModel.Mode?
     @State private var showServerSettings = false
     @State private var learnerNavigationScheduled = false
+    @StateObject private var broadcastPicker =
+        BroadcastPickerController(coverColor: UIColor(Color.pointaPrimary))
 
     var body: some View {
         // Home v2 (option A, owner decision 2026-12-27): wordmark, headline, two large role
@@ -133,31 +135,32 @@ struct HomeView: View {
     }
 
     private func learnerRoleCard() -> some View {
-        roleCardContent(
-            title: "我不会",
-            subtitle: "让家人看看我的屏幕，但不能控制",
-            titleColor: .white,
-            subtitleColor: Color.white.opacity(0.72),
-            background: Color.pointaPrimary
-        )
-        .overlay {
+        Button {
             if model.needsServerURL {
-                Button {
-                    choose(.learner)
-                } label: {
-                    Color.clear
-                        .contentShape(Rectangle())
-                }
-                .buttonStyle(.plain)
-                .accessibilityLabel("我不会，设置服务器")
-            } else {
-                BroadcastPickerTriggerView()
-                    .frame(maxWidth: .infinity, maxHeight: .infinity)
-                    .clipShape(RoundedRectangle(cornerRadius: 22, style: .continuous))
-                    .opacity(model.isScreenSharing ? 0 : 1)
-                    .allowsHitTesting(!model.isScreenSharing)
-                    .accessibilityHidden(model.isScreenSharing)
-                    .accessibilityLabel("我不会，开始共享屏幕")
+                choose(.learner)
+            } else if !model.isScreenSharing {
+                broadcastPicker.present()
+            }
+        } label: {
+            roleCardContent(
+                title: "我不会",
+                subtitle: "让家人看看我的屏幕，但不能控制",
+                titleColor: .white,
+                subtitleColor: Color.white.opacity(0.72),
+                background: Color.pointaPrimary
+            )
+        }
+        .buttonStyle(RoleCardButtonStyle())
+        .accessibilityLabel(model.needsServerURL ? "我不会，设置服务器" : "我不会，开始共享屏幕")
+        .background {
+            if !model.needsServerURL {
+                BroadcastPickerHost(controller: broadcastPicker)
+                    .frame(
+                        width: BroadcastPickerHostView.pickerSize.width,
+                        height: BroadcastPickerHostView.pickerSize.height
+                    )
+                    .allowsHitTesting(false)
+                    .accessibilityHidden(true)
             }
         }
     }
