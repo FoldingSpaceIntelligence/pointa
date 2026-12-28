@@ -23,18 +23,6 @@ struct HelpView: View {
                     Spacer()
                 }
 
-                HStack(spacing: 10) {
-                    Image(systemName: "lock.shield")
-                        .foregroundStyle(Color.pointaMuted)
-                    Text("开始前：需要帮助的人先允许屏幕共享和麦克风；Android 还需要通知和悬浮窗。")
-                        .font(.system(size: 12, weight: .medium))
-                        .foregroundStyle(Color.pointaMuted)
-                        .fixedSize(horizontal: false, vertical: true)
-                }
-                .padding(14)
-                .background(Color.pointaCreamDeep)
-                .clipShape(RoundedRectangle(cornerRadius: 16, style: .continuous))
-
                 guideStep(
                     number: 1,
                     title: "点“我不会”",
@@ -44,7 +32,7 @@ struct HelpView: View {
                 guideStep(
                     number: 2,
                     title: "把房间号发给家人",
-                    body: "系统开始共享后，复制或分享这 6 位数字。页面会一直显示当前房间号。"
+                    body: "系统开始共享后，复制或分享这 6 位数字。"
                 )
 
                 guideStep(
@@ -58,12 +46,6 @@ struct HelpView: View {
                     title: "看屏幕，跟着红圈操作",
                     body: "家人可以圈画或点按。红色痕迹约 3 秒后消失，只指不控。"
                 )
-
-                Text("只指不控 · 不录像 · 不保存屏幕历史")
-                    .font(.system(size: 12, weight: .medium))
-                    .foregroundStyle(Color.pointaMuted)
-                    .frame(maxWidth: .infinity)
-                    .padding(.vertical, 8)
             }
             .padding(24)
         }

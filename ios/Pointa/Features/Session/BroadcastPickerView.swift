@@ -222,10 +222,6 @@ struct BroadcastStartButton: View {
                 .foregroundStyle(Color.pointaInk)
             BroadcastPickerView()
                 .frame(width: 82, height: 82)
-            Text("点击录制按钮，在系统弹窗选择“指点一下”")
-                .font(.system(size: 12))
-                .foregroundStyle(Color.pointaMuted)
-                .multilineTextAlignment(.center)
         }
         .padding(.horizontal, 18)
         .padding(.vertical, 16)

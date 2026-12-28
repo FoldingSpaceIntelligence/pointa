@@ -84,15 +84,6 @@ struct SessionCallView: View {
 
                 Spacer()
 
-                Text("拖动画圈 · 轻点点按")
-                    .font(.system(size: 11))
-                    .foregroundStyle(Color.white.opacity(0.75))
-                    .padding(.horizontal, 12)
-                    .padding(.vertical, 7)
-                    .background(Color.black.opacity(0.48))
-                    .clipShape(Capsule())
-                    .padding(.bottom, 112)
-
                 // Mic / hang-up stay on screen for the whole call (mirrors Android #64):
                 // no auto-collapse into a "控制" pill.
                 HStack(spacing: 20) {

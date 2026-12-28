@@ -24,7 +24,7 @@ struct ServerSettingsView: View {
             Text("连接自建服务器")
                 .font(.system(size: 24, weight: .bold))
                 .foregroundStyle(Color.pointaInk)
-            Text("开源版不内置服务器。两台手机需要填写同一个信令地址。")
+            Text("两台手机需要填写同一个信令地址。")
                 .font(.system(size: 14))
                 .foregroundStyle(Color.pointaMuted)
                 .lineSpacing(4)

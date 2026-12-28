@@ -10,9 +10,12 @@ struct HomeView: View {
     @StateObject private var broadcastPicker =
         BroadcastPickerController(coverColor: UIColor(Color.pointaPrimary))
 
+    private static let version =
+        Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String
+
     var body: some View {
         // Home v2 (option A, owner decision 2026-12-27): wordmark, headline, two large role
-        // buttons, one help link, one privacy line — nothing else competes with the two actions.
+        // buttons, one help link, one version line — nothing else competes with the two actions.
         VStack(spacing: 0) {
             wordmark
 
@@ -28,10 +31,7 @@ struct HomeView: View {
 
             learnerRoleCard()
 
-            roleCard(
-                title: "我来教",
-                subtitle: "输入房间号，看见对方的屏幕"
-            ) {
+            roleCard(title: "我来教") {
                 choose(.teacher)
             }
             .padding(.top, 14)
@@ -49,10 +49,12 @@ struct HomeView: View {
             }
             .buttonStyle(.plain)
 
-            Text("只指不控 · 不录像")
-                .font(.system(size: 13))
-                .foregroundStyle(Color.pointaMuted)
-                .padding(.top, 2)
+            if let version = Self.version {
+                Text("v\(version)")
+                    .font(.system(size: 13))
+                    .foregroundStyle(Color.pointaMuted)
+                    .padding(.top, 2)
+            }
         }
         .padding(.horizontal, 24)
         .padding(.top, 8)
@@ -118,20 +120,17 @@ struct HomeView: View {
 
     private func roleCard(
         title: String,
-        subtitle: String,
         action: @escaping () -> Void
     ) -> some View {
         Button(action: action) {
             roleCardContent(
                 title: title,
-                subtitle: subtitle,
                 titleColor: Color.pointaInk,
-                subtitleColor: Color.pointaMuted,
                 background: Color.pointaCreamDeep
             )
         }
         .buttonStyle(RoleCardButtonStyle())
-        .accessibilityLabel("\(title)，\(subtitle)")
+        .accessibilityLabel(title)
     }
 
     private func learnerRoleCard() -> some View {
@@ -144,9 +143,7 @@ struct HomeView: View {
         } label: {
             roleCardContent(
                 title: "我不会",
-                subtitle: "让家人看看我的屏幕，但不能控制",
                 titleColor: .white,
-                subtitleColor: Color.white.opacity(0.72),
                 background: Color.pointaPrimary
             )
         }
@@ -167,25 +164,17 @@ struct HomeView: View {
 
     private func roleCardContent(
         title: String,
-        subtitle: String,
         titleColor: Color,
-        subtitleColor: Color,
         background: Color
     ) -> some View {
-        VStack(spacing: 3) {
-            Text(title)
-                .font(.system(size: 27, weight: .bold))
-                .foregroundStyle(titleColor)
-            Text(subtitle)
-                .font(.system(size: 14))
-                .foregroundStyle(subtitleColor)
-                .multilineTextAlignment(.center)
-        }
-        .padding(16)
-        .frame(maxWidth: .infinity, minHeight: 96)
-        .background(background)
-        .clipShape(RoundedRectangle(cornerRadius: 22, style: .continuous))
-        .contentShape(RoundedRectangle(cornerRadius: 22, style: .continuous))
+        Text(title)
+            .font(.system(size: 27, weight: .bold))
+            .foregroundStyle(titleColor)
+            .padding(16)
+            .frame(maxWidth: .infinity, minHeight: 96)
+            .background(background)
+            .clipShape(RoundedRectangle(cornerRadius: 22, style: .continuous))
+            .contentShape(RoundedRectangle(cornerRadius: 22, style: .continuous))
     }
 
     private func choose(_ mode: HomeViewModel.Mode) {
