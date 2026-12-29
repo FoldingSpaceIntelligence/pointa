@@ -329,6 +329,7 @@ final class HomeViewModel: ObservableObject {
                 return
             }
             self?.isScreenSharing = false
+            self?.localScreenImage = nil
         }
     }
 
