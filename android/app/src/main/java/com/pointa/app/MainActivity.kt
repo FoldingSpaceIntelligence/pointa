@@ -33,7 +33,8 @@ class MainActivity : Activity() {
         setContentView(R.layout.activity_main)
         Ui.creamBars(this)
 
-        findViewById<TextView>(R.id.tvVersion).text = "指点一下 v${BuildConfig.VERSION_NAME}"
+        findViewById<TextView>(R.id.tvVersion).text =
+            getString(R.string.app_version_format, BuildConfig.VERSION_NAME)
 
         findViewById<View>(R.id.btnLearner).setOnClickListener {
             if (!ServerConfig.isConfigured(this)) {
@@ -90,7 +91,7 @@ class MainActivity : Activity() {
             )
         } else {
             learnerFlowPending = false
-            Toast.makeText(this, "已取消共享", Toast.LENGTH_SHORT).show()
+            Toast.makeText(this, getString(R.string.toast_share_cancelled), Toast.LENGTH_SHORT).show()
         }
     }
 
@@ -163,22 +164,22 @@ class MainActivity : Activity() {
     private fun showRuntimePermissionDialog(missing: List<String>) {
         if (runtimePermissionDialog?.isShowing == true || missing.isEmpty()) return
 
-        val labels = missing.joinToString("、") {
+        val labels = missing.joinToString(getString(R.string.list_separator)) {
             when (it) {
-                android.Manifest.permission.RECORD_AUDIO -> "麦克风"
-                android.Manifest.permission.POST_NOTIFICATIONS -> "通知"
+                android.Manifest.permission.RECORD_AUDIO -> getString(R.string.permission_mic_label)
+                android.Manifest.permission.POST_NOTIFICATIONS -> getString(R.string.permission_notif_label)
                 else -> it
             }
         }
         val dialog = AlertDialog.Builder(this)
-            .setTitle("还需要权限")
-            .setMessage("缺少${labels}权限。授权后才能生成房间号并开始共享。")
+            .setTitle(getString(R.string.perm_dialog_title))
+            .setMessage(getString(R.string.perm_dialog_message, labels))
             .setCancelable(false)
-            .setPositiveButton("重新申请") { _, _ ->
+            .setPositiveButton(getString(R.string.perm_dialog_retry)) { _, _ ->
                 runtimePermissionsRequested = false
                 continueLearnerFlow()
             }
-            .setNegativeButton("去设置") { _, _ ->
+            .setNegativeButton(getString(R.string.perm_dialog_settings)) { _, _ ->
                 openAppPermissionSettings()
             }
             .create()
@@ -289,12 +290,12 @@ class MainActivity : Activity() {
         fun renderMode() {
             error.visibility = View.GONE
             if (editingCustom) {
-                title.text = if (firstRun) "连接自建服务器" else "设置自定义服务器"
-                body.text = if (firstRun) {
-                    "开源版不内置服务器。两台手机需要填写同一个信令地址。"
-                } else {
-                    "当前使用你自己设置的服务器。两台手机必须填写同一个地址。"
-                }
+                title.text = getString(
+                    if (firstRun) R.string.server_connect_title else R.string.server_settings_title
+                )
+                body.text = getString(
+                    if (firstRun) R.string.server_body_open_source else R.string.server_body_custom
+                )
                 input.isEnabled = true
                 input.alpha = 1f
                 input.isLongClickable = true
@@ -310,18 +311,20 @@ class MainActivity : Activity() {
                 )
                 input.requestFocus()
                 input.setSelection(input.text.length)
-                save.text = if (pendingAction == PendingAction.NONE) "保存" else "保存并继续"
-                cancel.text = "取消"
+                save.text = getString(
+                    if (pendingAction == PendingAction.NONE) R.string.action_save else R.string.action_save_continue
+                )
+                cancel.text = getString(R.string.action_cancel)
             } else {
-                title.text = "服务器地址"
-                body.text = "当前使用 App 内置服务器，地址已隐藏。普通用户无需修改。"
+                title.text = getString(R.string.server_address_title)
+                body.text = getString(R.string.server_builtin_body)
                 input.setText("wss://••••••••••••••••")
                 input.clearFocus()
                 input.isEnabled = false
                 input.alpha = 1f
                 input.isLongClickable = false
-                save.text = "设置自定义服务器"
-                cancel.text = "关闭"
+                save.text = getString(R.string.server_settings_title)
+                cancel.text = getString(R.string.action_close)
             }
         }
 
@@ -334,7 +337,7 @@ class MainActivity : Activity() {
 
             val url = input.text.toString().trim()
             if (!url.startsWith("ws://") && !url.startsWith("wss://")) {
-                error.text = "地址需要以 ws:// 或 wss:// 开头"
+                error.text = getString(R.string.server_error_scheme)
                 error.visibility = View.VISIBLE
                 return@setOnClickListener
             }
@@ -343,7 +346,7 @@ class MainActivity : Activity() {
             IceConfig.reset()
             serverDialog?.dismiss()
             serverDialog = null
-            Toast.makeText(this, "服务器地址已保存", Toast.LENGTH_SHORT).show()
+            Toast.makeText(this, getString(R.string.toast_server_saved), Toast.LENGTH_SHORT).show()
             when (pendingAction) {
                 PendingAction.LEARNER -> beginLearnerFlow()
                 PendingAction.TEACHER ->

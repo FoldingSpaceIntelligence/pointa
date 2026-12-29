@@ -2,6 +2,27 @@
 
 All notable public changes are recorded here. The project follows semantic versioning once a stable release exists.
 
+## [1.0.6] - 2026-12-27
+
+### Changed
+
+- Android, iOS, and HarmonyOS now share version name `1.0.6` and build number `27`.
+- Android: Apple-style minimal redesign — white base, flat black primary button, no card strokes or shadows. Brand green is now used only for "live" status and coral red only for pointing marks and stop / hang-up actions.
+- Android: home shows only the headline and two large role buttons (我不会 / 我来教, "I need help" / "I’ll help") with the one-line explanation inside each button.
+- Android: the microphone and hang-up controls stay visible for the whole call, the call status dot follows the call state, and the learner screens share one layout across preparing / waiting / connected / ended.
+- Android: six help, gesture and connected-state strings no longer use internal role words or colour-dependent wording (zh + en).
+
+## [1.0.5] - 2026-12-25
+
+### Changed
+
+- Android, iOS, and HarmonyOS now share version name `1.0.5` and build number `26`.
+- Android: the global build now includes English UI strings for core flows — home, permissions and screen sharing, call controls, help, and error messages — and uses the launcher name `pointa` (#30). Core flows are in English; some secondary screens remain localized progressively.
+
+### Added
+
+- Android: the Help page now includes a privacy and permissions link that opens the localized privacy policy (`https://pointa.foldingspace.tech/privacy-en.html` on global builds, `https://pointa.foldingspace.tech/privacy.html` on domestic builds) (#40).
+
 ## [1.0.4] - 2026-12-23
 
 ### Changed

@@ -14,8 +14,8 @@ import android.view.WindowManager
 object Ui {
 
     /**
-     * 奶油色系统栏 + 内容不被状态栏/导航栏遮挡。
-     * targetSdk 35+ 在 Android 15+ 强制 edge-to-edge，所以这里用 insets 给内容加 padding。
+     * Cream system bars + content kept clear of the status/navigation bars.
+     * targetSdk 35+ forces edge-to-edge on Android 15+, so insets are applied as padding here.
      */
     fun creamBars(activity: Activity) {
         val window = activity.window

@@ -9,8 +9,8 @@ import org.webrtc.PeerConnection
 import org.webrtc.PeerConnectionFactory
 
 /**
- * 一次会话用的 WebRTC 资源：EGL、音频设备、PeerConnectionFactory。
- * 用完必须 dispose()。
+ * WebRTC resources for one session: EGL, audio device, PeerConnectionFactory.
+ * Must be disposed when done.
  */
 class RtcContext(context: Context) {
 
@@ -53,7 +53,7 @@ class RtcContext(context: Context) {
             initialized = true
         }
 
-        // STUN/TURN 由服务的 /ice 返回；没有配置时为空（局域网 host candidates 仍可用）。
+        // STUN/TURN comes from the server's /ice; empty when unconfigured (LAN host candidates still work).
         fun rtcConfig(iceServers: List<PeerConnection.IceServer>): PeerConnection.RTCConfiguration =
             PeerConnection.RTCConfiguration(iceServers).apply {
                 sdpSemantics = PeerConnection.SdpSemantics.UNIFIED_PLAN

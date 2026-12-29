@@ -3,10 +3,10 @@ package com.pointa.app
 import android.content.Context
 
 /**
- * 服务器地址：
- * - 官方包在构建时从 GitHub Secret 注入并编码到 BuildConfig；
- * - 默认地址只在运行时解码，用户仍然可以改为自己的服务器；
- * - 运行时长按首页 logo 可改，两台手机填同一个。
+ * Server address:
+ * - Official builds inject the address from a GitHub secret and encode it into BuildConfig;
+ * - The default address is only decoded at runtime; users can still switch to their own server;
+ * - Long-press the home logo to change it; both phones must use the same address.
  */
 object ServerConfig {
     private const val PREFS = "pointat"

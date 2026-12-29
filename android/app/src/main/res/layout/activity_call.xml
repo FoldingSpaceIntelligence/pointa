@@ -52,7 +52,7 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginStart="6dp"
-            android:text="连接中…"
+            android:text="@string/call_connecting"
             android:textColor="@color/white"
             android:textSize="12.5sp"
             android:fontFamily="sans-serif-medium" />
@@ -69,7 +69,7 @@
         android:paddingEnd="12dp"
         android:paddingTop="7dp"
         android:paddingBottom="7dp"
-        android:text="拖动 = 画线 · 轻点 = 点按"
+        android:text="@string/call_hint_gesture"
         android:textColor="#D9FFFFFF"
         android:textSize="12.5sp"
         android:clickable="false" />
@@ -92,7 +92,7 @@
             android:padding="16dp"
             android:scaleType="centerInside"
             android:src="@drawable/ic_mic"
-            android:contentDescription="麦克风" />
+            android:contentDescription="@string/call_mic_desc" />
 
         <ImageButton
             android:id="@+id/btnHangup"
@@ -103,7 +103,7 @@
             android:padding="16dp"
             android:scaleType="centerInside"
             android:src="@drawable/ic_hangup"
-            android:contentDescription="挂断" />
+            android:contentDescription="@string/call_hangup_desc" />
     </LinearLayout>
 
     <TextView
@@ -123,7 +123,7 @@
         android:drawableStart="@drawable/ic_sliders"
         android:drawableTint="@color/white"
         android:drawablePadding="6dp"
-        android:text="控制"
+        android:text="@string/call_controls"
         android:textColor="@color/white"
         android:textSize="14sp"
         android:visibility="gone" />

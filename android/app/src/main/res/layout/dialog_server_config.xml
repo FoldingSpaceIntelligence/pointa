@@ -21,7 +21,7 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_marginTop="22dp"
-        android:text="连接自建服务器"
+        android:text="@string/server_connect_title"
         android:textColor="@color/ink"
         android:textSize="22sp"
         android:textStyle="bold" />
@@ -31,7 +31,7 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_marginTop="8dp"
-        android:text="开源版不内置服务器。两台手机需要填写同一个信令地址。"
+        android:text="@string/server_body_open_source"
         android:textColor="@color/muted"
         android:textSize="14sp" />
 
@@ -64,7 +64,7 @@
         android:layout_height="52dp"
         android:layout_marginTop="20dp"
         android:background="@drawable/bg_cta"
-        android:text="保存并继续"
+        android:text="@string/action_save_continue"
         android:textAllCaps="false"
         android:textColor="@color/white"
         android:textSize="16sp"
@@ -76,7 +76,7 @@
         android:layout_height="48dp"
         android:layout_marginTop="8dp"
         android:background="?android:attr/selectableItemBackgroundBorderless"
-        android:text="取消"
+        android:text="@string/action_cancel"
         android:textAllCaps="false"
         android:textColor="@color/muted"
         android:textSize="14sp" />

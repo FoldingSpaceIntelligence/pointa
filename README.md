@@ -44,18 +44,17 @@ Two phones, one app:
 | Chinese | Available |
 | English app UI | In progress; not in the current public APK |
 | iOS | Native Swift prototype in device validation; free China and paid overseas App Store variants not yet released (no App Store upload) |
-| HarmonyOS | Signing identity and DevEco scaffold ready; unsigned developer HAP published; screen-capture and WebRTC feasibility in progress, not yet a usable remote-help client |
+| HarmonyOS | Signing identity and DevEco scaffold ready; screen-capture and WebRTC feasibility in progress; no HAP in the current public release, not yet a usable remote-help client |
 | Public Android build | v1.0.4 APK includes the official server; custom server optional; the paid Google Play global variant is not in production |
 
 The current release is [`1.0.4`](https://github.com/FoldingSpaceIntelligence/pointa/releases/tag/v1.0.4).
 The domestic APK is 44,675,069 bytes with SHA-256
 `442426cedc075b530889bc12aace7001a39559cbb2d2e27fe62ad037bd311246`.
-The GitHub release includes the official domestic Android APK and an unsigned
-HarmonyOS developer HAP. The APK includes the encoded official signaling
-service, so a first-time user can start without deploying infrastructure;
-advanced users can still switch to their own server. The HAP is a developer
-artifact: it must be signed with a Huawei certificate and provisioning profile,
-and the HarmonyOS client is not yet usable for remote help.
+The current GitHub release includes the official domestic Android APK and its
+SHA-256 checksum file; it does not include a HarmonyOS HAP. The APK includes
+the encoded official signaling service, so a first-time user can start without
+deploying infrastructure; advanced users can still switch to their own server.
+The HarmonyOS client is not yet usable for remote help.
 
 The source-of-truth plan for Android, iOS, HarmonyOS, market variants, and
 release identity is [docs/PLATFORMS.md](docs/PLATFORMS.md).

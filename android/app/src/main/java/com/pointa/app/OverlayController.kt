@@ -13,9 +13,9 @@ import android.view.WindowManager
 import android.widget.ImageView
 
 /**
- * 两个悬浮窗：
- *   1. 全屏批注层：不接收触摸，笔迹 3 秒淡出
- *   2. 顶部小胶囊：可触摸，控制麦克风或结束共享
+ * Two overlays:
+ *   1. Full-screen annotation layer: not touchable, marks fade after 3 seconds
+ *   2. Small top pill: touchable, controls the microphone or ends sharing
  */
 class OverlayController(
     private val context: Context,
@@ -47,7 +47,8 @@ class OverlayController(
             p.findViewById<View>(R.id.btnMic).setOnClickListener {
                 micMuted = !micMuted
                 micButton.setImageResource(if (micMuted) R.drawable.ic_mic_off else R.drawable.ic_mic)
-                micButton.contentDescription = if (micMuted) "打开麦克风" else "关闭麦克风"
+                micButton.contentDescription =
+                    context.getString(if (micMuted) R.string.overlay_mic_turn_on else R.string.overlay_mic_mute)
                 onMicMutedChanged(micMuted)
             }
             windowManager.addView(p, pillParams())
@@ -77,14 +78,16 @@ class OverlayController(
 
     fun setConnected(connected: Boolean) {
         val view = pill?.findViewById<android.widget.TextView>(R.id.tvPillText) ?: return
-        view.text = if (connected) "家人正在帮你" else "共享中"
+        view.text = context.getString(
+            if (connected) R.string.overlay_family_helping else R.string.pill_sharing
+        )
     }
 
     fun setPillVisible(visible: Boolean) {
         pill?.visibility = if (visible) View.VISIBLE else View.GONE
     }
 
-    /** 收到老师的笔画：坐标 [0,1]，宽度按 dp 传入。 */
+    /** Receives a teacher stroke: coordinates in [0,1], width passed in dp. */
     fun addStroke(points: List<FloatArray>, widthDp: Float) {
         annotation.addStroke(points, widthDp * context.resources.displayMetrics.density)
     }

@@ -29,7 +29,7 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginStart="8dp"
-            android:text="输入 6 位房间号"
+            android:text="@string/keypad_title"
             android:textColor="@color/ink"
             android:textSize="22sp"
             android:textStyle="bold" />
@@ -39,7 +39,7 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_marginTop="14dp"
-        android:text="输满 6 位自动连接"
+        android:text="@string/keypad_sub"
         android:textColor="@color/muted"
         android:textSize="14sp" />
 

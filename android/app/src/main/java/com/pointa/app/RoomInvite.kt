@@ -1,6 +1,6 @@
 package com.pointa.app
 
 object RoomInvite {
-    fun message(roomCode: String): String =
-        "指点一下，房间号 $roomCode"
+    fun message(template: String, roomCode: String): String =
+        String.format(template, roomCode)
 }

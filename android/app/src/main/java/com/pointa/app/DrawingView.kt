@@ -15,8 +15,8 @@ import kotlin.math.min
 import kotlin.math.pow
 
 /**
- * 老师的批注层：拖动 = 画，轻点 = 脉冲点，所有痕迹 3 秒淡出。
- * 坐标全部归一化到 [0,1]，和屏幕尺寸无关。
+ * Teacher annotation layer: drag = draw, tap = pulsing point; all marks fade after 3 seconds.
+ * Coordinates are normalized to [0,1] and independent of screen size.
  */
 class DrawingView @JvmOverloads constructor(
     context: Context,
