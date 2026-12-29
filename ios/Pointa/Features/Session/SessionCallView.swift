@@ -4,7 +4,7 @@ enum CallVideoLayout {
     static let horizontalInset: CGFloat = 0
     static let topInset: CGFloat = 0
     static let bottomInset: CGFloat = 72
-    static let cornerRadius: CGFloat = 10
+    static let cornerRadius: CGFloat = 22
 }
 
 struct SessionCallView: View {
@@ -13,8 +13,6 @@ struct SessionCallView: View {
 
     @State private var waitExpired = false
     @State private var returnedHome = false
-    @State private var controlsVisible = true
-    @State private var hideControlsTask: Task<Void, Never>?
 
     var body: some View {
         ZStack {
@@ -69,7 +67,7 @@ struct SessionCallView: View {
                 HStack {
                     HStack(spacing: 6) {
                         Circle()
-                            .fill(model.phase == .paired ? Color.pointaGreen : Color.orange)
+                            .fill(statusDotColor)
                             .frame(width: 6, height: 6)
                         Text(statusText)
                             .font(.system(size: 11))
@@ -86,67 +84,37 @@ struct SessionCallView: View {
 
                 Spacer()
 
-                Text("拖动 = 画　·　轻点 = 点")
-                    .font(.system(size: 11))
-                    .foregroundStyle(Color.white.opacity(0.75))
-                    .padding(.horizontal, 12)
-                    .padding(.vertical, 7)
-                    .background(Color.black.opacity(0.48))
-                    .clipShape(Capsule())
-                    .padding(.bottom, 112)
-
-                Group {
-                    if controlsVisible {
-                        HStack(spacing: 20) {
-                            Button {
-                                model.toggleMicrophone()
-                                scheduleControlsHide()
-                            } label: {
-                                Image(systemName: model.isMicrophoneMuted ? "mic.slash.fill" : "mic.fill")
-                                    .font(.system(size: 18, weight: .medium))
-                                    .foregroundStyle(Color.white)
-                                    .frame(width: 48, height: 48)
-                                    .background(Color.white.opacity(0.16))
-                                    .clipShape(Circle())
-                            }
-                            .buttonStyle(.plain)
-                            .accessibilityLabel(model.isMicrophoneMuted ? "打开麦克风" : "关闭麦克风")
-
-                            Button {
-                                model.endSession()
-                                returnHome()
-                            } label: {
-                                Image(systemName: "phone.down.fill")
-                                    .font(.system(size: 18, weight: .semibold))
-                                    .foregroundStyle(Color.white)
-                                    .frame(width: 48, height: 48)
-                                    .background(Color.pointaCoral)
-                                    .clipShape(Circle())
-                            }
-                            .buttonStyle(.plain)
-                            .accessibilityLabel("挂断")
-                        }
-                        .transition(.opacity.combined(with: .scale(scale: 0.92)))
-                    } else {
-                        HStack {
-                            Spacer()
-                            Button {
-                                showControls()
-                            } label: {
-                                Text("控制")
-                                    .font(.system(size: 11, weight: .semibold))
-                                    .foregroundStyle(Color.white)
-                                    .frame(width: 52, height: 40)
-                                    .background(Color.black.opacity(0.58))
-                                    .clipShape(RoundedRectangle(cornerRadius: 12, style: .continuous))
-                            }
-                            .buttonStyle(.plain)
-                            .accessibilityLabel("显示通话控制")
-                        }
-                        .padding(.horizontal, 16)
+                // Mic / hang-up stay on screen for the whole call (mirrors Android #64):
+                // no auto-collapse into a "控制" pill.
+                HStack(spacing: 20) {
+                    Button {
+                        model.toggleMicrophone()
+                    } label: {
+                        Image(systemName: model.isMicrophoneMuted ? "mic.slash.fill" : "mic.fill")
+                            .font(.system(size: 18, weight: .medium))
+                            .foregroundStyle(Color.white)
+                            .frame(width: 48, height: 48)
+                            .background(Color.white.opacity(0.16))
+                            .clipShape(Circle())
                     }
+                    .buttonStyle(.plain)
+                    .accessibilityLabel(model.isMicrophoneMuted ? "打开麦克风" : "关闭麦克风")
+
+                    Button {
+                        model.endSession()
+                        returnHome()
+                    } label: {
+                        Image(systemName: "phone.down.fill")
+                            .font(.system(size: 18, weight: .semibold))
+                            .foregroundStyle(Color.white)
+                            .frame(width: 48, height: 48)
+                            .background(Color.pointaCoral)
+                            .clipShape(Circle())
+                    }
+                    .buttonStyle(.plain)
+                    .accessibilityLabel("挂断")
                 }
-                .padding(.bottom, controlsVisible ? 20 : 24)
+                .padding(.bottom, 20)
             }
         }
         .navigationBarBackButtonHidden(true)
@@ -161,44 +129,11 @@ struct SessionCallView: View {
                 waitExpired = true
             }
         }
-        .onAppear {
-            if model.phase == .paired {
-                scheduleControlsHide()
-            }
-        }
-        .onDisappear {
-            hideControlsTask?.cancel()
-        }
         .onChange(of: model.phase) { _, phase in
-            switch phase {
-            case .idle:
+            if phase == .idle {
                 returnHome()
-            case .paired:
-                scheduleControlsHide()
-            default:
-                break
             }
         }
-    }
-
-    private func scheduleControlsHide() {
-        hideControlsTask?.cancel()
-        hideControlsTask = Task {
-            try? await Task.sleep(for: .seconds(2.5))
-            guard !Task.isCancelled, model.phase == .paired else {
-                return
-            }
-            withAnimation(.easeOut(duration: 0.2)) {
-                controlsVisible = false
-            }
-        }
-    }
-
-    private func showControls() {
-        withAnimation(.easeOut(duration: 0.18)) {
-            controlsVisible = true
-        }
-        scheduleControlsHide()
     }
 
     private func returnHome() {
@@ -217,6 +152,18 @@ struct SessionCallView: View {
             return message
         default:
             return "连接中…"
+        }
+    }
+
+    /// Mirrors Android #64: live when paired, amber while connecting, coral once ended / failed.
+    private var statusDotColor: Color {
+        switch model.phase {
+        case .paired:
+            return Color.pointaLive
+        case .failed:
+            return Color.pointaCoral
+        default:
+            return Color(red: 1, green: 159 / 255, blue: 10 / 255)
         }
     }
 }

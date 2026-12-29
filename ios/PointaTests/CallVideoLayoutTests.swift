@@ -6,6 +6,6 @@ final class CallVideoLayoutTests: XCTestCase {
         XCTAssertEqual(CallVideoLayout.horizontalInset, 0)
         XCTAssertEqual(CallVideoLayout.topInset, 0)
         XCTAssertEqual(CallVideoLayout.bottomInset, 72)
-        XCTAssertEqual(CallVideoLayout.cornerRadius, 10)
+        XCTAssertEqual(CallVideoLayout.cornerRadius, 22)
     }
 }

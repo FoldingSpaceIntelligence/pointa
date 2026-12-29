@@ -30,27 +30,17 @@ struct TeacherKeypadView: View {
                 Spacer()
             }
 
-            Text("输满 6 位自动连接")
-                .font(.system(size: 12))
-                .foregroundStyle(Color.pointaMuted)
-                .frame(maxWidth: .infinity, alignment: .leading)
-                .padding(.top, 20)
-
             HStack(spacing: 6) {
                 ForEach(0..<6, id: \.self) { index in
                     Text(character(at: index))
                         .font(.system(size: 27, weight: .light))
                         .foregroundStyle(Color.pointaInk)
                         .frame(maxWidth: .infinity, minHeight: 58)
-                        .background(Color.white)
+                        .background(Color.pointaCreamDeep)
                         .clipShape(RoundedRectangle(cornerRadius: 12, style: .continuous))
-                        .overlay {
-                            RoundedRectangle(cornerRadius: 12, style: .continuous)
-                                .stroke(Color.pointaLine, lineWidth: 1)
-                        }
                 }
             }
-            .padding(.top, 10)
+            .padding(.top, 20)
 
             Text(errorText)
                 .font(.system(size: 11))
@@ -102,7 +92,6 @@ struct TeacherKeypadView: View {
                 .font(.system(size: size, weight: .regular))
                 .foregroundStyle(Color.pointaInk)
                 .frame(maxWidth: .infinity, minHeight: 62)
-                .background(Color.white)
                 .clipShape(RoundedRectangle(cornerRadius: 16, style: .continuous))
         }
         .buttonStyle(KeypadButtonStyle())
