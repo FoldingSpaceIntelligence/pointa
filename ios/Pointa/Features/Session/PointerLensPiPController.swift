@@ -56,15 +56,15 @@ final class PointerLensPiPController: NSObject, PointerLensControlling {
 
     func start() -> Bool {
         guard AVPictureInPictureController.isPictureInPictureSupported() else {
-            onError?("这台设备不支持系统指点镜")
+            onError?(L10n("lens_error_unsupported"))
             return false
         }
         guard sourceView?.window != nil else {
-            onError?("指点镜还没有准备好")
+            onError?(L10n("lens_error_not_ready"))
             return false
         }
         guard image != nil else {
-            onError?("还没有收到可显示的屏幕画面")
+            onError?(L10n("lens_error_no_image"))
             return false
         }
 
@@ -72,13 +72,13 @@ final class PointerLensPiPController: NSObject, PointerLensControlling {
         guard let controller else {
             rebuildController()
             guard self.controller != nil else {
-                onError?("指点镜初始化失败")
+                onError?(L10n("lens_error_init"))
                 return false
             }
             return start()
         }
         guard controller.isPictureInPicturePossible else {
-            onError?("系统暂时无法启动指点镜，请稍后重试")
+            onError?(L10n("lens_error_start"))
             return false
         }
         controller.startPictureInPicture()

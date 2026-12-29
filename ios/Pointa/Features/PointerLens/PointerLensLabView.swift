@@ -29,7 +29,7 @@ struct PointerLensLabView: View {
                 }
             }
         }
-        .navigationTitle("指点镜实验")
+        .navigationTitle(L10n("lens_lab_title"))
         .navigationBarTitleDisplayMode(.inline)
         .background(Color.pointaCanvas)
     }
@@ -43,7 +43,7 @@ struct PointerLensLabView: View {
                 }
                 UIImpactFeedbackGenerator(style: .light).impactOccurred()
             } label: {
-                Label("老师圈一下", systemImage: "hand.point.up.left.fill")
+                Label(L10n("lens_lab_point"), systemImage: "hand.point.up.left.fill")
                     .font(.subheadline.weight(.semibold))
                     .padding(.horizontal, 14)
                     .frame(minHeight: 44)
@@ -60,7 +60,7 @@ struct PointerLensLabView: View {
                     .frame(width: 44, height: 44)
             }
             .buttonStyle(.bordered)
-            .accessibilityLabel(isLensVisible ? "隐藏指点镜" : "显示指点镜")
+            .accessibilityLabel(L10n(isLensVisible ? "lens_lab_hide" : "lens_lab_show"))
 
             Spacer(minLength: 0)
 
@@ -71,7 +71,7 @@ struct PointerLensLabView: View {
                 .frame(height: 34)
                 .background(.thinMaterial)
                 .clipShape(RoundedRectangle(cornerRadius: 8, style: .continuous))
-                .accessibilityLabel("当前放大倍率 2.2 倍")
+                .accessibilityLabel(L10n("lens_lab_zoom"))
         }
     }
 
@@ -101,10 +101,10 @@ private struct MockLearnerScreen: View {
                             .font(.system(size: 24))
                             .foregroundStyle(Color.pointaGreen)
                         Spacer()
-                        Text("照片")
+                        Text(L10n("lens_lab_photos"))
                             .font(.headline)
                         Spacer()
-                        Text("完成")
+                        Text(L10n("lens_lab_done"))
                             .font(.system(size: 13, weight: .semibold))
                             .foregroundStyle(Color.white)
                             .padding(.horizontal, 15)
@@ -122,9 +122,9 @@ private struct MockLearnerScreen: View {
                         .padding(.top, size.height * 0.018)
 
                     VStack(alignment: .leading, spacing: 5) {
-                        Text("海边合影")
+                        Text(L10n("lens_lab_photo_title"))
                             .font(.system(size: size.width * 0.045, weight: .bold))
-                        Text("今天 09:18 · 相册")
+                        Text(L10n("lens_lab_photo_meta"))
                             .font(.system(size: size.width * 0.029))
                             .foregroundStyle(Color.pointaMuted)
                     }
@@ -132,7 +132,7 @@ private struct MockLearnerScreen: View {
                     .padding(.horizontal, size.width * 0.05)
                     .padding(.vertical, size.height * 0.02)
 
-                    ForEach(["共享", "添加到相簿", "删除照片"], id: \.self) { title in
+                    ForEach([L10n("lens_lab_share"), L10n("lens_lab_add_album"), L10n("lens_lab_delete_photo")], id: \.self) { title in
                         HStack {
                             Text(title)
                                 .font(.system(size: size.width * 0.034))

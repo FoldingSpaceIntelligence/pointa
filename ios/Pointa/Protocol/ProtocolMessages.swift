@@ -8,11 +8,11 @@ enum ProtocolError: LocalizedError, Equatable {
     var errorDescription: String? {
         switch self {
         case .invalidJSON:
-            return "消息不是有效 JSON"
+            return L10n("error_message_not_json")
         case .invalidMessage(let detail):
-            return "消息格式无效：\(detail)"
+            return L10n("error_message_invalid_format", detail)
         case .unsupportedMessage(let type):
-            return "不支持的服务器消息：\(type)"
+            return L10n("error_message_unsupported_type", type)
         }
     }
 }

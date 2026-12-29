@@ -9,11 +9,11 @@ enum SignalingError: LocalizedError {
     var errorDescription: String? {
         switch self {
         case .invalidURL:
-            return "信令地址必须以 wss:// 开头"
+            return L10n("error_signaling_url")
         case .missingRoomCode:
-            return "请输入六位房间数字"
+            return L10n("error_room_code_length")
         case .notConnected:
-            return "信令连接尚未建立"
+            return L10n("error_signaling_not_connected")
         }
     }
 }
@@ -106,12 +106,12 @@ final class SignalingClient {
                     rawValue = value
                 case .data(let data):
                     guard let value = String(data: data, encoding: .utf8) else {
-                        onFailure("收到无法解码的信令数据")
+                        onFailure(L10n("error_signal_decode"))
                         continue
                     }
                     rawValue = value
                 @unknown default:
-                    onFailure("收到未知类型的信令消息")
+                    onFailure(L10n("error_signal_unknown"))
                     continue
                 }
                 onMessage(try ServerMessage(jsonString: rawValue))

@@ -9,7 +9,7 @@ enum WebRTCSignalMappingError: LocalizedError {
     case emptySdp
 
     var errorDescription: String? {
-        "SDP 内容为空"
+        L10n("error_sdp_empty")
     }
 }
 

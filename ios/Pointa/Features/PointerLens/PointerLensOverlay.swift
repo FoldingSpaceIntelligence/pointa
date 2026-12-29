@@ -22,8 +22,8 @@ struct PointerLensOverlay<Content: View>: View {
                         placeIfNeeded(in: container)
                     }
                     .accessibilityElement(children: .contain)
-                    .accessibilityLabel("指点镜，显示老师圈出的位置")
-                    .accessibilityHint("拖动调整位置，拖动右下角调整大小")
+                    .accessibilityLabel(L10n("lens_a11y_label"))
+                    .accessibilityHint(L10n("lens_a11y_hint"))
             }
         }
     }
@@ -53,8 +53,8 @@ struct PointerLensOverlay<Content: View>: View {
                 Circle()
                     .fill(Color.pointaGreen)
                     .frame(width: 7, height: 7)
-                Text("POINTA · 指点镜")
-                    .font(.caption2.weight(.bold))
+                Text(L10n("lens_brand"))
+                    .font(PointaFont.scaled(11, weight: .bold, relativeTo: .caption2))
                     .foregroundStyle(Color.pointaMuted)
                 Spacer(minLength: 4)
                 Button {
@@ -68,7 +68,7 @@ struct PointerLensOverlay<Content: View>: View {
                         .contentShape(Rectangle())
                 }
                 .buttonStyle(.plain)
-                .accessibilityLabel("关闭指点镜")
+                .accessibilityLabel(L10n("lens_close_a11y"))
             }
             .frame(height: 28)
 
@@ -149,8 +149,8 @@ struct PointerLensOverlay<Content: View>: View {
                 Circle()
                     .fill(Color.pointaOrange)
                     .frame(width: 8, height: 8)
-                Text(target == nil ? "等老师圈出位置" : "红圈就是老师指的位置")
-                    .font(.caption.weight(.semibold))
+                Text(L10n(target == nil ? "lens_waiting_teacher" : "lens_hint_teacher_points"))
+                    .font(PointaFont.scaled(13, weight: .semibold, relativeTo: .body))
                     .foregroundStyle(Color.pointaInk)
                     .lineLimit(2)
             }
@@ -233,8 +233,8 @@ struct PointerLensOverlay<Content: View>: View {
                     resizeStartSize = nil
                 }
         )
-        .accessibilityLabel("调整指点镜大小")
-        .accessibilityHint("拖动右下角改变指点镜宽高")
+        .accessibilityLabel(L10n("lens_resize_a11y"))
+        .accessibilityHint(L10n("lens_resize_hint"))
     }
 
     private func placeIfNeeded(in container: CGRect) {

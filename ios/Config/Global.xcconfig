@@ -1,5 +1,8 @@
 POINTA_BUNDLE_IDENTIFIER = com.pointa.app.global
 POINTA_DISPLAY_NAME = pointa
 POINTA_APP_GROUP_ID = group.com.pointa.app.global
+POINTA_LOCAL_NETWORK_USAGE = Connects to your family's pointing session on your local network.
+POINTA_MIC_USAGE = Uses the microphone during calls so you and your family can explain where to tap.
+POINTA_BROADCAST_DISPLAY_NAME = pointa Screen Sharing
 POINTA_SERVER_URL_OBFUSCATED =
 #include? "ServerSecrets.xcconfig"

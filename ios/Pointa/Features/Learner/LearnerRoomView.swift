@@ -14,30 +14,40 @@ struct LearnerRoomView: View {
         ZStack {
             Color.pointaCanvas.ignoresSafeArea()
 
-            VStack(spacing: 0) {
-                header
+            ScrollView {
+                VStack(spacing: 0) {
+                    header
 
-                if model.phase == .paired {
-                    connectedCard
-                        .padding(.top, 24)
-                } else {
-                    roomCard
-                        .padding(.top, 24)
+                    if model.phase == .paired {
+                        connectedCard
+                            .padding(.top, 20)
+                    } else {
+                        roomCard
+                            .padding(.top, 20)
+                        if model.isScreenSharing {
+                            progressSteps
+                                .padding(.top, 16)
+                        }
+                    }
+
+                    Spacer(minLength: 22)
+
+                    statusRow
+
+                    shareSection
+                        .padding(.top, 16)
+
+                    safetyCard
+                        .padding(.top, 16)
+
+                    controls
+                        .padding(.top, 16)
                 }
-
-                Spacer(minLength: 22)
-
-                statusRow
-
-                shareSection
-                    .padding(.top, 16)
-
-                controls
-                    .padding(.top, 18)
+                .padding(.horizontal, 24)
+                .padding(.top, 24)
+                .padding(.bottom, 24)
             }
-            .padding(.horizontal, 24)
-            .padding(.top, 28)
-            .padding(.bottom, 24)
+            .scrollBounceBehavior(.basedOnSize)
 
             PointerLensPiPHost(onAttach: model.attachPointerLensSourceView)
                 .frame(maxWidth: .infinity, maxHeight: .infinity)
@@ -47,8 +57,8 @@ struct LearnerRoomView: View {
             if showHomeHint {
                 VStack {
                     Spacer()
-                    Text("指点镜已启动，请从屏幕底部上滑回到桌面")
-                        .font(.system(size: 13, weight: .semibold))
+                    Text(L10n("room_pointer_lens_started_hint"))
+                        .font(PointaFont.scaled(13, weight: .semibold, relativeTo: .footnote))
                         .foregroundStyle(Color.white)
                         .padding(.horizontal, 16)
                         .padding(.vertical, 11)
@@ -79,31 +89,50 @@ struct LearnerRoomView: View {
 
     private var header: some View {
         VStack(spacing: 8) {
-            Text(model.phase == .paired ? "家人已连接" : "把房间号告诉家人")
-                .font(.system(size: 24, weight: .bold))
+            Text(model.phase == .paired ? L10n("room_title_connected") : L10n("room_title_waiting"))
+                .font(PointaFont.scaled(28, weight: .bold, relativeTo: .title1))
                 .foregroundStyle(Color.pointaInk)
-            Text(
-                model.phase == .paired
-                    ? "现在可以开始共享屏幕"
-                    : "家人输入房间号，就能看到你的屏幕"
-            )
-            .font(.system(size: 14))
-            .foregroundStyle(Color.pointaMuted)
-            .multilineTextAlignment(.center)
+                .multilineTextAlignment(.center)
+            Text(model.phase == .paired ? L10n("room_sub_connected") : L10n("room_sub_waiting"))
+                .font(PointaFont.scaled(15, relativeTo: .body))
+                .foregroundStyle(Color.pointaMuted)
+                .multilineTextAlignment(.center)
         }
     }
 
     private var roomCard: some View {
-        VStack(spacing: 20) {
-            Text(model.roomCode?.value ?? "正在生成…")
-                .font(.system(size: 48, weight: .light, design: .rounded))
+        VStack(spacing: 14) {
+            Text(L10n("room_label_micro"))
+                .font(PointaFont.scaled(11, weight: .bold, relativeTo: .caption2))
+                .tracking(1.6)
+                .foregroundStyle(Color.pointaMuted)
+                .accessibilityHidden(true)
+
+            Text(model.roomCode?.value ?? L10n("room_code_placeholder"))
+                .font(PointaFont.scaled(PointaTouch.roomCodeFontSize, weight: .semibold, relativeTo: .largeTitle))
+                .monospacedDigit()
                 .foregroundStyle(Color.pointaInk)
-                .tracking(3)
+                .tracking(2.6)
+                .lineLimit(1)
+                .minimumScaleFactor(0.7)
                 .contentTransition(.numericText())
-                .accessibilityLabel(model.roomCode.map { "房间号 \($0.value)" } ?? "正在生成房间号")
+                .accessibilityLabel(
+                    model.roomCode.map { L10n("room_code_a11y", $0.value) } ?? L10n("room_code_creating_a11y")
+                )
 
             if let roomCode = model.roomCode {
                 HStack(spacing: 10) {
+                    ShareLink(item: RoomInvite.message(roomCode: roomCode.value)) {
+                        Label(L10n("room_share"), systemImage: PointaSymbol.share)
+                            .font(PointaFont.scaled(14, weight: .semibold, relativeTo: .body))
+                            .foregroundStyle(Color.white)
+                            .padding(.horizontal, 16)
+                            .frame(minHeight: PointaTouch.compactButtonHeight)
+                            .background(Color.pointaGreen)
+                            .clipShape(Capsule())
+                    }
+                    .buttonStyle(.plain)
+
                     Button {
                         UIPasteboard.general.string = roomCode.value
                         copied = true
@@ -112,70 +141,130 @@ struct LearnerRoomView: View {
                             copied = false
                         }
                     } label: {
-                        Text(copied ? "已复制" : "复制房间号")
-                            .font(.system(size: 14, weight: .semibold))
-                            .foregroundStyle(copied ? Color.pointaGreen : Color.pointaInk)
-                            .padding(.horizontal, 16)
-                            .frame(minHeight: 46)
-                            .background(Color.pointaCanvas)
-                            .clipShape(Capsule())
+                        Label(
+                            copied ? L10n("room_copied") : L10n("room_copy"),
+                            systemImage: copied ? PointaSymbol.check : PointaSymbol.copy
+                        )
+                        .font(PointaFont.scaled(14, weight: .semibold, relativeTo: .body))
+                        .foregroundStyle(copied ? Color.pointaGreen : Color.pointaInk)
+                        .padding(.horizontal, 14)
+                        .frame(minHeight: PointaTouch.compactButtonHeight)
+                        .background(Color.white)
+                        .clipShape(Capsule())
+                        .overlay {
+                            Capsule()
+                                .stroke(Color.pointaLine, lineWidth: 1)
+                        }
                     }
                     .buttonStyle(.plain)
-
-                    ShareLink(item: RoomInvite.message(roomCode: roomCode.value)) {
-                        Label("分享", systemImage: "square.and.arrow.up")
-                            .font(.system(size: 14, weight: .semibold))
-                            .foregroundStyle(Color.white)
-                            .padding(.horizontal, 16)
-                        .frame(minHeight: 46)
-                        .background(Color.pointaGreen)
-                        .clipShape(Capsule())
-                    }
                 }
             }
         }
         .frame(maxWidth: .infinity)
-        .padding(.vertical, 26)
+        .padding(20)
         .background(Color.white)
-        .clipShape(RoundedRectangle(cornerRadius: 22, style: .continuous))
+        .clipShape(RoundedRectangle(cornerRadius: PointaRadius.xl, style: .continuous))
+    }
+
+    private var progressSteps: some View {
+        HStack(spacing: 6) {
+            stepItem(L10n("room_step_share"), active: true)
+            Text("—")
+                .font(PointaFont.scaled(11, relativeTo: .caption2))
+                .foregroundStyle(Color.pointaLineStrong)
+                .accessibilityHidden(true)
+            stepItem(L10n("room_step_wait"), active: true)
+            Text("—")
+                .font(PointaFont.scaled(11, relativeTo: .caption2))
+                .foregroundStyle(Color.pointaLineStrong)
+                .accessibilityHidden(true)
+            stepItem(L10n("room_step_point"), active: false)
+        }
+        .lineLimit(1)
+        .minimumScaleFactor(0.8)
+        .accessibilityElement(children: .combine)
+    }
+
+    private func stepItem(_ title: String, active: Bool) -> some View {
+        HStack(spacing: 5) {
+            Circle()
+                .fill(active ? Color.pointaGreen : Color.pointaLineStrong)
+                .frame(width: 7, height: 7)
+            Text(title)
+                .font(PointaFont.scaled(12.5, weight: .semibold, relativeTo: .footnote))
+                .foregroundStyle(active ? Color.pointaGreenDeep : Color.pointaMuted)
+        }
     }
 
     private var connectedCard: some View {
         HStack(spacing: 14) {
-            Image(systemName: model.isScreenSharing ? "record.circle.fill" : "checkmark.circle.fill")
-                .font(.system(size: 28, weight: .medium))
+            Image(systemName: PointaSymbol.eye)
+                .font(.system(size: 22, weight: .semibold))
                 .foregroundStyle(Color.pointaGreen)
+                .frame(width: 46, height: 46)
+                .background(Color.white)
+                .clipShape(RoundedRectangle(cornerRadius: 14, style: .continuous))
 
             VStack(alignment: .leading, spacing: 3) {
-                Text(model.isScreenSharing ? "正在共享屏幕" : "连接已经建立")
-                    .font(.system(size: 17, weight: .bold))
+                Text(model.isScreenSharing ? L10n("room_connected_sharing_title") : L10n("room_connected_waiting_title"))
+                    .font(PointaFont.scaled(17, weight: .bold, relativeTo: .headline))
                     .foregroundStyle(Color.pointaInk)
                 Text(
                     model.isScreenSharing
-                        ? "家人现在能看到并指点你的屏幕"
-                        : "点击下方按钮开启系统屏幕广播"
+                        ? L10n("room_connected_sharing_sub")
+                        : L10n("room_connected_waiting_sub")
                 )
-                .font(.system(size: 12))
+                .font(PointaFont.scaled(13.5, relativeTo: .body))
                 .foregroundStyle(Color.pointaMuted)
+                .fixedSize(horizontal: false, vertical: true)
             }
             Spacer(minLength: 0)
         }
-        .padding(18)
+        .padding(16)
         .frame(maxWidth: .infinity)
-        .background(Color.white)
-        .clipShape(RoundedRectangle(cornerRadius: 18, style: .continuous))
+        .background(Color.pointaGreenTint)
+        .clipShape(RoundedRectangle(cornerRadius: 20, style: .continuous))
+        .overlay {
+            RoundedRectangle(cornerRadius: 20, style: .continuous)
+                .stroke(Color.pointaLine, lineWidth: 1)
+        }
     }
 
     private var statusRow: some View {
         HStack(spacing: 8) {
             Circle()
                 .fill(waitDotColor)
-                .frame(width: 6, height: 6)
+                .frame(width: 8, height: 8)
             Text(waitingText)
-                .font(.system(size: 14))
-                .foregroundStyle(Color.pointaMuted)
+                .font(PointaFont.scaled(15, weight: .semibold, relativeTo: .body))
+                .foregroundStyle(statusTextColor)
+                .multilineTextAlignment(.center)
+                .fixedSize(horizontal: false, vertical: true)
         }
         .accessibilityElement(children: .combine)
+    }
+
+    private var safetyCard: some View {
+        HStack(alignment: .top, spacing: 10) {
+            Image(systemName: PointaSymbol.shield)
+                .font(.system(size: 16, weight: .semibold))
+                .foregroundStyle(Color.pointaGreen)
+                .accessibilityHidden(true)
+            VStack(alignment: .leading, spacing: 4) {
+                Text(L10n("room_safety_1"))
+                    .font(PointaFont.scaled(13.5, weight: .semibold, relativeTo: .footnote))
+                    .foregroundStyle(Color.pointaInk)
+                Text(L10n("room_safety_2"))
+                    .font(PointaFont.scaled(13.5, relativeTo: .footnote))
+                    .foregroundStyle(Color.pointaMuted)
+            }
+            Spacer(minLength: 0)
+        }
+        .padding(14)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .background(Color.pointaGreenTint)
+        .clipShape(RoundedRectangle(cornerRadius: 16, style: .continuous))
+        .fixedSize(horizontal: false, vertical: true)
     }
 
     @ViewBuilder
@@ -183,17 +272,18 @@ struct LearnerRoomView: View {
         if !model.isScreenSharing {
             BroadcastStartButton()
         } else {
-            VStack(spacing: 10) {
+            VStack(spacing: 12) {
                 if model.phase == .paired {
                     if model.isPointerLensActive {
-                        Text("指点镜已经显示")
-                            .font(.system(size: 15, weight: .bold))
+                        Text(L10n("room_pointer_lens_active"))
+                            .font(PointaFont.scaled(15, weight: .bold, relativeTo: .body))
                             .foregroundStyle(Color.pointaGreen)
-                        Text("现在从屏幕底部上滑回到桌面，家人的圈画会显示在系统指点镜里")
-                            .font(.system(size: 12))
+                        Text(L10n("room_pointer_lens_active_sub"))
+                            .font(PointaFont.scaled(13, relativeTo: .footnote))
                             .foregroundStyle(Color.pointaMuted)
                             .multilineTextAlignment(.center)
                     } else {
+                        lensCard
                         Button {
                             if model.startPointerLens() {
                                 showHomeHint = true
@@ -210,31 +300,38 @@ struct LearnerRoomView: View {
                             }
                         } label: {
                             Label(
-                                "启动指点镜",
-                                systemImage: "pip.enter"
+                                L10n("room_pointer_lens_start"),
+                                systemImage: PointaSymbol.pointerLens
                             )
-                            .font(.system(size: 16, weight: .bold))
+                            .font(PointaFont.scaled(16, weight: .bold, relativeTo: .body))
                             .foregroundStyle(Color.white)
-                            .frame(maxWidth: .infinity, minHeight: 56)
+                            .frame(maxWidth: .infinity, minHeight: PointaTouch.buttonHeight)
                             .background(Color.pointaGreen)
                             .clipShape(RoundedRectangle(cornerRadius: 16, style: .continuous))
                         }
                         .buttonStyle(.plain)
                     }
                 } else {
-                    Text("共享已经开启")
-                        .font(.system(size: 15, weight: .bold))
+                    Text(L10n("room_sharing_on"))
+                        .font(PointaFont.scaled(15, weight: .bold, relativeTo: .body))
                         .foregroundStyle(Color.pointaGreen)
-                    Text("等待家人输入房间号并连接")
-                        .font(.system(size: 12))
+                    Text(L10n("room_wait_family_join"))
+                        .font(PointaFont.scaled(13, relativeTo: .footnote))
                         .foregroundStyle(Color.pointaMuted)
+                        .multilineTextAlignment(.center)
                 }
 
                 if let error = model.pointerLensError {
-                    Text(error)
-                        .font(.system(size: 12))
-                        .foregroundStyle(Color.pointaCoral)
-                        .multilineTextAlignment(.center)
+                    HStack(alignment: .top, spacing: 6) {
+                        Image(systemName: PointaSymbol.alert)
+                            .font(.system(size: 14, weight: .semibold))
+                        Text(error)
+                            .font(PointaFont.scaled(14, weight: .medium, relativeTo: .footnote))
+                            .multilineTextAlignment(.leading)
+                            .fixedSize(horizontal: false, vertical: true)
+                    }
+                    .foregroundStyle(Color.pointaError)
+                    .frame(maxWidth: .infinity, alignment: .leading)
                 }
             }
             .padding(.horizontal, 16)
@@ -245,17 +342,49 @@ struct LearnerRoomView: View {
         }
     }
 
+    private var lensCard: some View {
+        VStack(alignment: .leading, spacing: 10) {
+            Label(L10n("lens_card_title"), systemImage: PointaSymbol.pointerLens)
+                .font(PointaFont.scaled(18, weight: .semibold, relativeTo: .headline))
+                .foregroundStyle(Color.pointaInk)
+                .fixedSize(horizontal: false, vertical: true)
+            lensStep(number: 1, text: L10n("lens_step_1"))
+            lensStep(number: 2, text: L10n("lens_step_2"))
+            lensStep(number: 3, text: L10n("lens_step_3"))
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .padding(14)
+        .background(Color.pointaGreenTint)
+        .clipShape(RoundedRectangle(cornerRadius: 16, style: .continuous))
+    }
+
+    private func lensStep(number: Int, text: String) -> some View {
+        HStack(alignment: .top, spacing: 8) {
+            Text("\(number)")
+                .font(PointaFont.scaled(12, weight: .bold, relativeTo: .caption1))
+                .foregroundStyle(Color.white)
+                .frame(width: 20, height: 20)
+                .background(Color.pointaGreen)
+                .clipShape(Circle())
+            Text(text)
+                .font(PointaFont.scaled(14, relativeTo: .body))
+                .foregroundStyle(Color.pointaInkSoft)
+                .fixedSize(horizontal: false, vertical: true)
+            Spacer(minLength: 0)
+        }
+    }
+
     @ViewBuilder
     private var controls: some View {
         if model.phase == .paired {
-            HStack(spacing: 20) {
+            HStack(spacing: 28) {
                 Button {
                     model.toggleMicrophone()
                 } label: {
                     Image(systemName: model.isMicrophoneMuted ? "mic.slash.fill" : "mic.fill")
                         .font(.system(size: 20, weight: .medium))
                         .foregroundStyle(Color.pointaInk)
-                        .frame(width: 56, height: 56)
+                        .frame(width: 52, height: 52)
                         .background(Color.white)
                         .clipShape(Circle())
                         .overlay {
@@ -264,7 +393,9 @@ struct LearnerRoomView: View {
                         }
                 }
                 .buttonStyle(.plain)
-                .accessibilityLabel(model.isMicrophoneMuted ? "打开麦克风" : "关闭麦克风")
+                .accessibilityLabel(
+                    L10n(model.isMicrophoneMuted ? "room_mic_a11y_on" : "room_mic_a11y_off")
+                )
 
                 Button {
                     model.endSession()
@@ -273,22 +404,22 @@ struct LearnerRoomView: View {
                     Image(systemName: "phone.down.fill")
                         .font(.system(size: 20, weight: .semibold))
                         .foregroundStyle(Color.white)
-                        .frame(width: 58, height: 58)
+                        .frame(width: 52, height: 52)
                         .background(Color.pointaCoral)
                         .clipShape(Circle())
                 }
                 .buttonStyle(.plain)
-                .accessibilityLabel("挂断")
+                .accessibilityLabel(L10n("room_hangup_a11y"))
             }
         } else {
             Button {
                 model.endSession()
                 dismiss()
             } label: {
-                Text("取消并停止共享")
-                    .font(.system(size: 14))
-                    .foregroundStyle(Color.pointaMuted)
-                    .frame(maxWidth: .infinity, minHeight: 44)
+                Text(L10n("room_stop_sharing"))
+                    .font(PointaFont.scaled(15, weight: .semibold, relativeTo: .body))
+                    .foregroundStyle(Color.pointaOrangeDeep)
+                    .frame(maxWidth: .infinity, minHeight: PointaTouch.minTarget)
             }
             .buttonStyle(.plain)
         }
@@ -299,17 +430,19 @@ struct LearnerRoomView: View {
         case .failed(let message):
             return message
         case .paired:
-            return model.isScreenSharing ? "屏幕共享中" : "已连接，等待开始共享"
+            return model.isScreenSharing
+                ? L10n("room_sharing_active")
+                : L10n("room_connected_waiting_share")
         case .waiting:
-            return "正在等待家人输入"
+            return L10n("room_waiting_code")
         default:
-            return "正在生成房间号…"
+            return L10n("room_creating_code")
         }
     }
 
     private var waitDotColor: Color {
         if case .failed = model.phase {
-            return Color.pointaCoral
+            return Color.pointaError
         }
         if model.phase == .paired || model.isScreenSharing {
             return Color.pointaGreen
@@ -317,4 +450,10 @@ struct LearnerRoomView: View {
         return Color.pointaMuted
     }
 
+    private var statusTextColor: Color {
+        if case .failed = model.phase {
+            return Color.pointaError
+        }
+        return Color.pointaGreenDeep
+    }
 }

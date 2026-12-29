@@ -1,0 +1,172 @@
+/* pointa — Simplified Chinese (domestic flavor) */
+
+/* Common */
+"action_back" = "返回";
+"action_backspace" = "删除";
+"home_brand" = "指点一下";
+
+/* Home */
+"home_headline_line1" = "教爸妈用手机，";
+"home_headline_line2" = "别再喊";
+"home_headline_accent" = "「点上面那个」";
+"home_headline_a11y" = "教爸妈用手机，别再喊「点上面那个」";
+"home_sub" = "你看到她的屏幕，圈出该点哪儿。\n她来点，你来指 —— 永远不替她操作。";
+"home_demo_text" = "圈出位置，\n约 3 秒后消失";
+"role_learner_title" = "我不会";
+"role_learner_sub" = "让家人看看我的屏幕，但不能控制";
+"role_teacher_title" = "我来教";
+"role_teacher_sub" = "输入房间号，看见对方的屏幕";
+"home_help" = "指点一下怎么用的";
+"home_privacy" = "只指不控 · 不录像";
+"home_a11y_longpress" = "长按设置服务器地址";
+"home_role_a11y" = "%@，%@";
+"home_learner_a11y_start" = "我不会，开始共享屏幕";
+"home_learner_a11y_setup" = "我不会，设置服务器";
+
+/* HomeViewModel phases and errors */
+"phase_idle" = "未连接";
+"phase_connecting" = "正在连接";
+"phase_waiting" = "等待家人加入";
+"phase_paired" = "已经连上家人";
+"pointer_lens_error_generic" = "系统暂时无法启动指点镜";
+"error_not_found" = "数字不对或已过期";
+"error_already_paired" = "这通连接已经结束了";
+"error_rate_limited" = "尝试太频繁，稍后再试";
+"error_not_in_session" = "双方还没有连接";
+"error_signaling_code" = "信令错误：%@";
+
+/* Server settings */
+"server_connect_title" = "连接自建服务器";
+"server_body_open_source" = "开源版不内置服务器。两台手机需要填写同一个信令地址。";
+"server_address_title" = "服务器地址";
+"server_error_scheme" = "地址需要以 ws:// 或 wss:// 开头";
+"action_save_continue" = "保存并继续";
+"action_cancel" = "取消";
+
+/* Learner room */
+"room_title_waiting" = "把房间号告诉家人";
+"room_title_connected" = "家人已连接";
+"room_sub_connected" = "现在可以开始共享屏幕";
+"room_sub_waiting" = "家人输入房间号，就能看到你的屏幕";
+"room_code_placeholder" = "正在生成…";
+"room_code_a11y" = "房间号 %@";
+"room_code_creating_a11y" = "正在生成房间号";
+"room_label_micro" = "房间号 · ROOM CODE";
+"room_copied" = "已复制";
+"room_copy" = "复制";
+"room_share" = "分享房间号";
+"room_connected_sharing_title" = "正在共享屏幕";
+"room_connected_waiting_title" = "连接已经建立";
+"room_connected_sharing_sub" = "家人现在能看到并指点你的屏幕";
+"room_connected_waiting_sub" = "点击下方按钮开启系统屏幕广播";
+"room_step_share" = "共享已开启";
+"room_step_wait" = "等家人输入";
+"room_step_point" = "开始指点";
+"room_safety_1" = "家人只能看屏幕、画圈，不能控制你的手机。";
+"room_safety_2" = "结束共享后，这个房间号马上失效。";
+"room_pointer_lens_active" = "指点镜已经显示";
+"room_pointer_lens_active_sub" = "现在从屏幕底部上滑回到桌面，家人的圈画会显示在系统指点镜里";
+"room_pointer_lens_start" = "启动指点镜";
+"room_sharing_on" = "共享已经开启";
+"room_wait_family_join" = "等待家人输入房间号并连接";
+"room_pointer_lens_started_hint" = "指点镜已启动，请从屏幕底部上滑回到桌面";
+"room_mic_a11y_on" = "打开麦克风";
+"room_mic_a11y_off" = "关闭麦克风";
+"room_hangup_a11y" = "挂断";
+"room_stop_sharing" = "取消并停止共享";
+"room_sharing_active" = "屏幕共享中";
+"room_connected_waiting_share" = "已连接，等待开始共享";
+"room_waiting_code" = "正在等待家人输入";
+"room_creating_code" = "正在生成房间号…";
+
+/* Lens card (iOS only; never for store screenshots before cm-ios-qa passes) */
+"lens_card_title" = "启动指点镜，然后上滑回桌面";
+"lens_step_1" = "点下方「启动指点镜」，屏幕会出现一个小窗口";
+"lens_step_2" = "从屏幕底部上滑，回到桌面或要操作的 App";
+"lens_step_3" = "家人的红圈会出现在指点镜里，约 3 秒消失";
+"lens_brand" = "POINTA · 指点镜";
+"lens_a11y_label" = "指点镜，显示老师圈出的位置";
+"lens_a11y_hint" = "拖动调整位置，拖动右下角调整大小";
+"lens_close_a11y" = "关闭指点镜";
+"lens_waiting_teacher" = "等老师圈出位置";
+"lens_hint_teacher_points" = "红圈就是老师指的位置";
+"lens_resize_a11y" = "调整指点镜大小";
+"lens_resize_hint" = "拖动右下角改变指点镜宽高";
+"lens_error_unsupported" = "这台设备不支持系统指点镜";
+"lens_error_not_ready" = "指点镜还没有准备好";
+"lens_error_no_image" = "还没有收到可显示的屏幕画面";
+"lens_error_init" = "指点镜初始化失败";
+"lens_error_start" = "系统暂时无法启动指点镜，请稍后重试";
+
+/* Lens lab (secondary) */
+"lens_lab_title" = "指点镜实验";
+"lens_lab_point" = "老师圈一下";
+"lens_lab_hide" = "隐藏指点镜";
+"lens_lab_show" = "显示指点镜";
+"lens_lab_zoom" = "当前放大倍率 2.2 倍";
+"lens_lab_photos" = "照片";
+"lens_lab_done" = "完成";
+"lens_lab_photo_title" = "海边合影";
+"lens_lab_photo_meta" = "今天 09:18 · 相册";
+"lens_lab_share" = "共享";
+"lens_lab_add_album" = "添加到相簿";
+"lens_lab_delete_photo" = "删除照片";
+
+/* Teacher keypad */
+"keypad_title" = "输入 6 位房间号";
+"keypad_sub" = "输满 6 位自动连接";
+"keypad_delete_a11y" = "删除";
+
+/* Call */
+"call_status_connected" = "已连接";
+"call_status_connecting" = "连接中…";
+"call_receiving_video" = "正在接收画面…";
+"call_no_video" = "还没有收到对方画面";
+"call_hint_gesture" = "拖动 = 画 · 轻点 = 点";
+"call_hint_ttl" = "红圈约 3 秒后消失";
+"call_action_mute" = "静音";
+"call_action_end" = "挂断";
+"call_controls" = "控制";
+"call_a11y_show_controls" = "显示通话控制";
+"call_mic_a11y_on" = "打开麦克风";
+"call_mic_a11y_off" = "关闭麦克风";
+"call_hangup_a11y" = "挂断";
+"call_remote_video_a11y" = "共享画面";
+"call_remote_video_hint" = "轻点需要指点给家人的位置";
+
+/* Broadcast picker */
+"broadcast_a11y_start" = "开始共享屏幕";
+"broadcast_a11y_hint" = "打开系统广播选择器";
+"broadcast_start_title" = "开始共享屏幕";
+"broadcast_start_hint" = "点击录制按钮，在系统弹窗选择“指点一下”";
+"broadcast_session_ended" = "你已结束共享";
+
+/* Help */
+"help_title" = "指点一下怎么用的";
+"help_intro" = "开始前：需要帮助的一方先允许屏幕共享和麦克风。";
+"help_step1_title" = "点「我不会」";
+"help_step1_desc" = "需要帮助的人点绿色卡片，然后按屏幕提示允许共享屏幕。";
+"help_step2_title" = "把房间号发给家人";
+"help_step2_desc" = "复制或分享这 6 位数字。页面会一直显示当前房间号。";
+"help_step3_title" = "家人输入房间号";
+"help_step3_desc" = "教学端点「我来教」，输入 6 位数字，输满后会自动连接。";
+"help_step4_title" = "看屏幕，跟着红圈操作";
+"help_step4_desc" = "教学端可以圈画或点按。红色痕迹约 3 秒后消失，只指不控。";
+"help_boundary" = "只指不控 · 不录像 · 不保存屏幕历史";
+"help_boundary_note" = "只在这通帮助里共享屏幕，可随时结束共享。";
+
+/* Signaling / WebRTC / protocol errors */
+"error_signaling_url" = "信令地址必须以 wss:// 开头";
+"error_room_code_length" = "请输入六位房间数字";
+"error_signaling_not_connected" = "信令连接尚未建立";
+"error_signal_decode" = "收到无法解码的信令数据";
+"error_signal_unknown" = "收到未知类型的信令消息";
+"error_audio_session_failed" = "音频会话配置失败：%@";
+"error_webrtc_network_failed" = "WebRTC 网络连接失败";
+"error_sdp_empty" = "SDP 内容为空";
+"error_message_not_json" = "消息不是有效 JSON";
+"error_message_invalid_format" = "消息格式无效：%@";
+"error_message_unsupported_type" = "不支持的服务器消息：%@";
+
+/* Share invite */
+"room_invite_message" = "指点一下，房间号 %@";

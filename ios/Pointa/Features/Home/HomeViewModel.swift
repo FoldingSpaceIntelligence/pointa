@@ -32,9 +32,9 @@ final class HomeViewModel: ObservableObject {
         var title: String {
             switch self {
             case .learner:
-                return "我不会"
+                return L10n("role_learner_title")
             case .teacher:
-                return "我来教"
+                return L10n("role_teacher_title")
             }
         }
     }
@@ -49,13 +49,13 @@ final class HomeViewModel: ObservableObject {
         var title: String {
             switch self {
             case .idle:
-                return "未连接"
+                return L10n("phase_idle")
             case .connecting:
-                return "正在连接"
+                return L10n("phase_connecting")
             case .waiting:
-                return "等待家人加入"
+                return L10n("phase_waiting")
             case .paired:
-                return "已经连上家人"
+                return L10n("phase_paired")
             case .failed(let message):
                 return message
             }
@@ -301,7 +301,7 @@ final class HomeViewModel: ObservableObject {
     func startPointerLens() -> Bool {
         pointerLensError = nil
         if !pointerLens.start(), pointerLensError == nil {
-            pointerLensError = "系统暂时无法启动指点镜"
+            pointerLensError = L10n("pointer_lens_error_generic")
             return false
         }
         return pointerLensError == nil
@@ -604,15 +604,15 @@ final class HomeViewModel: ObservableObject {
     private static func message(for code: String) -> String {
         switch code {
         case "not_found":
-            return "数字不存在或已经过期"
+            return L10n("error_not_found")
         case "already_paired":
-            return "这通连接已经结束"
+            return L10n("error_already_paired")
         case "rate_limited":
-            return "尝试次数太多，请稍后再试"
+            return L10n("error_rate_limited")
         case "not_in_session":
-            return "双方还没有连接"
+            return L10n("error_not_in_session")
         default:
-            return "信令错误：\(code)"
+            return L10n("error_signaling_code", code)
         }
     }
 }

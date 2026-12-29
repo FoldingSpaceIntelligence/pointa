@@ -250,7 +250,7 @@ final class WebRTCSession: NSObject {
             try audioSession.setActive(true)
         } catch {
             emitOnMain { [weak self] in
-                self?.onConnectionState?(.failed("音频会话配置失败：\(error.localizedDescription)"))
+                self?.onConnectionState?(.failed(L10n("error_audio_session_failed", error.localizedDescription)))
             }
         }
     }
@@ -396,7 +396,7 @@ extension WebRTCSession: RTCPeerConnectionDelegate {
             emitOnMain { [weak self] in self?.onConnectionState?(.disconnected) }
         case .failed:
             emitOnMain { [weak self] in
-                self?.onConnectionState?(.failed("WebRTC 网络连接失败"))
+                self?.onConnectionState?(.failed(L10n("error_webrtc_network_failed")))
             }
         default:
             break
