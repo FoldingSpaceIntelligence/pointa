@@ -78,6 +78,27 @@ The TestFlight lane targets the native iOS app (`ios/Pointa.xcodeproj`):
 fastlane ios beta
 ```
 
+The lane regenerates `ios/Pointa.xcodeproj` from `ios/project.yml` with
+`xcodegen generate` before `build_app` and fails if that step fails. Install
+XcodeGen first (`brew install xcodegen`). Never archive or upload from the
+checked-in project as-is: version bumps only edit `ios/project.yml`, so the
+checked-in `project.pbxproj` can still carry an older version and build number.
+Run the same `cd ios && xcodegen generate` before any manual `xcodebuild
+archive`; CI already does this before its iOS jobs.
+
+Before archiving, generate the ignored `ios/Config/ServerSecrets.xcconfig` so
+the Release build carries the bundled official signaling URL (do not commit the
+file or the endpoint):
+
+```bash
+POINTAT_SERVER_URL='wss://<official-endpoint>' node ios/scripts/generate-server-secret.mjs
+```
+
+`-allowProvisioningUpdates` and uploads require explicit owner approval per
+release: the flag lets Xcode create or download provisioning profiles on the
+Apple Developer account, and `fastlane ios beta` uploads to TestFlight. Never
+commit App Store Connect keys, certificates, profiles, or `.env` files.
+
 ## Publish a release
 
 1. Update Android and HarmonyOS `versionCode`/`versionName`, the iOS marketing

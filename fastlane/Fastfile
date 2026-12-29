@@ -152,6 +152,13 @@ platform :ios do
     build_options[:workspace] = repo_path(workspace) unless workspace.to_s.empty?
     build_options[:project] = repo_path(project) unless project.to_s.empty?
 
+    # The checked-in Xcode project can lag behind ios/project.yml (version bumps
+    # only edit project.yml), so regenerate it right before archiving; `sh`
+    # aborts the lane if xcodegen is missing or generation fails.
+    Dir.chdir(repo_path("ios")) do
+      sh("xcodegen", "generate")
+    end
+
     build_app(build_options)
 
     upload_to_testflight(
