@@ -14,11 +14,15 @@ protocol PointerLensControlling: AnyObject {
     func update(
         image: CGImage,
         target: CGPoint?,
-        strokes: [StrokeAnnotation]
+        targetOpacity: Double,
+        strokes: [StrokeAnnotation],
+        strokeOpacities: [String: Double]
     )
     func updateAnnotations(
         target: CGPoint?,
-        strokes: [StrokeAnnotation]
+        targetOpacity: Double,
+        strokes: [StrokeAnnotation],
+        strokeOpacities: [String: Double]
     )
 }
 
@@ -33,7 +37,9 @@ final class PointerLensPiPController: NSObject, PointerLensControlling {
     private let imageView = UIImageView()
     private var image: CGImage?
     private var target: CGPoint?
+    private var targetOpacity: CGFloat = 1
     private var strokes: [StrokeAnnotation] = []
+    private var strokeOpacities: [String: CGFloat] = [:]
     private var lastRenderTime: CFTimeInterval = 0
     private(set) var renderedImage: CGImage?
 
@@ -89,7 +95,9 @@ final class PointerLensPiPController: NSObject, PointerLensControlling {
         controller?.stopPictureInPicture()
         image = nil
         target = nil
+        targetOpacity = 1
         strokes.removeAll()
+        strokeOpacities.removeAll()
         renderedImage = nil
         imageView.image = nil
         onActiveChanged?(false)
@@ -98,17 +106,28 @@ final class PointerLensPiPController: NSObject, PointerLensControlling {
     func update(
         image: CGImage,
         target: CGPoint?,
-        strokes: [StrokeAnnotation]
+        targetOpacity: Double,
+        strokes: [StrokeAnnotation],
+        strokeOpacities: [String: Double]
     ) {
         self.image = image
         self.target = target
+        self.targetOpacity = CGFloat(targetOpacity)
         self.strokes = strokes
+        self.strokeOpacities = strokeOpacities.mapValues { CGFloat($0) }
         render(force: false)
     }
 
-    func updateAnnotations(target: CGPoint?, strokes: [StrokeAnnotation]) {
+    func updateAnnotations(
+        target: CGPoint?,
+        targetOpacity: Double,
+        strokes: [StrokeAnnotation],
+        strokeOpacities: [String: Double]
+    ) {
         self.target = target
+        self.targetOpacity = CGFloat(targetOpacity)
         self.strokes = strokes
+        self.strokeOpacities = strokeOpacities.mapValues { CGFloat($0) }
         render(force: true)
     }
 
@@ -157,18 +176,22 @@ final class PointerLensPiPController: NSObject, PointerLensControlling {
                 path.addLine(to: point(value, in: size))
             }
 
+            let opacity = strokeOpacities[stroke.id] ?? 1
             context.addPath(path)
-            context.setStrokeColor(UIColor.white.withAlphaComponent(0.9).cgColor)
+            context.setStrokeColor(UIColor.white.withAlphaComponent(0.9 * opacity).cgColor)
             context.setLineWidth(max(4, (stroke.width + 4) * scale * 0.35))
             context.strokePath()
 
             context.addPath(path)
-            context.setStrokeColor(UIColor(red: 1, green: 77 / 255, blue: 46 / 255, alpha: 1).cgColor)
+            context.setStrokeColor(
+                UIColor(red: 1, green: 77 / 255, blue: 46 / 255, alpha: opacity).cgColor
+            )
             context.setLineWidth(max(3, stroke.width * scale * 0.32))
             context.strokePath()
         }
 
         if let target {
+            let opacity = targetOpacity
             let center = CGPoint(
                 x: target.x * size.width,
                 y: target.y * size.height
@@ -180,13 +203,17 @@ final class PointerLensPiPController: NSObject, PointerLensControlling {
                 width: radius * 2,
                 height: radius * 2
             )
-            context.setStrokeColor(UIColor.white.withAlphaComponent(0.92).cgColor)
+            context.setStrokeColor(UIColor.white.withAlphaComponent(0.92 * opacity).cgColor)
             context.setLineWidth(5 * scale)
             context.strokeEllipse(in: rect)
-            context.setStrokeColor(UIColor(red: 1, green: 77 / 255, blue: 46 / 255, alpha: 1).cgColor)
+            context.setStrokeColor(
+                UIColor(red: 1, green: 77 / 255, blue: 46 / 255, alpha: opacity).cgColor
+            )
             context.setLineWidth(3 * scale)
             context.strokeEllipse(in: rect)
-            context.setFillColor(UIColor(red: 1, green: 77 / 255, blue: 46 / 255, alpha: 1).cgColor)
+            context.setFillColor(
+                UIColor(red: 1, green: 77 / 255, blue: 46 / 255, alpha: opacity).cgColor
+            )
             context.fillEllipse(
                 in: CGRect(
                     x: center.x - 3 * scale,

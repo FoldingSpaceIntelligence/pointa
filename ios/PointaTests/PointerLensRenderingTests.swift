@@ -16,7 +16,9 @@ final class PointerLensRenderingTests: XCTestCase {
         controller.update(
             image: try makeImage(),
             target: CGPoint(x: 0.5, y: 0.5),
-            strokes: []
+            targetOpacity: 1,
+            strokes: [],
+            strokeOpacities: [:]
         )
 
         let rendered = try XCTUnwrap(controller.renderedImage)
@@ -25,6 +27,48 @@ final class PointerLensRenderingTests: XCTestCase {
             0.5,
             accuracy: 0.001
         )
+    }
+
+    func testFadedPointIsDimmerThanAFreshPoint() throws {
+        let image = try makeImage()
+        let fresh = try render(image: image, opacity: 1)
+        let faded = try render(image: image, opacity: 0.2)
+        XCTAssertGreaterThan(redness(of: fresh), redness(of: faded) + 200)
+    }
+
+    private func render(image: CGImage, opacity: Double) throws -> CGImage {
+        let controller = PointerLensPiPController()
+        controller.update(
+            image: image,
+            target: CGPoint(x: 0.5, y: 0.5),
+            targetOpacity: opacity,
+            strokes: [],
+            strokeOpacities: [:]
+        )
+        return try XCTUnwrap(controller.renderedImage)
+    }
+
+    private func redness(of image: CGImage) -> Int {
+        let width = image.width
+        let height = image.height
+        var pixels = [UInt8](repeating: 0, count: width * height * 4)
+        guard let context = CGContext(
+            data: &pixels,
+            width: width,
+            height: height,
+            bitsPerComponent: 8,
+            bytesPerRow: width * 4,
+            space: CGColorSpaceCreateDeviceRGB(),
+            bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue
+        ) else {
+            return 0
+        }
+        context.draw(image, in: CGRect(x: 0, y: 0, width: width, height: height))
+        var total = 0
+        for index in stride(from: 0, to: pixels.count, by: 4) {
+            total += Int(pixels[index])
+        }
+        return total
     }
 
     private func makeImage() throws -> CGImage {

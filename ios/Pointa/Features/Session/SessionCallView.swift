@@ -14,6 +14,7 @@ struct SessionCallView: View {
     @State private var waitExpired = false
     @State private var returnedHome = false
     @State private var controlsVisible = true
+    @State private var hintVisible = true
     @State private var hideControlsTask: Task<Void, Never>?
 
     var body: some View {
@@ -24,7 +25,9 @@ struct SessionCallView: View {
                 RemoteVideoSurface(
                     track: track,
                     remotePoint: model.remoteAnnotationPoint,
+                    remotePointOpacity: model.remotePointOpacity,
                     strokes: model.activeStrokes,
+                    strokeOpacities: model.strokeOpacities,
                     canAnnotate: model.mode == .teacher,
                     cornerRadius: CallVideoLayout.cornerRadius,
                     onVideoSize: model.updateRemoteVideoSize,
@@ -86,14 +89,17 @@ struct SessionCallView: View {
 
                 Spacer()
 
-                Text("拖动 = 画　·　轻点 = 点")
-                    .font(.system(size: 11))
-                    .foregroundStyle(Color.white.opacity(0.75))
-                    .padding(.horizontal, 12)
-                    .padding(.vertical, 7)
-                    .background(Color.black.opacity(0.48))
-                    .clipShape(Capsule())
-                    .padding(.bottom, 112)
+                if hintVisible {
+                    Text("拖动 = 画　·　轻点 = 点")
+                        .font(.system(size: 11))
+                        .foregroundStyle(Color.white.opacity(0.75))
+                        .padding(.horizontal, 12)
+                        .padding(.vertical, 7)
+                        .background(Color.black.opacity(0.48))
+                        .clipShape(Capsule())
+                        .padding(.bottom, 112)
+                        .transition(.opacity)
+                }
 
                 Group {
                     if controlsVisible {
@@ -161,6 +167,12 @@ struct SessionCallView: View {
                 waitExpired = true
             }
         }
+        .task {
+            try? await Task.sleep(for: .seconds(TeacherCallHint.visibleSeconds))
+            withAnimation(.easeOut(duration: 0.6)) {
+                hintVisible = false
+            }
+        }
         .onAppear {
             if model.phase == .paired {
                 scheduleControlsHide()
@@ -210,13 +222,6 @@ struct SessionCallView: View {
     }
 
     private var statusText: String {
-        switch model.phase {
-        case .paired:
-            return "已连接"
-        case .failed(let message):
-            return message
-        default:
-            return "连接中…"
-        }
+        CallConnectionStatus.text(phase: model.phase, signalingNote: model.signalingNote)
     }
 }
